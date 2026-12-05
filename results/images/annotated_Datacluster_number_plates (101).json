@@ -1,0 +1,106 @@
+{
+  "image_shape": [
+    4144,
+    1968,
+    3
+  ],
+  "latency_ms": 7270.68,
+  "fps": 0.14,
+  "num_objects": 1,
+  "num_plates": 3,
+  "objects": [
+    {
+      "bbox_xyxy": [
+        0.0,
+        1.58,
+        1964.48,
+        4002.65
+      ],
+      "class_id": 3,
+      "class_name": "motorcycle",
+      "confidence": 0.9179,
+      "is_vehicle": true,
+      "track_id": null
+    }
+  ],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          863.24,
+          1226.29,
+          1595.29,
+          1461.7
+        ],
+        "confidence": 0.456,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "MP42MG2246",
+        "raw_text": "MP42 MG2246",
+        "confidence": 0.9819,
+        "status": "OK",
+        "is_valid_indian_format": true,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lanczos_upscale",
+          "border_18px"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          1065.07,
+          2161.47,
+          1313.0,
+          2517.27
+        ],
+        "confidence": 0.4253,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "",
+        "confidence": 0.0,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 0,
+        "preprocessing_applied": [
+          "none"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          1291.4,
+          1395.68,
+          1406.08,
+          1607.71
+        ],
+        "confidence": 0.3891,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "V",
+        "confidence": 0.1722,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Complete Code Explanation — AI VisionGuard</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; --accent: #1d4ed8; --code-bg: #f1f5f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: #0f172a; color: #f8fafc; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; }
+    .topbar .brand { font-weight: 700; font-size: 14px; letter-spacing: 0.02em; }
+    .topbar button { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .topbar button:hover { background: #1d4ed8; }
+    .container { max-width: 960px; margin: 28px auto; background: var(--card); padding: 40px 48px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); }
+    .doc-sub { color: var(--muted); font-size: 15px; margin-top: -6px; margin-bottom: 24px; }
+    h1 { font-size: 28px; line-height: 1.25; color: #0f172a; margin-top: 0; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+    h2 { font-size: 20px; color: #1e3a8a; margin-top: 30px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 16px; color: #0f172a; margin-top: 22px; }
+    h4 { font-size: 14px; color: #1e40af; margin-top: 16px; }
+    p { margin: 10px 0; }
+    ul, ol { padding-left: 22px; margin: 10px 0; }
+    li { margin: 5px 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.88em; background: var(--code-bg); padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 14px 0; }
+    pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    blockquote.callout { margin: 16px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; color: #1e3a8a; }
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { background: #1e3a8a; color: #ffffff; text-align: left; padding: 9px 12px; font-weight: 600; }
+    td { border: 1px solid var(--border); padding: 8px 12px; vertical-align: top; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure { margin: 22px 0; text-align: center; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid var(--border); }
+    figure img { max-width: 100%; height: auto; border-radius: 6px; }
+    figcaption { margin-top: 8px; font-size: 12.5px; color: var(--muted); font-style: italic; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
+    @media print { .topbar { display: none; } .container { box-shadow: none; border: none; margin: 0; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="brand">AI VisionGuard &bull; Human-Readable Technical Documentation</span>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <main class="container">
+    <p class="doc-sub">Plain-English walkthrough of every Python AI module, FastAPI endpoint, and React UI component.</p>
+    <h1 id="complete-code-explanation-plain-english-code-guide-ai-visionguard">Complete Code Explanation (Plain-English &amp; Code Guide) — AI VisionGuard</h1><blockquote class="callout"><strong>How to Read This Project in 2 Minutes:</strong> Every file inside <code>AI-VISION-SYSTEM/</code> has one single job. Images or video frames enter through the FastAPI backend (<code>backend/server.py</code>) or CLI into <code>src/pipeline.py</code>, which coordinates four specialist modules—Object Detection (<code>src/object_detector.py</code>), Tracking (<code>src/object_tracker.py</code>), Plate Localization (<code>src/plate_detector.py</code>), and OCR (<code>src/ocr_engine.py</code>)—before sending annotated results and statistics to the React UI (<code>frontend/</code>).</blockquote><h2 id="big-picture-file-map">Big-Picture File Map</h2><div class="table-wrap"><table><thead><tr><th>Folder / File</th><th>What It Does (Plain English)</th></tr></thead><tbody><tr><td><code>src/__init__.py</code></td><td>Prevents OpenMP/TBB CPU thread contention at import time.</td></tr><tr><td><code>src/object_detector.py</code></td><td>Loads YOLO &amp; fixes portrait phone EXIF rotation; finds people &amp; vehicles.</td></tr><tr><td><code>src/plate_detector.py</code></td><td>Zooms inside vehicle boxes to find Indian number plates quickly.</td></tr><tr><td><code>src/ocr_engine.py</code></td><td>Upscales, deskews, brightens, reads two-line plates, and filters <code>IND</code> stickers.</td></tr><tr><td><code>src/object_tracker.py</code></td><td>Keeps persistent IDs across video frames &amp; skips repeat OCR via voting.</td></tr><tr><td><code>src/image_processor.py</code> &amp; <code>video_processor.py</code></td><td>Handles <code>.jpg/.png/.webp</code> images, <code>.mp4/.avi/.mov</code> videos, boxes, and MP4 saving.</td></tr><tr><td><code>src/pipeline.py</code></td><td>Single orchestrator tying all 4 models + <code>Accuracy/Balanced/Real-Time</code> presets.</td></tr><tr><td><code>backend/server.py</code></td><td>FastAPI + WebSocket server connecting Python AI inference to the web UI &amp; HITL queue.</td></tr><tr><td><code>frontend/src/</code></td><td>VisionGuard dark-navy React dashboard (Live View, Search, Analytics, HITL Settings).</td></tr></tbody></table></div><h2 id="1-src-init-py-thread-pool-openmp-guardrails">1. <code>src/__init__.py</code> — Thread-Pool &amp; OpenMP Guardrails</h2><p><strong>What Problem It Solves:</strong> Sets safe CPU threading environment variables BEFORE PyTorch, OpenVINO, or ONNX Runtime load into memory so multiple C++ runtimes never fight for the same CPU cores.</p><p><strong>Inputs &amp; Outputs:</strong> Sets <code>OMP_WAIT_POLICY=PASSIVE</code> and <code>KMP_BLOCKTIME=0</code> at import time (nothing to pass manually).</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li>Prevents spin-waiting worker threads from starving RapidOCR ONNX inference inside the same process.</li><li>Eliminated a 12x OCR slowdown observed during mixed OpenVINO/PyTorch CPU execution.</li></ul><pre><code class="lang-python">import os
+
+# Prevent OpenMP busy-wait thread-pool contention across PyTorch, ONNX Runtime &amp; OpenCV on CPU
+os.environ.setdefault(&quot;OMP_WAIT_POLICY&quot;, &quot;PASSIVE&quot;)
+os.environ.setdefault(&quot;KMP_BLOCKTIME&quot;, &quot;0&quot;)
+
+from .object_detector import DetectedObject, ObjectDetector
+from .plate_detector import DetectedPlate, PlateDetector
+from .ocr_engine import NumberPlateOCR, OCRResult
+from .object_tracker import ObjectTracker, TrackPlateAssociation, TrackPlateState
+from .image_processor import ImageProcessor, ImageAnnotationResult
+from .video_processor import VideoProcessor, VideoProcessingResult
+from .pipeline import AIVisionPipeline, FrameResult</code></pre><h2 id="2-src-object-detector-py-general-80-class-coco-object-detector">2. <code>src/object_detector.py</code> — General 80-Class COCO Object Detector</h2><p><strong>What Problem It Solves:</strong> Loads YOLO (<code>yolo26n</code>, <code>yolo26s</code>, or <code>yolo11</code>) safely on GPU or CPU, fixes upside-down smartphone photos using EXIF metadata, detects 80 COCO categories, and flags motor vehicles (<code>car</code>, <code>motorcycle</code>, <code>bus</code>, <code>truck</code>).</p><p><strong>Inputs &amp; Outputs:</strong> Input: image path, PIL image, or BGR NumPy array -&gt; Output: list of <code>DetectedObject</code> (box, class name, confidence, <code>is_vehicle</code>, optional <code>track_id</code>).</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li><code>load_image_bgr()</code> applies <code>ImageOps.exif_transpose()</code> so portrait mobile photos are upright before any box or OCR step.</li><li><code>ObjectDetector.__init__()</code> sets <code>task=&#x27;detect&#x27;</code>, pins CPU PyTorch threads (<code>num_threads=6</code>), and caches COCO class names.</li><li><code>warmup()</code> runs one dummy black frame at startup so the first real photo has zero JIT delay.</li><li><code>track_frame()</code> wraps Ultralytics <code>model.track(persist=True)</code> for ByteTrack or BoT-SORT in video/webcam streams.</li></ul><pre><code class="lang-python">def load_image_bgr(image_source: Union[str, Path, np.ndarray, Image.Image]) -&gt; np.ndarray:
+    &quot;&quot;&quot;Load an image into BGR uint8 format while applying EXIF orientation safely.&quot;&quot;&quot;
+    if isinstance(image_source, np.ndarray):
+        if image_source.ndim == 2:
+            return cv2.cvtColor(image_source, cv2.COLOR_GRAY2BGR)
+        if image_source.shape[2] == 4:
+            return cv2.cvtColor(image_source, cv2.COLOR_BGRA2BGR)
+        return image_source.copy()
+
+    if isinstance(image_source, Image.Image):
+        pil_im = ImageOps.exif_transpose(image_source).convert(&quot;RGB&quot;)
+        return cv2.cvtColor(np.asarray(pil_im), cv2.COLOR_RGB2BGR)
+
+    path = Path(image_source)
+    if not path.exists():
+        raise FileNotFoundError(f&quot;Image file not found: {path}&quot;)
+    pil_im = ImageOps.exif_transpose(Image.open(path)).convert(&quot;RGB&quot;)
+    return cv2.cvtColor(np.asarray(pil_im), cv2.COLOR_RGB2BGR)</code></pre><h2 id="3-src-plate-detector-py-custom-indian-license-plate-detector">3. <code>src/plate_detector.py</code> — Custom Indian License Plate Detector</h2><p><strong>What Problem It Solves:</strong> Uses our custom-trained IURS Indian license plate detector (<code>models/number_plate/best.pt</code>, <code>YOLO26s</code> + ONNX export) inside zoomed vehicle bumper regions (<code>ROIs</code>) so distant plates are much easier to find.</p><p><strong>Inputs &amp; Outputs:</strong> Input: full BGR frame + list of vehicle boxes -&gt; Output: <code>DetectedPlate</code> objects with padded plate crops (<code>crop_bgr</code>).</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li><code>crop_plate()</code> adds <code>+6%</code> left/right and <code>+8%</code> top/bottom margin so edge characters (<code>K</code>, <code>1</code>, <code>7</code>) never get clipped.</li><li><code>detect_in_vehicle_rois_batched()</code> crops an 8%-padded window around every car/bike/bus/truck (skipping tiny background boxes below 44 px) and runs one batched inference call instead of slow one-by-one loops.</li><li>Maps every plate box cleanly back into full-image pixel coordinates by adding <code>(rx1, ry1)</code>.</li></ul><pre><code class="lang-python">    @staticmethod
+    def crop_plate(
+        image_bgr: np.ndarray,
+        bbox_xyxy: Tuple[float, float, float, float],
+        pad_x_ratio: float = 0.06,
+        pad_y_ratio: float = 0.08,
+    ) -&gt; np.ndarray:
+        &quot;&quot;&quot;Extract a boundary-clamped BGR crop around the number plate with small padding.&quot;&quot;&quot;
+        h_img, w_img = image_bgr.shape[:2]
+        x1, y1, x2, y2 = bbox_xyxy
+        bw = max(1.0, x2 - x1)
+        bh = max(1.0, y2 - y1)
+        px = bw * pad_x_ratio
+        py = bh * pad_y_ratio
+        ix1 = max(0, int(np.floor(x1 - px)))
+        iy1 = max(0, int(np.floor(y1 - py)))
+        ix2 = min(w_img, int(np.ceil(x2 + px)))
+        iy2 = min(h_img, int(np.ceil(y2 + py)))
+        if ix2 &lt;= ix1 or iy2 &lt;= iy1:
+            return np.empty((0, 0, 3), dtype=np.uint8)
+        return image_bgr[iy1:iy2, ix1:ix2].copy()</code></pre><h2 id="4-src-ocr-engine-py-image-enhancement-pp-ocrv4-number-plate-reader">4. <code>src/ocr_engine.py</code> — Image Enhancement &amp; PP-OCRv4 Number Plate Reader</h2><p><strong>What Problem It Solves:</strong> Prepares small, blurry, tilted, or stacked two-line Indian license plate crops so PP-OCRv4 reads the registration string quickly without hallucinating fake digits.</p><p><strong>Inputs &amp; Outputs:</strong> Input: cropped plate BGR -&gt; Output: <code>OCRResult</code> (<code>text</code>, <code>confidence</code>, <code>recognition_status</code>: <code>Confirmed</code> / <code>Uncertain</code> / <code>Unreadable</code>, <code>blur_score</code>).</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li><strong>Fast DBNet Sizing:</strong> Configures RapidOCR with <code>det_limit_type=&#x27;max&#x27;</code> (<code>320</code> Balanced / <code>384</code> Accuracy) instead of the <code>736 min</code> default—removing the 19-second upscaling bottleneck.</li><li><strong>Pre-checks:</strong> Computes Laplacian blur variance (<code>min_blur_variance=6.0</code>) and crop dimensions before wasting OCR cycles on hopeless blobs.</li><li><strong>Enhancement:</strong> Upsizes small plates to <code>&gt;=112 px</code> with Lanczos4, straightens mild skew (<code>3–26 deg</code>, avoiding 90-degree flips on square two-line scooter plates), and boosts contrast with LAB CLAHE.</li><li><strong>Two-Line Sorting &amp; HSRP Cleaning:</strong> Sorts boxes top-to-bottom (<code>0.48 * median_height</code>) and strips <code>&#x27;IND&#x27;</code>, <code>&#x27;SUZUKI&#x27;</code>, and <code>&#x27;AA20...&#x27;</code> hologram tokens.</li><li><strong>Safe Decision Status:</strong> Only marks <code>&#x27;Confirmed&#x27;</code> when character length &gt;= 7, confidence passes threshold, and format matches Indian RTO patterns (<code>KL35H5834</code>, <code>22BH6517A</code>).</li></ul><pre><code class="lang-python">    def classify_recognition_status(
+        status: str,
+        is_valid_indian_format: bool,
+        confidence: float,
+        clean_text: str,
+    ) -&gt; str:
+        &quot;&quot;&quot;Map internal OCR result onto Phase 5 taxonomy: Confirmed / Uncertain / Unreadable.&quot;&quot;&quot;
+        if not clean_text or status == &quot;UNREADABLE&quot;:
+            return &quot;Unreadable&quot;
+        if status == &quot;OK&quot; and is_valid_indian_format and len(clean_text) &gt;= 7 and confidence &gt;= 0.70:
+            return &quot;Confirmed&quot;
+        return &quot;Uncertain&quot;</code></pre><h2 id="5-src-object-tracker-py-multi-object-tracking-geometry-linking-ocr-cache">5. <code>src/object_tracker.py</code> — Multi-Object Tracking, Geometry Linking &amp; OCR Cache</h2><p><strong>What Problem It Solves:</strong> Prevents flickering track IDs, stops false plate-to-wrong-car links in dense traffic, and avoids running expensive OCR on every single video frame once a car&#x27;s plate is reliably read.</p><p><strong>Inputs &amp; Outputs:</strong> Input: tracked vehicle boxes + detected plates -&gt; Output: linked vehicle-plate pairs plus <code>TrackPlateState</code> vote cache.</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li><code>associate_plate_to_vehicle()</code> requires &gt;= 65% of the plate box to sit inside the lower portion of the vehicle box (<code>0.15 &lt;= rel_y &lt;= 1.05</code>).</li><li><code>TrackPlateState</code> stores weighted text votes across frames and locks a track&#x27;s reading once confidence accumulates.</li><li><code>should_run_ocr()</code> runs OCR only once every <code>ocr_interval</code> frames (or sooner if unlocked), saving dozens of neural forward passes per clip.</li></ul><pre><code class="lang-python">def associate_plate_to_vehicle(
+    plate_bbox: Tuple[float, float, float, float],
+    vehicles: List[Tuple[int, DetectedObject]],
+    min_containment: float = 0.65,
+) -&gt; Optional[TrackPlateAssociation]:
+    &quot;&quot;&quot;Associate a plate with a vehicle ONLY when geometry strongly supports containment.
+
+    Checks:
+      1. Containment = intersection(plate, vehicle) / area(plate) &gt;= min_containment
+      2. Vertical plausibility: plate center lies in the lower 80% of the vehicle box
+         (with slight tolerance for two-wheelers / close-up bumpers)
+      3. Tie-breaks by highest containment and proximity to horizontal vehicle center.
+    &quot;&quot;&quot;
+    px1, py1, px2, py2 = plate_bbox
+    p_area = max(1.0, (px2 - px1) * (py2 - py1))
+    pcx = 0.5 * (px1 + px2)
+    pcy = 0.5 * (py1 + py2)
+
+    best_score = -1.0
+    best_assoc: Optional[TrackPlateAssociation] = None
+
+    for veh_idx, veh in vehicles:
+# ... (see src/object_tracker.py for complete listing)</code></pre><h2 id="6-src-image-processor-py-image-validation-drawing-zoom-insets">6. <code>src/image_processor.py</code> — Image Validation, Drawing &amp; Zoom Insets</h2><p><strong>What Problem It Solves:</strong> Validates uploaded photo formats (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>), runs single-frame inference, draws color-coded boxes (Person=Green, Car=Blue, Bus=Red, Motorcycle=Yellow, Truck=Purple) plus zoomed plate thumbnails in the corner.</p><p><strong>Inputs &amp; Outputs:</strong> Input: image file -&gt; Output: annotated JPEG/PNG + structured JSON summary.</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li>Validates extensions cleanly (<code>SUPPORTED_IMAGE_EXTENSIONS</code>) and rejects invalid files before model work.</li><li><code>draw_frame_annotations()</code> draws boxes, confidence percentages, tracking IDs, plate text callouts, and an FPS telemetry strip.</li></ul><pre><code class="lang-python">def draw_frame_annotations(
+    image_bgr: np.ndarray,
+    objects: List[DetectedObject],
+    plate_records: List[PlateOutputRecord],
+    fps: float = 0.0,
+    show_plate_inset: bool = True,
+    show_banner: bool = True,
+) -&gt; np.ndarray:
+    &quot;&quot;&quot;Draw object boxes, tracking IDs, plate boxes, OCR badges, and FPS overlay.&quot;&quot;&quot;
+    canvas = image_bgr.copy()
+    h_img, w_img = canvas.shape[:2]
+    scale_factor = max(0.55, min(1.4, max(h_img, w_img) / 1000.0))
+    thickness = max(2, int(round(2 * scale_factor)))
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    font_scale = 0.55 * scale_factor
+
+    # Map vehicle index/track_id -&gt; best plate text for unified vehicle label
+    plate_by_veh_idx: Dict[int, str] = {}
+    plate_by_track_id: Dict[int, str] = {}
+    for rec in plate_records:
+        if rec.ocr.text:
+            lbl = f&quot;{rec.ocr.text} ({rec.ocr.confidence:.2f})&quot;
+# ... (see src/image_processor.py for complete listing)</code></pre><h2 id="7-src-video-processor-py-video-stream-processing-transparent-metrics">7. <code>src/video_processor.py</code> — Video Stream Processing &amp; Transparent Metrics</h2><p><strong>What Problem It Solves:</strong> Streams MP4/AVI/MOV frames through OpenCV, resets tracker IDs per video, measures per-stage latency, and honestly separates analyzed vs skipped frames when <code>stride &gt; 1</code>.</p><p><strong>Inputs &amp; Outputs:</strong> Input: video path + tracker/stride settings -&gt; Output: annotated <code>.mp4</code> + <code>VideoProcessingResult</code> metrics.</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li><code>_open_video_writer()</code> tries web-friendly <code>avc1</code>/<code>H264</code> codecs first and falls back smoothly to <code>mp4v</code> on Windows/Colab.</li><li>Tracks <code>analyzed_frames</code> vs <code>skipped_frames</code>, <code>unique_track_ids</code>, per-stage mean milliseconds, and <code>ocr_calls_saved</code> by track caching.</li></ul><pre><code class="lang-python">    def process(
+        self,
+        video_path: Union[str, Path],
+        output_video_path: Union[str, Path],
+        frame_stride: int = 1,
+        max_frames: Optional[int] = None,
+        save_json_path: Optional[Union[str, Path]] = None,
+    ) -&gt; VideoProcessingResult:
+        &quot;&quot;&quot;Process a video frame-by-frame, maintain tracking IDs, and write annotated MP4.&quot;&quot;&quot;
+        in_path = self.validate_video_path(video_path)
+        out_path = Path(output_video_path)
+
+        cap = cv2.VideoCapture(str(in_path))
+        if not cap.isOpened():
+            raise RuntimeError(f&quot;Failed to open video: {in_path}&quot;)
+
+        src_fps = float(cap.get(cv2.CAP_PROP_FPS) or 25.0)
+        if src_fps &lt;= 1.0 or src_fps &gt; 120.0:
+            src_fps = 25.0
+        width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+        height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+# ... (see src/video_processor.py for complete listing)</code></pre><h2 id="8-src-pipeline-py-unified-orchestrator-speed-presets">8. <code>src/pipeline.py</code> — Unified Orchestrator &amp; Speed Presets</h2><p><strong>What Problem It Solves:</strong> Connects all four AI models behind a single <code>AIVisionPipeline.process_frame()</code> method used identically by CLI benchmarks, unit tests, FastAPI, and Google Colab.</p><p><strong>Inputs &amp; Outputs:</strong> Input: mode preset (<code>accuracy</code> / <code>balanced</code> / <code>realtime</code>) + frame -&gt; Output: <code>FrameResult</code> with detections, plates, timing breakdown, and ROI skip counts.</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li>Applies resolution guard (<code>max_infer_dim</code>) cleanly while rescaling boxes back to original image pixels.</li><li>Deduplicates overlapping vehicle-ROI plates and full-frame plates (<code>IoU &gt;= 0.45</code>).</li><li>Aggregates stage timings (<code>obj_det_ms</code>, <code>plate_det_ms</code>, <code>ocr_ms</code>, <code>total_ms</code>) per frame for live monitoring.</li></ul><pre><code class="lang-python">    def process_frame(
+        self,
+        frame_bgr: np.ndarray,
+        frame_idx: int = 0,
+        track: bool = False,
+        run_full_frame_plate_fallback: Optional[bool] = None,
+    ) -&gt; FrameResult:
+        &quot;&quot;&quot;Execute detection -&gt; tracking -&gt; batched size-gated ROI plate localization -&gt; cached OCR.&quot;&quot;&quot;
+        import cv2
+
+        t0 = time.perf_counter()
+        ocr_calls_made = 0
+
+        # Downscale mega-resolution photos for detection speed while preserving full-res crops for OCR
+        h_orig, w_orig = frame_bgr.shape[:2]
+        infer_frame = frame_bgr
+        inv_scale = 1.0
+        if self.max_infer_dim &gt; 0 and max(h_orig, w_orig) &gt; self.max_infer_dim:
+            sc = self.max_infer_dim / float(max(h_orig, w_orig))
+            inv_scale = 1.0 / sc
+            infer_frame = cv2.resize(
+                frame_bgr,
+# ... (see src/pipeline.py for complete listing)</code></pre><h2 id="9-backend-server-py-visionguard-fastapi-websocket-backend">9. <code>backend/server.py</code> — VisionGuard FastAPI &amp; WebSocket Backend</h2><p><strong>What Problem It Solves:</strong> Exposes REST APIs and real-time WebSockets connecting the React UI to <code>AIVisionPipeline</code>, including live webcam latest-frame drop-oldest queueing, CSV export, and controlled HITL sample verification.</p><p><strong>Inputs &amp; Outputs:</strong> HTTP (<code>/api/health</code>, <code>/api/infer/image</code>, <code>/api/upload/video</code>, <code>/api/hitl/*</code>, <code>/api/export/csv</code>) + <code>/ws/stream</code> WebSocket -&gt; JSON telemetry + base64 JPEG frames.</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li><code>/api/infer/image</code> validates uploaded photos, runs inference, returns annotated frames + cropped thumbnails for every detected object and plate.</li><li><code>/ws/stream</code> drops stale queued webcam frames whenever inference is busy (<code>stale_frames_dropped</code>), keeping live camera lag near zero.</li><li><code>/api/hitl/flag</code> and <code>/api/hitl/verify</code> save only human-verified samples into <code>datasets/hitl_curated/v1/</code>.</li></ul><pre><code class="lang-python">@app.post(&quot;/api/infer/image&quot;)
+async def infer_image(
+    file: Optional[UploadFile] = File(default=None),
+    sample_name: Optional[str] = Form(default=None),
+) -&gt; dict:
+    if file is not None and file.filename:
+        ext = Path(file.filename).suffix.lower()
+        if ext not in ALLOWED_UI_IMAGE_EXTS:
+            raise HTTPException(
+                status_code=400,
+                detail=f&quot;Unsupported image extension &#x27;{ext}&#x27;. Allowed: {sorted(ALLOWED_UI_IMAGE_EXTS)}&quot;,
+            )
+        raw_bytes = await file.read()
+        up_dir = UPLOAD_DIR / &quot;images&quot;
+        up_dir.mkdir(parents=True, exist_ok=True)
+        save_p = up_dir / Path(file.filename).name
+        save_p.write_bytes(raw_bytes)
+        bgr = load_image_bgr(save_p)
+        label = f&quot;Cam 01 - {save_p.name}&quot;
+    elif sample_name:
+        target = SAMPLE_IMAGES_DIR / Path(sample_name).name
+        if not target.exists():
+# ... (see backend/server.py for complete listing)</code></pre><h2 id="10-frontend-src-ai-visionguard-react-tailwind-dashboard">10. <code>frontend/src/</code> — AI VisionGuard React + Tailwind Dashboard</h2><p><strong>What Problem It Solves:</strong> Renders the dark-navy surveillance UI (<code>Live View</code>, <code>Cameras</code>, <code>Analytics</code>, <code>Alerts</code>, <code>Recordings</code>, <code>People Search</code>, <code>Vehicle Search</code>, <code>Number Plate Search</code>, <code>Reports</code>, <code>Settings</code>) driven strictly by live backend inference.</p><p><strong>Inputs &amp; Outputs:</strong> Consumes REST state + live WebSocket frames -&gt; Interactive video feed, 8 statistic cards, plate inspector, Recharts analytics, CSV download, and HITL queue.</p><p><strong>How It Works Step-by-Step:</strong></p><ul><li><code>App.jsx</code> manages WebSocket connections, upload triggers (photo &amp; video), webcam frame capture, and global search filtering.</li><li><code>LiveView.jsx</code> displays the center video feed, bottom input switcher, right-hand statistics (<code>Current Frame</code> vs <code>Unique Tracked</code>), recent detections, and plate cards with <strong>Flag / HITL</strong> review controls.</li><li><code>SecondaryViews.jsx</code> renders Analytics charts, People/Vehicle/Plate galleries, HTML/MD/PDF reports, and live Settings presets.</li></ul><pre><code class="lang-jsx">export default function App() {
+  const [activeTab, setActiveTab] = useState(&#x27;live&#x27;)
+  const [activeMode, setActiveMode] = useState(&#x27;image&#x27;)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState(&#x27;&#x27;)
+  const [state, setState] = useState(null)
+  const [samples, setSamples] = useState({ images: [], videos: [] })
+  const [benchmarks, setBenchmarks] = useState(null)
+  const [recordings, setRecordings] = useState([])
+  const [reports, setReports] = useState([])
+  const [hitlData, setHitlData] = useState({ pending: [], verified: [], promotion_gate: {} })
+  const [busy, setBusy] = useState(false)
+  const [wsConnected, setWsConnected] = useState(false)
+
+  const wsRef = useRef(null)
+  const camInFlightRef = useRef(false)
+  const pendingStreamCmdRef = useRef(null)
+  const [errorBanner, setErrorBanner] = useState(&#x27;&#x27;)
+  const [toastMsg, setToastMsg] = useState(&#x27;&#x27;)
+
+  const showToast = (msg) =&gt; {
+    setToastMsg(msg)
+# ... (see frontend/src/App.jsx for complete listing)</code></pre>
+  </main>
+</body>
+</html>

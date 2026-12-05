@@ -1,0 +1,36 @@
+{
+  "experiment_name": "exp6_yolo26s_416_sgd",
+  "execution_hardware": "CPU (6 threads optimal)",
+  "config": {
+    "name": "exp6_yolo26s_416_sgd",
+    "weights": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26s.pt",
+    "imgsz": 416,
+    "batch": 4,
+    "epochs": 3,
+    "lr0": 0.01,
+    "optimizer": "SGD",
+    "patience": 6,
+    "degrees": 10.0,
+    "hsv_s": 0.7,
+    "mosaic": 0.0,
+    "fraction": 0.25,
+    "workers": 0
+  },
+  "train_fraction": 0.25,
+  "train_split_total_images": 2516,
+  "train_images_per_epoch": 629,
+  "train_elapsed_sec": 9786.93,
+  "best_weights": "models\\number_plate\\experiments\\exp6_yolo26s_416_sgd\\weights\\best.pt",
+  "val_precision": 0.8951,
+  "val_recall": 0.8551,
+  "val_map50": 0.9367,
+  "val_map50_95": 0.6175,
+  "val_speed_ms": {
+    "preprocess": 1.82347176837222,
+    "inference": 221.2011196796836,
+    "loss": 0.00048369895037315476,
+    "postprocess": 1.7538870819964656
+  },
+  "epochs_completed": 3,
+  "results_csv": "models\\number_plate\\experiments\\exp6_yolo26s_416_sgd\\results.csv"
+}

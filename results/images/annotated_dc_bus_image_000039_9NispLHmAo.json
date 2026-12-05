@@ -1,0 +1,161 @@
+{
+  "image_shape": [
+    3120,
+    4160,
+    3
+  ],
+  "latency_ms": 7856.28,
+  "fps": 0.13,
+  "num_objects": 5,
+  "num_plates": 3,
+  "objects": [
+    {
+      "bbox_xyxy": [
+        67.4,
+        908.51,
+        2875.72,
+        2674.02
+      ],
+      "class_id": 5,
+      "class_name": "bus",
+      "confidence": 0.915,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        2184.01,
+        1900.5,
+        3378.14,
+        2808.5
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.8666,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        3756.17,
+        1956.0,
+        4036.98,
+        2266.48
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.6663,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        3963.08,
+        1964.34,
+        4158.85,
+        2786.34
+      ],
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.6229,
+      "is_vehicle": false,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        484.62,
+        1138.72,
+        916.63,
+        1603.46
+      ],
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.2958,
+      "is_vehicle": false,
+      "track_id": null
+    }
+  ],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          2763.15,
+          2477.97,
+          2847.59,
+          2521.45
+        ],
+        "confidence": 0.876,
+        "vehicle_track_id": null,
+        "vehicle_index": 1,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "M",
+        "confidence": 0.2879,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lanczos_upscale_2.20x",
+          "deskew_+4.2deg",
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          597.09,
+          2062.2,
+          799.98,
+          2180.71
+        ],
+        "confidence": 0.7678,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "",
+        "confidence": 0.0,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 0,
+        "preprocessing_applied": [
+          "none"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          2449.39,
+          2467.35,
+          2737.42,
+          2582.41
+        ],
+        "confidence": 0.7023,
+        "vehicle_track_id": null,
+        "vehicle_index": 1,
+        "detection_mode": "full_frame"
+      },
+      "ocr": {
+        "text": "KL498262",
+        "raw_text": "KL498262",
+        "confidence": 0.9647,
+        "status": "OK",
+        "is_valid_indian_format": true,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "experiment_name": "exp3_yolov8n_416_adamw",
+  "execution_hardware": "CPU (Intel workstation)",
+  "config": {
+    "name": "exp3_yolov8n_416_adamw",
+    "weights": "yolov8n.pt",
+    "imgsz": 416,
+    "batch": 8,
+    "epochs": 3,
+    "lr0": 0.002,
+    "optimizer": "AdamW",
+    "patience": 4,
+    "degrees": 12.0,
+    "hsv_s": 0.7,
+    "mosaic": 0.0,
+    "fraction": 0.25,
+    "workers": 0
+  },
+  "train_fraction": 0.25,
+  "train_split_total_images": 2516,
+  "train_images_per_epoch": 629,
+  "train_elapsed_sec": 1183.52,
+  "best_weights": "models\\number_plate\\experiments\\exp3_yolov8n_416_adamw\\weights\\best.pt",
+  "val_precision": 0.8457,
+  "val_recall": 0.6409,
+  "val_map50": 0.7945,
+  "val_map50_95": 0.421,
+  "val_speed_ms": {
+    "preprocess": 0.7433669991554251,
+    "inference": 37.07691212555034,
+    "loss": 0.0005294254075580278,
+    "postprocess": 0.8844960250412198
+  },
+  "epochs_completed": 3,
+  "results_csv": "models\\number_plate\\experiments\\exp3_yolov8n_416_adamw\\results.csv"
+}

@@ -1,0 +1,158 @@
+{
+  "archive": "IMAGENET DATASET.zip",
+  "archive_classes": 500,
+  "class_index_range": [
+    "00500",
+    "00999"
+  ],
+  "archive_total_images": 312386,
+  "val500_sample_images": 2000,
+  "val500_classes": 500,
+  "vehicle_traffic_classes": 23,
+  "vehicle_traffic_split_totals": {
+    "train": 2300,
+    "val": 575,
+    "test": 575
+  },
+  "vehicle_class_breakdown": {
+    "00511_convertible": {
+      "total_available_in_zip": 639,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00555_fire_engine": {
+      "total_available_in_zip": 621,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00569_garbage_truck": {
+      "total_available_in_zip": 618,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00575_golfcart": {
+      "total_available_in_zip": 621,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00609_jeep": {
+      "total_available_in_zip": 656,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00627_limousine": {
+      "total_available_in_zip": 635,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00654_minibus": {
+      "total_available_in_zip": 616,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00656_minivan": {
+      "total_available_in_zip": 651,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00661_Model_T": {
+      "total_available_in_zip": 630,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00665_moped": {
+      "total_available_in_zip": 632,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00670_motor_scooter": {
+      "total_available_in_zip": 617,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00671_mountain_bike": {
+      "total_available_in_zip": 656,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00675_moving_van": {
+      "total_available_in_zip": 570,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00717_pickup": {
+      "total_available_in_zip": 638,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00734_police_van": {
+      "total_available_in_zip": 670,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00751_racer": {
+      "total_available_in_zip": 662,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00757_recreational_vehicle": {
+      "total_available_in_zip": 608,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00779_school_bus": {
+      "total_available_in_zip": 645,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00817_sports_car": {
+      "total_available_in_zip": 651,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00864_tow_truck": {
+      "total_available_in_zip": 633,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00867_trailer_truck": {
+      "total_available_in_zip": 631,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00919_street_sign": {
+      "total_available_in_zip": 651,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    },
+    "00920_traffic_light": {
+      "total_available_in_zip": 653,
+      "train": 100,
+      "val": 25,
+      "test": 25
+    }
+  },
+  "note": "ImageNet-1K provides image-level classification labels only (no bounding boxes); evaluated strictly on classification and transfer learning."
+}

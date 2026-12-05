@@ -1,0 +1,39 @@
+{
+  "image_shape": [
+    2560,
+    1440,
+    3
+  ],
+  "latency_ms": 2273.07,
+  "fps": 0.44,
+  "num_objects": 0,
+  "num_plates": 1,
+  "objects": [],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          478.22,
+          2010.02,
+          1021.83,
+          2558.01
+        ],
+        "confidence": 0.5055,
+        "vehicle_track_id": null,
+        "vehicle_index": null,
+        "detection_mode": "full_frame"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "",
+        "confidence": 0.0,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 0,
+        "preprocessing_applied": [
+          "none"
+        ]
+      }
+    }
+  ]
+}

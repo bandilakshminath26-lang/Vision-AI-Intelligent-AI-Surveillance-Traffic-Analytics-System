@@ -1,0 +1,51 @@
+{
+  "dataset": "Indian Number Plate Dataset (IURS / NPDS-v2)",
+  "license": "CC BY 4.0",
+  "source_url": "https://universe.roboflow.com/number-plate-gfzbb/npds-xzkhu",
+  "raw_total_images": 19309,
+  "raw_total_annotations": 20597,
+  "unique_source_images": 3354,
+  "raw_splits": {
+    "train": {
+      "images": 16896,
+      "annotations": 17998,
+      "unique_sources": 2995
+    },
+    "valid": {
+      "images": 1611,
+      "annotations": 1747,
+      "unique_sources": 1349
+    },
+    "test": {
+      "images": 802,
+      "annotations": 852,
+      "unique_sources": 736
+    }
+  },
+  "raw_cross_split_leakage": {
+    "train_valid_overlap_sources": 1096,
+    "train_test_overlap_sources": 599,
+    "valid_test_overlap_sources": 244
+  },
+  "clean_source_grouped_splits": {
+    "train": {
+      "images": 2516,
+      "annotations": 2692,
+      "mean_rel_area": 0.030854402645825955,
+      "median_aspect_ratio": 2.0418914640393453
+    },
+    "val": {
+      "images": 503,
+      "annotations": 539,
+      "mean_rel_area": 0.03344311959736727,
+      "median_aspect_ratio": 2.2309364504959515
+    },
+    "test": {
+      "images": 335,
+      "annotations": 355,
+      "mean_rel_area": 0.03104737589191104,
+      "median_aspect_ratio": 2.0076515597410234
+    }
+  },
+  "clean_cross_split_overlap": 0
+}

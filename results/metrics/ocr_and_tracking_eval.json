@@ -1,0 +1,1324 @@
+{
+  "ocr_benchmark": {
+    "baseline_raw_ppocrv4": {
+      "total_plates": 25,
+      "exact_matches": 17,
+      "exact_full_plate_accuracy": 0.68,
+      "word_error_rate": 0.32,
+      "character_error_rate": 0.1818,
+      "character_accuracy": 0.8182,
+      "small_or_difficult_plates": 6,
+      "small_plate_exact_accuracy": 0.3333,
+      "small_plate_cer": 0.4286,
+      "mean_ocr_latency_ms": 1769.29,
+      "per_plate_predictions": [
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            66,
+            47
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL34A465",
+          "predicted": "KL34A465",
+          "raw_ocr_output": "KL34 A465",
+          "ocr_confidence": 0.9913,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2112.98,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            30,
+            53
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL34A465",
+          "predicted": "",
+          "raw_ocr_output": "",
+          "ocr_confidence": 0.0,
+          "status": "UNREADABLE",
+          "exact_match": false,
+          "edit_distance": 8,
+          "cer": 1.0,
+          "latency_ms": 1450.45,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate1_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            53,
+            22
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL34F",
+          "predicted": "KL34F",
+          "raw_ocr_output": "KL34F",
+          "ocr_confidence": 0.9014,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1431.29,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate2_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            121,
+            44
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL35F4337",
+          "predicted": "35F337",
+          "raw_ocr_output": "35F 337",
+          "ocr_confidence": 0.9985,
+          "status": "OK",
+          "exact_match": false,
+          "edit_distance": 3,
+          "cer": 0.3333,
+          "latency_ms": 2472.05,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate3_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            412,
+            217
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL35H5834",
+          "predicted": "KL35H5834",
+          "raw_ocr_output": "KL35H5834",
+          "ocr_confidence": 0.9892,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1012.29,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate4_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            75,
+            48
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL03S6894",
+          "predicted": "",
+          "raw_ocr_output": "308",
+          "ocr_confidence": 0.2299,
+          "status": "UNREADABLE",
+          "exact_match": false,
+          "edit_distance": 9,
+          "cer": 1.0,
+          "latency_ms": 1410.8,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate5_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000024_fqvRhfiO6i.xml",
+          "crop_size_wh": [
+            272,
+            128
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "UP84AE9889",
+          "predicted": "UP84AE9889",
+          "raw_ocr_output": "UP84AE9889",
+          "ocr_confidence": 0.9887,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1755.51,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000024_fqvRhfiO6i_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_bus_image_000033_XUH0eV452t.xml",
+          "crop_size_wh": [
+            98,
+            32
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "GJ01DY6855",
+          "predicted": "GJ010Y6855",
+          "raw_ocr_output": "GJ010Y6855",
+          "ocr_confidence": 0.9484,
+          "status": "OK",
+          "exact_match": false,
+          "edit_distance": 1,
+          "cer": 0.1,
+          "latency_ms": 1906.88,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_bus_image_000033_XUH0eV452t_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_bus_image_000039_9NispLHmAo.xml",
+          "crop_size_wh": [
+            307,
+            101
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL498262",
+          "predicted": "KL498262",
+          "raw_ocr_output": "KL498262",
+          "ocr_confidence": 0.9692,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1836.01,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_bus_image_000039_9NispLHmAo_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_0RBAQHKIXQMDFYZD.xml",
+          "crop_size_wh": [
+            678,
+            206
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "WB42AX7446",
+          "predicted": "WB22AX7446",
+          "raw_ocr_output": "WB22AX7446",
+          "ocr_confidence": 0.9396,
+          "status": "OK",
+          "exact_match": false,
+          "edit_distance": 1,
+          "cer": 0.1,
+          "latency_ms": 1953.3,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_0RBAQHKIXQMDFYZD_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_0RRPJCID3RRLSFTI.xml",
+          "crop_size_wh": [
+            422,
+            97
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "MP07L7524",
+          "predicted": "MP077524",
+          "raw_ocr_output": "MP07 7524",
+          "ocr_confidence": 0.9558,
+          "status": "OK",
+          "exact_match": false,
+          "edit_distance": 1,
+          "cer": 0.1111,
+          "latency_ms": 3001.5,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_0RRPJCID3RRLSFTI_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_2D9KWCA7PLD0NW31.xml",
+          "crop_size_wh": [
+            2093,
+            574
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "MP04PA0434",
+          "predicted": "MP04PA0434",
+          "raw_ocr_output": "MP04PA0434",
+          "ocr_confidence": 0.9556,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2239.05,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_2D9KWCA7PLD0NW31_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_2DZ4YT4ZJ9XJZSO0.xml",
+          "crop_size_wh": [
+            160,
+            84
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "RJ11GB1829",
+          "predicted": "RJ11GB1829",
+          "raw_ocr_output": "RJ11GB1829",
+          "ocr_confidence": 0.9045,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 651.67,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_2DZ4YT4ZJ9XJZSO0_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_3GKHBM5PWHYXHMTE.xml",
+          "crop_size_wh": [
+            506,
+            137
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL41L7001",
+          "predicted": "KL41L7001",
+          "raw_ocr_output": "KL 41L7001",
+          "ocr_confidence": 0.9694,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2894.6,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_3GKHBM5PWHYXHMTE_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_3HE1J0YIRGRDENVO.xml",
+          "crop_size_wh": [
+            899,
+            548
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "TN58D5353",
+          "predicted": "TN58D5353",
+          "raw_ocr_output": "TN58 D5353",
+          "ocr_confidence": 0.9593,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 855.39,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_3HE1J0YIRGRDENVO_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_7K9NEIDD2KK46L6F.xml",
+          "crop_size_wh": [
+            456,
+            251
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL07BX7197",
+          "predicted": "KL07BX7197",
+          "raw_ocr_output": "KL07 BX7197",
+          "ocr_confidence": 0.9533,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1642.76,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_7K9NEIDD2KK46L6F_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_7L53OMODJOLUGUOE.xml",
+          "crop_size_wh": [
+            2082,
+            1082
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "UP84AE6664",
+          "predicted": "",
+          "raw_ocr_output": "UP84AE6664 AA2013376292",
+          "ocr_confidence": 0.945,
+          "status": "UNREADABLE",
+          "exact_match": false,
+          "edit_distance": 10,
+          "cer": 1.0,
+          "latency_ms": 2335.07,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_7L53OMODJOLUGUOE_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_VTPRN3NAPF8MUGNF.xml",
+          "crop_size_wh": [
+            548,
+            407
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL10AG7249",
+          "predicted": "KL10AG7249",
+          "raw_ocr_output": "KL10 AG7249",
+          "ocr_confidence": 0.9953,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1169.34,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_VTPRN3NAPF8MUGNF_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_VYA8KOAVKLW6PJYK.xml",
+          "crop_size_wh": [
+            309,
+            204
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "TN58AP5280",
+          "predicted": "TN58AP5280",
+          "raw_ocr_output": "TN58 AP5280",
+          "ocr_confidence": 0.9565,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1530.3,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_VYA8KOAVKLW6PJYK_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_VZUYOAPZ8633ZQTN.xml",
+          "crop_size_wh": [
+            362,
+            107
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "DL3CD1210",
+          "predicted": "",
+          "raw_ocr_output": "DL3CD1210 SUZUKI",
+          "ocr_confidence": 0.9677,
+          "status": "UNREADABLE",
+          "exact_match": false,
+          "edit_distance": 9,
+          "cer": 1.0,
+          "latency_ms": 1849.46,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_VZUYOAPZ8633ZQTN_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_W1W3000C6IAY3F1X.xml",
+          "crop_size_wh": [
+            1267,
+            352
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "RJ11GB8850",
+          "predicted": "RJ11GB8850",
+          "raw_ocr_output": "RJ11 GB8850",
+          "ocr_confidence": 0.9835,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2025.85,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_W1W3000C6IAY3F1X_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000489_73h4cMU8Z1.xml",
+          "crop_size_wh": [
+            400,
+            182
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "MP13GA9462",
+          "predicted": "MP13GA9462",
+          "raw_ocr_output": "MP13GA9462",
+          "ocr_confidence": 0.9799,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1599.15,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_tempo_van__image_000489_73h4cMU8Z1_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000490_CF9bwJsyoX.xml",
+          "crop_size_wh": [
+            257,
+            74
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KA09C2763",
+          "predicted": "KA09C2763",
+          "raw_ocr_output": "KA09C2763",
+          "ocr_confidence": 0.9774,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1853.73,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_tempo_van__image_000490_CF9bwJsyoX_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_truck_image_001561_IEhCyPTs.xml",
+          "crop_size_wh": [
+            340,
+            185
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "MH18AA1002",
+          "predicted": "MH18AA1002",
+          "raw_ocr_output": "MH18 AA1002",
+          "ocr_confidence": 0.9924,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1472.16,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_truck_image_001561_IEhCyPTs_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_truck_image_001564_RZeQ1TZR.xml",
+          "crop_size_wh": [
+            382,
+            139
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KA01AJ7533",
+          "predicted": "KA01AJ7533",
+          "raw_ocr_output": "KA01AJ7533",
+          "ocr_confidence": 0.7742,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1770.63,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_truck_image_001564_RZeQ1TZR_plate0_pad.jpg"
+        }
+      ]
+    },
+    "enhanced_ppocrv4_pipeline": {
+      "total_plates": 25,
+      "exact_matches": 17,
+      "exact_full_plate_accuracy": 0.68,
+      "word_error_rate": 0.32,
+      "character_error_rate": 0.1732,
+      "character_accuracy": 0.8268,
+      "small_or_difficult_plates": 6,
+      "small_plate_exact_accuracy": 0.5,
+      "small_plate_cer": 0.1837,
+      "mean_ocr_latency_ms": 2664.45,
+      "per_plate_predictions": [
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            66,
+            47
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL34A465",
+          "predicted": "KL34A465",
+          "raw_ocr_output": "KL34 A465",
+          "ocr_confidence": 0.9883,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2852.4,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            30,
+            53
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL34A465",
+          "predicted": "A465",
+          "raw_ocr_output": "A465",
+          "ocr_confidence": 0.8789,
+          "status": "OK",
+          "exact_match": false,
+          "edit_distance": 4,
+          "cer": 0.5,
+          "latency_ms": 2260.5,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate1_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            53,
+            22
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL34F",
+          "predicted": "KL34F",
+          "raw_ocr_output": "KL34F",
+          "ocr_confidence": 0.7161,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2522.8,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate2_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            121,
+            44
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL35F4337",
+          "predicted": "KL35F4337",
+          "raw_ocr_output": "KL35F4337",
+          "ocr_confidence": 0.9726,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2520.1,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate3_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            412,
+            217
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL35H5834",
+          "predicted": "KL35H5834",
+          "raw_ocr_output": "KL35H5834",
+          "ocr_confidence": 0.9917,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2593.51,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate4_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_size_wh": [
+            75,
+            48
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "KL03S6894",
+          "predicted": "S6894",
+          "raw_ocr_output": "S6894",
+          "ocr_confidence": 0.9433,
+          "status": "OK",
+          "exact_match": false,
+          "edit_distance": 4,
+          "cer": 0.4444,
+          "latency_ms": 2056.84,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000021_bMXgvtud5K_plate5_pad.jpg"
+        },
+        {
+          "source_xml": "dc_auto_image_000024_fqvRhfiO6i.xml",
+          "crop_size_wh": [
+            272,
+            128
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "UP84AE9889",
+          "predicted": "UP84AE9889",
+          "raw_ocr_output": "UP84AE9889",
+          "ocr_confidence": 0.9796,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2183.0,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_auto_image_000024_fqvRhfiO6i_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_bus_image_000033_XUH0eV452t.xml",
+          "crop_size_wh": [
+            98,
+            32
+          ],
+          "is_small_or_difficult": true,
+          "ground_truth": "GJ01DY6855",
+          "predicted": "GJ010Y6855",
+          "raw_ocr_output": "GJ010Y6855",
+          "ocr_confidence": 0.9104,
+          "status": "OK",
+          "exact_match": false,
+          "edit_distance": 1,
+          "cer": 0.1,
+          "latency_ms": 2565.82,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_bus_image_000033_XUH0eV452t_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_bus_image_000039_9NispLHmAo.xml",
+          "crop_size_wh": [
+            307,
+            101
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL498262",
+          "predicted": "KL498262",
+          "raw_ocr_output": "KL498262",
+          "ocr_confidence": 0.9617,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2579.49,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_bus_image_000039_9NispLHmAo_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_0RBAQHKIXQMDFYZD.xml",
+          "crop_size_wh": [
+            678,
+            206
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "WB42AX7446",
+          "predicted": "",
+          "raw_ocr_output": "ONI WBZ2AX7446",
+          "ocr_confidence": 0.9516,
+          "status": "UNREADABLE",
+          "exact_match": false,
+          "edit_distance": 10,
+          "cer": 1.0,
+          "latency_ms": 2912.16,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_0RBAQHKIXQMDFYZD_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_0RRPJCID3RRLSFTI.xml",
+          "crop_size_wh": [
+            422,
+            97
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "MP07L7524",
+          "predicted": "MP077524",
+          "raw_ocr_output": "MP07 7524",
+          "ocr_confidence": 0.955,
+          "status": "OK",
+          "exact_match": false,
+          "edit_distance": 1,
+          "cer": 0.1111,
+          "latency_ms": 3791.68,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_0RRPJCID3RRLSFTI_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_2D9KWCA7PLD0NW31.xml",
+          "crop_size_wh": [
+            2093,
+            574
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "MP04PA0434",
+          "predicted": "MP04PA0434",
+          "raw_ocr_output": "MP04PA0434",
+          "ocr_confidence": 0.9667,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 3707.3,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_2D9KWCA7PLD0NW31_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_2DZ4YT4ZJ9XJZSO0.xml",
+          "crop_size_wh": [
+            160,
+            84
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "RJ11GB1829",
+          "predicted": "RJ11GB1829",
+          "raw_ocr_output": "RJ11GB1829",
+          "ocr_confidence": 0.8988,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2061.37,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_2DZ4YT4ZJ9XJZSO0_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_3GKHBM5PWHYXHMTE.xml",
+          "crop_size_wh": [
+            506,
+            137
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL41L7001",
+          "predicted": "KL41L700",
+          "raw_ocr_output": "KL41L700",
+          "ocr_confidence": 0.9694,
+          "status": "OK",
+          "exact_match": false,
+          "edit_distance": 1,
+          "cer": 0.1111,
+          "latency_ms": 2815.45,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_3GKHBM5PWHYXHMTE_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_3HE1J0YIRGRDENVO.xml",
+          "crop_size_wh": [
+            899,
+            548
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "TN58D5353",
+          "predicted": "TN58D5353",
+          "raw_ocr_output": "TN58 D5353",
+          "ocr_confidence": 0.9652,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2794.24,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_3HE1J0YIRGRDENVO_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_7K9NEIDD2KK46L6F.xml",
+          "crop_size_wh": [
+            456,
+            251
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL07BX7197",
+          "predicted": "KL07BX7197",
+          "raw_ocr_output": "KL07 BX7197",
+          "ocr_confidence": 0.97,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2318.63,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_7K9NEIDD2KK46L6F_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_7L53OMODJOLUGUOE.xml",
+          "crop_size_wh": [
+            2082,
+            1082
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "UP84AE6664",
+          "predicted": "",
+          "raw_ocr_output": "UP84AE6664 AA2013376292",
+          "ocr_confidence": 0.9728,
+          "status": "UNREADABLE",
+          "exact_match": false,
+          "edit_distance": 10,
+          "cer": 1.0,
+          "latency_ms": 3486.41,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_7L53OMODJOLUGUOE_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_VTPRN3NAPF8MUGNF.xml",
+          "crop_size_wh": [
+            548,
+            407
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KL10AG7249",
+          "predicted": "KL10AG7249",
+          "raw_ocr_output": "KL10 AG7249",
+          "ocr_confidence": 0.9954,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 1955.16,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_VTPRN3NAPF8MUGNF_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_VYA8KOAVKLW6PJYK.xml",
+          "crop_size_wh": [
+            309,
+            204
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "TN58AP5280",
+          "predicted": "TN58AP5280",
+          "raw_ocr_output": "TN58 AP5280",
+          "ocr_confidence": 0.9956,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2387.17,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_VYA8KOAVKLW6PJYK_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_VZUYOAPZ8633ZQTN.xml",
+          "crop_size_wh": [
+            362,
+            107
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "DL3CD1210",
+          "predicted": "",
+          "raw_ocr_output": "DL3CD1210 SUZUKI",
+          "ocr_confidence": 0.975,
+          "status": "UNREADABLE",
+          "exact_match": false,
+          "edit_distance": 9,
+          "cer": 1.0,
+          "latency_ms": 3018.42,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_VZUYOAPZ8633ZQTN_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_license_plates_W1W3000C6IAY3F1X.xml",
+          "crop_size_wh": [
+            1267,
+            352
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "RJ11GB8850",
+          "predicted": "RJ11GB8850",
+          "raw_ocr_output": "RJ11 GB8850",
+          "ocr_confidence": 0.9903,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 3255.45,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_license_plates_W1W3000C6IAY3F1X_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000489_73h4cMU8Z1.xml",
+          "crop_size_wh": [
+            400,
+            182
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "MP13GA9462",
+          "predicted": "MP13GA9462",
+          "raw_ocr_output": "MP13GA9462",
+          "ocr_confidence": 0.9831,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2331.83,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_tempo_van__image_000489_73h4cMU8Z1_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000490_CF9bwJsyoX.xml",
+          "crop_size_wh": [
+            257,
+            74
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KA09C2763",
+          "predicted": "KA09C2763",
+          "raw_ocr_output": "KA09C2763",
+          "ocr_confidence": 0.989,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2911.18,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_tempo_van__image_000490_CF9bwJsyoX_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_truck_image_001561_IEhCyPTs.xml",
+          "crop_size_wh": [
+            340,
+            185
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "MH18AA1002",
+          "predicted": "MH18AA1002",
+          "raw_ocr_output": "MH18 AA1002",
+          "ocr_confidence": 0.9905,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2063.23,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_truck_image_001561_IEhCyPTs_plate0_pad.jpg"
+        },
+        {
+          "source_xml": "dc_truck_image_001564_RZeQ1TZR.xml",
+          "crop_size_wh": [
+            382,
+            139
+          ],
+          "is_small_or_difficult": false,
+          "ground_truth": "KA01AJ7533",
+          "predicted": "KA01AJ7533",
+          "raw_ocr_output": "KA01AJ7533",
+          "ocr_confidence": 0.9909,
+          "status": "OK",
+          "exact_match": true,
+          "edit_distance": 0,
+          "cer": 0.0,
+          "latency_ms": 2667.02,
+          "crop_file": "datasets\\indian_number_plates\\datacluster_eval\\ocr_crops\\dc_truck_image_001564_RZeQ1TZR_plate0_pad.jpg"
+        }
+      ]
+    }
+  },
+  "tracking_mot_benchmark": {
+    "sequence_note": "75-frame pan/zoom sequence over high-resolution multi-vehicle Indian street image dc_auto_image_000021_bMXgvtud5K.jpg with YOLO-referenced frame-accurate ground-truth boxes",
+    "results": {
+      "bytetrack": {
+        "idf1": 0.8849,
+        "mota": 0.7398,
+        "num_switches": 0,
+        "num_matches": 269,
+        "num_false_positives": 70,
+        "num_misses": 0,
+        "unique_pred_tracks": 9,
+        "mean_track_length_frames": 37.67,
+        "mean_pipeline_latency_ms": 2729.03,
+        "pipeline_fps": 0.37,
+        "recognized_plates": {
+          "2": {
+            "vehicle_class": "truck",
+            "plate_text": "KL34A465",
+            "confidence": 0.9599,
+            "ocr_calls": 3,
+            "locked": true
+          },
+          "3": {
+            "vehicle_class": "car",
+            "plate_text": "KL35F4337",
+            "confidence": 0.9951,
+            "ocr_calls": 27,
+            "locked": true
+          },
+          "6": {
+            "vehicle_class": "car",
+            "plate_text": "KL35",
+            "confidence": 0.9936,
+            "ocr_calls": 7,
+            "locked": true
+          },
+          "13": {
+            "vehicle_class": "car",
+            "plate_text": "KLSS",
+            "confidence": 0.8109,
+            "ocr_calls": 1,
+            "locked": false
+          }
+        },
+        "output_video": "results\\videos\\tracked_indian_street_bytetrack.mp4"
+      },
+      "botsort": {
+        "idf1": 0.8734,
+        "mota": 0.71,
+        "num_switches": 0,
+        "num_matches": 269,
+        "num_false_positives": 78,
+        "num_misses": 0,
+        "unique_pred_tracks": 7,
+        "mean_track_length_frames": 49.57,
+        "mean_pipeline_latency_ms": 9737.77,
+        "pipeline_fps": 0.1,
+        "recognized_plates": {
+          "2": {
+            "vehicle_class": "truck",
+            "plate_text": "KL34A465",
+            "confidence": 0.9616,
+            "ocr_calls": 3,
+            "locked": true
+          },
+          "3": {
+            "vehicle_class": "car",
+            "plate_text": "KL35F4337",
+            "confidence": 0.9953,
+            "ocr_calls": 22,
+            "locked": true
+          },
+          "6": {
+            "vehicle_class": "car",
+            "plate_text": "KL35",
+            "confidence": 0.9934,
+            "ocr_calls": 10,
+            "locked": true
+          },
+          "11": {
+            "vehicle_class": "car",
+            "plate_text": "KLSS8",
+            "confidence": 0.7398,
+            "ocr_calls": 2,
+            "locked": false
+          }
+        },
+        "output_video": "results\\videos\\tracked_indian_street_botsort.mp4"
+      }
+    }
+  },
+  "real_traffic_video_eval": {
+    "input_video": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\sample_videos\\real_traffic_sample.mp4",
+    "output_video": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\results\\videos\\annotated_real_traffic_sample.mp4",
+    "total_frames": 377,
+    "processed_frames": 180,
+    "source_fps": 12.5,
+    "processing_fps": 11.22,
+    "mean_frame_latency_ms": 86.78,
+    "total_elapsed_sec": 16.05,
+    "unique_track_ids": 1,
+    "class_track_counts": {
+      "cell phone": 1
+    },
+    "recognized_plates": {},
+    "total_ocr_calls": 0,
+    "ocr_calls_saved_by_cache": 0
+  },
+  "end_to_end_image_samples": [
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\dc_auto_image_000021_bMXgvtud5K.jpg",
+      "output_image": "results\\images\\annotated_dc_auto_image_000021_bMXgvtud5K.jpg",
+      "latency_ms": 9848.3,
+      "fps": 0.1,
+      "num_objects": 6,
+      "num_plates": 4,
+      "plates": [
+        {
+          "text": "KL35F4337",
+          "status": "OK",
+          "ocr_conf": 0.994,
+          "det_conf": 0.896
+        },
+        {
+          "text": "KL35H5834",
+          "status": "OK",
+          "ocr_conf": 0.992,
+          "det_conf": 0.877
+        },
+        {
+          "text": "6H5834",
+          "status": "OK",
+          "ocr_conf": 0.938,
+          "det_conf": 0.75
+        },
+        {
+          "text": "KL34A465",
+          "status": "OK",
+          "ocr_conf": 0.989,
+          "det_conf": 0.734
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\dc_auto_image_000024_fqvRhfiO6i.jpg",
+      "output_image": "results\\images\\annotated_dc_auto_image_000024_fqvRhfiO6i.jpg",
+      "latency_ms": 2089.36,
+      "fps": 0.48,
+      "num_objects": 2,
+      "num_plates": 1,
+      "plates": [
+        {
+          "text": "UP84AE9889",
+          "status": "OK",
+          "ocr_conf": 0.99,
+          "det_conf": 0.947
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\dc_bus_image_000033_XUH0eV452t.jpg",
+      "output_image": "results\\images\\annotated_dc_bus_image_000033_XUH0eV452t.jpg",
+      "latency_ms": 16507.67,
+      "fps": 0.06,
+      "num_objects": 11,
+      "num_plates": 7,
+      "plates": [
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.0,
+          "det_conf": 0.832
+        },
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.341,
+          "det_conf": 0.726
+        },
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.0,
+          "det_conf": 0.694
+        },
+        {
+          "text": "GJ010Y6855",
+          "status": "OK",
+          "ocr_conf": 0.943,
+          "det_conf": 0.62
+        },
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.0,
+          "det_conf": 0.579
+        },
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.158,
+          "det_conf": 0.532
+        },
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.0,
+          "det_conf": 0.497
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\dc_bus_image_000039_9NispLHmAo.jpg",
+      "output_image": "results\\images\\annotated_dc_bus_image_000039_9NispLHmAo.jpg",
+      "latency_ms": 7856.28,
+      "fps": 0.13,
+      "num_objects": 5,
+      "num_plates": 3,
+      "plates": [
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.288,
+          "det_conf": 0.876
+        },
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.0,
+          "det_conf": 0.768
+        },
+        {
+          "text": "KL498262",
+          "status": "OK",
+          "ocr_conf": 0.965,
+          "det_conf": 0.702
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\dc_license_plates_0RBAQHKIXQMDFYZD.jpg",
+      "output_image": "results\\images\\annotated_dc_license_plates_0RBAQHKIXQMDFYZD.jpg",
+      "latency_ms": 2703.41,
+      "fps": 0.37,
+      "num_objects": 3,
+      "num_plates": 1,
+      "plates": [
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.927,
+          "det_conf": 0.69
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\dc_license_plates_0RRPJCID3RRLSFTI.jpg",
+      "output_image": "results\\images\\annotated_dc_license_plates_0RRPJCID3RRLSFTI.jpg",
+      "latency_ms": 3156.83,
+      "fps": 0.32,
+      "num_objects": 2,
+      "num_plates": 1,
+      "plates": [
+        {
+          "text": "MP077524",
+          "status": "OK",
+          "ocr_conf": 0.987,
+          "det_conf": 0.27
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\Datacluster_number_plates (1).jpg",
+      "output_image": "results\\images\\annotated_Datacluster_number_plates (1).jpg",
+      "latency_ms": 1818.52,
+      "fps": 0.55,
+      "num_objects": 3,
+      "num_plates": 1,
+      "plates": [
+        {
+          "text": "AP29AN0074",
+          "status": "OK",
+          "ocr_conf": 0.933,
+          "det_conf": 0.961
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\Datacluster_number_plates (101).jpg",
+      "output_image": "results\\images\\annotated_Datacluster_number_plates (101).jpg",
+      "latency_ms": 7270.68,
+      "fps": 0.14,
+      "num_objects": 1,
+      "num_plates": 3,
+      "plates": [
+        {
+          "text": "MP42MG2246",
+          "status": "OK",
+          "ocr_conf": 0.982,
+          "det_conf": 0.456
+        },
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.0,
+          "det_conf": 0.425
+        },
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.172,
+          "det_conf": 0.389
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\Datacluster_number_plates (11).jpg",
+      "output_image": "results\\images\\annotated_Datacluster_number_plates (11).jpg",
+      "latency_ms": 2273.07,
+      "fps": 0.44,
+      "num_objects": 0,
+      "num_plates": 1,
+      "plates": [
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.0,
+          "det_conf": 0.505
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\Datacluster_number_plates (16).jpg",
+      "output_image": "results\\images\\annotated_Datacluster_number_plates (16).jpg",
+      "latency_ms": 4350.09,
+      "fps": 0.23,
+      "num_objects": 1,
+      "num_plates": 2,
+      "plates": [
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.991,
+          "det_conf": 0.716
+        },
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.0,
+          "det_conf": 0.517
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\Datacluster_number_plates (18).jpg",
+      "output_image": "results\\images\\annotated_Datacluster_number_plates (18).jpg",
+      "latency_ms": 4712.3,
+      "fps": 0.21,
+      "num_objects": 1,
+      "num_plates": 2,
+      "plates": [
+        {
+          "text": "",
+          "status": "UNREADABLE",
+          "ocr_conf": 0.0,
+          "det_conf": 0.522
+        },
+        {
+          "text": "TN23L4547",
+          "status": "OK",
+          "ocr_conf": 0.989,
+          "det_conf": 0.407
+        }
+      ]
+    },
+    {
+      "input_image": "datasets\\indian_number_plates\\datacluster_eval\\images\\test\\Datacluster_number_plates (22).jpg",
+      "output_image": "results\\images\\annotated_Datacluster_number_plates (22).jpg",
+      "latency_ms": 2181.32,
+      "fps": 0.46,
+      "num_objects": 1,
+      "num_plates": 1,
+      "plates": [
+        {
+          "text": "TN18D1866",
+          "status": "OK",
+          "ocr_conf": 0.983,
+          "det_conf": 0.846
+        }
+      ]
+    }
+  ]
+}

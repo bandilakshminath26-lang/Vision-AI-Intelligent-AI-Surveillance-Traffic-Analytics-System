@@ -1,0 +1,79 @@
+{
+  "image_shape": [
+    3000,
+    4000,
+    3
+  ],
+  "latency_ms": 4350.09,
+  "fps": 0.23,
+  "num_objects": 1,
+  "num_plates": 2,
+  "objects": [
+    {
+      "bbox_xyxy": [
+        545.75,
+        410.34,
+        3089.74,
+        2356.76
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.7936,
+      "is_vehicle": true,
+      "track_id": null
+    }
+  ],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          1351.37,
+          1698.58,
+          2376.34,
+          1987.77
+        ],
+        "confidence": 0.7157,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "full_frame"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "BA2500479669 KL02BM4659",
+        "confidence": 0.9908,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lanczos_upscale",
+          "border_18px"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          2630.46,
+          639.53,
+          2882.81,
+          825.26
+        ],
+        "confidence": 0.5171,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "",
+        "confidence": 0.0,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 0,
+        "preprocessing_applied": [
+          "none"
+        ]
+      }
+    }
+  ]
+}

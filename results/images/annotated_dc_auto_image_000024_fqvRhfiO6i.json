@@ -1,0 +1,67 @@
+{
+  "image_shape": [
+    4032,
+    3024,
+    3
+  ],
+  "latency_ms": 2089.36,
+  "fps": 0.48,
+  "num_objects": 2,
+  "num_plates": 1,
+  "objects": [
+    {
+      "bbox_xyxy": [
+        1.19,
+        819.35,
+        637.47,
+        1673.41
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.8944,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        1694.67,
+        1091.91,
+        2131.91,
+        1396.74
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.6333,
+      "is_vehicle": true,
+      "track_id": null
+    }
+  ],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          240.74,
+          1349.05,
+          506.33,
+          1481.34
+        ],
+        "confidence": 0.9465,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "UP84AE9889",
+        "raw_text": "UP84AE9889",
+        "confidence": 0.9905,
+        "status": "OK",
+        "is_valid_indian_format": true,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lanczos_upscale",
+          "border_18px"
+        ]
+      }
+    }
+  ]
+}

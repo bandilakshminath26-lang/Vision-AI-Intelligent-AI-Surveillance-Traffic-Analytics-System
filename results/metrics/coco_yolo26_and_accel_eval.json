@@ -1,0 +1,414 @@
+{
+  "hardware": {
+    "cuda_available": false,
+    "optimal_cpu_threads": 6,
+    "gpu_note": "No local CUDA GPU present; FP16/TensorRT acceleration paths tested on CPU/ONNXRuntime locally and enabled automatically when CUDA GPU is present (e.g. Colab T4)."
+  },
+  "thread_scaling_yolo11n_640": [
+    {
+      "model": "yolo11n.pt",
+      "format": "PyTorch FP32 CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 3.52,
+      "mean_latency_ms": 34.62,
+      "p95_latency_ms": 35.85,
+      "min_latency_ms": 33.62,
+      "fps": 28.88,
+      "detections_sample": 7,
+      "rss_mb": 428.1,
+      "peak_rss_mb": 428.1,
+      "torch_threads": 4
+    },
+    {
+      "model": "yolo11n.pt",
+      "format": "PyTorch FP32 CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 0.18,
+      "mean_latency_ms": 34.42,
+      "p95_latency_ms": 36.07,
+      "min_latency_ms": 32.14,
+      "fps": 29.06,
+      "detections_sample": 7,
+      "rss_mb": 445.3,
+      "peak_rss_mb": 445.3,
+      "torch_threads": 6
+    },
+    {
+      "model": "yolo11n.pt",
+      "format": "PyTorch FP32 CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 0.18,
+      "mean_latency_ms": 35.25,
+      "p95_latency_ms": 37.57,
+      "min_latency_ms": 33.75,
+      "fps": 28.37,
+      "detections_sample": 7,
+      "rss_mb": 452.3,
+      "peak_rss_mb": 452.3,
+      "torch_threads": 8
+    },
+    {
+      "model": "yolo11n.pt",
+      "format": "PyTorch FP32 CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 0.18,
+      "mean_latency_ms": 36.19,
+      "p95_latency_ms": 38.68,
+      "min_latency_ms": 34.42,
+      "fps": 27.63,
+      "detections_sample": 7,
+      "rss_mb": 465.6,
+      "peak_rss_mb": 467.1,
+      "torch_threads": 10
+    }
+  ],
+  "acceleration_benchmark": [
+    {
+      "model": "yolo11n.pt",
+      "format": "PyTorch FP32 CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 0.18,
+      "mean_latency_ms": 34.78,
+      "p95_latency_ms": 35.67,
+      "min_latency_ms": 34.08,
+      "fps": 28.75,
+      "detections_sample": 7,
+      "rss_mb": 470.4,
+      "peak_rss_mb": 470.4
+    },
+    {
+      "model": "yolo11n_640.onnx",
+      "format": "ONNX Runtime CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 0.28,
+      "mean_latency_ms": 47.5,
+      "p95_latency_ms": 82.42,
+      "min_latency_ms": 31.47,
+      "fps": 21.05,
+      "detections_sample": 7,
+      "rss_mb": 541.2,
+      "peak_rss_mb": 548.2
+    },
+    {
+      "model": "yolo11n_640_openvino_model",
+      "format": "OpenVINO FP32 CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 1.35,
+      "mean_latency_ms": 47.0,
+      "p95_latency_ms": 51.17,
+      "min_latency_ms": 42.43,
+      "fps": 21.28,
+      "detections_sample": 7,
+      "rss_mb": 588.0,
+      "peak_rss_mb": 590.7
+    },
+    {
+      "model": "yolo11n.pt",
+      "format": "PyTorch FP32 CPU",
+      "imgsz": 416,
+      "load_plus_warmup_s": 0.28,
+      "mean_latency_ms": 50.95,
+      "p95_latency_ms": 102.99,
+      "min_latency_ms": 24.12,
+      "fps": 19.63,
+      "detections_sample": 6,
+      "rss_mb": 540.3,
+      "peak_rss_mb": 590.7
+    },
+    {
+      "model": "yolo11n_416.onnx",
+      "format": "ONNX Runtime CPU",
+      "imgsz": 416,
+      "load_plus_warmup_s": 0.3,
+      "mean_latency_ms": 90.61,
+      "p95_latency_ms": 96.18,
+      "min_latency_ms": 81.44,
+      "fps": 11.04,
+      "detections_sample": 9,
+      "rss_mb": 569.3,
+      "peak_rss_mb": 590.7
+    },
+    {
+      "model": "yolo11n_416_openvino_model",
+      "format": "OpenVINO FP32 CPU",
+      "imgsz": 416,
+      "load_plus_warmup_s": 0.5,
+      "mean_latency_ms": 28.94,
+      "p95_latency_ms": 33.55,
+      "min_latency_ms": 23.44,
+      "fps": 34.55,
+      "detections_sample": 9,
+      "rss_mb": 591.7,
+      "peak_rss_mb": 592.9
+    },
+    {
+      "model": "yolo26n.pt",
+      "format": "PyTorch FP32 CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 0.58,
+      "mean_latency_ms": 68.55,
+      "p95_latency_ms": 172.92,
+      "min_latency_ms": 35.87,
+      "fps": 14.59,
+      "detections_sample": 6,
+      "rss_mb": 513.5,
+      "peak_rss_mb": 592.9
+    },
+    {
+      "model": "yolo26n_640.onnx",
+      "format": "ONNX Runtime CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 0.7,
+      "mean_latency_ms": 260.5,
+      "p95_latency_ms": 326.44,
+      "min_latency_ms": 173.28,
+      "fps": 3.84,
+      "detections_sample": 6,
+      "rss_mb": 579.3,
+      "peak_rss_mb": 592.9
+    },
+    {
+      "model": "yolo26n_640_openvino_model",
+      "format": "OpenVINO FP32 CPU",
+      "imgsz": 640,
+      "load_plus_warmup_s": 0.5,
+      "mean_latency_ms": 38.79,
+      "p95_latency_ms": 45.06,
+      "min_latency_ms": 30.43,
+      "fps": 25.78,
+      "detections_sample": 6,
+      "rss_mb": 571.2,
+      "peak_rss_mb": 592.9
+    },
+    {
+      "model": "yolo26n.pt",
+      "format": "PyTorch FP32 CPU",
+      "imgsz": 416,
+      "load_plus_warmup_s": 0.19,
+      "mean_latency_ms": 30.27,
+      "p95_latency_ms": 45.35,
+      "min_latency_ms": 24.34,
+      "fps": 33.03,
+      "detections_sample": 6,
+      "rss_mb": 512.5,
+      "peak_rss_mb": 592.9
+    },
+    {
+      "model": "yolo26n_416.onnx",
+      "format": "ONNX Runtime CPU",
+      "imgsz": 416,
+      "load_plus_warmup_s": 0.12,
+      "mean_latency_ms": 23.13,
+      "p95_latency_ms": 37.5,
+      "min_latency_ms": 15.61,
+      "fps": 43.23,
+      "detections_sample": 7,
+      "rss_mb": 541.1,
+      "peak_rss_mb": 592.9
+    },
+    {
+      "model": "yolo26n_416_openvino_model",
+      "format": "OpenVINO FP32 CPU",
+      "imgsz": 416,
+      "load_plus_warmup_s": 0.51,
+      "mean_latency_ms": 19.83,
+      "p95_latency_ms": 21.75,
+      "min_latency_ms": 17.88,
+      "fps": 50.44,
+      "detections_sample": 7,
+      "rss_mb": 569.9,
+      "peak_rss_mb": 592.9
+    }
+  ],
+  "coco_yolo26_comparison": [
+    {
+      "model_tag": "yolo26n",
+      "model_type": "Pretrained COCO-80",
+      "parameters_millions": 2.57,
+      "weights_size_mb": 5.29,
+      "precision": 0.6734,
+      "recall": 0.5201,
+      "map50": 0.5745,
+      "map50_95": 0.4155,
+      "latency_ms": 63.96,
+      "fps": 15.63,
+      "peak_rss_mb": 790.5,
+      "road_per_class": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "precision": 0.7852,
+          "recall": 0.7074,
+          "map50": 0.7778,
+          "map50_95": 0.5391
+        },
+        {
+          "class_id": 1,
+          "class_name": "bicycle",
+          "precision": 0.7049,
+          "recall": 0.4138,
+          "map50": 0.4705,
+          "map50_95": 0.2793
+        },
+        {
+          "class_id": 2,
+          "class_name": "car",
+          "precision": 0.6621,
+          "recall": 0.462,
+          "map50": 0.5048,
+          "map50_95": 0.3318
+        },
+        {
+          "class_id": 3,
+          "class_name": "motorcycle",
+          "precision": 0.7693,
+          "recall": 0.5406,
+          "map50": 0.6543,
+          "map50_95": 0.4125
+        },
+        {
+          "class_id": 5,
+          "class_name": "bus",
+          "precision": 0.8396,
+          "recall": 0.7222,
+          "map50": 0.7445,
+          "map50_95": 0.6115
+        },
+        {
+          "class_id": 7,
+          "class_name": "truck",
+          "precision": 0.6949,
+          "recall": 0.4138,
+          "map50": 0.477,
+          "map50_95": 0.2921
+        }
+      ]
+    },
+    {
+      "model_tag": "yolo26s",
+      "model_type": "Pretrained COCO-80",
+      "parameters_millions": 10.01,
+      "weights_size_mb": 19.48,
+      "precision": 0.6912,
+      "recall": 0.6091,
+      "map50": 0.667,
+      "map50_95": 0.4961,
+      "latency_ms": 119.01,
+      "fps": 8.4,
+      "peak_rss_mb": 1009.7,
+      "road_per_class": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "precision": 0.7973,
+          "recall": 0.7838,
+          "map50": 0.841,
+          "map50_95": 0.6122
+        },
+        {
+          "class_id": 1,
+          "class_name": "bicycle",
+          "precision": 0.8095,
+          "recall": 0.4138,
+          "map50": 0.5908,
+          "map50_95": 0.3166
+        },
+        {
+          "class_id": 2,
+          "class_name": "car",
+          "precision": 0.703,
+          "recall": 0.5543,
+          "map50": 0.6225,
+          "map50_95": 0.4257
+        },
+        {
+          "class_id": 3,
+          "class_name": "motorcycle",
+          "precision": 0.8093,
+          "recall": 0.5676,
+          "map50": 0.6526,
+          "map50_95": 0.4773
+        },
+        {
+          "class_id": 5,
+          "class_name": "bus",
+          "precision": 0.7617,
+          "recall": 0.6667,
+          "map50": 0.7743,
+          "map50_95": 0.6503
+        },
+        {
+          "class_id": 7,
+          "class_name": "truck",
+          "precision": 0.6375,
+          "recall": 0.4852,
+          "map50": 0.5745,
+          "map50_95": 0.413
+        }
+      ]
+    },
+    {
+      "model_tag": "yolo26m",
+      "model_type": "Pretrained COCO-80",
+      "parameters_millions": 21.9,
+      "weights_size_mb": 42.21,
+      "precision": 0.7481,
+      "recall": 0.6456,
+      "map50": 0.7153,
+      "map50_95": 0.5389,
+      "latency_ms": 1083.67,
+      "fps": 0.92,
+      "peak_rss_mb": 1081.3,
+      "road_per_class": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "precision": 0.8393,
+          "recall": 0.8033,
+          "map50": 0.8696,
+          "map50_95": 0.6549
+        },
+        {
+          "class_id": 1,
+          "class_name": "bicycle",
+          "precision": 0.8765,
+          "recall": 0.5172,
+          "map50": 0.6457,
+          "map50_95": 0.3957
+        },
+        {
+          "class_id": 2,
+          "class_name": "car",
+          "precision": 0.7898,
+          "recall": 0.5717,
+          "map50": 0.6905,
+          "map50_95": 0.4912
+        },
+        {
+          "class_id": 3,
+          "class_name": "motorcycle",
+          "precision": 0.8934,
+          "recall": 0.6486,
+          "map50": 0.7512,
+          "map50_95": 0.5364
+        },
+        {
+          "class_id": 5,
+          "class_name": "bus",
+          "precision": 0.852,
+          "recall": 0.6409,
+          "map50": 0.8096,
+          "map50_95": 0.7044
+        },
+        {
+          "class_id": 7,
+          "class_name": "truck",
+          "precision": 0.7219,
+          "recall": 0.5376,
+          "map50": 0.6202,
+          "map50_95": 0.5114
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "image_shape": [
+    4000,
+    3000,
+    3
+  ],
+  "latency_ms": 2181.32,
+  "fps": 0.46,
+  "num_objects": 1,
+  "num_plates": 1,
+  "objects": [
+    {
+      "bbox_xyxy": [
+        190.2,
+        7.52,
+        2780.43,
+        2369.26
+      ],
+      "class_id": 7,
+      "class_name": "truck",
+      "confidence": 0.5267,
+      "is_vehicle": true,
+      "track_id": null
+    }
+  ],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          917.03,
+          1330.23,
+          1685.33,
+          1604.66
+        ],
+        "confidence": 0.8463,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "TN18D1866",
+        "raw_text": "TN18D1866",
+        "confidence": 0.9828,
+        "status": "OK",
+        "is_valid_indian_format": true,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lanczos_upscale",
+          "border_18px"
+        ]
+      }
+    }
+  ]
+}

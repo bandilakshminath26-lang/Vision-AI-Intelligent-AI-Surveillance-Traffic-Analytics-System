@@ -1,0 +1,44 @@
+{
+  "phase": "Phase 1 - Existing Project Technical & Performance Audit",
+  "hardware": {
+    "os": "Windows 11",
+    "pytorch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cpu_cores_logical": 16,
+    "pytorch_default_threads": 10,
+    "ultralytics_version": "8.4.226",
+    "onnxruntime_version": "1.32.0",
+    "onnxruntime_providers": ["AzureExecutionProvider", "CPUExecutionProvider"],
+    "openvino_installed": false,
+    "yolo26_supported": true
+  },
+  "baseline_profile_dc_auto_image_000021": {
+    "image_shape_hwc": [3264, 2448, 3],
+    "pipeline_cold_load_sec": 5.17,
+    "cold_run_0": {
+      "total_ms": 35014.2,
+      "obj_det_ms": 12587.5,
+      "roi_plate_calls": 6,
+      "roi_plate_ms": 3188.8,
+      "full_frame_plate_ms": 229.3,
+      "ocr_plates_count": 4,
+      "ocr_ms": 19008.5
+    },
+    "warm_run_1": {
+      "total_ms": 6583.1,
+      "obj_det_ms": 981.6,
+      "roi_plate_calls": 6,
+      "roi_plate_ms": 224.6,
+      "full_frame_plate_ms": 35.7,
+      "ocr_plates_count": 4,
+      "ocr_ms": 5341.1
+    }
+  },
+  "diagnosed_bottlenecks": [
+    "No model warmup on startup causes Run 0 to take 35.0s vs 6.58s warm (5.32x cold-start penalty).",
+    "OCR consumes 81.1% of warm runtime (5341.1 ms / 6583.1 ms across 4 plates) because NumberPlateOCR unconditionally runs two full RapidOCR candidates even when candidate 1 yields >=0.86 confidence and valid Indian plate format.",
+    "Sequential per-vehicle PlateDetector calls run N separate YOLO invocations + 1 full-frame invocation without minimum vehicle size gating or batched ROI prediction.",
+    "Large 4K/12MP inputs are processed at high pixel resolutions without Real-Time/Balanced presets, and OpenCV/PyTorch/ONNX default thread contention increases CPU latency.",
+    "Hardware executes on CPU locally (CUDA unavailable); GPU FP16 / TensorRT paths require Google Colab or local NVIDIA CUDA hardware."
+  ]
+}

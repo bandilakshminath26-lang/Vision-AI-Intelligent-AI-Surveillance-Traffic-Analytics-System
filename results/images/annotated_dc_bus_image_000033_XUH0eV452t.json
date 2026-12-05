@@ -1,0 +1,339 @@
+{
+  "image_shape": [
+    3840,
+    2880,
+    3
+  ],
+  "latency_ms": 16507.67,
+  "fps": 0.06,
+  "num_objects": 11,
+  "num_plates": 7,
+  "objects": [
+    {
+      "bbox_xyxy": [
+        858.58,
+        1515.23,
+        1426.22,
+        2104.48
+      ],
+      "class_id": 5,
+      "class_name": "bus",
+      "confidence": 0.5763,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        562.97,
+        2017.56,
+        713.87,
+        2217.6
+      ],
+      "class_id": 3,
+      "class_name": "motorcycle",
+      "confidence": 0.4787,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        2125.16,
+        1560.34,
+        2776.09,
+        2111.02
+      ],
+      "class_id": 7,
+      "class_name": "truck",
+      "confidence": 0.4658,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        2124.37,
+        1565.72,
+        2773.73,
+        2108.53
+      ],
+      "class_id": 5,
+      "class_name": "bus",
+      "confidence": 0.464,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        1920.45,
+        1662.06,
+        2098.48,
+        2023.59
+      ],
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.4494,
+      "is_vehicle": false,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        523.87,
+        1858.17,
+        698.6,
+        2051.52
+      ],
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.3345,
+      "is_vehicle": false,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        1.11,
+        668.66,
+        390.18,
+        2479.09
+      ],
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.3085,
+      "is_vehicle": false,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        647.77,
+        1849.45,
+        785.34,
+        1930.74
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.3056,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        9.87,
+        2438.44,
+        2839.24,
+        3835.28
+      ],
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.2771,
+      "is_vehicle": false,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        5.52,
+        466.03,
+        2229.3,
+        3827.92
+      ],
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.2553,
+      "is_vehicle": false,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        2010.26,
+        1641.2,
+        2122.43,
+        2002.49
+      ],
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.2519,
+      "is_vehicle": false,
+      "track_id": null
+    }
+  ],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          616.12,
+          2118.88,
+          665.1,
+          2145.4
+        ],
+        "confidence": 0.8325,
+        "vehicle_track_id": null,
+        "vehicle_index": 1,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "",
+        "confidence": 0.0,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 0,
+        "preprocessing_applied": [
+          "none"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          2619.72,
+          1925.15,
+          2746.14,
+          1994.41
+        ],
+        "confidence": 0.7264,
+        "vehicle_track_id": null,
+        "vehicle_index": 2,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "B",
+        "confidence": 0.3412,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lanczos_upscale_1.50x",
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          255.05,
+          1465.78,
+          598.61,
+          1708.69
+        ],
+        "confidence": 0.6943,
+        "vehicle_track_id": null,
+        "vehicle_index": null,
+        "detection_mode": "full_frame"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "",
+        "confidence": 0.0,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 0,
+        "preprocessing_applied": [
+          "none"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          1116.36,
+          1979.2,
+          1215.51,
+          2012.84
+        ],
+        "confidence": 0.6195,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "GJ010Y6855",
+        "raw_text": "GJ010Y6855",
+        "confidence": 0.9429,
+        "status": "OK",
+        "is_valid_indian_format": false,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lanczos_upscale",
+          "border_18px"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          2132.42,
+          1818.8,
+          2423.63,
+          2037.09
+        ],
+        "confidence": 0.5788,
+        "vehicle_track_id": null,
+        "vehicle_index": 3,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "",
+        "confidence": 0.0,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 0,
+        "preprocessing_applied": [
+          "none"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          2413.31,
+          1796.91,
+          2602.4,
+          2045.22
+        ],
+        "confidence": 0.532,
+        "vehicle_track_id": null,
+        "vehicle_index": 2,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "S",
+        "confidence": 0.1583,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          1064.26,
+          1489.54,
+          1111.04,
+          1525.98
+        ],
+        "confidence": 0.4975,
+        "vehicle_track_id": null,
+        "vehicle_index": null,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "",
+        "confidence": 0.0,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 0,
+        "preprocessing_applied": [
+          "none"
+        ]
+      }
+    }
+  ]
+}

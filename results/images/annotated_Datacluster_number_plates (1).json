@@ -1,0 +1,81 @@
+{
+  "image_shape": [
+    3264,
+    2448,
+    3
+  ],
+  "latency_ms": 1818.52,
+  "fps": 0.55,
+  "num_objects": 3,
+  "num_plates": 1,
+  "objects": [
+    {
+      "bbox_xyxy": [
+        5.34,
+        9.8,
+        1688.52,
+        2838.84
+      ],
+      "class_id": 12,
+      "class_name": "parking meter",
+      "confidence": 0.5848,
+      "is_vehicle": false,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        1224.52,
+        0.0,
+        2107.06,
+        1123.62
+      ],
+      "class_id": 58,
+      "class_name": "potted plant",
+      "confidence": 0.5167,
+      "is_vehicle": false,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        5.85,
+        2.66,
+        1691.37,
+        2780.03
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.4205,
+      "is_vehicle": true,
+      "track_id": null
+    }
+  ],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          376.29,
+          1063.3,
+          1161.41,
+          1719.62
+        ],
+        "confidence": 0.9611,
+        "vehicle_track_id": null,
+        "vehicle_index": 2,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "AP29AN0074",
+        "raw_text": "AP29AN0074",
+        "confidence": 0.9328,
+        "status": "OK",
+        "is_valid_indian_format": true,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    }
+  ]
+}

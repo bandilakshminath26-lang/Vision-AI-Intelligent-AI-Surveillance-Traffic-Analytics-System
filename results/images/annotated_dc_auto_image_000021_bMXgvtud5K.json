@@ -1,0 +1,201 @@
+{
+  "image_shape": [
+    3264,
+    2448,
+    3
+  ],
+  "latency_ms": 9848.3,
+  "fps": 0.1,
+  "num_objects": 6,
+  "num_plates": 4,
+  "objects": [
+    {
+      "bbox_xyxy": [
+        1717.39,
+        1534.59,
+        2445.76,
+        2685.62
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.9078,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        1190.02,
+        1428.18,
+        1961.89,
+        1970.18
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.8894,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        0.69,
+        1350.34,
+        418.74,
+        1884.44
+      ],
+      "class_id": 7,
+      "class_name": "truck",
+      "confidence": 0.7517,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        392.02,
+        1455.09,
+        630.21,
+        1698.84
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.7464,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        600.39,
+        1377.93,
+        1241.75,
+        1949.82
+      ],
+      "class_id": 7,
+      "class_name": "truck",
+      "confidence": 0.5905,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        1917.48,
+        1440.26,
+        2445.16,
+        1845.31
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.4486,
+      "is_vehicle": true,
+      "track_id": null
+    }
+  ],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          1755.55,
+          1676.99,
+          1880.65,
+          1726.05
+        ],
+        "confidence": 0.8961,
+        "vehicle_track_id": null,
+        "vehicle_index": 1,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "KL35F4337",
+        "raw_text": "KL35F4337",
+        "confidence": 0.9938,
+        "status": "OK",
+        "is_valid_indian_format": true,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lanczos_upscale_1.96x",
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          1939.48,
+          2290.52,
+          2353.79,
+          2505.1
+        ],
+        "confidence": 0.8768,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "KL35H5834",
+        "raw_text": "KL35H5834",
+        "confidence": 0.9919,
+        "status": "OK",
+        "is_valid_indian_format": true,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          2108.32,
+          2340.12,
+          2362.44,
+          2495.85
+        ],
+        "confidence": 0.75,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "full_frame"
+      },
+      "ocr": {
+        "text": "6H5834",
+        "raw_text": "6H5834",
+        "confidence": 0.9378,
+        "status": "OK",
+        "is_valid_indian_format": false,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    },
+    {
+      "detection": {
+        "bbox_xyxy": [
+          998.14,
+          1785.31,
+          1066.14,
+          1835.88
+        ],
+        "confidence": 0.7336,
+        "vehicle_track_id": null,
+        "vehicle_index": 4,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "KL34A465",
+        "raw_text": "KL34 A465",
+        "confidence": 0.9888,
+        "status": "OK",
+        "is_valid_indian_format": true,
+        "line_count": 2,
+        "preprocessing_applied": [
+          "lanczos_upscale",
+          "border_18px"
+        ]
+      }
+    }
+  ]
+}

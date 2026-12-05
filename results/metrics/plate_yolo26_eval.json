@@ -1,0 +1,297 @@
+{
+  "selection_criterion": "val_map50_95 (IURS val=503 images; test splits untouched during model selection)",
+  "all_experiments": [
+    {
+      "experiment_name": "exp1_yolo11n_416_sgd",
+      "execution_hardware": "CPU (Intel workstation)",
+      "config": {
+        "name": "exp1_yolo11n_416_sgd",
+        "weights": "yolo11n.pt",
+        "imgsz": 416,
+        "batch": 8,
+        "epochs": 3,
+        "lr0": 0.01,
+        "optimizer": "SGD",
+        "patience": 4,
+        "degrees": 10.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 1099.1,
+      "best_weights": "models\\number_plate\\experiments\\exp1_yolo11n_416_sgd\\weights\\best.pt",
+      "val_precision": 0.8796,
+      "val_recall": 0.854,
+      "val_map50": 0.9221,
+      "val_map50_95": 0.5648,
+      "val_speed_ms": {
+        "preprocess": 1.3348425430232735,
+        "inference": 149.3367638187131,
+        "loss": 0.0005506972410155101,
+        "postprocess": 2.044121671845733
+      },
+      "epochs_completed": 3,
+      "results_csv": "models\\number_plate\\experiments\\exp1_yolo11n_416_sgd\\results.csv"
+    },
+    {
+      "experiment_name": "exp2_yolo11n_640_adamw",
+      "execution_hardware": "CPU (Intel workstation)",
+      "config": {
+        "name": "exp2_yolo11n_640_adamw",
+        "weights": "yolo11n.pt",
+        "imgsz": 640,
+        "batch": 8,
+        "epochs": 4,
+        "lr0": 0.002,
+        "optimizer": "AdamW",
+        "patience": 5,
+        "degrees": 12.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 2729.38,
+      "best_weights": "models\\number_plate\\experiments\\exp2_yolo11n_640_adamw\\weights\\best.pt",
+      "val_precision": 0.8706,
+      "val_recall": 0.8312,
+      "val_map50": 0.9064,
+      "val_map50_95": 0.5322,
+      "val_speed_ms": {
+        "preprocess": 3.065167798958793,
+        "inference": 216.41294035882825,
+        "loss": 0.000628827891458811,
+        "postprocess": 1.5000252494732915
+      },
+      "epochs_completed": 4,
+      "results_csv": "models\\number_plate\\experiments\\exp2_yolo11n_640_adamw\\results.csv"
+    },
+    {
+      "experiment_name": "exp3_yolov8n_416_adamw",
+      "execution_hardware": "CPU (Intel workstation)",
+      "config": {
+        "name": "exp3_yolov8n_416_adamw",
+        "weights": "yolov8n.pt",
+        "imgsz": 416,
+        "batch": 8,
+        "epochs": 3,
+        "lr0": 0.002,
+        "optimizer": "AdamW",
+        "patience": 4,
+        "degrees": 12.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 1183.52,
+      "best_weights": "models\\number_plate\\experiments\\exp3_yolov8n_416_adamw\\weights\\best.pt",
+      "val_precision": 0.8457,
+      "val_recall": 0.6409,
+      "val_map50": 0.7945,
+      "val_map50_95": 0.421,
+      "val_speed_ms": {
+        "preprocess": 0.7433669991554251,
+        "inference": 37.07691212555034,
+        "loss": 0.0005294254075580278,
+        "postprocess": 0.8844960250412198
+      },
+      "epochs_completed": 3,
+      "results_csv": "models\\number_plate\\experiments\\exp3_yolov8n_416_adamw\\results.csv"
+    },
+    {
+      "experiment_name": "exp4_yolo11s_416_adamw",
+      "execution_hardware": "CPU (Intel workstation)",
+      "config": {
+        "name": "exp4_yolo11s_416_adamw",
+        "weights": "yolo11s.pt",
+        "imgsz": 416,
+        "batch": 4,
+        "epochs": 3,
+        "lr0": 0.0015,
+        "optimizer": "AdamW",
+        "patience": 4,
+        "degrees": 12.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 814.13,
+      "best_weights": "models\\number_plate\\experiments\\exp4_yolo11s_416_adamw\\weights\\best.pt",
+      "val_precision": 0.8831,
+      "val_recall": 0.7705,
+      "val_map50": 0.8672,
+      "val_map50_95": 0.4773,
+      "val_speed_ms": {
+        "preprocess": 1.5227169031740184,
+        "inference": 311.45511729787165,
+        "loss": 0.0006866832976609054,
+        "postprocess": 2.1368518877204203
+      },
+      "epochs_completed": 3,
+      "results_csv": "models\\number_plate\\experiments\\exp4_yolo11s_416_adamw\\results.csv"
+    },
+    {
+      "experiment_name": "exp5_yolo26n_416_sgd",
+      "execution_hardware": "CPU (6 threads optimal)",
+      "config": {
+        "name": "exp5_yolo26n_416_sgd",
+        "weights": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n.pt",
+        "imgsz": 416,
+        "batch": 8,
+        "epochs": 3,
+        "lr0": 0.01,
+        "optimizer": "SGD",
+        "patience": 6,
+        "degrees": 10.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 733.58,
+      "best_weights": "models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best.pt",
+      "val_precision": 0.9172,
+      "val_recall": 0.8256,
+      "val_map50": 0.9041,
+      "val_map50_95": 0.5505,
+      "val_speed_ms": {
+        "preprocess": 0.3571216707630731,
+        "inference": 21.486430217847083,
+        "loss": 0.0003898626463728444,
+        "postprocess": 0.6481069524329949
+      },
+      "epochs_completed": 3,
+      "results_csv": "models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\results.csv"
+    },
+    {
+      "experiment_name": "exp6_yolo26s_416_sgd",
+      "execution_hardware": "CPU (6 threads optimal)",
+      "config": {
+        "name": "exp6_yolo26s_416_sgd",
+        "weights": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26s.pt",
+        "imgsz": 416,
+        "batch": 4,
+        "epochs": 3,
+        "lr0": 0.01,
+        "optimizer": "SGD",
+        "patience": 6,
+        "degrees": 10.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 9786.93,
+      "best_weights": "models\\number_plate\\experiments\\exp6_yolo26s_416_sgd\\weights\\best.pt",
+      "val_precision": 0.8951,
+      "val_recall": 0.8551,
+      "val_map50": 0.9367,
+      "val_map50_95": 0.6175,
+      "val_speed_ms": {
+        "preprocess": 1.82347176837222,
+        "inference": 221.2011196796836,
+        "loss": 0.00048369895037315476,
+        "postprocess": 1.7538870819964656
+      },
+      "epochs_completed": 3,
+      "results_csv": "models\\number_plate\\experiments\\exp6_yolo26s_416_sgd\\results.csv"
+    }
+  ],
+  "selected_experiment": "exp6_yolo26s_416_sgd",
+  "promoted_new_weights": true,
+  "final_weights_path": "models\\number_plate\\best.pt",
+  "runtime_exports_and_speed": {
+    "onnx_path": "models\\number_plate\\best_416.onnx",
+    "openvino_path": "models\\number_plate\\best_416_openvino_model",
+    "runtime_benchmark": [
+      {
+        "runtime": "PyTorch FP32 (.pt)",
+        "weights": "models\\number_plate\\best.pt",
+        "roi_mean_ms": 63.46,
+        "roi_p50_ms": 52.53,
+        "frame_mean_ms": 73.5,
+        "frame_fps": 13.61
+      },
+      {
+        "runtime": "ONNX Runtime CPU (.onnx)",
+        "weights": "models\\number_plate\\best_416.onnx",
+        "roi_mean_ms": 39.4,
+        "roi_p50_ms": 38.49,
+        "frame_mean_ms": 54.44,
+        "frame_fps": 18.37
+      },
+      {
+        "runtime": "OpenVINO FP32 (CPU)",
+        "weights": "models\\number_plate\\best_416_openvino_model",
+        "roi_mean_ms": 223.7,
+        "roi_p50_ms": 199.64,
+        "frame_mean_ms": 89.17,
+        "frame_fps": 11.21
+      }
+    ]
+  },
+  "stress_and_test_evaluations": {
+    "untouched_iurs_test": {
+      "images": 335,
+      "precision": 0.9213,
+      "recall": 0.8592,
+      "map50": 0.9162,
+      "map50_95": 0.6372
+    },
+    "external_datacluster_rgb": {
+      "images": 47,
+      "precision": 0.983,
+      "recall": 0.4615,
+      "map50": 0.6241,
+      "map50_95": 0.4553
+    },
+    "iurs_small_plates_rel_area_lt_0.02": {
+      "images": 208,
+      "boxes": 227,
+      "precision": 0.9294,
+      "recall": 0.8634,
+      "map50": 0.9216,
+      "map50_95": 0.6569
+    },
+    "stress_low_light_datacluster": {
+      "images": 47,
+      "boxes": 52,
+      "condition": "gamma=2.15, gain=0.52, sigma=0.015 Gaussian noise",
+      "precision": 0.778,
+      "recall": 0.5385,
+      "map50": 0.6227,
+      "map50_95": 0.4363
+    },
+    "stress_motion_blur_datacluster": {
+      "images": 47,
+      "boxes": 52,
+      "condition": "7px horizontal linear motion blur kernel",
+      "precision": 0.9842,
+      "recall": 0.4615,
+      "map50": 0.6581,
+      "map50_95": 0.4693
+    }
+  },
+  "top_yolo26_candidate_post_hoc_comparison": null
+}

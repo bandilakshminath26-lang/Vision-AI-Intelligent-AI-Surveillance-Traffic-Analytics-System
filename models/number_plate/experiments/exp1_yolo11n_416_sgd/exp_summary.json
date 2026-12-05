@@ -1,0 +1,36 @@
+{
+  "experiment_name": "exp1_yolo11n_416_sgd",
+  "execution_hardware": "CPU (Intel workstation)",
+  "config": {
+    "name": "exp1_yolo11n_416_sgd",
+    "weights": "yolo11n.pt",
+    "imgsz": 416,
+    "batch": 8,
+    "epochs": 3,
+    "lr0": 0.01,
+    "optimizer": "SGD",
+    "patience": 4,
+    "degrees": 10.0,
+    "hsv_s": 0.7,
+    "mosaic": 0.0,
+    "fraction": 0.25,
+    "workers": 0
+  },
+  "train_fraction": 0.25,
+  "train_split_total_images": 2516,
+  "train_images_per_epoch": 629,
+  "train_elapsed_sec": 1099.1,
+  "best_weights": "models\\number_plate\\experiments\\exp1_yolo11n_416_sgd\\weights\\best.pt",
+  "val_precision": 0.8796,
+  "val_recall": 0.854,
+  "val_map50": 0.9221,
+  "val_map50_95": 0.5648,
+  "val_speed_ms": {
+    "preprocess": 1.3348425430232735,
+    "inference": 149.3367638187131,
+    "loss": 0.0005506972410155101,
+    "postprocess": 2.044121671845733
+  },
+  "epochs_completed": 3,
+  "results_csv": "models\\number_plate\\experiments\\exp1_yolo11n_416_sgd\\results.csv"
+}

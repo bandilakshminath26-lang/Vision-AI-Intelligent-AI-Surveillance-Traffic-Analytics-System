@@ -1,0 +1,81 @@
+{
+  "image_shape": [
+    3264,
+    2448,
+    3
+  ],
+  "latency_ms": 2703.41,
+  "fps": 0.37,
+  "num_objects": 3,
+  "num_plates": 1,
+  "objects": [
+    {
+      "bbox_xyxy": [
+        259.85,
+        4.97,
+        2355.0,
+        1658.23
+      ],
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.7948,
+      "is_vehicle": true,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        699.62,
+        2017.34,
+        1937.03,
+        3158.23
+      ],
+      "class_id": 56,
+      "class_name": "chair",
+      "confidence": 0.3874,
+      "is_vehicle": false,
+      "track_id": null
+    },
+    {
+      "bbox_xyxy": [
+        2179.47,
+        0.75,
+        2447.74,
+        907.98
+      ],
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.3801,
+      "is_vehicle": false,
+      "track_id": null
+    }
+  ],
+  "plates": [
+    {
+      "detection": {
+        "bbox_xyxy": [
+          865.45,
+          772.18,
+          1515.36,
+          964.85
+        ],
+        "confidence": 0.6903,
+        "vehicle_track_id": null,
+        "vehicle_index": 0,
+        "detection_mode": "vehicle_roi"
+      },
+      "ocr": {
+        "text": "",
+        "raw_text": "ONI WBZ2AX7446",
+        "confidence": 0.927,
+        "status": "UNREADABLE",
+        "is_valid_indian_format": false,
+        "line_count": 1,
+        "preprocessing_applied": [
+          "lab_clahe",
+          "unsharp_mask",
+          "replicate_border_18px"
+        ]
+      }
+    }
+  ]
+}

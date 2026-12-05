@@ -1,0 +1,205 @@
+{
+  "selection_criterion": "val_map50_95 (test sets strictly untouched until final model selection)",
+  "experiments": [
+    {
+      "experiment_name": "exp1_yolo11n_416_sgd",
+      "execution_hardware": "CPU (Intel workstation)",
+      "config": {
+        "name": "exp1_yolo11n_416_sgd",
+        "weights": "yolo11n.pt",
+        "imgsz": 416,
+        "batch": 8,
+        "epochs": 3,
+        "lr0": 0.01,
+        "optimizer": "SGD",
+        "patience": 4,
+        "degrees": 10.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 1099.1,
+      "best_weights": "models\\number_plate\\experiments\\exp1_yolo11n_416_sgd\\weights\\best.pt",
+      "val_precision": 0.8796,
+      "val_recall": 0.854,
+      "val_map50": 0.9221,
+      "val_map50_95": 0.5648,
+      "val_speed_ms": {
+        "preprocess": 1.3348425430232735,
+        "inference": 149.3367638187131,
+        "loss": 0.0005506972410155101,
+        "postprocess": 2.044121671845733
+      },
+      "epochs_completed": 3,
+      "results_csv": "models\\number_plate\\experiments\\exp1_yolo11n_416_sgd\\results.csv"
+    },
+    {
+      "experiment_name": "exp2_yolo11n_640_adamw",
+      "execution_hardware": "CPU (Intel workstation)",
+      "config": {
+        "name": "exp2_yolo11n_640_adamw",
+        "weights": "yolo11n.pt",
+        "imgsz": 640,
+        "batch": 8,
+        "epochs": 4,
+        "lr0": 0.002,
+        "optimizer": "AdamW",
+        "patience": 5,
+        "degrees": 12.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 2729.38,
+      "best_weights": "models\\number_plate\\experiments\\exp2_yolo11n_640_adamw\\weights\\best.pt",
+      "val_precision": 0.8706,
+      "val_recall": 0.8312,
+      "val_map50": 0.9064,
+      "val_map50_95": 0.5322,
+      "val_speed_ms": {
+        "preprocess": 3.065167798958793,
+        "inference": 216.41294035882825,
+        "loss": 0.000628827891458811,
+        "postprocess": 1.5000252494732915
+      },
+      "epochs_completed": 4,
+      "results_csv": "models\\number_plate\\experiments\\exp2_yolo11n_640_adamw\\results.csv"
+    },
+    {
+      "experiment_name": "exp3_yolov8n_416_adamw",
+      "execution_hardware": "CPU (Intel workstation)",
+      "config": {
+        "name": "exp3_yolov8n_416_adamw",
+        "weights": "yolov8n.pt",
+        "imgsz": 416,
+        "batch": 8,
+        "epochs": 3,
+        "lr0": 0.002,
+        "optimizer": "AdamW",
+        "patience": 4,
+        "degrees": 12.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 1183.52,
+      "best_weights": "models\\number_plate\\experiments\\exp3_yolov8n_416_adamw\\weights\\best.pt",
+      "val_precision": 0.8457,
+      "val_recall": 0.6409,
+      "val_map50": 0.7945,
+      "val_map50_95": 0.421,
+      "val_speed_ms": {
+        "preprocess": 0.7433669991554251,
+        "inference": 37.07691212555034,
+        "loss": 0.0005294254075580278,
+        "postprocess": 0.8844960250412198
+      },
+      "epochs_completed": 3,
+      "results_csv": "models\\number_plate\\experiments\\exp3_yolov8n_416_adamw\\results.csv"
+    },
+    {
+      "experiment_name": "exp4_yolo11s_416_adamw",
+      "execution_hardware": "CPU (Intel workstation)",
+      "config": {
+        "name": "exp4_yolo11s_416_adamw",
+        "weights": "yolo11s.pt",
+        "imgsz": 416,
+        "batch": 4,
+        "epochs": 3,
+        "lr0": 0.0015,
+        "optimizer": "AdamW",
+        "patience": 4,
+        "degrees": 12.0,
+        "hsv_s": 0.7,
+        "mosaic": 0.0,
+        "fraction": 0.25,
+        "workers": 0
+      },
+      "train_fraction": 0.25,
+      "train_split_total_images": 2516,
+      "train_images_per_epoch": 629,
+      "train_elapsed_sec": 814.13,
+      "best_weights": "models\\number_plate\\experiments\\exp4_yolo11s_416_adamw\\weights\\best.pt",
+      "val_precision": 0.8831,
+      "val_recall": 0.7705,
+      "val_map50": 0.8672,
+      "val_map50_95": 0.4773,
+      "val_speed_ms": {
+        "preprocess": 1.5227169031740184,
+        "inference": 311.45511729787165,
+        "loss": 0.0006866832976609054,
+        "postprocess": 2.1368518877204203
+      },
+      "epochs_completed": 3,
+      "results_csv": "models\\number_plate\\experiments\\exp4_yolo11s_416_adamw\\results.csv"
+    }
+  ],
+  "selected_experiment": "exp1_yolo11n_416_sgd",
+  "final_weights_path": "models\\number_plate\\best.pt",
+  "untouched_iurs_test_evaluation": {
+    "model": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\best.pt",
+    "dataset_yaml": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\indian_number_plates\\iurs_clean\\data.yaml",
+    "split": "test",
+    "imgsz": 416,
+    "precision": 0.8857340512509942,
+    "recall": 0.8028169014084507,
+    "map50": 0.8937290136224545,
+    "map50_95": 0.5756662510493924,
+    "speed_ms": {
+      "preprocess": 3.513122094906311,
+      "inference": 229.45447522354547,
+      "loss": 0.0009128392965935949,
+      "postprocess": 4.384389253500015
+    },
+    "confusion_matrix": [
+      [
+        346.0,
+        4132.0
+      ],
+      [
+        9.0,
+        0.0
+      ]
+    ],
+    "save_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\results\\metrics\\iurs_test_eval"
+  },
+  "external_datacluster_rgb_evaluation": {
+    "model": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\best.pt",
+    "dataset_yaml": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\indian_number_plates\\datacluster_eval\\data.yaml",
+    "split": "test",
+    "imgsz": 416,
+    "precision": 0.659859256844722,
+    "recall": 0.5596427289135252,
+    "map50": 0.5837490625281103,
+    "map50_95": 0.4367901453518616,
+    "speed_ms": {
+      "preprocess": 2.1157787240883135,
+      "inference": 204.38301701970556,
+      "loss": 0.0009085101253808813,
+      "postprocess": 3.218268088877518
+    },
+    "confusion_matrix": [
+      [
+        44.0,
+        740.0
+      ],
+      [
+        8.0,
+        0.0
+      ]
+    ],
+    "save_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\results\\metrics\\datacluster_test_eval"
+  }
+}

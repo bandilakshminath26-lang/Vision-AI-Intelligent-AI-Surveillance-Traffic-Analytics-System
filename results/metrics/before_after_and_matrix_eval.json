@@ -1,0 +1,328 @@
+{
+  "before_vs_after_benchmark": {
+    "benchmark_image": "dc_auto_image_000021_bMXgvtud5K.jpg (3264x2448, multi-vehicle + multi-plate)",
+    "before_baseline": {
+      "cold_ms": 35014.2,
+      "warm_ms": 6583.1,
+      "warm_breakdown_ms": {},
+      "hardware": "Intel i7-13620H CPU"
+    },
+    "after_modes": [
+      {
+        "mode": "accuracy",
+        "warmup_ms": 13864.7,
+        "mean_total_ms": 13949.2,
+        "p50_total_ms": 13917.3,
+        "min_total_ms": 13719.2,
+        "effective_fps": 0.07,
+        "mean_obj_det_ms": 1814.0,
+        "mean_plate_det_ms": 1904.9,
+        "mean_ocr_ms": 10230.3,
+        "speedup_vs_before_warm": 0.47,
+        "speedup_vs_before_cold": 2.51,
+        "detected_objects": 6,
+        "detected_plates": [
+          "KL35F4337(Confirmed)",
+          "KL35H5834(Confirmed)",
+          "4337(Uncertain)",
+          "KL34A465(Confirmed)",
+          "?(Unreadable)",
+          "KL34F(Uncertain)",
+          "C07X6894(Uncertain)"
+        ],
+        "process_rss_mb": 679.8
+      },
+      {
+        "mode": "balanced",
+        "warmup_ms": 3042.8,
+        "mean_total_ms": 4572.3,
+        "p50_total_ms": 4500.9,
+        "min_total_ms": 4439.1,
+        "effective_fps": 0.22,
+        "mean_obj_det_ms": 723.3,
+        "mean_plate_det_ms": 532.7,
+        "mean_ocr_ms": 3043.0,
+        "speedup_vs_before_warm": 1.44,
+        "speedup_vs_before_cold": 7.66,
+        "detected_objects": 6,
+        "detected_plates": [
+          "KL35H5834(Confirmed)",
+          "KL35F4337(Confirmed)",
+          "KL34F(Uncertain)",
+          "KL34A465(Confirmed)",
+          "XL03S6894(Confirmed)"
+        ],
+        "process_rss_mb": 553.0
+      },
+      {
+        "mode": "realtime",
+        "warmup_ms": 2772.4,
+        "mean_total_ms": 2779.9,
+        "p50_total_ms": 2841.2,
+        "min_total_ms": 2622.4,
+        "effective_fps": 0.36,
+        "mean_obj_det_ms": 548.4,
+        "mean_plate_det_ms": 560.4,
+        "mean_ocr_ms": 1515.5,
+        "speedup_vs_before_warm": 2.37,
+        "speedup_vs_before_cold": 12.6,
+        "detected_objects": 6,
+        "detected_plates": [
+          "KL35H5834(Confirmed)",
+          "KL35F4337(Confirmed)",
+          "KL34A465(Confirmed)"
+        ],
+        "process_rss_mb": 617.2
+      }
+    ]
+  },
+  "eleven_scenario_matrix": [
+    {
+      "id": "S1",
+      "scenario": "Single Image Clean Close-Up",
+      "mode": "balanced",
+      "passed": true,
+      "latency_ms": 1203.2,
+      "objects_count": 2,
+      "plates": [
+        {
+          "text": "TN18D1866",
+          "status": "Confirmed",
+          "conf": 0.993
+        }
+      ],
+      "roi_inspected": 1,
+      "roi_skipped": 0,
+      "detail": "TN18D1866 Confirmed"
+    },
+    {
+      "id": "S2",
+      "scenario": "Multi-Object Urban Road (Person + Vehicles + Plates)",
+      "mode": "balanced",
+      "passed": true,
+      "latency_ms": 4721.2,
+      "objects_count": 6,
+      "plates": [
+        {
+          "text": "KL35H5834",
+          "status": "Confirmed",
+          "conf": 0.993
+        },
+        {
+          "text": "KL35F4337",
+          "status": "Confirmed",
+          "conf": 0.977
+        },
+        {
+          "text": "KL34F",
+          "status": "Uncertain",
+          "conf": 0.867
+        },
+        {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "conf": 0.983
+        },
+        {
+          "text": "XL03S6894",
+          "status": "Confirmed",
+          "conf": 0.943
+        }
+      ],
+      "roi_inspected": 6,
+      "roi_skipped": 0,
+      "detail": "Multiple vehicles, pedestrians, and plates"
+    },
+    {
+      "id": "S3",
+      "scenario": "Short Video (15 frames, stride=1, ByteTrack)",
+      "mode": "balanced",
+      "passed": true,
+      "latency_ms": 2298.9,
+      "processing_fps": 0.42,
+      "analyzed_frames": 15,
+      "skipped_frames": 0,
+      "unique_tracks": 5,
+      "ocr_saved_by_cache": 15,
+      "plates": {
+        "4": {
+          "vehicle_class": "truck",
+          "plate_text": "KL34A465",
+          "confidence": 0.9598,
+          "recognition_status": "Confirmed",
+          "ocr_calls": 2,
+          "locked": true
+        }
+      }
+    },
+    {
+      "id": "S4",
+      "scenario": "Full Video Stream (75 source frames, stride=2, Real-Time)",
+      "mode": "realtime",
+      "passed": true,
+      "latency_ms": 1214.7,
+      "processing_fps": 0.8,
+      "total_source_frames": 75,
+      "analyzed_frames": 38,
+      "skipped_frames": 37,
+      "unique_tracks": 6,
+      "ocr_calls_actual": 25,
+      "ocr_saved_by_cache": 64,
+      "plates": {
+        "1": {
+          "vehicle_class": "truck",
+          "plate_text": "KL34A465",
+          "confidence": 0.9743,
+          "recognition_status": "Confirmed",
+          "ocr_calls": 2,
+          "locked": true
+        },
+        "3": {
+          "vehicle_class": "car",
+          "plate_text": "KL35F4337",
+          "confidence": 0.995,
+          "recognition_status": "Confirmed",
+          "ocr_calls": 2,
+          "locked": true
+        },
+        "5": {
+          "vehicle_class": "car",
+          "plate_text": "KL35",
+          "confidence": 0.9879,
+          "recognition_status": "Confirmed",
+          "ocr_calls": 2,
+          "locked": true
+        }
+      }
+    },
+    {
+      "id": "S5",
+      "scenario": "Daylight Outdoor Scene (Tempo Van)",
+      "mode": "balanced",
+      "passed": true,
+      "latency_ms": 1087.2,
+      "objects_count": 2,
+      "plates": [
+        {
+          "text": "MP13GA9462",
+          "status": "Confirmed",
+          "conf": 0.966
+        }
+      ],
+      "roi_inspected": 2,
+      "roi_skipped": 0,
+      "detail": "MP13GA9462 Confirmed"
+    },
+    {
+      "id": "S6",
+      "scenario": "Night / Low-Light Condition (Gamma=2.15, Gain=0.52)",
+      "mode": "balanced",
+      "passed": true,
+      "latency_ms": 885.6,
+      "objects_count": 1,
+      "plates": [
+        {
+          "text": "MP13GA9462",
+          "status": "Confirmed",
+          "conf": 0.979
+        }
+      ],
+      "roi_inspected": 1,
+      "roi_skipped": 0,
+      "detail": "Stress test under simulated night darkening"
+    },
+    {
+      "id": "S7",
+      "scenario": "Motion-Blurred Scene (5px horizontal kernel)",
+      "mode": "balanced",
+      "passed": true,
+      "latency_ms": 969.6,
+      "objects_count": 2,
+      "plates": [
+        {
+          "text": "UP84AE9889",
+          "status": "Confirmed",
+          "conf": 0.994
+        }
+      ],
+      "roi_inspected": 2,
+      "roi_skipped": 0,
+      "detail": "UP84AE9889 stress under camera motion blur"
+    },
+    {
+      "id": "S8",
+      "scenario": "Distant / Small Vehicles (Size-Gated ROI Skip)",
+      "mode": "realtime",
+      "passed": true,
+      "latency_ms": 3711.7,
+      "objects_count": 6,
+      "plates": [
+        {
+          "text": "KL35H5834",
+          "status": "Confirmed",
+          "conf": 0.993
+        },
+        {
+          "text": "KL35F4337",
+          "status": "Confirmed",
+          "conf": 0.981
+        },
+        {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "conf": 0.977
+        }
+      ],
+      "roi_inspected": 4,
+      "roi_skipped": 2,
+      "detail": "Logs roi_inspected vs roi_skipped without wasting cycles"
+    },
+    {
+      "id": "S9",
+      "scenario": "Clear Indian Plate Batch (RJ11GB8850, TN58AP5280, MH18AA1002)",
+      "mode": "balanced",
+      "passed": true,
+      "latency_ms": 1245.0,
+      "exact_plate_hits": "2/3"
+    },
+    {
+      "id": "S10",
+      "scenario": "Partial / Difficult Small Plate (Conservative Uncertainty)",
+      "mode": "balanced",
+      "passed": true,
+      "latency_ms": 3430.6,
+      "objects_count": 9,
+      "plates": [
+        {
+          "text": "P172152",
+          "status": "Uncertain",
+          "conf": 0.819
+        },
+        {
+          "text": "AMTS",
+          "status": "Uncertain",
+          "conf": 0.979
+        },
+        {
+          "text": "",
+          "status": "Unreadable",
+          "conf": 0.346
+        }
+      ],
+      "roi_inspected": 4,
+      "roi_skipped": 0,
+      "detail": "Small bus plate GJ01DY6855 / anti-hallucination status check"
+    },
+    {
+      "id": "S11",
+      "scenario": "Live Camera WebSocket (Latest-Frame Drop-Oldest Queue)",
+      "mode": "balanced",
+      "passed": true,
+      "latency_ms": 10968.2,
+      "frames_returned": 1,
+      "stale_frames_dropped": 1
+    }
+  ],
+  "scenarios_passed": 11,
+  "scenarios_total": 11
+}

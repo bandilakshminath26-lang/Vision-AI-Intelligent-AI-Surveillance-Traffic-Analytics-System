@@ -1,0 +1,9 @@
+{
+  "dataset": "DataCluster Labs Indian Number Plates Dataset (Sample + OCR)",
+  "total_images": 47,
+  "total_plate_boxes": 52,
+  "ocr_ground_truth_plates": 25,
+  "exif_transposed_images": 13,
+  "detection_only_images": 27,
+  "ocr_annotated_images": 20
+}
