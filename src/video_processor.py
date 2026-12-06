@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
 from collections import Counter
 from dataclasses import dataclass
@@ -66,11 +67,23 @@ class VideoProcessingResult:
 
 
 def _open_video_writer(output_path: Path, fps: float, size: Tuple[int, int]) -> cv2.VideoWriter:
-    """Open VideoWriter preferring browser-playable H.264 codecs and falling back to mp4v."""
+    """Open VideoWriter preferring browser-playable H.264 codecs without noisy OpenH264 errors."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    for codec in ("avc1", "H264", "mp4v"):
+    candidates = []
+    if sys.platform.startswith("win"):
+        # Windows Media Foundation produces true H.264 ('h264') MP4 natively playable in browsers
+        candidates.extend([(cv2.CAP_MSMF, "H264"), (cv2.CAP_MSMF, "avc1")])
+    candidates.extend([(cv2.CAP_FFMPEG, "avc1"), (cv2.CAP_FFMPEG, "H264"), (cv2.CAP_FFMPEG, "mp4v")])
+
+    for api, codec in candidates:
         fourcc = cv2.VideoWriter_fourcc(*codec)
-        writer = cv2.VideoWriter(str(output_path), fourcc, fps, size)
+        writer = cv2.VideoWriter(str(output_path), api, fourcc, fps, size)
+        if writer.isOpened():
+            return writer
+        writer.release()
+
+    for codec in ("mp4v",):
+        writer = cv2.VideoWriter(str(output_path), cv2.VideoWriter_fourcc(*codec), fps, size)
         if writer.isOpened():
             return writer
         writer.release()

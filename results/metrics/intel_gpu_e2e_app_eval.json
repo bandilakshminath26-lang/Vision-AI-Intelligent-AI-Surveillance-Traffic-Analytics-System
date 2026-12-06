@@ -1,0 +1,796 @@
+{
+  "profiles": [
+    {
+      "profile": "pytorch_cpu",
+      "label": "PyTorch CPU (Balanced Default: YOLO26n + YOLO26n Plate)",
+      "object_model": "yolo26n.pt",
+      "plate_model": "best.pt",
+      "actual_object_devices": [
+        "CPU"
+      ],
+      "actual_plate_devices": [
+        "CPU"
+      ],
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "init_ms": 2304.7,
+      "warmup_ms": 10738.36,
+      "cold_image_ms": 4953.9,
+      "image_benchmark": {
+        "runs": 10,
+        "mean_total_ms": 4311.01,
+        "p50_total_ms": 4303.99,
+        "p95_total_ms": 4587.25,
+        "mean_obj_det_ms": 578.89,
+        "mean_plate_det_ms": 627.15,
+        "mean_ocr_ms": 2881.77,
+        "mean_other_ms": 223.17,
+        "detector_fps": 1.73,
+        "end_to_end_image_fps": 0.23,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.993,
+            "veh_id": 0
+          },
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.977,
+            "veh_id": 1
+          },
+          {
+            "text": "KL34F",
+            "status": "Uncertain",
+            "conf": 0.867,
+            "veh_id": 3
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.983,
+            "veh_id": 2
+          },
+          {
+            "text": "XL03S6894",
+            "status": "Confirmed",
+            "conf": 0.943,
+            "veh_id": 4
+          }
+        ]
+      },
+      "video_benchmark": {
+        "total_frames": 75,
+        "analyzed_frames": 75,
+        "skipped_frames": 0,
+        "wall_sec": 115.16,
+        "mean_frame_ms": 1499.05,
+        "mean_obj_det_ms": 492.95,
+        "mean_plate_det_ms": 619.52,
+        "mean_ocr_ms": 386.51,
+        "detector_fps": 2.03,
+        "analyzed_frame_fps": 0.67,
+        "end_to_end_app_fps": 0.65,
+        "unique_track_ids": 10,
+        "ocr_calls_made": 49,
+        "ocr_calls_saved": 139,
+        "recognized_plates": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9825
+          },
+          "4": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9598
+          },
+          "5": {
+            "text": "KL35H",
+            "status": "Uncertain",
+            "conf": 0.963
+          },
+          "21": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9783
+          }
+        },
+        "mp4_readable": true,
+        "mp4_size_kb": 5008.0
+      },
+      "live_camera_simulation": {
+        "frames": 35,
+        "wall_sec": 74.29,
+        "mean_frame_ms": 2122.38,
+        "p95_frame_ms": 2833.25,
+        "mean_obj_det_ms": 682.24,
+        "mean_plate_det_ms": 694.25,
+        "mean_ocr_ms": 745.87,
+        "detector_fps": 1.47,
+        "analyzed_frame_fps": 0.47,
+        "end_to_end_app_fps": 0.47,
+        "recognized_tracks": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9825
+          },
+          "4": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9598
+          }
+        }
+      },
+      "memory_and_utilization": {
+        "rss_after_warmup_mb": 559.5,
+        "rss_end_mb": 689.6,
+        "rss_growth_mb": 130.1,
+        "peak_rss_mb": 751.6,
+        "process_cpu_pct_total": 17.2,
+        "process_active_cores": 2.75,
+        "gpu_mean_pct": 21.8,
+        "gpu_max_pct": 23.2,
+        "telemetry_iters": 2,
+        "workload_process_cpu_pct": 17.0,
+        "workload_active_cores": 2.72
+      }
+    },
+    {
+      "profile": "pytorch_cpu_y26s_plate",
+      "label": "PyTorch CPU (YOLO26n Obj + YOLO26s Plate best.pt)",
+      "object_model": "yolo26n.pt",
+      "plate_model": "best.pt",
+      "actual_object_devices": [
+        "CPU"
+      ],
+      "actual_plate_devices": [
+        "CPU"
+      ],
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "init_ms": 1856.4,
+      "warmup_ms": 12222.12,
+      "cold_image_ms": 4702.8,
+      "image_benchmark": {
+        "runs": 10,
+        "mean_total_ms": 3796.76,
+        "p50_total_ms": 3823.57,
+        "p95_total_ms": 3904.83,
+        "mean_obj_det_ms": 579.25,
+        "mean_plate_det_ms": 1467.35,
+        "mean_ocr_ms": 1552.09,
+        "mean_other_ms": 197.8,
+        "detector_fps": 1.73,
+        "end_to_end_image_fps": 0.26,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.978,
+            "veh_id": 1
+          },
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.992,
+            "veh_id": 0
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.97,
+            "veh_id": 2
+          }
+        ]
+      },
+      "video_benchmark": {
+        "total_frames": 75,
+        "analyzed_frames": 75,
+        "skipped_frames": 0,
+        "wall_sec": 138.67,
+        "mean_frame_ms": 1811.81,
+        "mean_obj_det_ms": 457.89,
+        "mean_plate_det_ms": 1169.41,
+        "mean_ocr_ms": 184.49,
+        "detector_fps": 2.18,
+        "analyzed_frame_fps": 0.55,
+        "end_to_end_app_fps": 0.54,
+        "unique_track_ids": 10,
+        "ocr_calls_made": 26,
+        "ocr_calls_saved": 183,
+        "recognized_plates": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9982
+          },
+          "4": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9766
+          },
+          "5": {
+            "text": "KL35H",
+            "status": "Uncertain",
+            "conf": 0.9911
+          },
+          "21": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9683
+          }
+        },
+        "mp4_readable": true,
+        "mp4_size_kb": 5123.1
+      },
+      "live_camera_simulation": {
+        "frames": 35,
+        "wall_sec": 66.15,
+        "mean_frame_ms": 1889.86,
+        "p95_frame_ms": 3167.05,
+        "mean_obj_det_ms": 488.58,
+        "mean_plate_det_ms": 1217.17,
+        "mean_ocr_ms": 184.1,
+        "detector_fps": 2.05,
+        "analyzed_frame_fps": 0.53,
+        "end_to_end_app_fps": 0.53,
+        "recognized_tracks": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9982
+          },
+          "4": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9766
+          }
+        }
+      },
+      "memory_and_utilization": {
+        "rss_after_warmup_mb": 614.8,
+        "rss_end_mb": 767.3,
+        "rss_growth_mb": 152.5,
+        "peak_rss_mb": 892.8,
+        "process_cpu_pct_total": 17.8,
+        "process_active_cores": 2.85,
+        "gpu_mean_pct": 21.9,
+        "gpu_max_pct": 23.2,
+        "telemetry_iters": 2,
+        "workload_process_cpu_pct": 14.7,
+        "workload_active_cores": 2.34
+      }
+    },
+    {
+      "profile": "ov_cpu_y26s_plate",
+      "label": "OpenVINO CPU (YOLO26n 640 + YOLO26s Plate best_416_ov)",
+      "object_model": "yolo26n_640_openvino_model",
+      "plate_model": "best_416_openvino_model",
+      "actual_object_devices": [
+        "CPU"
+      ],
+      "actual_plate_devices": [
+        "CPU"
+      ],
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "init_ms": 1456.1,
+      "warmup_ms": 12880.21,
+      "cold_image_ms": 3409.4,
+      "image_benchmark": {
+        "runs": 10,
+        "mean_total_ms": 2593.04,
+        "p50_total_ms": 2523.06,
+        "p95_total_ms": 3110.5,
+        "mean_obj_det_ms": 104.34,
+        "mean_plate_det_ms": 626.33,
+        "mean_ocr_ms": 1621.13,
+        "mean_other_ms": 241.11,
+        "detector_fps": 9.58,
+        "end_to_end_image_fps": 0.39,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.987,
+            "veh_id": 1
+          },
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.992,
+            "veh_id": 0
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.982,
+            "veh_id": 2
+          }
+        ]
+      },
+      "video_benchmark": {
+        "total_frames": 75,
+        "analyzed_frames": 75,
+        "skipped_frames": 0,
+        "wall_sec": 66.81,
+        "mean_frame_ms": 855.85,
+        "mean_obj_det_ms": 135.23,
+        "mean_plate_det_ms": 520.52,
+        "mean_ocr_ms": 200.08,
+        "detector_fps": 7.39,
+        "analyzed_frame_fps": 1.17,
+        "end_to_end_app_fps": 1.12,
+        "unique_track_ids": 9,
+        "ocr_calls_made": 26,
+        "ocr_calls_saved": 182,
+        "recognized_plates": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9952
+          },
+          "3": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.995
+          },
+          "5": {
+            "text": "KL35",
+            "status": "Uncertain",
+            "conf": 0.9925
+          },
+          "14": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9077
+          }
+        },
+        "mp4_readable": true,
+        "mp4_size_kb": 5099.0
+      },
+      "live_camera_simulation": {
+        "frames": 35,
+        "wall_sec": 27.98,
+        "mean_frame_ms": 799.26,
+        "p95_frame_ms": 1312.49,
+        "mean_obj_det_ms": 113.28,
+        "mean_plate_det_ms": 492.13,
+        "mean_ocr_ms": 193.84,
+        "detector_fps": 8.83,
+        "analyzed_frame_fps": 1.25,
+        "end_to_end_app_fps": 1.25,
+        "recognized_tracks": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9952
+          },
+          "3": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.995
+          }
+        }
+      },
+      "memory_and_utilization": {
+        "rss_after_warmup_mb": 717.0,
+        "rss_end_mb": 833.2,
+        "rss_growth_mb": 116.2,
+        "peak_rss_mb": 868.3,
+        "process_cpu_pct_total": 21.8,
+        "process_active_cores": 3.49,
+        "gpu_mean_pct": 6.8,
+        "gpu_max_pct": 11.6,
+        "telemetry_iters": 3,
+        "workload_process_cpu_pct": 23.7,
+        "workload_active_cores": 3.79
+      }
+    },
+    {
+      "profile": "igpu_obj_only",
+      "label": "Intel GPU Hybrid (YOLO26n 640 GPU.0 + YOLO26n Plate PyTorch CPU)",
+      "object_model": "yolo26n_640_openvino_model",
+      "plate_model": "best.pt",
+      "actual_object_devices": [
+        "GPU.0"
+      ],
+      "actual_plate_devices": [
+        "CPU"
+      ],
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "init_ms": 304.9,
+      "warmup_ms": 3908.6,
+      "cold_image_ms": 616.0,
+      "image_benchmark": {
+        "runs": 10,
+        "mean_total_ms": 378.44,
+        "p50_total_ms": 378.51,
+        "p95_total_ms": 395.52,
+        "mean_obj_det_ms": 15.44,
+        "mean_plate_det_ms": 134.8,
+        "mean_ocr_ms": 197.14,
+        "mean_other_ms": 31.03,
+        "detector_fps": 64.75,
+        "end_to_end_image_fps": 2.64,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.992,
+            "veh_id": 0
+          },
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.99,
+            "veh_id": 1
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.98,
+            "veh_id": 2
+          },
+          {
+            "text": "KL34F",
+            "status": "Uncertain",
+            "conf": 0.813,
+            "veh_id": 3
+          },
+          {
+            "text": "XL03S6894",
+            "status": "Confirmed",
+            "conf": 0.925,
+            "veh_id": 4
+          }
+        ]
+      },
+      "video_benchmark": {
+        "total_frames": 75,
+        "analyzed_frames": 75,
+        "skipped_frames": 0,
+        "wall_sec": 54.28,
+        "mean_frame_ms": 708.24,
+        "mean_obj_det_ms": 45.62,
+        "mean_plate_det_ms": 536.94,
+        "mean_ocr_ms": 125.67,
+        "detector_fps": 21.92,
+        "analyzed_frame_fps": 1.41,
+        "end_to_end_app_fps": 1.38,
+        "unique_track_ids": 9,
+        "ocr_calls_made": 48,
+        "ocr_calls_saved": 142,
+        "recognized_plates": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9901
+          },
+          "3": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9922
+          },
+          "5": {
+            "text": "KL35H",
+            "status": "Uncertain",
+            "conf": 0.9891
+          },
+          "14": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9431
+          }
+        },
+        "mp4_readable": true,
+        "mp4_size_kb": 5114.7
+      },
+      "live_camera_simulation": {
+        "frames": 35,
+        "wall_sec": 64.7,
+        "mean_frame_ms": 1848.5,
+        "p95_frame_ms": 2507.88,
+        "mean_obj_det_ms": 71.12,
+        "mean_plate_det_ms": 1072.16,
+        "mean_ocr_ms": 705.14,
+        "detector_fps": 14.06,
+        "analyzed_frame_fps": 0.54,
+        "end_to_end_app_fps": 0.54,
+        "recognized_tracks": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9901
+          },
+          "3": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9922
+          }
+        }
+      },
+      "memory_and_utilization": {
+        "rss_after_warmup_mb": 733.5,
+        "rss_end_mb": 856.9,
+        "rss_growth_mb": 123.4,
+        "peak_rss_mb": 992.7,
+        "process_cpu_pct_total": 17.2,
+        "process_active_cores": 2.75,
+        "gpu_mean_pct": 3.0,
+        "gpu_max_pct": 3.6,
+        "telemetry_iters": 2,
+        "workload_process_cpu_pct": 18.2,
+        "workload_active_cores": 2.91
+      }
+    },
+    {
+      "profile": "igpu_y26n_plate",
+      "label": "Intel GPU Full Balanced (YOLO26n 640 GPU.0 + YOLO26n Plate GPU.0)",
+      "object_model": "yolo26n_640_openvino_model",
+      "plate_model": "plate_yolo26n_416_fp32_openvino_model",
+      "actual_object_devices": [
+        "GPU.0"
+      ],
+      "actual_plate_devices": [
+        "GPU.0"
+      ],
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "init_ms": 1310.5,
+      "warmup_ms": 11701.4,
+      "cold_image_ms": 4021.5,
+      "image_benchmark": {
+        "runs": 10,
+        "mean_total_ms": 3649.34,
+        "p50_total_ms": 3634.16,
+        "p95_total_ms": 3845.25,
+        "mean_obj_det_ms": 72.5,
+        "mean_plate_det_ms": 318.26,
+        "mean_ocr_ms": 3029.5,
+        "mean_other_ms": 229.05,
+        "detector_fps": 13.79,
+        "end_to_end_image_fps": 0.27,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.992,
+            "veh_id": 0
+          },
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.975,
+            "veh_id": 1
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.98,
+            "veh_id": 2
+          },
+          {
+            "text": "KL34F",
+            "status": "Uncertain",
+            "conf": 0.813,
+            "veh_id": 3
+          },
+          {
+            "text": "XL03S6894",
+            "status": "Confirmed",
+            "conf": 0.925,
+            "veh_id": 4
+          }
+        ]
+      },
+      "video_benchmark": {
+        "total_frames": 75,
+        "analyzed_frames": 75,
+        "skipped_frames": 0,
+        "wall_sec": 20.83,
+        "mean_frame_ms": 248.66,
+        "mean_obj_det_ms": 51.63,
+        "mean_plate_det_ms": 62.4,
+        "mean_ocr_ms": 134.63,
+        "detector_fps": 19.37,
+        "analyzed_frame_fps": 4.02,
+        "end_to_end_app_fps": 3.6,
+        "unique_track_ids": 9,
+        "ocr_calls_made": 48,
+        "ocr_calls_saved": 142,
+        "recognized_plates": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9498
+          },
+          "3": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9922
+          },
+          "5": {
+            "text": "KL35H",
+            "status": "Uncertain",
+            "conf": 0.9894
+          },
+          "14": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9431
+          }
+        },
+        "mp4_readable": true,
+        "mp4_size_kb": 5144.2
+      },
+      "live_camera_simulation": {
+        "frames": 35,
+        "wall_sec": 3.62,
+        "mean_frame_ms": 103.43,
+        "p95_frame_ms": 142.41,
+        "mean_obj_det_ms": 17.12,
+        "mean_plate_det_ms": 40.58,
+        "mean_ocr_ms": 45.73,
+        "detector_fps": 58.42,
+        "analyzed_frame_fps": 9.67,
+        "end_to_end_app_fps": 9.67,
+        "recognized_tracks": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9498
+          },
+          "3": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9922
+          }
+        }
+      },
+      "memory_and_utilization": {
+        "rss_after_warmup_mb": 735.7,
+        "rss_end_mb": 904.3,
+        "rss_growth_mb": 168.6,
+        "peak_rss_mb": 944.4,
+        "process_cpu_pct_total": 21.6,
+        "process_active_cores": 3.46,
+        "gpu_mean_pct": 15.6,
+        "gpu_max_pct": 22.0,
+        "telemetry_iters": 3,
+        "workload_process_cpu_pct": 22.2,
+        "workload_active_cores": 3.55
+      }
+    },
+    {
+      "profile": "igpu_full_y26s_plate",
+      "label": "Intel GPU Full Accuracy-Plate (YOLO26n 640 GPU.0 + YOLO26s Plate best_416_ov GPU.0)",
+      "object_model": "yolo26n_640_openvino_model",
+      "plate_model": "best_416_openvino_model",
+      "actual_object_devices": [
+        "GPU.0"
+      ],
+      "actual_plate_devices": [
+        "GPU.0"
+      ],
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "init_ms": 199.6,
+      "warmup_ms": 4557.06,
+      "cold_image_ms": 457.4,
+      "image_benchmark": {
+        "runs": 10,
+        "mean_total_ms": 257.8,
+        "p50_total_ms": 240.92,
+        "p95_total_ms": 341.18,
+        "mean_obj_det_ms": 15.46,
+        "mean_plate_det_ms": 104.31,
+        "mean_ocr_ms": 108.23,
+        "mean_other_ms": 29.78,
+        "detector_fps": 64.67,
+        "end_to_end_image_fps": 3.88,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.991,
+            "veh_id": 1
+          },
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.992,
+            "veh_id": 0
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.983,
+            "veh_id": 2
+          }
+        ]
+      },
+      "video_benchmark": {
+        "total_frames": 75,
+        "analyzed_frames": 75,
+        "skipped_frames": 0,
+        "wall_sec": 8.7,
+        "mean_frame_ms": 106.33,
+        "mean_obj_det_ms": 28.34,
+        "mean_plate_det_ms": 63.09,
+        "mean_ocr_ms": 14.9,
+        "detector_fps": 35.29,
+        "analyzed_frame_fps": 9.4,
+        "end_to_end_app_fps": 8.62,
+        "unique_track_ids": 9,
+        "ocr_calls_made": 26,
+        "ocr_calls_saved": 182,
+        "recognized_plates": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9952
+          },
+          "3": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9766
+          },
+          "5": {
+            "text": "KL35",
+            "status": "Uncertain",
+            "conf": 0.9925
+          },
+          "14": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9077
+          }
+        },
+        "mp4_readable": true,
+        "mp4_size_kb": 5123.0
+      },
+      "live_camera_simulation": {
+        "frames": 35,
+        "wall_sec": 3.25,
+        "mean_frame_ms": 92.76,
+        "p95_frame_ms": 129.19,
+        "mean_obj_det_ms": 17.31,
+        "mean_plate_det_ms": 62.37,
+        "mean_ocr_ms": 13.08,
+        "detector_fps": 57.77,
+        "analyzed_frame_fps": 10.78,
+        "end_to_end_app_fps": 10.78,
+        "recognized_tracks": {
+          "1": {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.9952
+          },
+          "3": {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.9766
+          }
+        }
+      },
+      "memory_and_utilization": {
+        "rss_after_warmup_mb": 759.0,
+        "rss_end_mb": 924.1,
+        "rss_growth_mb": 165.1,
+        "peak_rss_mb": 979.2,
+        "process_cpu_pct_total": 43.3,
+        "process_active_cores": 6.93,
+        "gpu_mean_pct": 7.0,
+        "gpu_max_pct": 23.5,
+        "telemetry_iters": 22,
+        "workload_process_cpu_pct": 36.7,
+        "workload_active_cores": 5.88
+      }
+    }
+  ]
+}

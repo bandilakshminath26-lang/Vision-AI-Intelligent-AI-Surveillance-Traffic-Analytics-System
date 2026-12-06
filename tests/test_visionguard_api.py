@@ -89,19 +89,33 @@ def run_visionguard_api_tests():
             elif msg["type"] == "error":
                 raise AssertionError(msg)
         assert frames_seen == 4
+        assert completed_msg.get("analyzed_frames") == 4
+        assert completed_msg.get("skipped_frames") == 0
         assert completed_msg["output_video_url"].startswith("/api/recordings/")
         created_mp4 = completed_msg["output_video_url"].split("/")[-1]
         dl = client.get(completed_msg["output_video_url"])
         assert dl.status_code == 200 and len(dl.content) > 5000
-    print(f"[PASS] WS /ws/stream video ByteTrack streamed {frames_seen} frames & wrote playable MP4")
+        # Verify exported video is genuinely readable via OpenCV
+        import cv2
+        with tempfile.TemporaryDirectory() as vtd:
+            vp = Path(vtd) / "dl_check.mp4"
+            vp.write_bytes(dl.content)
+            vcap = cv2.VideoCapture(str(vp))
+            rok, _ = vcap.read()
+            vcnt = int(vcap.get(cv2.CAP_PROP_FRAME_COUNT))
+            vcap.release()
+            assert rok and vcnt == 4
+    print(f"[PASS] WS /ws/stream video ByteTrack streamed {frames_seen} frames & wrote readable MP4")
 
-    # 4. Verify Live Camera Frame WebSocket Flow
+    # 4. Verify Live Camera Frame WebSocket Flow & Accounting
     img_b64 = base64.b64encode(src_img.read_bytes()).decode("ascii")
     with client.websocket_connect("/ws/stream") as ws:
         ws.send_json({"action": "camera_frame", "image_b64": f"data:image/jpeg;base64,{img_b64}", "frame_idx": 0, "track": True})
         cam_msg = ws.receive_json()
         assert cam_msg["type"] == "frame"
         assert cam_msg["state"]["source_mode"] == "camera"
+        assert cam_msg["state"]["analyzed_frames"] == 1
+        assert cam_msg["state"]["dropped_frames"] == 0
         assert cam_msg["state"]["stats"]["number_plates"] >= 1
         ws.send_json({"action": "reset_camera"})
         rst = ws.receive_json()
@@ -140,7 +154,10 @@ def run_visionguard_api_tests():
         "ocr_interval": 6,
     })
     assert s_upd.status_code == 200
-    assert "stats_breakdown" in client.get("/api/state").json()
+    st_final = client.get("/api/state").json()
+    for scope in ("current_frame", "active_tracked", "cumulative_unique"):
+        assert scope in st_final["stats_breakdown"]
+    assert "dropped_frames" in st_final and "analyzed_frames" in st_final and "skipped_frames" in st_final
     print("[PASS] GET /api/{benchmarks,reports,recordings,export/csv}, HITL API & POST /api/settings verified")
 
     # Clean temporary uploaded test video, HITL test images & test output recording so repo stays clean

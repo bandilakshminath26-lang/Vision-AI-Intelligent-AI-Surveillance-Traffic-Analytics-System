@@ -51,6 +51,13 @@ def test_track_plate_cache_and_majority_vote():
     assert st.locked is True
     assert st.should_run_ocr(12, ocr_interval=8) is False
 
+    # Uncertain partial reads must NEVER lock or promote to Confirmed
+    unc = TrackPlateState(track_id=2, vehicle_class="car")
+    for f in (0, 2, 4, 6):
+        unc.update("KL35", 0.99, f, (10, 10, 80, 30), recognition_status="Uncertain")
+    assert unc.best_status == "Uncertain"
+    assert unc.locked is False
+
 
 def test_exif_transpose_image_loader(tmp_path: Path):
     # Create an image with EXIF Orientation=6 (90 deg CW rotated in viewer)

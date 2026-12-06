@@ -135,6 +135,7 @@ class NumberPlateOCR:
         self.det_limit_type = str(det_limit_type)
         self.single_candidate_only = bool(single_candidate_only)
         self.backend = backend
+        self._clahe = cv2.createCLAHE(clipLimit=2.2, tileGridSize=(4, 4))
 
         if backend == "rapidocr_ppocrv4":
             ocr_kwargs = {
@@ -198,7 +199,7 @@ class NumberPlateOCR:
             scale = self.max_plate_height / float(max(h, 1))
             resized = cv2.resize(crop_bgr, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
             return resized, f"area_downscale_{scale:.2f}x"
-        return crop_bgr.copy(), None
+        return crop_bgr, None
 
     def preprocess_crop(self, crop_bgr: np.ndarray) -> Tuple[np.ndarray, List[str]]:
         """Apply scaling, optional deskew, CLAHE, unsharp sharpening, and border padding."""
@@ -223,8 +224,7 @@ class NumberPlateOCR:
         if self.enable_enhancement:
             lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
             l_ch, a_ch, b_ch = cv2.split(lab)
-            clahe = cv2.createCLAHE(clipLimit=2.2, tileGridSize=(4, 4))
-            l_eq = clahe.apply(l_ch)
+            l_eq = self._clahe.apply(l_ch)
             img = cv2.cvtColor(cv2.merge([l_eq, a_ch, b_ch]), cv2.COLOR_LAB2BGR)
             steps.append("lab_clahe")
 

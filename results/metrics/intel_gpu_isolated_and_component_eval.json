@@ -1,0 +1,935 @@
+{
+  "exports": {
+    "yolo26n_640_ov_fp32_sec": 16.38,
+    "yolo26n_640_ov_fp16_sec": 10.97,
+    "plate_yolo26s_416_ov_fp32_sec": 11.46,
+    "plate_yolo26n_416_ov_fp32_sec": 10.46
+  },
+  "yolo26n_isolated_benchmarks": [
+    {
+      "config_name": "pytorch_cpu_fp32",
+      "ov_device": "CPU",
+      "execution_devices": [
+        "CPU"
+      ],
+      "active_precision": "float32",
+      "imgsz": 640,
+      "first_load_sec": 0.853,
+      "compile_sec": 0.0,
+      "cold_start_ms": 2529.92,
+      "warm_mean_ms": 96.47,
+      "warm_median_ms": 93.51,
+      "warm_p95_ms": 131.57,
+      "warm_std_ms": 20.12,
+      "run_means_ms": [
+        97.78,
+        95.17
+      ],
+      "fps": 10.37,
+      "sustained_60f_fps": 8.13,
+      "rss_mb": 442.2,
+      "peak_rss_mb": 480.2,
+      "avg_cpu_util_pct": 12.7,
+      "avg_gpu_util_pct": 3.0,
+      "per_image_detections": {
+        "Datacluster_number_plates (1).jpg": [
+          {
+            "bbox_xyxy": [
+              0.15,
+              0.0,
+              661.94,
+              659.2
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.765,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (101).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              1.57,
+              821.84,
+              425.35
+            ],
+            "class_id": 3,
+            "class_name": "motorcycle",
+            "confidence": 0.3452,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (11).jpg": [
+          {
+            "bbox_xyxy": [
+              7.24,
+              0.0,
+              959.04,
+              719.99
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.4896,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (16).jpg": [
+          {
+            "bbox_xyxy": [
+              133.15,
+              97.56,
+              741.0,
+              569.71
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.9169,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (18).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              0.12,
+              845.73,
+              332.63
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.7946,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ]
+      },
+      "coco_400_val": {
+        "images": 400,
+        "precision": 0.6556,
+        "recall": 0.5343,
+        "map50": 0.5761,
+        "map50_95": 0.4197,
+        "val_inf_ms": 289.54,
+        "val_total_ms": 297.53,
+        "road_classes": {
+          "person": {
+            "p": 0.7553,
+            "r": 0.7175,
+            "map50": 0.7745,
+            "map50_95": 0.5369
+          },
+          "bicycle": {
+            "p": 0.5743,
+            "r": 0.4138,
+            "map50": 0.4573,
+            "map50_95": 0.2737
+          },
+          "car": {
+            "p": 0.6429,
+            "r": 0.4837,
+            "map50": 0.5008,
+            "map50_95": 0.3327
+          },
+          "motorcycle": {
+            "p": 0.8182,
+            "r": 0.5946,
+            "map50": 0.6706,
+            "map50_95": 0.4317
+          },
+          "bus": {
+            "p": 0.8013,
+            "r": 0.6667,
+            "map50": 0.7153,
+            "map50_95": 0.6109
+          },
+          "truck": {
+            "p": 0.592,
+            "r": 0.4007,
+            "map50": 0.4629,
+            "map50_95": 0.2685
+          },
+          "traffic light": {
+            "p": 0.6592,
+            "r": 0.3553,
+            "map50": 0.4635,
+            "map50_95": 0.232
+          },
+          "stop sign": {
+            "p": 0.8572,
+            "r": 0.6667,
+            "map50": 0.7939,
+            "map50_95": 0.7523
+          }
+        }
+      }
+    },
+    {
+      "config_name": "openvino_cpu_fp32",
+      "ov_device": "CPU",
+      "execution_devices": [
+        "CPU"
+      ],
+      "active_precision": "<Type: 'float32'>",
+      "imgsz": 640,
+      "first_load_sec": 0.126,
+      "compile_sec": 1.416,
+      "cold_start_ms": 11735.25,
+      "warm_mean_ms": 117.35,
+      "warm_median_ms": 117.22,
+      "warm_p95_ms": 138.03,
+      "warm_std_ms": 14.51,
+      "run_means_ms": [
+        116.73,
+        117.97
+      ],
+      "fps": 8.52,
+      "sustained_60f_fps": 5.09,
+      "rss_mb": 535.7,
+      "peak_rss_mb": 600.4,
+      "avg_cpu_util_pct": 21.2,
+      "avg_gpu_util_pct": 23.8,
+      "per_image_detections": {
+        "Datacluster_number_plates (1).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              0.36,
+              661.75,
+              648.69
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.7556,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (101).jpg": [],
+        "Datacluster_number_plates (11).jpg": [
+          {
+            "bbox_xyxy": [
+              7.94,
+              5.13,
+              959.32,
+              720.0
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.4548,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (16).jpg": [
+          {
+            "bbox_xyxy": [
+              131.93,
+              98.8,
+              742.14,
+              568.99
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.8873,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (18).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              0.0,
+              846.19,
+              332.2
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.819,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ]
+      },
+      "coco_400_val": {
+        "images": 400,
+        "precision": 0.6556,
+        "recall": 0.5343,
+        "map50": 0.5761,
+        "map50_95": 0.4197,
+        "val_inf_ms": 100.78,
+        "val_total_ms": 115.84,
+        "road_classes": {
+          "person": {
+            "p": 0.7553,
+            "r": 0.7175,
+            "map50": 0.7745,
+            "map50_95": 0.5369
+          },
+          "bicycle": {
+            "p": 0.5743,
+            "r": 0.4138,
+            "map50": 0.4573,
+            "map50_95": 0.2737
+          },
+          "car": {
+            "p": 0.6429,
+            "r": 0.4837,
+            "map50": 0.5008,
+            "map50_95": 0.3327
+          },
+          "motorcycle": {
+            "p": 0.8182,
+            "r": 0.5946,
+            "map50": 0.6706,
+            "map50_95": 0.4317
+          },
+          "bus": {
+            "p": 0.8013,
+            "r": 0.6667,
+            "map50": 0.7153,
+            "map50_95": 0.6109
+          },
+          "truck": {
+            "p": 0.592,
+            "r": 0.4007,
+            "map50": 0.4629,
+            "map50_95": 0.2685
+          },
+          "traffic light": {
+            "p": 0.6592,
+            "r": 0.3553,
+            "map50": 0.4635,
+            "map50_95": 0.232
+          },
+          "stop sign": {
+            "p": 0.8572,
+            "r": 0.6667,
+            "map50": 0.7939,
+            "map50_95": 0.7523
+          }
+        }
+      },
+      "parity_vs_pytorch_cpu": {
+        "ref_total_dets": 5,
+        "cand_total_dets": 4,
+        "matched_same_class": 4,
+        "mean_iou": 0.9912,
+        "min_iou": 0.983,
+        "mean_bbox_abs_diff_px": 1.42,
+        "max_bbox_abs_diff_px": 10.51,
+        "mean_conf_abs_diff": 0.0246,
+        "max_conf_abs_diff": 0.0348
+      }
+    },
+    {
+      "config_name": "openvino_igpu_fp32_ir_forced_fp32",
+      "ov_device": "GPU",
+      "execution_devices": [
+        "GPU.0"
+      ],
+      "active_precision": "<Type: 'float32'>",
+      "imgsz": 640,
+      "first_load_sec": 0.073,
+      "compile_sec": 2.138,
+      "cold_start_ms": 9524.64,
+      "warm_mean_ms": 38.22,
+      "warm_median_ms": 37.59,
+      "warm_p95_ms": 45.3,
+      "warm_std_ms": 4.5,
+      "run_means_ms": [
+        39.06,
+        37.38
+      ],
+      "fps": 26.16,
+      "sustained_60f_fps": 8.69,
+      "rss_mb": 712.6,
+      "peak_rss_mb": 769.6,
+      "avg_cpu_util_pct": 26.5,
+      "avg_gpu_util_pct": 22.5,
+      "per_image_detections": {
+        "Datacluster_number_plates (1).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              0.36,
+              661.75,
+              648.69
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.7556,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (101).jpg": [],
+        "Datacluster_number_plates (11).jpg": [
+          {
+            "bbox_xyxy": [
+              7.94,
+              5.13,
+              959.32,
+              720.0
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.4548,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (16).jpg": [
+          {
+            "bbox_xyxy": [
+              131.93,
+              98.8,
+              742.14,
+              568.99
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.8873,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (18).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              0.0,
+              846.19,
+              332.2
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.819,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ]
+      },
+      "coco_400_val": {
+        "images": 400,
+        "precision": 0.6556,
+        "recall": 0.5343,
+        "map50": 0.5761,
+        "map50_95": 0.4197,
+        "val_inf_ms": 25.05,
+        "val_total_ms": 37.33,
+        "road_classes": {
+          "person": {
+            "p": 0.7553,
+            "r": 0.7175,
+            "map50": 0.7745,
+            "map50_95": 0.5369
+          },
+          "bicycle": {
+            "p": 0.5743,
+            "r": 0.4138,
+            "map50": 0.4573,
+            "map50_95": 0.2737
+          },
+          "car": {
+            "p": 0.6429,
+            "r": 0.4837,
+            "map50": 0.5008,
+            "map50_95": 0.3327
+          },
+          "motorcycle": {
+            "p": 0.8182,
+            "r": 0.5946,
+            "map50": 0.6706,
+            "map50_95": 0.4317
+          },
+          "bus": {
+            "p": 0.8013,
+            "r": 0.6667,
+            "map50": 0.7153,
+            "map50_95": 0.6109
+          },
+          "truck": {
+            "p": 0.592,
+            "r": 0.4006,
+            "map50": 0.4629,
+            "map50_95": 0.2685
+          },
+          "traffic light": {
+            "p": 0.6592,
+            "r": 0.3553,
+            "map50": 0.4635,
+            "map50_95": 0.232
+          },
+          "stop sign": {
+            "p": 0.8572,
+            "r": 0.6667,
+            "map50": 0.7939,
+            "map50_95": 0.7523
+          }
+        }
+      },
+      "parity_vs_pytorch_cpu": {
+        "ref_total_dets": 5,
+        "cand_total_dets": 4,
+        "matched_same_class": 4,
+        "mean_iou": 0.9912,
+        "min_iou": 0.983,
+        "mean_bbox_abs_diff_px": 1.42,
+        "max_bbox_abs_diff_px": 10.51,
+        "mean_conf_abs_diff": 0.0246,
+        "max_conf_abs_diff": 0.0348
+      }
+    },
+    {
+      "config_name": "openvino_igpu_fp32_ir_default_fp16",
+      "ov_device": "GPU",
+      "execution_devices": [
+        "GPU.0"
+      ],
+      "active_precision": "<Type: 'float16'>",
+      "imgsz": 640,
+      "first_load_sec": 0.07,
+      "compile_sec": 2.588,
+      "cold_start_ms": 12035.04,
+      "warm_mean_ms": 38.91,
+      "warm_median_ms": 37.84,
+      "warm_p95_ms": 61.52,
+      "warm_std_ms": 12.42,
+      "run_means_ms": [
+        46.84,
+        30.99
+      ],
+      "fps": 25.7,
+      "sustained_60f_fps": 8.6,
+      "rss_mb": 634.9,
+      "peak_rss_mb": 715.3,
+      "avg_cpu_util_pct": 18.6,
+      "avg_gpu_util_pct": 22.4,
+      "per_image_detections": {
+        "Datacluster_number_plates (1).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              0.75,
+              661.5,
+              651.0
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.75,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (101).jpg": [],
+        "Datacluster_number_plates (11).jpg": [
+          {
+            "bbox_xyxy": [
+              9.0,
+              5.06,
+              960.0,
+              720.0
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.4563,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (16).jpg": [
+          {
+            "bbox_xyxy": [
+              132.0,
+              98.44,
+              742.5,
+              569.06
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.8867,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (18).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              0.0,
+              846.75,
+              332.25
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.8154,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ]
+      },
+      "coco_400_val": {
+        "images": 400,
+        "precision": 0.6583,
+        "recall": 0.531,
+        "map50": 0.5754,
+        "map50_95": 0.4188,
+        "val_inf_ms": 21.76,
+        "val_total_ms": 36.33,
+        "road_classes": {
+          "person": {
+            "p": 0.7597,
+            "r": 0.7175,
+            "map50": 0.7761,
+            "map50_95": 0.5364
+          },
+          "bicycle": {
+            "p": 0.5588,
+            "r": 0.4138,
+            "map50": 0.4537,
+            "map50_95": 0.2722
+          },
+          "car": {
+            "p": 0.6375,
+            "r": 0.4837,
+            "map50": 0.503,
+            "map50_95": 0.3339
+          },
+          "motorcycle": {
+            "p": 0.8203,
+            "r": 0.5946,
+            "map50": 0.6696,
+            "map50_95": 0.4326
+          },
+          "bus": {
+            "p": 0.8009,
+            "r": 0.6667,
+            "map50": 0.7153,
+            "map50_95": 0.6121
+          },
+          "truck": {
+            "p": 0.5715,
+            "r": 0.3684,
+            "map50": 0.4554,
+            "map50_95": 0.2762
+          },
+          "traffic light": {
+            "p": 0.6525,
+            "r": 0.3553,
+            "map50": 0.4623,
+            "map50_95": 0.2331
+          },
+          "stop sign": {
+            "p": 0.858,
+            "r": 0.6667,
+            "map50": 0.7916,
+            "map50_95": 0.7398
+          }
+        }
+      },
+      "parity_vs_pytorch_cpu": {
+        "ref_total_dets": 5,
+        "cand_total_dets": 4,
+        "matched_same_class": 4,
+        "mean_iou": 0.9914,
+        "min_iou": 0.9855,
+        "mean_bbox_abs_diff_px": 1.44,
+        "max_bbox_abs_diff_px": 8.2,
+        "mean_conf_abs_diff": 0.0248,
+        "max_conf_abs_diff": 0.0333
+      }
+    },
+    {
+      "config_name": "openvino_igpu_fp16_ir",
+      "ov_device": "GPU",
+      "execution_devices": [
+        "GPU.0"
+      ],
+      "active_precision": "<Type: 'float16'>",
+      "imgsz": 640,
+      "first_load_sec": 0.116,
+      "compile_sec": 2.776,
+      "cold_start_ms": 11486.44,
+      "warm_mean_ms": 35.9,
+      "warm_median_ms": 34.79,
+      "warm_p95_ms": 43.07,
+      "warm_std_ms": 4.56,
+      "run_means_ms": [
+        35.11,
+        36.7
+      ],
+      "fps": 27.85,
+      "sustained_60f_fps": 8.71,
+      "rss_mb": 641.2,
+      "peak_rss_mb": 710.2,
+      "avg_cpu_util_pct": 18.2,
+      "avg_gpu_util_pct": 22.9,
+      "per_image_detections": {
+        "Datacluster_number_plates (1).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              0.75,
+              661.5,
+              651.0
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.75,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (101).jpg": [],
+        "Datacluster_number_plates (11).jpg": [
+          {
+            "bbox_xyxy": [
+              9.0,
+              5.06,
+              960.0,
+              720.0
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.4563,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (16).jpg": [
+          {
+            "bbox_xyxy": [
+              132.0,
+              98.44,
+              742.5,
+              569.06
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.8867,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ],
+        "Datacluster_number_plates (18).jpg": [
+          {
+            "bbox_xyxy": [
+              0.0,
+              0.0,
+              846.75,
+              332.25
+            ],
+            "class_id": 2,
+            "class_name": "car",
+            "confidence": 0.8154,
+            "is_vehicle": true,
+            "track_id": null
+          }
+        ]
+      },
+      "coco_400_val": {
+        "images": 400,
+        "precision": 0.6583,
+        "recall": 0.531,
+        "map50": 0.5754,
+        "map50_95": 0.4188,
+        "val_inf_ms": 22.3,
+        "val_total_ms": 36.46,
+        "road_classes": {
+          "person": {
+            "p": 0.7597,
+            "r": 0.7175,
+            "map50": 0.7761,
+            "map50_95": 0.5364
+          },
+          "bicycle": {
+            "p": 0.5588,
+            "r": 0.4138,
+            "map50": 0.4537,
+            "map50_95": 0.2722
+          },
+          "car": {
+            "p": 0.6375,
+            "r": 0.4837,
+            "map50": 0.503,
+            "map50_95": 0.3339
+          },
+          "motorcycle": {
+            "p": 0.8203,
+            "r": 0.5946,
+            "map50": 0.6696,
+            "map50_95": 0.4326
+          },
+          "bus": {
+            "p": 0.8009,
+            "r": 0.6667,
+            "map50": 0.7153,
+            "map50_95": 0.6121
+          },
+          "truck": {
+            "p": 0.5715,
+            "r": 0.3684,
+            "map50": 0.4554,
+            "map50_95": 0.2762
+          },
+          "traffic light": {
+            "p": 0.6525,
+            "r": 0.3553,
+            "map50": 0.4623,
+            "map50_95": 0.2331
+          },
+          "stop sign": {
+            "p": 0.858,
+            "r": 0.6667,
+            "map50": 0.7916,
+            "map50_95": 0.7398
+          }
+        }
+      },
+      "parity_vs_pytorch_cpu": {
+        "ref_total_dets": 5,
+        "cand_total_dets": 4,
+        "matched_same_class": 4,
+        "mean_iou": 0.9914,
+        "min_iou": 0.9855,
+        "mean_bbox_abs_diff_px": 1.44,
+        "max_bbox_abs_diff_px": 8.2,
+        "mean_conf_abs_diff": 0.0248,
+        "max_conf_abs_diff": 0.0333
+      }
+    }
+  ],
+  "plate_detector_compatibility": [
+    {
+      "model_kind": "plate_yolo26s_pt",
+      "ov_device": "CPU",
+      "execution_devices": [
+        "CPU"
+      ],
+      "warmup_ms": 11983.0,
+      "roi_mean_ms": 289.1,
+      "roi_p95_ms": 461.93,
+      "frame_mean_ms": 306.93,
+      "frame_p95_ms": 412.92,
+      "datacluster_47": {
+        "precision": 0.8426,
+        "recall": 0.4423,
+        "map50": 0.5996,
+        "map50_95": 0.433
+      },
+      "iurs_test_335": {
+        "precision": 0.9191,
+        "recall": 0.8394,
+        "map50": 0.9128,
+        "map50_95": 0.6233
+      },
+      "peak_rss_mb": 681.1
+    },
+    {
+      "model_kind": "plate_yolo26s_ov",
+      "ov_device": "CPU",
+      "execution_devices": [
+        "CPU"
+      ],
+      "warmup_ms": 11470.0,
+      "roi_mean_ms": 132.75,
+      "roi_p95_ms": 166.1,
+      "frame_mean_ms": 136.04,
+      "frame_p95_ms": 167.86,
+      "datacluster_47": {
+        "precision": 0.8426,
+        "recall": 0.4423,
+        "map50": 0.5996,
+        "map50_95": 0.433
+      },
+      "iurs_test_335": {
+        "precision": 0.9191,
+        "recall": 0.8394,
+        "map50": 0.9128,
+        "map50_95": 0.6233
+      },
+      "peak_rss_mb": 759.9
+    },
+    {
+      "model_kind": "plate_yolo26s_ov",
+      "ov_device": "GPU",
+      "execution_devices": [
+        "GPU.0"
+      ],
+      "warmup_ms": 11829.6,
+      "roi_mean_ms": 34.15,
+      "roi_p95_ms": 39.66,
+      "frame_mean_ms": 33.36,
+      "frame_p95_ms": 40.59,
+      "datacluster_47": {
+        "precision": 0.8435,
+        "recall": 0.4423,
+        "map50": 0.6039,
+        "map50_95": 0.4293
+      },
+      "iurs_test_335": {
+        "precision": 0.9177,
+        "recall": 0.8394,
+        "map50": 0.912,
+        "map50_95": 0.6263
+      },
+      "peak_rss_mb": 788.4
+    },
+    {
+      "model_kind": "plate_yolo26n_ov",
+      "ov_device": "CPU",
+      "execution_devices": [
+        "CPU"
+      ],
+      "warmup_ms": 9413.9,
+      "roi_mean_ms": 51.03,
+      "roi_p95_ms": 68.56,
+      "frame_mean_ms": 53.53,
+      "frame_p95_ms": 71.31,
+      "datacluster_47": {
+        "precision": 0.8453,
+        "recall": 0.5,
+        "map50": 0.5705,
+        "map50_95": 0.4032
+      },
+      "iurs_test_335": {
+        "precision": 0.9135,
+        "recall": 0.7662,
+        "map50": 0.8775,
+        "map50_95": 0.5303
+      },
+      "peak_rss_mb": 644.4
+    },
+    {
+      "model_kind": "plate_yolo26n_ov",
+      "ov_device": "GPU",
+      "execution_devices": [
+        "GPU.0"
+      ],
+      "warmup_ms": 23756.2,
+      "roi_mean_ms": 25.73,
+      "roi_p95_ms": 33.8,
+      "frame_mean_ms": 25.65,
+      "frame_p95_ms": 32.43,
+      "datacluster_47": {
+        "precision": 0.8435,
+        "recall": 0.5,
+        "map50": 0.5699,
+        "map50_95": 0.402
+      },
+      "iurs_test_335": {
+        "precision": 0.9184,
+        "recall": 0.7662,
+        "map50": 0.8781,
+        "map50_95": 0.5279
+      },
+      "peak_rss_mb": 828.9
+    }
+  ]
+}

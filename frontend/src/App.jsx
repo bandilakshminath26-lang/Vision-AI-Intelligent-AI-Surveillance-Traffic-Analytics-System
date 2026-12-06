@@ -215,6 +215,9 @@ export default function App() {
       body: JSON.stringify(payload),
     })
     const data = await res.json()
+    if (!res.ok) {
+      throw new Error(data?.detail || 'Failed to apply settings')
+    }
     if (data?.ok) {
       const st = await fetch(apiUrl('/api/state')).then((r) => r.json())
       setState(st)
@@ -374,6 +377,7 @@ export default function App() {
         {activeTab === 'settings' && (
           <SettingsView
             settings={state?.settings}
+            hardware={state?.hardware}
             onSaveSettings={handleSaveSettings}
             hitlData={hitlData}
             onVerifyHitl={handleVerifyHitl}

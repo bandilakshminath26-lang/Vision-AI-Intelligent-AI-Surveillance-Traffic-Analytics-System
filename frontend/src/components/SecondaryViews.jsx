@@ -563,11 +563,12 @@ export function ReportsView({ reports, benchmarks }) {
   )
 }
 
-export function SettingsView({ settings, onSaveSettings, hitlData, onVerifyHitl }) {
+export function SettingsView({ settings, hardware, onSaveSettings, hitlData, onVerifyHitl }) {
   const [form, setForm] = useState(
     settings || {
       processing_mode: 'balanced',
       object_model: 'auto',
+      accel_backend: 'CPU',
       tracker_type: 'bytetrack',
       obj_conf: 0.25,
       plate_conf: 0.25,
@@ -577,13 +578,20 @@ export function SettingsView({ settings, onSaveSettings, hitlData, onVerifyHitl 
   )
   const [backendUrl, setBackendUrl] = useState(() => getApiBaseUrl())
   const [savedMsg, setSavedMsg] = useState('')
+  const [errorMsg, setErrorMsg] = useState('')
   const [editMap, setEditMap] = useState({})
 
   const handleSave = async (e) => {
     e.preventDefault()
-    await onSaveSettings(form, backendUrl)
-    setSavedMsg('Pipeline settings updated successfully.')
-    setTimeout(() => setSavedMsg(''), 3000)
+    setErrorMsg('')
+    setSavedMsg('')
+    try {
+      await onSaveSettings(form, backendUrl)
+      setSavedMsg('Pipeline settings updated successfully.')
+      setTimeout(() => setSavedMsg(''), 3000)
+    } catch (err) {
+      setErrorMsg(err?.message || 'Failed to update settings.')
+    }
   }
 
   const pendingHitl = hitlData?.pending || []
@@ -627,6 +635,19 @@ export function SettingsView({ settings, onSaveSettings, hitlData, onVerifyHitl 
               <option value="yolo26m">YOLO26m PyTorch</option>
               <option value="yolo11n">YOLO11n (Legacy Baseline)</option>
               <option value="yolo11s">YOLO11s (Legacy Baseline)</option>
+            </select>
+          </label>
+
+          <label className="block">
+            <span className="text-slate-300 font-medium">Accelerator Backend (Experimental)</span>
+            <select
+              value={form.accel_backend || 'CPU'}
+              onChange={(e) => setForm({ ...form, accel_backend: e.target.value })}
+              className="mt-1.5 w-full bg-[#0A111E] border border-[#22324D] rounded-md px-3 py-2 text-white"
+            >
+              <option value="CPU">CPU (Default — Production Standard)</option>
+              <option value="AUTO">AUTO (Intel GPU if compatible, explicit CPU fallback)</option>
+              <option value="INTEL_GPU">INTEL_GPU (Experimental OpenVINO iGPU)</option>
             </select>
           </label>
 
@@ -705,6 +726,28 @@ export function SettingsView({ settings, onSaveSettings, hitlData, onVerifyHitl 
           </label>
         </div>
 
+        <div className="bg-[#0A111E] border border-[#1B2A42] rounded-md p-3 text-[11px] space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-slate-300 font-semibold">Actual Active Hardware Status</span>
+            <span className="font-mono text-blue-300">
+              Backend: {hardware?.active_backend || 'CPU'} (Requested: {hardware?.requested_backend || 'CPU'})
+            </span>
+          </div>
+          <div className="text-slate-400">
+            Object: <span className="text-slate-200 font-mono">{hardware?.object_detector_device || 'PyTorch CPU'}</span> • Plate:{' '}
+            <span className="text-slate-200 font-mono">{hardware?.plate_detector_device || 'PyTorch CPU'}</span> • OCR:{' '}
+            <span className="text-slate-200 font-mono">{hardware?.ocr_device || 'CPU'}</span>
+          </div>
+          {hardware?.intel_gpu_available && (
+            <div className="text-slate-400">
+              Detected iGPU: <span className="text-slate-200">{hardware.intel_gpu_name}</span> (OpenVINO {hardware.openvino_version})
+            </div>
+          )}
+          {hardware?.fallback_used && hardware?.fallback_reason && (
+            <div className="text-amber-300">Fallback Notice: {hardware.fallback_reason}</div>
+          )}
+        </div>
+
         <div className="flex items-center gap-3 pt-2">
           <button
             type="submit"
@@ -714,6 +757,7 @@ export function SettingsView({ settings, onSaveSettings, hitlData, onVerifyHitl 
             Save &amp; Apply Settings
           </button>
           {savedMsg && <span className="text-xs text-emerald-400">{savedMsg}</span>}
+          {errorMsg && <span className="text-xs text-red-400">{errorMsg}</span>}
         </div>
       </form>
 

@@ -70,7 +70,11 @@ class DetectedObject:
 
 
 def resolve_device(device: str = "auto") -> str:
-    """Select CUDA GPU automatically when available, otherwise fall back to CPU."""
+    """Select CUDA GPU automatically when available, or normalize OpenVINO GPU labels."""
+    if device == "intel:gpu":
+        return "xpu"
+    if device == "intel:cpu":
+        return "cpu"
     if device != "auto":
         return device
     return "0" if torch.cuda.is_available() else "cpu"

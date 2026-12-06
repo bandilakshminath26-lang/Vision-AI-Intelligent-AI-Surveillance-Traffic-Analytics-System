@@ -1,0 +1,660 @@
+{
+  "baseline": {
+    "image_modes": [
+      {
+        "label": "Baseline Balanced (PyTorch CPU)",
+        "mode": "balanced",
+        "device": "cpu",
+        "object_model": "yolo26n.pt",
+        "plate_model": "best.pt",
+        "init_ms": 641.9,
+        "warmup_ms": 0.0,
+        "warm_details": {},
+        "cold_total_ms": 4717.1,
+        "warm_mean_total_ms": 470.7,
+        "warm_p50_total_ms": 470.4,
+        "warm_p95_total_ms": 494.4,
+        "mean_obj_det_ms": 85.4,
+        "mean_plate_det_ms": 151.4,
+        "mean_ocr_ms": 204.1,
+        "effective_fps": 2.12,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.993
+          },
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.977
+          },
+          {
+            "text": "KL34F",
+            "status": "Uncertain",
+            "conf": 0.867
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.983
+          },
+          {
+            "text": "XL03S6894",
+            "status": "Confirmed",
+            "conf": 0.943
+          }
+        ],
+        "rss_mb": 522.9
+      },
+      {
+        "label": "Baseline Real-Time (PyTorch CPU)",
+        "mode": "realtime",
+        "device": "cpu",
+        "object_model": "yolo26n.pt",
+        "plate_model": "best.pt",
+        "init_ms": 357.5,
+        "warmup_ms": 0.0,
+        "warm_details": {},
+        "cold_total_ms": 3307.2,
+        "warm_mean_total_ms": 540.8,
+        "warm_p50_total_ms": 511.3,
+        "warm_p95_total_ms": 654.5,
+        "mean_obj_det_ms": 85.1,
+        "mean_plate_det_ms": 184.6,
+        "mean_ocr_ms": 236.0,
+        "effective_fps": 1.85,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.993
+          },
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.981
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.977
+          }
+        ],
+        "rss_mb": 530.9
+      }
+    ],
+    "video_modes": [
+      {
+        "input_video": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\sample_videos\\multi_vehicle_indian_street_gt.mp4",
+        "output_video": "C:\\Users\\LAKSHM~1\\AppData\\Local\\Temp\\tmp7u4s7y__\\bench_out.mp4",
+        "total_frames": 75,
+        "processed_frames": 24,
+        "analyzed_frames": 24,
+        "skipped_frames": 0,
+        "frame_stride": 1,
+        "source_fps": 15.0,
+        "processing_fps": 1.86,
+        "mean_frame_latency_ms": 526.68,
+        "mean_obj_det_ms": 161.46,
+        "mean_plate_det_ms": 234.95,
+        "mean_ocr_ms": 130.26,
+        "total_elapsed_sec": 12.89,
+        "unique_track_ids": 5,
+        "class_track_counts": {
+          "car": 3,
+          "truck": 2
+        },
+        "recognized_plates": {
+          "4": {
+            "vehicle_class": "truck",
+            "plate_text": "KL34A465",
+            "confidence": 0.9598,
+            "recognition_status": "Confirmed",
+            "ocr_calls": 2,
+            "locked": true
+          }
+        },
+        "total_ocr_calls": 32,
+        "ocr_calls_saved_by_cache": 24,
+        "output_size_kb": 1536.2,
+        "rss_mb": 600.4,
+        "label": "Baseline Video Balanced (stride=1, 24f)"
+      },
+      {
+        "input_video": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\sample_videos\\multi_vehicle_indian_street_gt.mp4",
+        "output_video": "C:\\Users\\LAKSHM~1\\AppData\\Local\\Temp\\tmpkm1m534s\\bench_out.mp4",
+        "total_frames": 75,
+        "processed_frames": 24,
+        "analyzed_frames": 24,
+        "skipped_frames": 24,
+        "frame_stride": 2,
+        "source_fps": 15.0,
+        "processing_fps": 4.73,
+        "mean_frame_latency_ms": 204.6,
+        "mean_obj_det_ms": 56.16,
+        "mean_plate_det_ms": 113.09,
+        "mean_ocr_ms": 35.34,
+        "total_elapsed_sec": 5.07,
+        "unique_track_ids": 6,
+        "class_track_counts": {
+          "truck": 2,
+          "car": 4
+        },
+        "recognized_plates": {
+          "1": {
+            "vehicle_class": "truck",
+            "plate_text": "KL34A465",
+            "confidence": 0.9743,
+            "recognition_status": "Confirmed",
+            "ocr_calls": 2,
+            "locked": true
+          },
+          "3": {
+            "vehicle_class": "car",
+            "plate_text": "KL35F4337",
+            "confidence": 0.995,
+            "recognition_status": "Confirmed",
+            "ocr_calls": 2,
+            "locked": true
+          }
+        },
+        "total_ocr_calls": 23,
+        "ocr_calls_saved_by_cache": 31,
+        "output_size_kb": 1670.0,
+        "rss_mb": 615.2,
+        "label": "Baseline Video Real-Time (stride=2, 24f)"
+      }
+    ],
+    "ocr_datacluster_25": {
+      "total_plates": 25,
+      "exact_matches": 21,
+      "exact_accuracy": 0.84,
+      "character_error_rate": 0.0476,
+      "character_accuracy": 0.9524,
+      "mean_latency_ms": 132.65,
+      "p50_latency_ms": 109.19,
+      "status_counts": {
+        "Confirmed": 22,
+        "Uncertain": 2,
+        "Unreadable": 1
+      },
+      "rss_mb": 289.8
+    },
+    "camera_burst": {
+      "frames_sent": 5,
+      "frames_processed_msgs": 3,
+      "reported_analyzed_frames": 5,
+      "reported_dropped_frames": 2,
+      "reported_received_frames": null,
+      "elapsed_sec": 1.45,
+      "effective_burst_fps": 2.07,
+      "rss_mb": 612.2
+    }
+  },
+  "cpu_vs_openvino_matrix": [
+    {
+      "label": "PyTorch CPU (Balanced 640)",
+      "mode": "balanced",
+      "device": "cpu",
+      "object_model": "yolo26n.pt",
+      "plate_model": "best.pt",
+      "init_ms": 471.8,
+      "warmup_ms": 0.0,
+      "warm_details": {},
+      "cold_total_ms": 5336.1,
+      "warm_mean_total_ms": 464.3,
+      "warm_p50_total_ms": 465.0,
+      "warm_p95_total_ms": 475.8,
+      "mean_obj_det_ms": 78.6,
+      "mean_plate_det_ms": 148.1,
+      "mean_ocr_ms": 202.2,
+      "effective_fps": 2.15,
+      "detected_objects": 6,
+      "detected_plates": [
+        {
+          "text": "KL35H5834",
+          "status": "Confirmed",
+          "conf": 0.993
+        },
+        {
+          "text": "KL35F4337",
+          "status": "Confirmed",
+          "conf": 0.977
+        },
+        {
+          "text": "KL34F",
+          "status": "Uncertain",
+          "conf": 0.867
+        },
+        {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "conf": 0.983
+        },
+        {
+          "text": "XL03S6894",
+          "status": "Confirmed",
+          "conf": 0.943
+        }
+      ],
+      "rss_mb": 521.9
+    },
+    {
+      "label": "OpenVINO CPU (640+416 OV)",
+      "mode": "balanced",
+      "device": "cpu",
+      "object_model": "yolo26n_640_openvino_model",
+      "plate_model": "best_416_openvino_model",
+      "init_ms": 250.8,
+      "warmup_ms": 0.0,
+      "warm_details": {},
+      "cold_total_ms": 7156.8,
+      "warm_mean_total_ms": 637.4,
+      "warm_p50_total_ms": 539.8,
+      "warm_p95_total_ms": 828.2,
+      "mean_obj_det_ms": 68.4,
+      "mean_plate_det_ms": 406.2,
+      "mean_ocr_ms": 130.5,
+      "effective_fps": 1.57,
+      "detected_objects": 6,
+      "detected_plates": [
+        {
+          "text": "KL35F4337",
+          "status": "Confirmed",
+          "conf": 0.987
+        },
+        {
+          "text": "KL35H5834",
+          "status": "Confirmed",
+          "conf": 0.992
+        },
+        {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "conf": 0.982
+        }
+      ],
+      "rss_mb": 694.3
+    },
+    {
+      "label": "OpenVINO GPU xpu (640+416 OV)",
+      "mode": "balanced",
+      "device": "xpu",
+      "object_model": "yolo26n_640_openvino_model",
+      "plate_model": "best_416_openvino_model",
+      "init_ms": 248.0,
+      "warmup_ms": 0.0,
+      "warm_details": {},
+      "cold_total_ms": 21304.3,
+      "warm_mean_total_ms": 354.0,
+      "warm_p50_total_ms": 338.4,
+      "warm_p95_total_ms": 394.1,
+      "mean_obj_det_ms": 26.1,
+      "mean_plate_det_ms": 144.4,
+      "mean_ocr_ms": 147.5,
+      "effective_fps": 2.82,
+      "detected_objects": 6,
+      "detected_plates": [
+        {
+          "text": "KL35F4337",
+          "status": "Confirmed",
+          "conf": 0.991
+        },
+        {
+          "text": "KL35H5834",
+          "status": "Confirmed",
+          "conf": 0.992
+        },
+        {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "conf": 0.983
+        }
+      ],
+      "rss_mb": 884.3
+    },
+    {
+      "label": "OpenVINO GPU xpu (416+416 OV RealTime)",
+      "mode": "realtime",
+      "device": "xpu",
+      "object_model": "yolo26n_416_openvino_model",
+      "plate_model": "best_416_openvino_model",
+      "init_ms": 290.2,
+      "warmup_ms": 0.0,
+      "warm_details": {},
+      "cold_total_ms": 4537.8,
+      "warm_mean_total_ms": 702.9,
+      "warm_p50_total_ms": 596.4,
+      "warm_p95_total_ms": 900.2,
+      "mean_obj_det_ms": 85.3,
+      "mean_plate_det_ms": 121.6,
+      "mean_ocr_ms": 429.9,
+      "effective_fps": 1.42,
+      "detected_objects": 7,
+      "detected_plates": [
+        {
+          "text": "KL35F4337",
+          "status": "Confirmed",
+          "conf": 0.991
+        },
+        {
+          "text": "KL35H5834",
+          "status": "Confirmed",
+          "conf": 0.991
+        },
+        {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "conf": 0.973
+        }
+      ],
+      "rss_mb": 717.4
+    },
+    {
+      "label": "Hybrid OV GPU Obj (640 xpu) + PyTorch Plate (CPU batched)",
+      "mode": "balanced",
+      "device": "cpu",
+      "object_model": "yolo26n_640_openvino_model",
+      "plate_model": "best.pt",
+      "init_ms": 309.7,
+      "warmup_ms": 0.0,
+      "warm_details": {},
+      "cold_total_ms": 5978.2,
+      "warm_mean_total_ms": 389.0,
+      "warm_p50_total_ms": 391.4,
+      "warm_p95_total_ms": 401.9,
+      "mean_obj_det_ms": 16.5,
+      "mean_plate_det_ms": 133.9,
+      "mean_ocr_ms": 205.2,
+      "effective_fps": 2.57,
+      "detected_objects": 6,
+      "detected_plates": [
+        {
+          "text": "KL35H5834",
+          "status": "Confirmed",
+          "conf": 0.992
+        },
+        {
+          "text": "KL35F4337",
+          "status": "Confirmed",
+          "conf": 0.99
+        },
+        {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "conf": 0.98
+        },
+        {
+          "text": "KL34F",
+          "status": "Uncertain",
+          "conf": 0.813
+        },
+        {
+          "text": "XL03S6894",
+          "status": "Confirmed",
+          "conf": 0.925
+        }
+      ],
+      "rss_mb": 692.1
+    }
+  ],
+  "after": {
+    "image_modes": [
+      {
+        "label": "After Balanced (PyTorch CPU)",
+        "mode": "balanced",
+        "device": "cpu",
+        "object_model": "yolo26n.pt",
+        "plate_model": "best.pt",
+        "init_ms": 630.0,
+        "warmup_ms": 0.0,
+        "warm_details": {},
+        "cold_total_ms": 5190.6,
+        "warm_mean_total_ms": 521.1,
+        "warm_p50_total_ms": 517.0,
+        "warm_p95_total_ms": 558.1,
+        "mean_obj_det_ms": 95.7,
+        "mean_plate_det_ms": 166.2,
+        "mean_ocr_ms": 222.5,
+        "effective_fps": 1.92,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.993
+          },
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.977
+          },
+          {
+            "text": "KL34F",
+            "status": "Uncertain",
+            "conf": 0.867
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.983
+          },
+          {
+            "text": "XL03S6894",
+            "status": "Confirmed",
+            "conf": 0.943
+          }
+        ],
+        "rss_mb": 496.5
+      },
+      {
+        "label": "After Hybrid OV GPU (640 xpu Obj + PyTorch Plate)",
+        "mode": "balanced",
+        "device": "cpu",
+        "object_model": "yolo26n_640_openvino_model",
+        "plate_model": "best.pt",
+        "init_ms": 342.5,
+        "warmup_ms": 0.0,
+        "warm_details": {},
+        "cold_total_ms": 7217.5,
+        "warm_mean_total_ms": 584.7,
+        "warm_p50_total_ms": 631.1,
+        "warm_p95_total_ms": 692.2,
+        "mean_obj_det_ms": 137.9,
+        "mean_plate_det_ms": 170.8,
+        "mean_ocr_ms": 241.3,
+        "effective_fps": 1.71,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.992
+          },
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.99
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.98
+          },
+          {
+            "text": "KL34F",
+            "status": "Uncertain",
+            "conf": 0.813
+          },
+          {
+            "text": "XL03S6894",
+            "status": "Confirmed",
+            "conf": 0.925
+          }
+        ],
+        "rss_mb": 682.9
+      },
+      {
+        "label": "After Real-Time (PyTorch CPU)",
+        "mode": "realtime",
+        "device": "cpu",
+        "object_model": "yolo26n.pt",
+        "plate_model": "best.pt",
+        "init_ms": 320.7,
+        "warmup_ms": 0.0,
+        "warm_details": {},
+        "cold_total_ms": 3939.0,
+        "warm_mean_total_ms": 335.9,
+        "warm_p50_total_ms": 340.0,
+        "warm_p95_total_ms": 344.4,
+        "mean_obj_det_ms": 63.2,
+        "mean_plate_det_ms": 120.7,
+        "mean_ocr_ms": 124.2,
+        "effective_fps": 2.98,
+        "detected_objects": 6,
+        "detected_plates": [
+          {
+            "text": "KL35H5834",
+            "status": "Confirmed",
+            "conf": 0.993
+          },
+          {
+            "text": "KL35F4337",
+            "status": "Confirmed",
+            "conf": 0.981
+          },
+          {
+            "text": "KL34A465",
+            "status": "Confirmed",
+            "conf": 0.977
+          }
+        ],
+        "rss_mb": 523.0
+      }
+    ],
+    "video_modes": [
+      {
+        "input_video": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\sample_videos\\multi_vehicle_indian_street_gt.mp4",
+        "output_video": "C:\\Users\\LAKSHM~1\\AppData\\Local\\Temp\\tmpm9x67qoj\\bench_out.mp4",
+        "total_frames": 75,
+        "processed_frames": 24,
+        "analyzed_frames": 24,
+        "skipped_frames": 0,
+        "frame_stride": 1,
+        "source_fps": 15.0,
+        "processing_fps": 2.4,
+        "mean_frame_latency_ms": 392.66,
+        "mean_obj_det_ms": 115.03,
+        "mean_plate_det_ms": 193.56,
+        "mean_ocr_ms": 84.06,
+        "total_elapsed_sec": 10.0,
+        "unique_track_ids": 5,
+        "class_track_counts": {
+          "car": 3,
+          "truck": 2
+        },
+        "recognized_plates": {
+          "4": {
+            "vehicle_class": "truck",
+            "plate_text": "KL34A465",
+            "confidence": 0.9598,
+            "recognition_status": "Confirmed",
+            "ocr_calls": 2,
+            "locked": true
+          }
+        },
+        "total_ocr_calls": 32,
+        "ocr_calls_saved_by_cache": 24,
+        "output_size_kb": 1427.9,
+        "exported_codec": "h264",
+        "video_readable": true,
+        "rss_mb": 619.5,
+        "label": "After Video Balanced (stride=1, 24f)"
+      },
+      {
+        "input_video": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\sample_videos\\multi_vehicle_indian_street_gt.mp4",
+        "output_video": "C:\\Users\\LAKSHM~1\\AppData\\Local\\Temp\\tmpv9l_38v1\\bench_out.mp4",
+        "total_frames": 75,
+        "processed_frames": 24,
+        "analyzed_frames": 24,
+        "skipped_frames": 24,
+        "frame_stride": 2,
+        "source_fps": 15.0,
+        "processing_fps": 3.64,
+        "mean_frame_latency_ms": 255.33,
+        "mean_obj_det_ms": 76.78,
+        "mean_plate_det_ms": 136.04,
+        "mean_ocr_ms": 42.5,
+        "total_elapsed_sec": 6.59,
+        "unique_track_ids": 6,
+        "class_track_counts": {
+          "truck": 2,
+          "car": 4
+        },
+        "recognized_plates": {
+          "1": {
+            "vehicle_class": "truck",
+            "plate_text": "KL34A465",
+            "confidence": 0.9743,
+            "recognition_status": "Confirmed",
+            "ocr_calls": 2,
+            "locked": true
+          },
+          "3": {
+            "vehicle_class": "car",
+            "plate_text": "KL35F4337",
+            "confidence": 0.995,
+            "recognition_status": "Confirmed",
+            "ocr_calls": 2,
+            "locked": true
+          }
+        },
+        "total_ocr_calls": 24,
+        "ocr_calls_saved_by_cache": 33,
+        "output_size_kb": 1680.1,
+        "exported_codec": "h264",
+        "video_readable": true,
+        "rss_mb": 600.9,
+        "label": "After Video Real-Time (stride=2, 24f)"
+      }
+    ],
+    "ocr_datacluster_25": {
+      "total_plates": 25,
+      "exact_matches": 21,
+      "exact_accuracy": 0.84,
+      "character_error_rate": 0.0476,
+      "character_accuracy": 0.9524,
+      "mean_latency_ms": 91.4,
+      "p50_latency_ms": 64.36,
+      "status_counts": {
+        "Confirmed": 22,
+        "Uncertain": 2,
+        "Unreadable": 1
+      },
+      "rss_mb": 290.1
+    },
+    "camera_burst": {
+      "frames_sent": 5,
+      "frames_processed_msgs": 3,
+      "reported_analyzed_frames": 3,
+      "reported_skipped_frames": 0,
+      "reported_dropped_frames": 2,
+      "reported_received_frames": 5,
+      "reported_active_tracks": 6,
+      "reported_unique_tracks": 6,
+      "has_3_stat_scopes": true,
+      "elapsed_sec": 1.6,
+      "effective_burst_fps": 1.88,
+      "rss_mb": 624.1
+    },
+    "memory_repeat_test": {
+      "iterations": 12,
+      "rss_after_warmup_mb": 481.5,
+      "rss_after_repeats_mb": 540.5,
+      "rss_delta_mb": 59.0
+    }
+  }
+}

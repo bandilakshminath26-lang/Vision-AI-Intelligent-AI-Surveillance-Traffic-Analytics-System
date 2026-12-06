@@ -4,6 +4,7 @@ and track-level OCR caching with temporal majority voting.
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
@@ -30,7 +31,9 @@ class TrackPlateState:
     best_text: str = ""
     best_confidence: float = 0.0
     last_ocr_frame: int = -100
+    last_plate_det_frame: int = -100
     last_plate_bbox: Optional[Tuple[float, float, float, float]] = None
+    last_vehicle_bbox: Optional[Tuple[float, float, float, float]] = None
     ocr_calls: int = 0
     locked: bool = False
     best_status: str = "Unreadable"
@@ -41,28 +44,62 @@ class TrackPlateState:
         confidence: float,
         frame_idx: int,
         plate_bbox: Optional[Tuple[float, float, float, float]],
-        recognition_status: str = "Uncertain",
+        recognition_status: Optional[str] = None,
+        vehicle_bbox: Optional[Tuple[float, float, float, float]] = None,
     ) -> None:
         self.last_ocr_frame = frame_idx
+        self.last_plate_det_frame = frame_idx
         self.ocr_calls += 1
         if plate_bbox is not None:
             self.last_plate_bbox = plate_bbox
+        if vehicle_bbox is not None:
+            self.last_vehicle_bbox = vehicle_bbox
         if text:
+            resolved_status = recognition_status
+            if resolved_status is None:
+                is_valid_ind = bool(re.match(r"^[A-Z]{2}[0-9]{1,2}[A-Z]{0,3}[0-9]{1,4}$", text))
+                resolved_status = "Confirmed" if (is_valid_ind and len(text) >= 7 and confidence >= 0.70) else "Uncertain"
+
             # Confidence-weighted vote prevents noisy single-frame blurs from overriding clear reads
             self.plate_votes[text] += max(0.1, float(confidence))
             top_text, _ = self.plate_votes.most_common(1)[0]
             self.best_text = top_text
             if text == top_text:
                 self.best_confidence = max(self.best_confidence, float(confidence))
-                self.best_status = recognition_status if recognition_status in ("Confirmed", "Uncertain") else self.best_status
+                if resolved_status in ("Confirmed", "Uncertain"):
+                    self.best_status = resolved_status
             elif self.best_confidence == 0.0:
                 self.best_confidence = float(confidence)
-                self.best_status = recognition_status
+                self.best_status = resolved_status
+
             vote_total = sum(self.plate_votes.values())
-            if self.best_confidence >= 0.85 and vote_total >= 2.2:
+            # Never lock uncertain or partial reads: allow future observations to improve them
+            if self.best_status == "Confirmed" and (
+                (self.best_confidence >= 0.85 and vote_total >= 2.2)
+                or (self.best_confidence >= 0.88 and vote_total >= 1.75)
+            ):
                 self.locked = True
-            elif self.best_status == "Confirmed" and self.best_confidence >= 0.88 and vote_total >= 1.75:
-                self.locked = True
+
+    def project_plate_bbox(
+        self,
+        current_vehicle_bbox: Tuple[float, float, float, float],
+    ) -> Optional[Tuple[float, float, float, float]]:
+        """Project cached plate bbox onto a moved vehicle box when skipping ROI detection."""
+        if self.last_plate_bbox is None or self.last_vehicle_bbox is None:
+            return self.last_plate_bbox
+        lvx1, lvy1, lvx2, lvy2 = self.last_vehicle_bbox
+        lvw = max(1.0, lvx2 - lvx1)
+        lvh = max(1.0, lvy2 - lvy1)
+        cvx1, cvy1, cvx2, cvy2 = current_vehicle_bbox
+        cvw = max(1.0, cvx2 - cvx1)
+        cvh = max(1.0, cvy2 - cvy1)
+        px1, py1, px2, py2 = self.last_plate_bbox
+        return (
+            cvx1 + ((px1 - lvx1) / lvw) * cvw,
+            cvy1 + ((py1 - lvy1) / lvh) * cvh,
+            cvx1 + ((px2 - lvx1) / lvw) * cvw,
+            cvy1 + ((py2 - lvy1) / lvh) * cvh,
+        )
 
     def should_run_ocr(self, frame_idx: int, ocr_interval: int = 8) -> bool:
         """Avoid redundant OCR on every frame while refining uncertain reads periodically."""
@@ -241,7 +278,8 @@ class ObjectTracker:
         confidence: float,
         frame_idx: int,
         plate_bbox: Optional[Tuple[float, float, float, float]],
-        recognition_status: str = "Uncertain",
+        recognition_status: Optional[str] = None,
+        vehicle_bbox: Optional[Tuple[float, float, float, float]] = None,
     ) -> Optional[TrackPlateState]:
         if track_id is None:
             return None
@@ -257,6 +295,7 @@ class ObjectTracker:
             frame_idx=frame_idx,
             plate_bbox=plate_bbox,
             recognition_status=recognition_status,
+            vehicle_bbox=vehicle_bbox,
         )
         return state
 
