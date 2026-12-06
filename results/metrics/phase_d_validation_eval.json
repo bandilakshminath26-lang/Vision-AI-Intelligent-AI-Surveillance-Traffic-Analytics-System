@@ -1,0 +1,3513 @@
+{
+  "summaries": {
+    "balanced_cpu": {
+      "runs": 3,
+      "active_backend": "CPU",
+      "object_detector_device": "PyTorch CPU",
+      "plate_detector_device": "PyTorch CPU",
+      "fallback_used": false,
+      "model_load_mean_ms": 4525.9,
+      "compile_warmup_mean_ms": 15901.6,
+      "first_inference_mean_ms": 2776.4,
+      "image_mean_ms": 3477.36,
+      "image_median_ms": 1794.13,
+      "image_p95_ms": 15724.54,
+      "image_app_fps_mean": 0.95,
+      "image_det_fps_mean": 2.45,
+      "video_75f_wall_mean_s": 129.36,
+      "video_75f_app_fps_mean": 0.74,
+      "video_75f_det_fps_mean": 2.23,
+      "peak_rss_max_mb": 948.6,
+      "cpu_pct_mean": 12.8,
+      "gpu_peak_pct": 5.7
+    },
+    "balanced_intel_gpu": {
+      "runs": 3,
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "fallback_used": false,
+      "model_load_mean_ms": 2718.4,
+      "compile_warmup_mean_ms": 19194.2,
+      "first_inference_mean_ms": 8160.3,
+      "image_mean_ms": 1464.91,
+      "image_median_ms": 150.86,
+      "image_p95_ms": 7548.74,
+      "image_app_fps_mean": 2.05,
+      "image_det_fps_mean": 25.26,
+      "video_75f_wall_mean_s": 35.83,
+      "video_75f_app_fps_mean": 5.95,
+      "video_75f_det_fps_mean": 33.74,
+      "peak_rss_max_mb": 1051.7,
+      "cpu_pct_mean": 23.3,
+      "gpu_peak_pct": 21.8
+    },
+    "balanced_auto": {
+      "runs": 1,
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "fallback_used": false,
+      "model_load_mean_ms": 765.7,
+      "compile_warmup_mean_ms": 6289.6,
+      "first_inference_mean_ms": 535.2,
+      "image_mean_ms": 142.63,
+      "image_median_ms": 116.81,
+      "image_p95_ms": 313.09,
+      "image_app_fps_mean": 7.01,
+      "image_det_fps_mean": 63.01,
+      "video_75f_wall_mean_s": 11.95,
+      "video_75f_app_fps_mean": 6.28,
+      "video_75f_det_fps_mean": 36.82,
+      "peak_rss_max_mb": 1058.3,
+      "cpu_pct_mean": 34.8,
+      "gpu_peak_pct": 8.3
+    },
+    "realtime_cpu": {
+      "runs": 1,
+      "active_backend": "CPU",
+      "object_detector_device": "PyTorch CPU",
+      "plate_detector_device": "PyTorch CPU",
+      "fallback_used": false,
+      "model_load_mean_ms": 741.6,
+      "compile_warmup_mean_ms": 2822.9,
+      "first_inference_mean_ms": 522.1,
+      "image_mean_ms": 1135.25,
+      "image_median_ms": 1390.19,
+      "image_p95_ms": 2170.43,
+      "image_app_fps_mean": 0.88,
+      "image_det_fps_mean": 2.85,
+      "video_75f_wall_mean_s": 82.53,
+      "video_75f_app_fps_mean": 0.91,
+      "video_75f_det_fps_mean": 2.89,
+      "peak_rss_max_mb": 909.8,
+      "cpu_pct_mean": 17.6,
+      "gpu_peak_pct": 21.9
+    },
+    "realtime_intel_gpu": {
+      "runs": 1,
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "fallback_used": false,
+      "model_load_mean_ms": 2687.9,
+      "compile_warmup_mean_ms": 15936.1,
+      "first_inference_mean_ms": 2810.3,
+      "image_mean_ms": 258.11,
+      "image_median_ms": 116.12,
+      "image_p95_ms": 722.38,
+      "image_app_fps_mean": 3.87,
+      "image_det_fps_mean": 73.76,
+      "video_75f_wall_mean_s": 6.04,
+      "video_75f_app_fps_mean": 12.42,
+      "video_75f_det_fps_mean": 55.37,
+      "peak_rss_max_mb": 1013.6,
+      "cpu_pct_mean": 32.4,
+      "gpu_peak_pct": 22.1
+    },
+    "accuracy_cpu": {
+      "runs": 1,
+      "active_backend": "CPU",
+      "object_detector_device": "PyTorch CPU",
+      "plate_detector_device": "PyTorch CPU",
+      "fallback_used": false,
+      "model_load_mean_ms": 3366.0,
+      "compile_warmup_mean_ms": 13558.8,
+      "first_inference_mean_ms": 14525.2,
+      "image_mean_ms": 5377.33,
+      "image_median_ms": 3957.08,
+      "image_p95_ms": 12879.56,
+      "image_app_fps_mean": 0.19,
+      "image_det_fps_mean": 0.7,
+      "video_75f_wall_mean_s": 73.9,
+      "video_75f_app_fps_mean": 1.01,
+      "video_75f_det_fps_mean": 3.59,
+      "peak_rss_max_mb": 1171.4,
+      "cpu_pct_mean": 21.5,
+      "gpu_peak_pct": 3.7
+    },
+    "accuracy_intel_gpu": {
+      "runs": 1,
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "fallback_used": false,
+      "model_load_mean_ms": 581.7,
+      "compile_warmup_mean_ms": 17957.3,
+      "first_inference_mean_ms": 898.4,
+      "image_mean_ms": 3148.51,
+      "image_median_ms": 1786.59,
+      "image_p95_ms": 11760.14,
+      "image_app_fps_mean": 0.32,
+      "image_det_fps_mean": 10.84,
+      "video_75f_wall_mean_s": 81.98,
+      "video_75f_app_fps_mean": 0.91,
+      "video_75f_det_fps_mean": 7.9,
+      "peak_rss_max_mb": 1267.3,
+      "cpu_pct_mean": 17.3,
+      "gpu_peak_pct": 22.7
+    }
+  },
+  "detailed_runs": {
+    "balanced_cpu": [
+      {
+        "mode": "balanced",
+        "requested_backend": "CPU",
+        "run_idx": 1,
+        "active_backend": "CPU",
+        "object_detector_device": "PyTorch CPU",
+        "plate_detector_device": "PyTorch CPU",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 7753.6,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 17418.17,
+          "plate_warmup_ms": 612.2,
+          "ocr_warmup_ms": 3306.51,
+          "total_warmup_ms": 21336.88
+        },
+        "first_inference_ms": 6753.0,
+        "multi_image_15x": {
+          "mean_ms": 6513.6,
+          "median_ms": 4709.26,
+          "p95_ms": 15724.54,
+          "mean_obj_ms": 1685.53,
+          "mean_plate_ms": 1118.38,
+          "mean_ocr_ms": 3175.74,
+          "detector_fps": 0.59,
+          "application_fps": 0.15
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 50.94,
+          "application_fps": 0.29,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 72.65,
+          "mean_frame_ms": 957.99,
+          "mean_obj_ms": 343.61,
+          "mean_plate_ms": 332.91,
+          "mean_ocr_ms": 281.46,
+          "detector_fps": 2.91,
+          "application_fps": 1.03,
+          "unique_tracks": 10,
+          "ocr_calls_made": 49,
+          "ocr_calls_saved": 139,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9825,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "4": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9598,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35H",
+              "confidence": 0.963,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 5,
+              "locked": false
+            },
+            "21": {
+              "vehicle_class": "car",
+              "plate_text": "KL34A465",
+              "confidence": 0.9783,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 1,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5013.0
+        },
+        "rss_mb": 685.0,
+        "peak_rss_mb": 897.3,
+        "process_cpu_pct": 11.9,
+        "gpu_peak_pct": 5.7,
+        "per_image_outputs": {
+          "dc_auto_image_000021_bMXgvtud5K.jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  1719.74,
+                  1534.42,
+                  2446.8,
+                  2682.1
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.9075,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1187.78,
+                  1431.29,
+                  1956.94,
+                  1965.07
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8869,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  601.72,
+                  1378.53,
+                  1240.02,
+                  1951.1
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.7713,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  394.23,
+                  1449.03,
+                  621.45,
+                  1704.67
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.7423,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  0.76,
+                  1344.77,
+                  418.99,
+                  1876.66
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.6049,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1916.24,
+                  1440.95,
+                  2442.27,
+                  1865.44
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.5784,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  1912.23,
+                  2298.78,
+                  2362.93,
+                  2502.95
+                ],
+                "det_conf": 0.8313,
+                "veh_idx": 0,
+                "ocr_text": "KL35H5834",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.993
+              },
+              {
+                "bbox": [
+                  1755.22,
+                  1675.67,
+                  1876.3,
+                  1734.87
+                ],
+                "det_conf": 0.714,
+                "veh_idx": 1,
+                "ocr_text": "KL35F4337",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.977
+              },
+              {
+                "bbox": [
+                  560.35,
+                  1630.45,
+                  613.66,
+                  1658.5
+                ],
+                "det_conf": 0.459,
+                "veh_idx": 3,
+                "ocr_text": "KL34F",
+                "ocr_status": "Uncertain",
+                "ocr_conf": 0.8666
+              },
+              {
+                "bbox": [
+                  1000.15,
+                  1786.54,
+                  1071.03,
+                  1835.08
+                ],
+                "det_conf": 0.441,
+                "veh_idx": 2,
+                "ocr_text": "KL34A465",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9833
+              },
+              {
+                "bbox": [
+                  137.63,
+                  1774.7,
+                  221.97,
+                  1836.02
+                ],
+                "det_conf": 0.3972,
+                "veh_idx": 4,
+                "ocr_text": "XL03S6894",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9429
+              }
+            ]
+          },
+          "Datacluster_number_plates (22).jpg": {
+            "shape": [
+              4000,
+              3000
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  197.13,
+                  4.94,
+                  2793.72,
+                  2413.15
+                ],
+                "class_id": 12,
+                "class_name": "parking meter",
+                "confidence": 0.3643,
+                "is_vehicle": false,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  189.19,
+                  5.71,
+                  2793.28,
+                  2454.4
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.3251,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  874.46,
+                  1312.52,
+                  1695.5,
+                  1626.2
+                ],
+                "det_conf": 0.6114,
+                "veh_idx": 1,
+                "ocr_text": "TN18D1866",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9928
+              }
+            ]
+          },
+          "Datacluster_number_plates (1).jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  2.74,
+                  0.0,
+                  1687.09,
+                  2908.93
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.6467,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  379.56,
+                  1152.45,
+                  1136.31,
+                  1712.08
+                ],
+                "det_conf": 0.3918,
+                "veh_idx": 0,
+                "ocr_text": "AP29AN0074",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9231
+              }
+            ]
+          },
+          "Datacluster_number_plates (101).jpg": {
+            "shape": [
+              4144,
+              1968
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  2.48,
+                  1968.4,
+                  3900.6
+                ],
+                "class_id": 3,
+                "class_name": "motorcycle",
+                "confidence": 0.8694,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  3543.2,
+                  777.02,
+                  4140.8
+                ],
+                "class_id": 0,
+                "class_name": "person",
+                "confidence": 0.4516,
+                "is_vehicle": false,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  857.01,
+                  1208.17,
+                  1588.21,
+                  1493.26
+                ],
+                "det_conf": 0.8471,
+                "veh_idx": 0,
+                "ocr_text": "MP42MG2246",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9679
+              }
+            ]
+          },
+          "Datacluster_number_plates (11).jpg": {
+            "shape": [
+              2560,
+              1440
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  2.11,
+                  1440.0,
+                  2492.72
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.3974,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": []
+          }
+        }
+      },
+      {
+        "mode": "balanced",
+        "requested_backend": "CPU",
+        "run_idx": 2,
+        "active_backend": "CPU",
+        "object_detector_device": "PyTorch CPU",
+        "plate_detector_device": "PyTorch CPU",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 1207.4,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 3714.0,
+          "plate_warmup_ms": 310.65,
+          "ocr_warmup_ms": 341.12,
+          "total_warmup_ms": 4365.76
+        },
+        "first_inference_ms": 973.9,
+        "multi_image_15x": {
+          "mean_ms": 3504.12,
+          "median_ms": 1794.13,
+          "p95_ms": 9878.36,
+          "mean_obj_ms": 1332.66,
+          "mean_plate_ms": 399.9,
+          "mean_ocr_ms": 1399.27,
+          "detector_fps": 0.75,
+          "application_fps": 0.29
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 59.93,
+          "application_fps": 0.25,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 228.35,
+          "mean_frame_ms": 3018.08,
+          "mean_obj_ms": 1108.64,
+          "mean_plate_ms": 1065.46,
+          "mean_ocr_ms": 843.95,
+          "detector_fps": 0.9,
+          "application_fps": 0.33,
+          "unique_tracks": 10,
+          "ocr_calls_made": 49,
+          "ocr_calls_saved": 139,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9825,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "4": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9598,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35H",
+              "confidence": 0.963,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 5,
+              "locked": false
+            },
+            "21": {
+              "vehicle_class": "car",
+              "plate_text": "KL34A465",
+              "confidence": 0.9783,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 1,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5007.6
+        },
+        "rss_mb": 817.4,
+        "peak_rss_mb": 935.8,
+        "process_cpu_pct": 10.0,
+        "gpu_peak_pct": null,
+        "per_image_outputs": null
+      },
+      {
+        "mode": "balanced",
+        "requested_backend": "CPU",
+        "run_idx": 3,
+        "active_backend": "CPU",
+        "object_detector_device": "PyTorch CPU",
+        "plate_detector_device": "PyTorch CPU",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 4616.7,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 16311.39,
+          "plate_warmup_ms": 5043.12,
+          "ocr_warmup_ms": 647.8,
+          "total_warmup_ms": 22002.31
+        },
+        "first_inference_ms": 602.3,
+        "multi_image_15x": {
+          "mean_ms": 414.35,
+          "median_ms": 267.35,
+          "p95_ms": 894.78,
+          "mean_obj_ms": 166.24,
+          "mean_plate_ms": 111.08,
+          "mean_ocr_ms": 100.28,
+          "detector_fps": 6.02,
+          "application_fps": 2.41
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 4.89,
+          "application_fps": 3.07,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 87.09,
+          "mean_frame_ms": 1149.05,
+          "mean_obj_ms": 345.72,
+          "mean_plate_ms": 611.78,
+          "mean_ocr_ms": 191.53,
+          "detector_fps": 2.89,
+          "application_fps": 0.86,
+          "unique_tracks": 10,
+          "ocr_calls_made": 49,
+          "ocr_calls_saved": 139,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9825,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "4": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9598,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35H",
+              "confidence": 0.963,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 5,
+              "locked": false
+            },
+            "21": {
+              "vehicle_class": "car",
+              "plate_text": "KL34A465",
+              "confidence": 0.9783,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 1,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5015.1
+        },
+        "rss_mb": 834.7,
+        "peak_rss_mb": 948.6,
+        "process_cpu_pct": 16.4,
+        "gpu_peak_pct": null,
+        "per_image_outputs": null
+      }
+    ],
+    "balanced_intel_gpu": [
+      {
+        "mode": "balanced",
+        "requested_backend": "INTEL_GPU",
+        "run_idx": 1,
+        "active_backend": "INTEL_GPU",
+        "object_detector_device": "OpenVINO GPU.0 FP16",
+        "plate_detector_device": "OpenVINO GPU.0 FP16",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 3901.1,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 14443.25,
+          "plate_warmup_ms": 3833.83,
+          "ocr_warmup_ms": 5913.73,
+          "total_warmup_ms": 24190.8
+        },
+        "first_inference_ms": 11535.1,
+        "multi_image_15x": {
+          "mean_ms": 2508.45,
+          "median_ms": 1789.76,
+          "p95_ms": 7548.74,
+          "mean_obj_ms": 91.09,
+          "mean_plate_ms": 143.46,
+          "mean_ocr_ms": 1959.14,
+          "detector_fps": 10.98,
+          "application_fps": 0.4
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 35.69,
+          "application_fps": 0.42,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 89.86,
+          "mean_frame_ms": 1169.64,
+          "mean_obj_ms": 118.01,
+          "mean_plate_ms": 304.96,
+          "mean_ocr_ms": 746.65,
+          "detector_fps": 8.47,
+          "application_fps": 0.83,
+          "unique_tracks": 9,
+          "ocr_calls_made": 48,
+          "ocr_calls_saved": 142,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9498,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "3": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9922,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35H",
+              "confidence": 0.9894,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 5,
+              "locked": false
+            },
+            "14": {
+              "vehicle_class": "car",
+              "plate_text": "KL34A465",
+              "confidence": 0.9431,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 1,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5142.7
+        },
+        "rss_mb": 931.5,
+        "peak_rss_mb": 1032.1,
+        "process_cpu_pct": 13.1,
+        "gpu_peak_pct": 21.8,
+        "per_image_outputs": {
+          "dc_auto_image_000021_bMXgvtud5K.jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  1718.7,
+                  1534.46,
+                  2448.0,
+                  2688.34
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8989,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1194.67,
+                  1432.46,
+                  1959.67,
+                  1964.14
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8672,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  600.84,
+                  1374.45,
+                  1240.26,
+                  1953.3
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.8296,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  393.97,
+                  1448.4,
+                  622.2,
+                  1705.95
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.7446,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  4.3,
+                  1346.4,
+                  419.0,
+                  1869.15
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.5269,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1906.76,
+                  1438.2,
+                  2443.54,
+                  1861.5
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.4854,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  1920.01,
+                  2302.44,
+                  2362.42,
+                  2494.28
+                ],
+                "det_conf": 0.7852,
+                "veh_idx": 0,
+                "ocr_text": "KL35H5834",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9923
+              },
+              {
+                "bbox": [
+                  1755.81,
+                  1678.48,
+                  1875.61,
+                  1737.4
+                ],
+                "det_conf": 0.686,
+                "veh_idx": 1,
+                "ocr_text": "KL35F4337",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9747
+              },
+              {
+                "bbox": [
+                  999.75,
+                  1786.33,
+                  1068.66,
+                  1834.6
+                ],
+                "det_conf": 0.5947,
+                "veh_idx": 2,
+                "ocr_text": "KL34A465",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9804
+              },
+              {
+                "bbox": [
+                  560.07,
+                  1631.15,
+                  614.24,
+                  1658.51
+                ],
+                "det_conf": 0.5088,
+                "veh_idx": 3,
+                "ocr_text": "KL34F",
+                "ocr_status": "Uncertain",
+                "ocr_conf": 0.8129
+              },
+              {
+                "bbox": [
+                  139.01,
+                  1773.87,
+                  222.65,
+                  1834.3
+                ],
+                "det_conf": 0.355,
+                "veh_idx": 4,
+                "ocr_text": "XL03S6894",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9252
+              }
+            ]
+          },
+          "Datacluster_number_plates (22).jpg": {
+            "shape": [
+              4000,
+              3000
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  196.88,
+                  7.81,
+                  2796.88,
+                  2418.75
+                ],
+                "class_id": 12,
+                "class_name": "parking meter",
+                "confidence": 0.7974,
+                "is_vehicle": false,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  190.62,
+                  0.0,
+                  2793.75,
+                  2465.62
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.2551,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  878.91,
+                  1319.3,
+                  1693.81,
+                  1621.89
+                ],
+                "det_conf": 0.729,
+                "veh_idx": 1,
+                "ocr_text": "TN18D1866",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9922
+              }
+            ]
+          },
+          "Datacluster_number_plates (1).jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  0.0,
+                  1693.2,
+                  2845.8
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.6831,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  369.59,
+                  1146.77,
+                  1147.54,
+                  1699.36
+                ],
+                "det_conf": 0.6611,
+                "veh_idx": 0,
+                "ocr_text": "AP29AN0074",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9381
+              }
+            ]
+          },
+          "Datacluster_number_plates (101).jpg": {
+            "shape": [
+              4144,
+              1968
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  0.0,
+                  1968.4,
+                  3940.04
+                ],
+                "class_id": 3,
+                "class_name": "motorcycle",
+                "confidence": 0.8604,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1.62,
+                  3538.59,
+                  777.0,
+                  4140.76
+                ],
+                "class_id": 0,
+                "class_name": "person",
+                "confidence": 0.4353,
+                "is_vehicle": false,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  857.45,
+                  1207.84,
+                  1590.63,
+                  1491.74
+                ],
+                "det_conf": 0.8535,
+                "veh_idx": 0,
+                "ocr_text": "MP42MG2246",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9553
+              }
+            ]
+          },
+          "Datacluster_number_plates (11).jpg": {
+            "shape": [
+              2560,
+              1440
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  2.0,
+                  2.0,
+                  1440.0,
+                  2454.0
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.3352,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  0.0,
+                  1440.0,
+                  2464.0
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.325,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": []
+          }
+        }
+      },
+      {
+        "mode": "balanced",
+        "requested_backend": "INTEL_GPU",
+        "run_idx": 2,
+        "active_backend": "INTEL_GPU",
+        "object_detector_device": "OpenVINO GPU.0 FP16",
+        "plate_detector_device": "OpenVINO GPU.0 FP16",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 2828.7,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 20348.34,
+          "plate_warmup_ms": 2989.27,
+          "ocr_warmup_ms": 3451.69,
+          "total_warmup_ms": 26789.3
+        },
+        "first_inference_ms": 12218.9,
+        "multi_image_15x": {
+          "mean_ms": 1692.71,
+          "median_ms": 109.02,
+          "p95_ms": 6887.88,
+          "mean_obj_ms": 87.27,
+          "mean_plate_ms": 218.18,
+          "mean_ocr_ms": 1223.53,
+          "detector_fps": 11.46,
+          "application_fps": 0.59
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 3.12,
+          "application_fps": 4.8,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 8.96,
+          "mean_frame_ms": 113.07,
+          "mean_obj_ms": 22.04,
+          "mean_plate_ms": 50.58,
+          "mean_ocr_ms": 40.45,
+          "detector_fps": 45.38,
+          "application_fps": 8.37,
+          "unique_tracks": 9,
+          "ocr_calls_made": 48,
+          "ocr_calls_saved": 142,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9498,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "3": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9922,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35H",
+              "confidence": 0.9894,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 5,
+              "locked": false
+            },
+            "14": {
+              "vehicle_class": "car",
+              "plate_text": "KL34A465",
+              "confidence": 0.9431,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 1,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5118.3
+        },
+        "rss_mb": 942.6,
+        "peak_rss_mb": 1038.7,
+        "process_cpu_pct": 18.8,
+        "gpu_peak_pct": null,
+        "per_image_outputs": null
+      },
+      {
+        "mode": "balanced",
+        "requested_backend": "INTEL_GPU",
+        "run_idx": 3,
+        "active_backend": "INTEL_GPU",
+        "object_detector_device": "OpenVINO GPU.0 FP16",
+        "plate_detector_device": "OpenVINO GPU.0 FP16",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 1425.3,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 5112.49,
+          "plate_warmup_ms": 1149.71,
+          "ocr_warmup_ms": 340.25,
+          "total_warmup_ms": 6602.45
+        },
+        "first_inference_ms": 726.9,
+        "multi_image_15x": {
+          "mean_ms": 193.57,
+          "median_ms": 150.86,
+          "p95_ms": 441.8,
+          "mean_obj_ms": 18.75,
+          "mean_plate_ms": 28.63,
+          "mean_ocr_ms": 107.89,
+          "detector_fps": 53.33,
+          "application_fps": 5.17
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 3.43,
+          "application_fps": 4.37,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 8.68,
+          "mean_frame_ms": 110.37,
+          "mean_obj_ms": 21.11,
+          "mean_plate_ms": 49.13,
+          "mean_ocr_ms": 40.12,
+          "detector_fps": 47.37,
+          "application_fps": 8.64,
+          "unique_tracks": 9,
+          "ocr_calls_made": 48,
+          "ocr_calls_saved": 142,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9498,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "3": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9922,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35H",
+              "confidence": 0.9894,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 5,
+              "locked": false
+            },
+            "14": {
+              "vehicle_class": "car",
+              "plate_text": "KL34A465",
+              "confidence": 0.9431,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 1,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5146.6
+        },
+        "rss_mb": 955.4,
+        "peak_rss_mb": 1051.7,
+        "process_cpu_pct": 38.0,
+        "gpu_peak_pct": null,
+        "per_image_outputs": null
+      }
+    ],
+    "balanced_auto": [
+      {
+        "mode": "balanced",
+        "requested_backend": "AUTO",
+        "run_idx": 1,
+        "active_backend": "INTEL_GPU",
+        "object_detector_device": "OpenVINO GPU.0 FP16",
+        "plate_detector_device": "OpenVINO GPU.0 FP16",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 765.7,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 5163.69,
+          "plate_warmup_ms": 890.26,
+          "ocr_warmup_ms": 235.62,
+          "total_warmup_ms": 6289.57
+        },
+        "first_inference_ms": 535.2,
+        "multi_image_15x": {
+          "mean_ms": 142.63,
+          "median_ms": 116.81,
+          "p95_ms": 313.09,
+          "mean_obj_ms": 15.87,
+          "mean_plate_ms": 23.73,
+          "mean_ocr_ms": 75.71,
+          "detector_fps": 63.01,
+          "application_fps": 7.01
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 3.69,
+          "application_fps": 4.07,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 11.95,
+          "mean_frame_ms": 151.24,
+          "mean_obj_ms": 27.16,
+          "mean_plate_ms": 75.28,
+          "mean_ocr_ms": 48.79,
+          "detector_fps": 36.82,
+          "application_fps": 6.28,
+          "unique_tracks": 9,
+          "ocr_calls_made": 48,
+          "ocr_calls_saved": 142,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9498,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "3": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9922,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35H",
+              "confidence": 0.9894,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 5,
+              "locked": false
+            },
+            "14": {
+              "vehicle_class": "car",
+              "plate_text": "KL34A465",
+              "confidence": 0.9431,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 1,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5149.7
+        },
+        "rss_mb": 965.1,
+        "peak_rss_mb": 1058.3,
+        "process_cpu_pct": 34.8,
+        "gpu_peak_pct": 8.3,
+        "per_image_outputs": {
+          "dc_auto_image_000021_bMXgvtud5K.jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  1718.7,
+                  1534.46,
+                  2448.0,
+                  2688.34
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8989,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1194.67,
+                  1432.46,
+                  1959.67,
+                  1964.14
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8672,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  600.84,
+                  1374.45,
+                  1240.26,
+                  1953.3
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.8296,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  393.97,
+                  1448.4,
+                  622.2,
+                  1705.95
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.7446,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  4.3,
+                  1346.4,
+                  419.0,
+                  1869.15
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.5269,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1906.76,
+                  1438.2,
+                  2443.54,
+                  1861.5
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.4854,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  1920.01,
+                  2302.44,
+                  2362.42,
+                  2494.28
+                ],
+                "det_conf": 0.7852,
+                "veh_idx": 0,
+                "ocr_text": "KL35H5834",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9923
+              },
+              {
+                "bbox": [
+                  1755.81,
+                  1678.48,
+                  1875.61,
+                  1737.4
+                ],
+                "det_conf": 0.686,
+                "veh_idx": 1,
+                "ocr_text": "KL35F4337",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9747
+              },
+              {
+                "bbox": [
+                  999.75,
+                  1786.33,
+                  1068.66,
+                  1834.6
+                ],
+                "det_conf": 0.5947,
+                "veh_idx": 2,
+                "ocr_text": "KL34A465",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9804
+              },
+              {
+                "bbox": [
+                  560.07,
+                  1631.15,
+                  614.24,
+                  1658.51
+                ],
+                "det_conf": 0.5088,
+                "veh_idx": 3,
+                "ocr_text": "KL34F",
+                "ocr_status": "Uncertain",
+                "ocr_conf": 0.8129
+              },
+              {
+                "bbox": [
+                  139.01,
+                  1773.87,
+                  222.65,
+                  1834.3
+                ],
+                "det_conf": 0.355,
+                "veh_idx": 4,
+                "ocr_text": "XL03S6894",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9252
+              }
+            ]
+          },
+          "Datacluster_number_plates (22).jpg": {
+            "shape": [
+              4000,
+              3000
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  196.88,
+                  7.81,
+                  2796.88,
+                  2418.75
+                ],
+                "class_id": 12,
+                "class_name": "parking meter",
+                "confidence": 0.7974,
+                "is_vehicle": false,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  190.62,
+                  0.0,
+                  2793.75,
+                  2465.62
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.2551,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  878.91,
+                  1319.3,
+                  1693.81,
+                  1621.89
+                ],
+                "det_conf": 0.729,
+                "veh_idx": 1,
+                "ocr_text": "TN18D1866",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9922
+              }
+            ]
+          },
+          "Datacluster_number_plates (1).jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  0.0,
+                  1693.2,
+                  2845.8
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.6831,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  369.59,
+                  1146.77,
+                  1147.54,
+                  1699.36
+                ],
+                "det_conf": 0.6611,
+                "veh_idx": 0,
+                "ocr_text": "AP29AN0074",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9381
+              }
+            ]
+          },
+          "Datacluster_number_plates (101).jpg": {
+            "shape": [
+              4144,
+              1968
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  0.0,
+                  1968.4,
+                  3940.04
+                ],
+                "class_id": 3,
+                "class_name": "motorcycle",
+                "confidence": 0.8604,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1.62,
+                  3538.59,
+                  777.0,
+                  4140.76
+                ],
+                "class_id": 0,
+                "class_name": "person",
+                "confidence": 0.4353,
+                "is_vehicle": false,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  857.45,
+                  1207.84,
+                  1590.63,
+                  1491.74
+                ],
+                "det_conf": 0.8535,
+                "veh_idx": 0,
+                "ocr_text": "MP42MG2246",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9553
+              }
+            ]
+          },
+          "Datacluster_number_plates (11).jpg": {
+            "shape": [
+              2560,
+              1440
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  2.0,
+                  2.0,
+                  1440.0,
+                  2454.0
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.3352,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  0.0,
+                  1440.0,
+                  2464.0
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.325,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": []
+          }
+        }
+      }
+    ],
+    "realtime_cpu": [
+      {
+        "mode": "realtime",
+        "requested_backend": "CPU",
+        "run_idx": 1,
+        "active_backend": "CPU",
+        "object_detector_device": "PyTorch CPU",
+        "plate_detector_device": "PyTorch CPU",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 741.6,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 2491.78,
+          "plate_warmup_ms": 152.72,
+          "ocr_warmup_ms": 178.39,
+          "total_warmup_ms": 2822.89
+        },
+        "first_inference_ms": 522.1,
+        "multi_image_15x": {
+          "mean_ms": 1135.25,
+          "median_ms": 1390.19,
+          "p95_ms": 2170.43,
+          "mean_obj_ms": 350.66,
+          "mean_plate_ms": 291.79,
+          "mean_ocr_ms": 374.16,
+          "detector_fps": 2.85,
+          "application_fps": 0.88
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 25.76,
+          "application_fps": 0.58,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 82.53,
+          "mean_frame_ms": 1083.02,
+          "mean_obj_ms": 346.61,
+          "mean_plate_ms": 506.51,
+          "mean_ocr_ms": 229.88,
+          "detector_fps": 2.89,
+          "application_fps": 0.91,
+          "unique_tracks": 6,
+          "ocr_calls_made": 48,
+          "ocr_calls_saved": 162,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9603,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "3": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9947,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35",
+              "confidence": 0.9922,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 6,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5124.1
+        },
+        "rss_mb": 826.5,
+        "peak_rss_mb": 909.8,
+        "process_cpu_pct": 17.6,
+        "gpu_peak_pct": 21.9,
+        "per_image_outputs": {
+          "dc_auto_image_000021_bMXgvtud5K.jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  1720.47,
+                  1538.93,
+                  2448.0,
+                  2684.0
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8794,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1206.43,
+                  1433.15,
+                  1957.89,
+                  1957.07
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8575,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  392.59,
+                  1458.63,
+                  621.85,
+                  1694.79
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.7423,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  614.16,
+                  1376.95,
+                  1238.18,
+                  1950.91
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.7407,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  9.58,
+                  1342.95,
+                  420.46,
+                  1872.42
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.5949,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1856.76,
+                  1449.44,
+                  2418.51,
+                  1807.74
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.4241,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  1919.13,
+                  2301.56,
+                  2362.65,
+                  2494.77
+                ],
+                "det_conf": 0.8034,
+                "veh_idx": 0,
+                "ocr_text": "KL35H5834",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9931
+              },
+              {
+                "bbox": [
+                  1753.65,
+                  1674.19,
+                  1875.48,
+                  1736.47
+                ],
+                "det_conf": 0.7814,
+                "veh_idx": 1,
+                "ocr_text": "KL35F4337",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9814
+              },
+              {
+                "bbox": [
+                  999.79,
+                  1785.81,
+                  1068.96,
+                  1834.21
+                ],
+                "det_conf": 0.4028,
+                "veh_idx": 3,
+                "ocr_text": "KL34A465",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9769
+              }
+            ]
+          },
+          "Datacluster_number_plates (22).jpg": {
+            "shape": [
+              4000,
+              3000
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  200.73,
+                  3.52,
+                  2793.52,
+                  2497.58
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.4411,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  188.61,
+                  2.92,
+                  2790.46,
+                  2494.69
+                ],
+                "class_id": 5,
+                "class_name": "bus",
+                "confidence": 0.3209,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  882.91,
+                  1322.72,
+                  1693.77,
+                  1628.06
+                ],
+                "det_conf": 0.7714,
+                "veh_idx": 1,
+                "ocr_text": "TN18D1866",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9932
+              }
+            ]
+          },
+          "Datacluster_number_plates (1).jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  1.6,
+                  1698.54,
+                  2999.44
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.9175,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  370.84,
+                  1118.49,
+                  1157.26,
+                  1713.74
+                ],
+                "det_conf": 0.6451,
+                "veh_idx": 0,
+                "ocr_text": "AP29AN0074",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9439
+              }
+            ]
+          },
+          "Datacluster_number_plates (101).jpg": {
+            "shape": [
+              4144,
+              1968
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  19.99,
+                  1968.4,
+                  3840.12
+                ],
+                "class_id": 3,
+                "class_name": "motorcycle",
+                "confidence": 0.9137,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  3553.7,
+                  774.92,
+                  4141.28
+                ],
+                "class_id": 0,
+                "class_name": "person",
+                "confidence": 0.4106,
+                "is_vehicle": false,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  857.3,
+                  1207.05,
+                  1587.41,
+                  1494.5
+                ],
+                "det_conf": 0.8503,
+                "veh_idx": 0,
+                "ocr_text": "MP42MG2246",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9379
+              }
+            ]
+          },
+          "Datacluster_number_plates (11).jpg": {
+            "shape": [
+              2560,
+              1440
+            ],
+            "objects": [],
+            "plates": []
+          }
+        }
+      }
+    ],
+    "realtime_intel_gpu": [
+      {
+        "mode": "realtime",
+        "requested_backend": "INTEL_GPU",
+        "run_idx": 1,
+        "active_backend": "INTEL_GPU",
+        "object_detector_device": "OpenVINO GPU.0 FP16",
+        "plate_detector_device": "OpenVINO GPU.0 FP16",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 2687.9,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 11690.86,
+          "plate_warmup_ms": 2585.61,
+          "ocr_warmup_ms": 1659.63,
+          "total_warmup_ms": 15936.1
+        },
+        "first_inference_ms": 2810.3,
+        "multi_image_15x": {
+          "mean_ms": 258.11,
+          "median_ms": 116.12,
+          "p95_ms": 722.38,
+          "mean_obj_ms": 13.56,
+          "mean_plate_ms": 25.49,
+          "mean_ocr_ms": 174.31,
+          "detector_fps": 73.76,
+          "application_fps": 3.87
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 2.17,
+          "application_fps": 6.91,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 6.04,
+          "mean_frame_ms": 72.53,
+          "mean_obj_ms": 18.06,
+          "mean_plate_ms": 36.47,
+          "mean_ocr_ms": 17.99,
+          "detector_fps": 55.37,
+          "application_fps": 12.42,
+          "unique_tracks": 6,
+          "ocr_calls_made": 48,
+          "ocr_calls_saved": 164,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9921,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "2": {
+              "vehicle_class": "truck",
+              "plate_text": "9447568804",
+              "confidence": 0.9954,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 1,
+              "locked": false
+            },
+            "4": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9498,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35",
+              "confidence": 0.9915,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 4,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5181.6
+        },
+        "rss_mb": 940.9,
+        "peak_rss_mb": 1013.6,
+        "process_cpu_pct": 32.4,
+        "gpu_peak_pct": 22.1,
+        "per_image_outputs": {
+          "dc_auto_image_000021_bMXgvtud5K.jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  1720.27,
+                  1536.87,
+                  2448.0,
+                  2676.52
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8936,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1205.86,
+                  1432.41,
+                  1960.07,
+                  1957.12
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8647,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  392.31,
+                  1457.91,
+                  623.77,
+                  1696.24
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.749,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  616.41,
+                  1375.53,
+                  1239.2,
+                  1947.32
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.7168,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1.96,
+                  1342.18,
+                  419.77,
+                  1866.89
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.5806,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1847.77,
+                  1443.2,
+                  2440.15,
+                  1812.95
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.4026,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  2246.94,
+                  2667.69,
+                  2445.06,
+                  3260.08
+                ],
+                "class_id": 1,
+                "class_name": "bicycle",
+                "confidence": 0.3113,
+                "is_vehicle": false,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  1911.69,
+                  2299.25,
+                  2361.58,
+                  2503.25
+                ],
+                "det_conf": 0.8218,
+                "veh_idx": 0,
+                "ocr_text": "KL35H5834",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9924
+              },
+              {
+                "bbox": [
+                  1753.9,
+                  1673.21,
+                  1877.2,
+                  1738.6
+                ],
+                "det_conf": 0.7798,
+                "veh_idx": 1,
+                "ocr_text": "KL35F4337",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9735
+              },
+              {
+                "bbox": [
+                  999.25,
+                  1787.0,
+                  1067.03,
+                  1833.79
+                ],
+                "det_conf": 0.4187,
+                "veh_idx": 3,
+                "ocr_text": "KL34A465",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9823
+              }
+            ]
+          },
+          "Datacluster_number_plates (22).jpg": {
+            "shape": [
+              4000,
+              3000
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  194.71,
+                  0.0,
+                  2795.67,
+                  2507.21
+                ],
+                "class_id": 5,
+                "class_name": "bus",
+                "confidence": 0.4353,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  194.71,
+                  2.4,
+                  2798.08,
+                  2504.81
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.4204,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  878.46,
+                  1321.75,
+                  1692.46,
+                  1629.68
+                ],
+                "det_conf": 0.7617,
+                "veh_idx": 0,
+                "ocr_text": "TN18D1866",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9935
+              }
+            ]
+          },
+          "Datacluster_number_plates (1).jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  0.0,
+                  1691.34,
+                  2993.31
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8843,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  372.65,
+                  1125.57,
+                  1154.93,
+                  1723.09
+                ],
+                "det_conf": 0.7637,
+                "veh_idx": 0,
+                "ocr_text": "AP29AN0074",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.945
+              }
+            ]
+          },
+          "Datacluster_number_plates (101).jpg": {
+            "shape": [
+              4144,
+              1968
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  19.92,
+                  1968.4,
+                  3845.15
+                ],
+                "class_id": 3,
+                "class_name": "motorcycle",
+                "confidence": 0.9126,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  3543.82,
+                  775.12,
+                  4141.51
+                ],
+                "class_id": 0,
+                "class_name": "person",
+                "confidence": 0.5635,
+                "is_vehicle": false,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  851.85,
+                  1189.78,
+                  1608.65,
+                  1499.83
+                ],
+                "det_conf": 0.8491,
+                "veh_idx": 0,
+                "ocr_text": "MP42MG2246",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9658
+              }
+            ]
+          },
+          "Datacluster_number_plates (11).jpg": {
+            "shape": [
+              2560,
+              1440
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  7.69,
+                  6.15,
+                  1440.0,
+                  2560.0
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.4246,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  27.69,
+                  7.69,
+                  1440.0,
+                  2560.0
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.3435,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  263.08,
+                  1113.46,
+                  1318.46,
+                  1585.0
+                ],
+                "det_conf": 0.2332,
+                "veh_idx": 1,
+                "ocr_text": "JH05AW2117",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9937
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "accuracy_cpu": [
+      {
+        "mode": "accuracy",
+        "requested_backend": "CPU",
+        "run_idx": 1,
+        "active_backend": "CPU",
+        "object_detector_device": "PyTorch CPU",
+        "plate_detector_device": "PyTorch CPU",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 3366.0,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 10312.6,
+          "plate_warmup_ms": 1018.51,
+          "ocr_warmup_ms": 2227.66,
+          "total_warmup_ms": 13558.77
+        },
+        "first_inference_ms": 14525.2,
+        "multi_image_15x": {
+          "mean_ms": 5377.33,
+          "median_ms": 3957.08,
+          "p95_ms": 12879.56,
+          "mean_obj_ms": 1418.91,
+          "mean_plate_ms": 1021.36,
+          "mean_ocr_ms": 2936.92,
+          "detector_fps": 0.7,
+          "application_fps": 0.19
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 20.96,
+          "application_fps": 0.72,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 73.9,
+          "mean_frame_ms": 978.24,
+          "mean_obj_ms": 278.28,
+          "mean_plate_ms": 557.03,
+          "mean_ocr_ms": 142.92,
+          "detector_fps": 3.59,
+          "application_fps": 1.01,
+          "unique_tracks": 8,
+          "ocr_calls_made": 32,
+          "ocr_calls_saved": 190,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9974,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "3": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9776,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35",
+              "confidence": 0.9933,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 10,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 5146.2
+        },
+        "rss_mb": 1001.8,
+        "peak_rss_mb": 1171.4,
+        "process_cpu_pct": 21.5,
+        "gpu_peak_pct": 3.7,
+        "per_image_outputs": {
+          "dc_auto_image_000021_bMXgvtud5K.jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  1720.27,
+                  1517.5,
+                  2446.65,
+                  2692.57
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.9278,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1191.39,
+                  1430.97,
+                  1963.86,
+                  1963.88
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.9054,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1.74,
+                  1346.62,
+                  421.72,
+                  1882.95
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.8379,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  391.91,
+                  1450.98,
+                  620.51,
+                  1700.31
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8265,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  603.89,
+                  1377.23,
+                  1243.06,
+                  1958.3
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.7259,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1869.69,
+                  1467.86,
+                  2341.81,
+                  1865.35
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.6106,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  1757.28,
+                  1677.4,
+                  1875.75,
+                  1724.93
+                ],
+                "det_conf": 0.9208,
+                "veh_idx": 1,
+                "ocr_text": "KL35F4337",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9925
+              },
+              {
+                "bbox": [
+                  1950.02,
+                  2287.08,
+                  2358.0,
+                  2497.57
+                ],
+                "det_conf": 0.9156,
+                "veh_idx": 0,
+                "ocr_text": "KL35H5834",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9932
+              },
+              {
+                "bbox": [
+                  1831.0,
+                  1682.52,
+                  1874.25,
+                  1720.67
+                ],
+                "det_conf": 0.752,
+                "veh_idx": 1,
+                "ocr_text": "4337",
+                "ocr_status": "Uncertain",
+                "ocr_conf": 0.8367
+              },
+              {
+                "bbox": [
+                  998.27,
+                  1786.28,
+                  1063.67,
+                  1836.51
+                ],
+                "det_conf": 0.749,
+                "veh_idx": 4,
+                "ocr_text": "KL34A465",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9887
+              },
+              {
+                "bbox": [
+                  935.21,
+                  1786.44,
+                  1000.22,
+                  1834.26
+                ],
+                "det_conf": 0.6082,
+                "veh_idx": 4,
+                "ocr_text": "",
+                "ocr_status": "Unreadable",
+                "ocr_conf": 0.0
+              },
+              {
+                "bbox": [
+                  560.38,
+                  1632.16,
+                  613.9,
+                  1654.49
+                ],
+                "det_conf": 0.5443,
+                "veh_idx": 3,
+                "ocr_text": "KL34F",
+                "ocr_status": "Uncertain",
+                "ocr_conf": 0.8742
+              },
+              {
+                "bbox": [
+                  140.73,
+                  1770.55,
+                  222.53,
+                  1837.94
+                ],
+                "det_conf": 0.4995,
+                "veh_idx": 2,
+                "ocr_text": "C07X6894",
+                "ocr_status": "Uncertain",
+                "ocr_conf": 0.7857
+              }
+            ]
+          },
+          "Datacluster_number_plates (22).jpg": {
+            "shape": [
+              4000,
+              3000
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  183.0,
+                  13.33,
+                  2786.5,
+                  2494.33
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.6382,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  212.99,
+                  7.91,
+                  2799.4,
+                  2440.64
+                ],
+                "class_id": 5,
+                "class_name": "bus",
+                "confidence": 0.5104,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  916.12,
+                  1347.32,
+                  1662.95,
+                  1587.51
+                ],
+                "det_conf": 0.8362,
+                "veh_idx": 1,
+                "ocr_text": "TN18D1866",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.994
+              }
+            ]
+          },
+          "Datacluster_number_plates (1).jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  5.71,
+                  14.17,
+                  1705.04,
+                  3015.81
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.7464,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  385.37,
+                  1111.48,
+                  1156.92,
+                  1702.98
+                ],
+                "det_conf": 0.788,
+                "veh_idx": 0,
+                "ocr_text": "AP29AN0074",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9501
+              }
+            ]
+          },
+          "Datacluster_number_plates (101).jpg": {
+            "shape": [
+              4144,
+              1968
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  18.22,
+                  1968.0,
+                  3802.09
+                ],
+                "class_id": 3,
+                "class_name": "motorcycle",
+                "confidence": 0.9022,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1.79,
+                  3548.02,
+                  779.45,
+                  4141.15
+                ],
+                "class_id": 0,
+                "class_name": "person",
+                "confidence": 0.6157,
+                "is_vehicle": false,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  876.65,
+                  1208.6,
+                  1591.33,
+                  1483.14
+                ],
+                "det_conf": 0.7527,
+                "veh_idx": 0,
+                "ocr_text": "MP42MG2246",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.95
+              }
+            ]
+          },
+          "Datacluster_number_plates (11).jpg": {
+            "shape": [
+              2560,
+              1440
+            ],
+            "objects": [],
+            "plates": []
+          }
+        }
+      }
+    ],
+    "accuracy_intel_gpu": [
+      {
+        "mode": "accuracy",
+        "requested_backend": "INTEL_GPU",
+        "run_idx": 1,
+        "active_backend": "INTEL_GPU",
+        "object_detector_device": "OpenVINO GPU.0 FP16",
+        "plate_detector_device": "OpenVINO GPU.0 FP16",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "fallback_used": false,
+        "fallback_reason": null,
+        "model_load_ms": 581.7,
+        "compile_warmup_ms": {
+          "obj_warmup_ms": 16799.7,
+          "plate_warmup_ms": 951.89,
+          "ocr_warmup_ms": 205.76,
+          "total_warmup_ms": 17957.34
+        },
+        "first_inference_ms": 898.4,
+        "multi_image_15x": {
+          "mean_ms": 3148.51,
+          "median_ms": 1786.59,
+          "p95_ms": 11760.14,
+          "mean_obj_ms": 92.26,
+          "mean_plate_ms": 238.14,
+          "mean_ocr_ms": 2817.97,
+          "detector_fps": 10.84,
+          "application_fps": 0.32
+        },
+        "short_video_15f": {
+          "processed_frames": 15,
+          "wall_sec": 13.07,
+          "application_fps": 1.15,
+          "unique_tracks": 5
+        },
+        "full_video_75f": {
+          "total_frames": 75,
+          "processed_frames": 75,
+          "skipped_frames": 0,
+          "wall_sec": 81.98,
+          "mean_frame_ms": 1064.06,
+          "mean_obj_ms": 126.53,
+          "mean_plate_ms": 374.94,
+          "mean_ocr_ms": 562.54,
+          "detector_fps": 7.9,
+          "application_fps": 0.91,
+          "unique_tracks": 8,
+          "ocr_calls_made": 35,
+          "ocr_calls_saved": 193,
+          "recognized_plates": {
+            "1": {
+              "vehicle_class": "car",
+              "plate_text": "KL35F4337",
+              "confidence": 0.9974,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 3,
+              "locked": true
+            },
+            "3": {
+              "vehicle_class": "truck",
+              "plate_text": "KL34A465",
+              "confidence": 0.9834,
+              "recognition_status": "Confirmed",
+              "ocr_calls": 2,
+              "locked": true
+            },
+            "5": {
+              "vehicle_class": "car",
+              "plate_text": "KL35",
+              "confidence": 0.9916,
+              "recognition_status": "Uncertain",
+              "ocr_calls": 13,
+              "locked": false
+            }
+          },
+          "mp4_readable": true,
+          "mp4_frame_count": 75,
+          "mp4_size_kb": 4905.0
+        },
+        "rss_mb": 1127.7,
+        "peak_rss_mb": 1267.3,
+        "process_cpu_pct": 17.3,
+        "gpu_peak_pct": 22.7,
+        "per_image_outputs": {
+          "dc_auto_image_000021_bMXgvtud5K.jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  1721.25,
+                  1514.7,
+                  2448.0,
+                  2690.25
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.9292,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1200.41,
+                  1429.28,
+                  1961.59,
+                  1962.22
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.9111,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  391.42,
+                  1450.31,
+                  622.2,
+                  1701.49
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.8599,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1.27,
+                  1346.4,
+                  422.66,
+                  1887.0
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.8477,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  601.16,
+                  1378.28,
+                  1239.94,
+                  1957.12
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.7715,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  1866.6,
+                  1468.8,
+                  2346.0,
+                  1861.5
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.6406,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  1757.91,
+                  1680.48,
+                  1875.84,
+                  1725.41
+                ],
+                "det_conf": 0.8921,
+                "veh_idx": 1,
+                "ocr_text": "KL35F4337",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9926
+              },
+              {
+                "bbox": [
+                  1943.83,
+                  2296.5,
+                  2360.96,
+                  2489.28
+                ],
+                "det_conf": 0.8296,
+                "veh_idx": 0,
+                "ocr_text": "KL35H5834",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9921
+              },
+              {
+                "bbox": [
+                  1828.0,
+                  1683.14,
+                  1873.82,
+                  1721.08
+                ],
+                "det_conf": 0.751,
+                "veh_idx": 1,
+                "ocr_text": "4337",
+                "ocr_status": "Uncertain",
+                "ocr_conf": 0.9813
+              },
+              {
+                "bbox": [
+                  999.03,
+                  1785.77,
+                  1063.25,
+                  1835.75
+                ],
+                "det_conf": 0.6953,
+                "veh_idx": 4,
+                "ocr_text": "KL34A465",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9832
+              },
+              {
+                "bbox": [
+                  560.49,
+                  1632.5,
+                  614.05,
+                  1654.62
+                ],
+                "det_conf": 0.646,
+                "veh_idx": 2,
+                "ocr_text": "KL34F",
+                "ocr_status": "Uncertain",
+                "ocr_conf": 0.8742
+              },
+              {
+                "bbox": [
+                  937.94,
+                  1787.55,
+                  999.48,
+                  1834.86
+                ],
+                "det_conf": 0.436,
+                "veh_idx": 4,
+                "ocr_text": "",
+                "ocr_status": "Unreadable",
+                "ocr_conf": 0.0
+              },
+              {
+                "bbox": [
+                  139.14,
+                  1773.43,
+                  222.84,
+                  1837.97
+                ],
+                "det_conf": 0.355,
+                "veh_idx": 3,
+                "ocr_text": "XL03",
+                "ocr_status": "Uncertain",
+                "ocr_conf": 0.8394
+              },
+              {
+                "bbox": [
+                  934.04,
+                  1782.2,
+                  1068.49,
+                  1845.57
+                ],
+                "det_conf": 0.2166,
+                "veh_idx": 4,
+                "ocr_text": "KL34A465",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9792
+              }
+            ]
+          },
+          "Datacluster_number_plates (22).jpg": {
+            "shape": [
+              4000,
+              3000
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  217.97,
+                  9.38,
+                  2800.78,
+                  2456.25
+                ],
+                "class_id": 5,
+                "class_name": "bus",
+                "confidence": 0.7163,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  206.25,
+                  10.94,
+                  2803.12,
+                  2501.56
+                ],
+                "class_id": 7,
+                "class_name": "truck",
+                "confidence": 0.6216,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  916.32,
+                  1349.36,
+                  1659.98,
+                  1590.12
+                ],
+                "det_conf": 0.686,
+                "veh_idx": 0,
+                "ocr_text": "TN18D1866",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9952
+              }
+            ]
+          },
+          "Datacluster_number_plates (1).jpg": {
+            "shape": [
+              3264,
+              2448
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  2.55,
+                  10.2,
+                  1708.5,
+                  3003.9
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.6016,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  386.42,
+                  1106.31,
+                  1155.35,
+                  1704.58
+                ],
+                "det_conf": 0.855,
+                "veh_idx": 0,
+                "ocr_text": "AP29AN0074",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9277
+              }
+            ]
+          },
+          "Datacluster_number_plates (101).jpg": {
+            "shape": [
+              4144,
+              1968
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  0.0,
+                  1968.0,
+                  3787.88
+                ],
+                "class_id": 3,
+                "class_name": "motorcycle",
+                "confidence": 0.9302,
+                "is_vehicle": true,
+                "track_id": null
+              },
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  3551.54,
+                  780.08,
+                  4140.76
+                ],
+                "class_id": 0,
+                "class_name": "person",
+                "confidence": 0.7212,
+                "is_vehicle": false,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  872.18,
+                  1212.19,
+                  1585.33,
+                  1487.38
+                ],
+                "det_conf": 0.9014,
+                "veh_idx": 0,
+                "ocr_text": "MP42MG2246",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9377
+              },
+              {
+                "bbox": [
+                  1051.09,
+                  2157.3,
+                  1309.52,
+                  2529.61
+                ],
+                "det_conf": 0.4915,
+                "veh_idx": 0,
+                "ocr_text": "",
+                "ocr_status": "Unreadable",
+                "ocr_conf": 0.0
+              }
+            ]
+          },
+          "Datacluster_number_plates (11).jpg": {
+            "shape": [
+              2560,
+              1440
+            ],
+            "objects": [
+              {
+                "bbox_xyxy": [
+                  0.0,
+                  4.0,
+                  1440.0,
+                  2484.0
+                ],
+                "class_id": 2,
+                "class_name": "car",
+                "confidence": 0.3083,
+                "is_vehicle": true,
+                "track_id": null
+              }
+            ],
+            "plates": [
+              {
+                "bbox": [
+                  235.38,
+                  936.92,
+                  1355.38,
+                  1604.62
+                ],
+                "det_conf": 0.812,
+                "veh_idx": 0,
+                "ocr_text": "JH05AW2117",
+                "ocr_status": "Confirmed",
+                "ocr_conf": 0.9946
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "balanced_cpu_vs_gpu_box_parity": {
+    "cpu_objects": 12,
+    "gpu_objects": 13,
+    "matched_objects": 12,
+    "mean_object_iou": 0.9848,
+    "mean_bbox_diff_px": 5.05,
+    "mean_conf_diff": 0.0748,
+    "cpu_plates": 8,
+    "gpu_plates": 8,
+    "matched_plates": 8,
+    "ocr_exact_agreement": "8/8",
+    "vehicle_association_agreement": "8/8"
+  },
+  "accuracy_cpu_vs_gpu_box_parity": {
+    "cpu_objects": 11,
+    "gpu_objects": 12,
+    "matched_objects": 11,
+    "mean_object_iou": 0.9862,
+    "mean_bbox_diff_px": 4.23,
+    "mean_conf_diff": 0.057,
+    "cpu_plates": 10,
+    "gpu_plates": 13,
+    "matched_plates": 10,
+    "ocr_exact_agreement": "9/10",
+    "vehicle_association_agreement": "10/10"
+  },
+  "dataset_accuracy_parity": {
+    "yolo26s_coco_400_parity": {
+      "yolo26s_pt_cpu": {
+        "precision": 0.6835,
+        "recall": 0.6156,
+        "map50": 0.6675,
+        "map50_95": 0.4968,
+        "val_total_ms": 803.32
+      },
+      "yolo26s_ov_igpu": {
+        "precision": 0.6869,
+        "recall": 0.6152,
+        "map50": 0.6669,
+        "map50_95": 0.496,
+        "val_total_ms": 53.72
+      }
+    },
+    "exp5_plate_parity": {
+      "exp5_pt_cpu": {
+        "iurs_test_335": {
+          "precision": 0.9135,
+          "recall": 0.7662,
+          "map50": 0.8775,
+          "map50_95": 0.5303,
+          "val_total_ms": 244.31
+        },
+        "datacluster_47": {
+          "precision": 0.8453,
+          "recall": 0.5,
+          "map50": 0.5705,
+          "map50_95": 0.4032,
+          "val_total_ms": 256.81
+        }
+      },
+      "exp5_ov_igpu": {
+        "iurs_test_335": {
+          "precision": 0.9184,
+          "recall": 0.7662,
+          "map50": 0.8781,
+          "map50_95": 0.5279,
+          "val_total_ms": 21.26
+        },
+        "datacluster_47": {
+          "precision": 0.8435,
+          "recall": 0.5,
+          "map50": 0.5699,
+          "map50_95": 0.402,
+          "val_total_ms": 19.55
+        }
+      }
+    },
+    "ocr_25_under_igpu_pipeline": {
+      "exact_matches": 21,
+      "total": 25,
+      "exact_accuracy": 0.84,
+      "corpus_cer": 0.0476
+    }
+  },
+  "camera_and_fallback": {
+    "api_igpu_hardware": {
+      "cuda_available": false,
+      "device_name": "Intel GPU (Intel(R) UHD Graphics (iGPU))",
+      "requested_backend": "INTEL_GPU",
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "intel_gpu_available": true,
+      "intel_gpu_name": "Intel(R) UHD Graphics (iGPU)",
+      "openvino_version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+      "fallback_used": false,
+      "fallback_reason": null
+    },
+    "camera_cycle1_frames": 8,
+    "camera_restart_cycle2_frames": 5,
+    "concurrent_igpu_image_codes": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "plate_runtime_fallback_verified": true,
+    "fallback_plate_device": "PyTorch CPU"
+  }
+}

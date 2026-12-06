@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { apiUrl, getApiBaseUrl } from '../config'
 import {
   Bar,
@@ -57,7 +57,7 @@ export function CamerasView({ state, onJumpLive }) {
       <div>
         <h2 className="text-lg font-bold text-white">Connected Input Pipelines</h2>
         <p className="text-xs text-slate-400 mt-1">
-          Hardware: {state?.hardware?.cuda_available ? state.hardware.device_name : 'CPU Local Execution'} • Object Model:{' '}
+          Hardware: {state?.hardware?.device_name || 'CPU Local Execution'} ({state?.hardware?.active_backend || 'CPU'}) • Object Model:{' '}
           {state?.settings?.object_model} • Tracker: {state?.settings?.tracker_type}
         </p>
       </div>
@@ -568,7 +568,7 @@ export function SettingsView({ settings, hardware, onSaveSettings, hitlData, onV
     settings || {
       processing_mode: 'balanced',
       object_model: 'auto',
-      accel_backend: 'CPU',
+      accel_backend: 'INTEL_GPU',
       tracker_type: 'bytetrack',
       obj_conf: 0.25,
       plate_conf: 0.25,
@@ -580,6 +580,12 @@ export function SettingsView({ settings, hardware, onSaveSettings, hitlData, onV
   const [savedMsg, setSavedMsg] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
   const [editMap, setEditMap] = useState({})
+
+  useEffect(() => {
+    if (settings) {
+      setForm(settings)
+    }
+  }, [settings])
 
   const handleSave = async (e) => {
     e.preventDefault()
@@ -639,15 +645,15 @@ export function SettingsView({ settings, hardware, onSaveSettings, hitlData, onV
           </label>
 
           <label className="block">
-            <span className="text-slate-300 font-medium">Accelerator Backend (Experimental)</span>
+            <span className="text-slate-300 font-medium">Accelerator Backend</span>
             <select
-              value={form.accel_backend || 'CPU'}
+              value={form.accel_backend || 'INTEL_GPU'}
               onChange={(e) => setForm({ ...form, accel_backend: e.target.value })}
               className="mt-1.5 w-full bg-[#0A111E] border border-[#22324D] rounded-md px-3 py-2 text-white"
             >
-              <option value="CPU">CPU (Default — Production Standard)</option>
+              <option value="INTEL_GPU">INTEL_GPU (Default — Validated OpenVINO iGPU)</option>
               <option value="AUTO">AUTO (Intel GPU if compatible, explicit CPU fallback)</option>
-              <option value="INTEL_GPU">INTEL_GPU (Experimental OpenVINO iGPU)</option>
+              <option value="CPU">CPU (Explicit CPU — PyTorch &amp; OpenVINO CPU)</option>
             </select>
           </label>
 
@@ -730,7 +736,7 @@ export function SettingsView({ settings, hardware, onSaveSettings, hitlData, onV
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-slate-300 font-semibold">Actual Active Hardware Status</span>
             <span className="font-mono text-blue-300">
-              Backend: {hardware?.active_backend || 'CPU'} (Requested: {hardware?.requested_backend || 'CPU'})
+              Backend: {hardware?.active_backend || 'Pending Verification'} (Requested: {hardware?.requested_backend || 'INTEL_GPU'})
             </span>
           </div>
           <div className="text-slate-400">

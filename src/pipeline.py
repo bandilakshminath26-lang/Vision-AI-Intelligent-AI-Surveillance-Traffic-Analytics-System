@@ -143,7 +143,7 @@ class AIVisionPipeline:
         processing_mode: Optional[str] = None,
         object_device: Optional[str] = None,
         plate_device: Optional[str] = None,
-        accel_backend: str = "CPU",
+        accel_backend: str = "INTEL_GPU",
     ) -> None:
         if processing_mode is None and object_model_path is None:
             processing_mode = "balanced"
@@ -259,8 +259,10 @@ class AIVisionPipeline:
                 conf_threshold=self._obj_conf,
                 imgsz=self._obj_imgsz,
             )
+            self.object_detector.warmup()
+            lbl, _, _ = inspect_detector_execution_device(self.object_detector)
             self._obj_running_on_gpu = False
-            self._obj_exec_label = "PyTorch CPU"
+            self._obj_exec_label = lbl
         elif component == "plate_detector":
             self.plate_detector = PlateDetector(
                 model_path=self._orig_plate_model_path,
@@ -268,8 +270,10 @@ class AIVisionPipeline:
                 conf_threshold=self._plate_conf,
                 imgsz=self._plate_imgsz,
             )
+            self.plate_detector.warmup()
+            lbl, _, _ = inspect_detector_execution_device(self.plate_detector)
             self._plate_running_on_gpu = False
-            self._plate_exec_label = "PyTorch CPU"
+            self._plate_exec_label = lbl
         if reason not in self._fallback_reasons:
             self._fallback_reasons.append(reason)
 
@@ -379,7 +383,11 @@ class AIVisionPipeline:
         except Exception as exc:
             if self.requested_backend == "AUTO" and self._obj_running_on_gpu:
                 self._fallback_component_to_cpu("object_detector", f"GPU object_detector runtime fallback ({exc})")
-                self.object_detector.warmup()
+                if self._plate_running_on_gpu:
+                    self._fallback_component_to_cpu(
+                        "plate_detector",
+                        f"GPU plate_detector fallback triggered by object_detector runtime error ({exc})",
+                    )
                 objects = (
                     self.tracker.update(self.object_detector, infer_frame, frame_idx=frame_idx)
                     if track
@@ -457,7 +465,6 @@ class AIVisionPipeline:
         except Exception as exc:
             if self.requested_backend == "AUTO" and self._plate_running_on_gpu:
                 self._fallback_component_to_cpu("plate_detector", f"GPU plate_detector runtime fallback ({exc})")
-                self.plate_detector.warmup()
                 raw_plates = self.plate_detector.detect_in_vehicle_rois_batched(
                     infer_frame,
                     eligible_entries,
@@ -481,7 +488,15 @@ class AIVisionPipeline:
         if should_run_ff:
             ff_imgsz = 640 if not self.plate_detector._is_static_batch else self.plate_detector.imgsz
             ff_conf = max(0.16, self.plate_detector.conf_threshold * 0.75) if not has_any_plate_evidence else None
-            ff_plates = self.plate_detector.detect(infer_frame, conf=ff_conf, imgsz=ff_imgsz, include_crops=False)
+            try:
+                ff_plates = self.plate_detector.detect(infer_frame, conf=ff_conf, imgsz=ff_imgsz, include_crops=False)
+            except Exception as exc:
+                if self.requested_backend == "AUTO" and self._plate_running_on_gpu:
+                    self._fallback_component_to_cpu("plate_detector", f"GPU plate_detector runtime fallback ({exc})")
+                    ff_imgsz = 640 if not self.plate_detector._is_static_batch else self.plate_detector.imgsz
+                    ff_plates = self.plate_detector.detect(infer_frame, conf=ff_conf, imgsz=ff_imgsz, include_crops=False)
+                else:
+                    raise
             raw_plates.extend(ff_plates)
 
         plates = self._deduplicate_plates(raw_plates, iou_thresh=0.45)

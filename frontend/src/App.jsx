@@ -231,6 +231,7 @@ export default function App() {
       const cur = state?.settings || {
         processing_mode: 'balanced',
         object_model: 'auto',
+        accel_backend: 'INTEL_GPU',
         tracker_type: 'bytetrack',
         obj_conf: 0.25,
         plate_conf: 0.25,

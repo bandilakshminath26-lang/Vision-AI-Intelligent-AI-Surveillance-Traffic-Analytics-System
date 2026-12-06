@@ -12,9 +12,9 @@ VALID_ACCEL_BACKENDS = {"CPU", "INTEL_GPU", "AUTO"}
 
 
 def normalize_accel_backend(value: Optional[str]) -> str:
-    """Normalize accelerator backend selection; defaults safely to 'CPU'."""
+    """Normalize accelerator backend selection; defaults to 'INTEL_GPU'."""
     if value is None or not str(value).strip():
-        return "CPU"
+        return "INTEL_GPU"
     norm = str(value).strip().upper()
     if norm not in VALID_ACCEL_BACKENDS:
         raise ValueError(f"Unsupported accel_backend '{value}'. Valid options: {sorted(VALID_ACCEL_BACKENDS)}")

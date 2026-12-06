@@ -101,7 +101,7 @@ def _crop_thumbnail_uri(frame_bgr: np.ndarray, bbox_xyxy: tuple[float, float, fl
 class SettingsPayload(BaseModel):
     processing_mode: str = "balanced"
     object_model: str = "auto"
-    accel_backend: str = "CPU"
+    accel_backend: str = "INTEL_GPU"
     tracker_type: str = "bytetrack"
     obj_conf: float = 0.25
     plate_conf: float = 0.25
@@ -132,6 +132,7 @@ class VisionGuardRuntime:
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
+        self._infer_lock = threading.RLock()
         self._bootstrap_lock = threading.Lock()
         self.object_model_key = "auto"
         self.pipeline: Optional[AIVisionPipeline] = None
@@ -225,13 +226,29 @@ class VisionGuardRuntime:
     @staticmethod
     def _initial_hardware_info() -> Dict[str, Any]:
         ov_probe = probe_openvino_devices()
+        default_req = SettingsPayload().accel_backend
+        if torch.cuda.is_available():
+            dev_name = torch.cuda.get_device_name(0)
+            active = "CUDA"
+            obj_dev = dev_name
+            pl_dev = dev_name
+        elif ov_probe.get("intel_gpu_available") and default_req in ("INTEL_GPU", "AUTO"):
+            dev_name = "Pending OpenVINO iGPU Verification"
+            active = "Pending Verification"
+            obj_dev = "Pending OpenVINO GPU Verification"
+            pl_dev = "Pending OpenVINO GPU Verification"
+        else:
+            dev_name = "CPU"
+            active = "CPU"
+            obj_dev = "PyTorch CPU"
+            pl_dev = "PyTorch CPU"
         return {
             "cuda_available": torch.cuda.is_available(),
-            "device_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
-            "requested_backend": "CPU",
-            "active_backend": "CUDA" if torch.cuda.is_available() else "CPU",
-            "object_detector_device": "PyTorch CPU",
-            "plate_detector_device": "PyTorch CPU",
+            "device_name": dev_name,
+            "requested_backend": default_req,
+            "active_backend": active,
+            "object_detector_device": obj_dev,
+            "plate_detector_device": pl_dev,
             "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
             "intel_gpu_available": bool(ov_probe.get("intel_gpu_available")),
             "intel_gpu_name": ov_probe.get("intel_gpu_name"),
@@ -282,14 +299,16 @@ class VisionGuardRuntime:
         return str(local_ckpt) if local_ckpt.exists() else fname
 
     def ensure_pipeline(self) -> AIVisionPipeline:
-        with self._lock:
-            if self.pipeline is None:
-                s = self.state["settings"]
+        with self._infer_lock:
+            with self._lock:
+                cur_pipe = self.pipeline
+                s = dict(self.state["settings"])
+            if cur_pipe is None:
                 mode = s.get("processing_mode", "balanced")
                 if mode not in PROCESSING_MODE_CONFIGS:
                     mode = "balanced"
                 obj_key = s.get("object_model", "auto")
-                accel_req = normalize_accel_backend(s.get("accel_backend", "CPU"))
+                accel_req = normalize_accel_backend(s.get("accel_backend", "INTEL_GPU"))
                 obj_path = None if obj_key in ("", "auto", None) else self._resolve_object_weights(obj_key)
                 imgsz_override = 416 if obj_key == "yolo26n_ov" else (640 if obj_key in ("yolo26n_ov640", "yolo26n_ov_gpu") else None)
                 obj_dev_override = "xpu" if obj_key == "yolo26n_ov_gpu" else None
@@ -306,54 +325,57 @@ class VisionGuardRuntime:
                     accel_backend=accel_req,
                 )
                 pipe.warmup()
-                self.pipeline = pipe
-                self._sync_hardware_state(pipe)
-            return self.pipeline
+                with self._lock:
+                    self.pipeline = pipe
+                    self._sync_hardware_state(pipe)
+                return pipe
+            return cur_pipe
 
     def update_settings(self, payload: SettingsPayload) -> dict:
         normalized_accel = normalize_accel_backend(payload.accel_backend)
         new_settings = payload.model_dump()
         new_settings["accel_backend"] = normalized_accel
-        with self._lock:
-            prev_settings = dict(self.state["settings"])
-            old_mode = prev_settings.get("processing_mode", "balanced")
-            old_model = prev_settings.get("object_model", "auto")
-            old_accel = prev_settings.get("accel_backend", "CPU")
-            self.state["settings"] = new_settings
-            self.state["processing_mode"] = payload.processing_mode
-            reinit_needed = (
-                payload.object_model != old_model
-                or payload.processing_mode != old_mode
-                or normalized_accel != old_accel
-                or self.pipeline is None
-            )
-            if reinit_needed:
-                self.pipeline = None  # Reinitialize cleanly without keeping duplicate model instances in RAM
-                gc.collect()
-            else:
-                self.pipeline.object_detector.conf_threshold = float(payload.obj_conf)
-                self.pipeline.plate_detector.conf_threshold = float(payload.plate_conf)
-                self.pipeline.ocr_engine.min_confidence = float(payload.ocr_min_conf)
-                self.pipeline.tracker.ocr_interval = int(payload.ocr_interval)
-                if payload.tracker_type != self.pipeline.tracker.tracker_type:
-                    self.pipeline.tracker.tracker_type = payload.tracker_type
-                    self.pipeline.tracker.tracker_cfg = f"{payload.tracker_type}.yaml"
-                    self.pipeline.reset_tracking()
-        try:
-            self.ensure_pipeline()
-        except Exception:
+        with self._infer_lock:
             with self._lock:
-                self.state["settings"] = prev_settings
-                self.state["processing_mode"] = prev_settings.get("processing_mode", "balanced")
-                self.pipeline = None
-                gc.collect()
-            # Restore prior working CPU pipeline safely before re-raising clear error
+                prev_settings = dict(self.state["settings"])
+                old_mode = prev_settings.get("processing_mode", "balanced")
+                old_model = prev_settings.get("object_model", "auto")
+                old_accel = prev_settings.get("accel_backend", "INTEL_GPU")
+                self.state["settings"] = new_settings
+                self.state["processing_mode"] = payload.processing_mode
+                reinit_needed = (
+                    payload.object_model != old_model
+                    or payload.processing_mode != old_mode
+                    or normalized_accel != old_accel
+                    or self.pipeline is None
+                )
+                if reinit_needed:
+                    self.pipeline = None  # Reinitialize cleanly without keeping duplicate model instances in RAM
+                    gc.collect()
+                else:
+                    self.pipeline.object_detector.conf_threshold = float(payload.obj_conf)
+                    self.pipeline.plate_detector.conf_threshold = float(payload.plate_conf)
+                    self.pipeline.ocr_engine.min_confidence = float(payload.ocr_min_conf)
+                    self.pipeline.tracker.ocr_interval = int(payload.ocr_interval)
+                    if payload.tracker_type != self.pipeline.tracker.tracker_type:
+                        self.pipeline.tracker.tracker_type = payload.tracker_type
+                        self.pipeline.tracker.tracker_cfg = f"{payload.tracker_type}.yaml"
+                        self.pipeline.reset_tracking()
             try:
                 self.ensure_pipeline()
             except Exception:
-                pass
-            raise
-        return self.state["settings"]
+                with self._lock:
+                    self.state["settings"] = prev_settings
+                    self.state["processing_mode"] = prev_settings.get("processing_mode", "balanced")
+                    self.pipeline = None
+                    gc.collect()
+                try:
+                    self.ensure_pipeline()
+                except Exception:
+                    pass
+                raise
+            with self._lock:
+                return dict(self.state["settings"])
 
     def _bootstrap_if_empty(self) -> None:
         with self._bootstrap_lock:
@@ -403,8 +425,9 @@ class VisionGuardRuntime:
         received_frames: Optional[int] = None,
         stream_fps: Optional[float] = None,
     ) -> dict:
-        pipe = self.ensure_pipeline()
-        res = pipe.process_frame(frame_bgr, frame_idx=frame_idx, track=track)
+        with self._infer_lock:
+            pipe = self.ensure_pipeline()
+            res = pipe.process_frame(frame_bgr, frame_idx=frame_idx, track=track)
 
         annotated = draw_frame_annotations(
             frame_bgr,
@@ -1181,11 +1204,12 @@ async def ws_stream(websocket: WebSocket):
                 await websocket.send_json({"type": "error", "detail": str(exc)})
                 return
 
-            pipe = runtime.ensure_pipeline()
-            if tracker != pipe.tracker.tracker_type:
-                pipe.tracker.tracker_type = tracker
-                pipe.tracker.tracker_cfg = f"{tracker}.yaml"
-            pipe.reset_tracking()
+            with runtime._infer_lock:
+                pipe = runtime.ensure_pipeline()
+                if tracker != pipe.tracker.tracker_type:
+                    pipe.tracker.tracker_type = tracker
+                    pipe.tracker.tracker_cfg = f"{tracker}.yaml"
+                pipe.reset_tracking()
 
             cap = cv2.VideoCapture(str(vid_path))
             if not cap.isOpened():
@@ -1318,34 +1342,41 @@ async def ws_stream(websocket: WebSocket):
             cam_slot["latest"] = None
             if item is None:
                 continue
-            frame_bgr, f_idx, track_on = item
-            if f_idx == 0 or cam_slot["t0"] is None:
-                cam_slot["t0"] = time.perf_counter()
-                if f_idx == 0:
-                    cam_slot["processed"] = 0
-                    runtime.ensure_pipeline().reset_tracking()
-            cam_slot["processed"] += 1
-            proc_cnt = cam_slot["processed"]
-            elapsed_cam = max(1e-6, time.perf_counter() - cam_slot["t0"])
-            cam_fps = proc_cnt / elapsed_cam if proc_cnt >= 2 else None
-            state = await asyncio.to_thread(
-                runtime.run_frame_and_update,
-                frame_bgr,
-                "camera",
-                "Cam Live - Browser Webcam",
-                "LIVE",
-                f_idx,
-                0,
-                track_on,
-                None,
-                proc_cnt,
-                0,
-                cam_slot["dropped"],
-                cam_slot["received"],
-                cam_fps,
-            )
-            state["dropped_camera_frames"] = cam_slot["dropped"]
-            await websocket.send_json({"type": "frame", "state": state})
+            try:
+                frame_bgr, f_idx, track_on = item
+                if f_idx == 0 or cam_slot["t0"] is None:
+                    cam_slot["t0"] = time.perf_counter()
+                    if f_idx == 0:
+                        cam_slot["processed"] = 0
+                        with runtime._infer_lock:
+                            runtime.ensure_pipeline().reset_tracking()
+                cam_slot["processed"] += 1
+                proc_cnt = cam_slot["processed"]
+                elapsed_cam = max(1e-6, time.perf_counter() - cam_slot["t0"])
+                cam_fps = proc_cnt / elapsed_cam if proc_cnt >= 2 else None
+                state = await asyncio.to_thread(
+                    runtime.run_frame_and_update,
+                    frame_bgr,
+                    "camera",
+                    "Cam Live - Browser Webcam",
+                    "LIVE",
+                    f_idx,
+                    0,
+                    track_on,
+                    None,
+                    proc_cnt,
+                    0,
+                    cam_slot["dropped"],
+                    cam_slot["received"],
+                    cam_fps,
+                )
+                state["dropped_camera_frames"] = cam_slot["dropped"]
+                await websocket.send_json({"type": "frame", "state": state})
+            except Exception as exc:
+                try:
+                    await websocket.send_json({"type": "error", "detail": str(exc)})
+                except Exception:
+                    break
 
     try:
         while True:
@@ -1392,7 +1423,8 @@ async def ws_stream(websocket: WebSocket):
                 cam_slot["processed"] = 0
                 cam_slot["t0"] = None
                 cam_slot["latest"] = None
-                runtime.ensure_pipeline().reset_tracking()
+                with runtime._infer_lock:
+                    runtime.ensure_pipeline().reset_tracking()
                 await websocket.send_json({"type": "reset_ok"})
     except WebSocketDisconnect:
         cancel_flag["stop"] = True
