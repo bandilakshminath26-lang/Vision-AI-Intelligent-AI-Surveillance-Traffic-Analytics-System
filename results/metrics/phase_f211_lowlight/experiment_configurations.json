@@ -1,0 +1,360 @@
+{
+  "power_start": {
+    "battery_status": 2,
+    "charge_pct": 45
+  },
+  "experiments": {
+    "E0_uncapped_phase_e": {
+      "cap": 320,
+      "preprocess": "uncapped_native",
+      "bucket_layout": "B_352",
+      "description": "Phase E native TextDetector.get_preprocess (limit_type='max' ignores 320 -> 960px + CPU fallback)",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ]
+      ]
+    },
+    "E1_320_mod32": {
+      "cap": 320,
+      "preprocess": "mod32_bounded",
+      "bucket_layout": "B_352",
+      "description": "Current F2.1 _BoundedDetPreProcess(320) with mod-32 resize",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ]
+      ]
+    },
+    "E1b_320_aspect": {
+      "cap": 320,
+      "preprocess": "aspect_bucket_pad",
+      "bucket_layout": "B_352",
+      "description": "Aspect-ratio-exact resize (<=320px) + adapter static bucket zero-pad",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ]
+      ]
+    },
+    "E2_352_mod32": {
+      "cap": 352,
+      "preprocess": "mod32_bounded",
+      "bucket_layout": "B_352",
+      "description": "_BoundedDetPreProcess(352) fitting existing 352 GPU buckets",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ]
+      ]
+    },
+    "E2b_352_aspect": {
+      "cap": 352,
+      "preprocess": "aspect_bucket_pad",
+      "bucket_layout": "B_352",
+      "description": "Aspect-ratio-exact resize (<=352px) + existing 352 GPU bucket zero-pad",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ]
+      ]
+    },
+    "E3_384_mod32": {
+      "cap": 384,
+      "preprocess": "mod32_bounded",
+      "bucket_layout": "B_416_sq",
+      "description": "_BoundedDetPreProcess(384) with existing B_416_sq buckets",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ],
+        [
+          1,
+          3,
+          416,
+          416
+        ]
+      ]
+    },
+    "E3b_384_aspect_sq": {
+      "cap": 384,
+      "preprocess": "aspect_bucket_pad",
+      "bucket_layout": "B_416_sq",
+      "description": "Aspect-ratio-exact resize (<=384px) + existing B_416_sq buckets",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ],
+        [
+          1,
+          3,
+          416,
+          416
+        ]
+      ]
+    },
+    "E3c_384_aspect_wide": {
+      "cap": 384,
+      "preprocess": "aspect_bucket_pad",
+      "bucket_layout": "B_416_wide",
+      "description": "Aspect-ratio-exact resize (<=384px) + rectangular wide bucket (1,3,224,416)",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          224,
+          416
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ],
+        [
+          1,
+          3,
+          416,
+          416
+        ]
+      ]
+    },
+    "E4_416_mod32": {
+      "cap": 416,
+      "preprocess": "mod32_bounded",
+      "bucket_layout": "B_416_sq",
+      "description": "_BoundedDetPreProcess(416) with existing B_416_sq buckets",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ],
+        [
+          1,
+          3,
+          416,
+          416
+        ]
+      ]
+    },
+    "E4b_416_aspect_sq": {
+      "cap": 416,
+      "preprocess": "aspect_bucket_pad",
+      "bucket_layout": "B_416_sq",
+      "description": "Aspect-ratio-exact resize (<=416px) + existing B_416_sq buckets",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ],
+        [
+          1,
+          3,
+          416,
+          416
+        ]
+      ]
+    },
+    "E4c_416_aspect_wide": {
+      "cap": 416,
+      "preprocess": "aspect_bucket_pad",
+      "bucket_layout": "B_416_wide",
+      "description": "Aspect-ratio-exact resize (<=416px) + rectangular wide bucket (1,3,224,416)",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          224,
+          416
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ],
+        [
+          1,
+          3,
+          416,
+          416
+        ]
+      ]
+    },
+    "E5a_416_mod32_up284": {
+      "cap": 416,
+      "preprocess": "mod32_bounded",
+      "bucket_layout": "B_416_sq",
+      "upscale_max_w": 284,
+      "max_plate_height": 200,
+      "description": "DBNet cap=416 mod32 with small-plate upscale cap decoupled at 284px",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ],
+        [
+          1,
+          3,
+          416,
+          416
+        ]
+      ]
+    },
+    "E5b_416_aspect_up284": {
+      "cap": 416,
+      "preprocess": "aspect_bucket_pad",
+      "bucket_layout": "B_416_sq",
+      "upscale_max_w": 284,
+      "max_plate_height": 200,
+      "description": "DBNet cap=416 exact-aspect + adapter zero-pad with small-plate upscale cap decoupled at 284px",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ],
+        [
+          1,
+          3,
+          416,
+          416
+        ]
+      ]
+    },
+    "E5c_416_aspect_up284_noh200": {
+      "cap": 416,
+      "preprocess": "aspect_bucket_pad",
+      "bucket_layout": "B_416_sq",
+      "upscale_max_w": 284,
+      "max_plate_height": 0,
+      "description": "DBNet cap=416 exact-aspect + up284 + single-stage large-plate downscale (max_plate_height=0)",
+      "buckets": [
+        [
+          1,
+          3,
+          192,
+          352
+        ],
+        [
+          1,
+          3,
+          352,
+          352
+        ],
+        [
+          1,
+          3,
+          416,
+          416
+        ]
+      ]
+    }
+  }
+}

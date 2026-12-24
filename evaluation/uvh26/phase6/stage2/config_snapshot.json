@@ -1,0 +1,204 @@
+{
+  "stage": "Phase 6 - Stage 2 Baseline Configuration & Integrity Snapshot",
+  "generated_at": "2026-12-12T18:54:00+05:30",
+  "power_state_at_inspection": {
+    "BatteryStatus": 1,
+    "EstimatedChargeRemaining": 78
+  },
+  "stage1_integrity": {
+    "manifest_path": "evaluation/uvh26/phase6/manifests/stage1_integrity_manifest.json",
+    "deliverables_checked": 60,
+    "deliverable_mismatches": [],
+    "trusted_anchors_verified": {
+      "requirements.txt": {
+        "expected": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+        "actual": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+        "match": true
+      },
+      "src/pipeline.py": {
+        "expected": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+        "actual": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+        "match": true
+      },
+      "src/object_detector.py": {
+        "expected": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+        "actual": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+        "match": true
+      },
+      "src/object_tracker.py": {
+        "expected": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+        "actual": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+        "match": true
+      },
+      "backend/server.py": {
+        "expected": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+        "actual": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+        "match": true
+      },
+      "models/object_detection/yolo26n.pt": {
+        "expected": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+        "actual": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+        "match": true
+      },
+      "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+        "expected": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+        "actual": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+        "match": true
+      }
+    },
+    "all_integrity_checks_passed": true
+  },
+  "dataset_verification": {
+    "canonical_frames": 44,
+    "coco_images": 44,
+    "countable_vehicles": 1285,
+    "coco_vehicles": 1285,
+    "ignore_regions": 58,
+    "coco_ignores": 58,
+    "non_vehicle_confounders": 97,
+    "phase5_excluded_frames": [
+      "V1_urban_gantry__F0150",
+      "V1_urban_gantry__F0450",
+      "V2_highway_street_60fps__F0180",
+      "V2_highway_street_60fps__F0560",
+      "V3_dense_auto_junction__F0152",
+      "V3_dense_auto_junction__F0456",
+      "V4_portrait_highway__F0190",
+      "V5_portrait_dense_market__F0106",
+      "V6_indian_street_closeup__F0036",
+      "V7_overhead_sparse_road__F0214"
+    ],
+    "phase5_disjoint": true,
+    "absent_classes_0_instances": [
+      "tempo-traveller",
+      "Others"
+    ],
+    "low_support_classes_lt_15": {
+      "Mini-bus": 8,
+      "tempo-traveller": 0,
+      "Others": 0
+    }
+  },
+  "production_app_status": {
+    "uvh26_integrated_in_src": false,
+    "current_src_production_detector": "YOLO26n OpenVINO (80 COCO classes, obj_conf=0.25, iou=0.45, imgsz=640, accel=INTEL_GPU)",
+    "src_detector_wrapper": "src/object_detector.py + src/accel_backend.py"
+  },
+  "uvh26_detector_spec": {
+    "model_name": "UVH-26-MV-YOLOv11-S",
+    "architecture": "YOLOv11-S (Detect head, end2end=false)",
+    "pytorch_layers_total_modules": 319,
+    "pytorch_params": 9433210,
+    "pytorch_checkpoint": {
+      "rel_path": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt",
+      "size_bytes": 57142241,
+      "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150"
+    },
+    "openvino_fp16_ir": {
+      "xml_rel_path": "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.xml",
+      "xml_size_bytes": 431369,
+      "xml_sha256": "C0DA0C9A4D6F8121F2FF68469D62C5098B1B724ECF96FD2299C1E9DB26C463C9",
+      "bin_rel_path": "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.bin",
+      "bin_size_bytes": 18887152,
+      "bin_sha256": "1CBD05F8940A4C52EB6F822E48958AC0700B0ED9E780D15070669FE8FA7D932C",
+      "metadata_rel_path": "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/metadata.yaml",
+      "metadata_sha256": "B62E5466CDA253E2FAAC14B7F27CCF7063487326DEED7B65E88055B9879D5C33",
+      "input_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "input_dtype": "<Type: 'float32'>",
+      "output_shape": [
+        1,
+        18,
+        8400
+      ],
+      "output_dtype": "<Type: 'float32'>"
+    },
+    "taxonomy_14_classes": {
+      "0": "Hatchback",
+      "1": "Sedan",
+      "2": "SUV",
+      "3": "MUV",
+      "4": "Bus",
+      "5": "Truck",
+      "6": "Three-wheeler",
+      "7": "Two-wheeler",
+      "8": "LCV",
+      "9": "Mini-bus",
+      "10": "tempo-traveller",
+      "11": "bicycle",
+      "12": "Van",
+      "13": "Others"
+    },
+    "coarse_mapping": {
+      "Hatchback": "passenger_vehicle",
+      "Sedan": "passenger_vehicle",
+      "SUV": "passenger_vehicle",
+      "MUV": "passenger_vehicle",
+      "Van": "passenger_vehicle",
+      "Bus": "heavy_commercial",
+      "Truck": "heavy_commercial",
+      "LCV": "heavy_commercial",
+      "Mini-bus": "heavy_commercial",
+      "tempo-traveller": "heavy_commercial",
+      "Three-wheeler": "three_wheeler",
+      "Two-wheeler": "two_wheeler",
+      "bicycle": "two_wheeler",
+      "Others": "others"
+    },
+    "openvino_version": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+    "openvino_available_devices": [
+      "CPU",
+      "GPU"
+    ],
+    "gpu_properties": {
+      "FULL_DEVICE_NAME": "Intel(R) UHD Graphics (iGPU)",
+      "DEVICE_ARCHITECTURE": "GPU: vendor=0x8086 arch=v12.3.0",
+      "GPU_EXECUTION_UNITS_COUNT": "64"
+    },
+    "phase5_research_baseline_config": {
+      "model_name": "UVH-26-MV-YOLOv11-S",
+      "format": "OpenVINO IR FP16",
+      "xml_path": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\intel_gpu\\UVH-26-MV-YOLOv11-S_openvino_model\\UVH-26-MV-YOLOv11-S.xml",
+      "device": "GPU.0",
+      "input_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "compile_config": {
+        "PERFORMANCE_HINT": "LATENCY",
+        "GPU_HOST_TASK_PRIORITY": "HIGH",
+        "GPU_QUEUE_PRIORITY": "HIGH"
+      },
+      "nms": {
+        "iou": 0.6,
+        "agnostic_nms": true,
+        "max_det": 1000,
+        "backend": "cv2.dnn.NMSBoxes"
+      },
+      "conf_experiments": [
+        0.1,
+        0.15
+      ]
+    },
+    "phase5_d4_postproc_config": {
+      "rule": "D4_GeoPlusTemporal",
+      "same_nested_ios": 0.8,
+      "same_nested_iou": 0.44,
+      "same_nested_max_ar": 0.8,
+      "same_nested_conf_gap": 0.04,
+      "cross_group_iou": 0.48,
+      "cross_other_iou": 0.54,
+      "temporal_orphan_conf_lt": 0.22,
+      "temporal_overlap_iou": 0.45,
+      "temporal_match_iou": 0.35
+    },
+    "preprocessing": "ultralytics LetterBox(new_shape=(640,640), auto=False, scale_fill=False, scaleup=True, center=True, stride=32) + BGR2RGB + CHW + /255.0 float32 + scale_boxes",
+    "postprocessing": "Single max class per anchor -> cv2.dnn.NMSBoxes class-agnostic NMS (baseline G4: conf=0.10, iou=0.60, max_det=1000)"
+  }
+}

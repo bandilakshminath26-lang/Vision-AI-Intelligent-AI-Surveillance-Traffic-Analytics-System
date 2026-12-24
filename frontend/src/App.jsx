@@ -28,7 +28,9 @@ export default function App() {
   const [wsConnected, setWsConnected] = useState(false)
 
   const wsRef = useRef(null)
+  const wsReconnectTimerRef = useRef(null)
   const camInFlightRef = useRef(false)
+  const camSafetyTimerRef = useRef(null)
   const pendingStreamCmdRef = useRef(null)
   const [errorBanner, setErrorBanner] = useState('')
   const [toastMsg, setToastMsg] = useState('')
@@ -82,18 +84,36 @@ export default function App() {
       }
       ws.onclose = () => {
         setWsConnected(false)
-        if (alive) setTimeout(connectWs, 1500)
+        if (alive) {
+          if (wsReconnectTimerRef.current) clearTimeout(wsReconnectTimerRef.current)
+          wsReconnectTimerRef.current = setTimeout(connectWs, 1500)
+        }
       }
       ws.onmessage = (evt) => {
-        const msg = JSON.parse(evt.data)
+        let msg = null
+        try {
+          msg = JSON.parse(evt.data)
+        } catch {
+          return
+        }
         if ((msg.type === 'preview' || msg.type === 'frame' || msg.type === 'completed') && msg.state) {
-          if (msg.type !== 'preview') camInFlightRef.current = false
+          if (msg.type !== 'preview') {
+            camInFlightRef.current = false
+            if (camSafetyTimerRef.current) {
+              clearTimeout(camSafetyTimerRef.current)
+              camSafetyTimerRef.current = null
+            }
+          }
           setState(msg.state)
           if (msg.type === 'completed') {
             refreshLists()
           }
         } else if (msg.type === 'error') {
           camInFlightRef.current = false
+          if (camSafetyTimerRef.current) {
+            clearTimeout(camSafetyTimerRef.current)
+            camSafetyTimerRef.current = null
+          }
           setErrorBanner(msg.detail || 'Stream processing error')
         }
       }
@@ -102,7 +122,12 @@ export default function App() {
 
     return () => {
       alive = false
-      if (wsRef.current) wsRef.current.close()
+      if (wsReconnectTimerRef.current) clearTimeout(wsReconnectTimerRef.current)
+      if (camSafetyTimerRef.current) clearTimeout(camSafetyTimerRef.current)
+      if (wsRef.current) {
+        wsRef.current.onclose = null
+        wsRef.current.close()
+      }
     }
   }, [refreshLists])
 
@@ -187,8 +212,10 @@ export default function App() {
   const handleSendCameraFrame = (imageB64, frameIdx, track) => {
     if (wsRef.current?.readyState === WebSocket.OPEN && !camInFlightRef.current) {
       camInFlightRef.current = true
-      setTimeout(() => {
+      if (camSafetyTimerRef.current) clearTimeout(camSafetyTimerRef.current)
+      camSafetyTimerRef.current = setTimeout(() => {
         camInFlightRef.current = false
+        camSafetyTimerRef.current = null
       }, 6000)
       wsRef.current.send(
         JSON.stringify({
@@ -227,6 +254,7 @@ export default function App() {
 
   const handleSwitchProcessingMode = async (newMode) => {
     setBusy(true)
+    setErrorBanner('')
     try {
       const cur = state?.settings || {
         processing_mode: 'balanced',
@@ -238,8 +266,36 @@ export default function App() {
         ocr_min_conf: 0.45,
         ocr_interval: 6,
       }
-      await handleSaveSettings({ ...cur, processing_mode: newMode, object_model: 'auto' })
+      await handleSaveSettings({ ...cur, processing_mode: newMode, object_model: cur.object_model || 'auto' })
       showToast(`Switched pipeline to ${newMode.toUpperCase()} mode`)
+    } catch (err) {
+      setErrorBanner(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const handleSelectObjectModel = async (newModelKey) => {
+    setBusy(true)
+    setErrorBanner('')
+    try {
+      const cur = state?.settings || {
+        processing_mode: 'balanced',
+        object_model: 'auto',
+        accel_backend: 'INTEL_GPU',
+        tracker_type: 'bytetrack',
+        obj_conf: 0.25,
+        plate_conf: 0.25,
+        ocr_min_conf: 0.45,
+        ocr_interval: 6,
+      }
+      const labelMap = {
+        auto: 'YOLO26n (Existing)',
+        uvh26: 'UVH-26 YOLOv11-S',
+        uvh26_dual: 'Dual Detector (UVH-26 + YOLO26n)',
+      }
+      await handleSaveSettings({ ...cur, object_model: newModelKey })
+      showToast(`Switched detector to ${labelMap[newModelKey] || newModelKey}`)
     } catch (err) {
       setErrorBanner(err.message)
     } finally {
@@ -288,7 +344,7 @@ export default function App() {
   const alerts = state?.alerts || []
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#070B14] text-slate-100 overflow-hidden">
+    <div className="h-screen w-screen flex flex-col bg-[#000000] text-[#FFFFFF] overflow-hidden">
       <TopHeader
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -301,17 +357,17 @@ export default function App() {
       />
 
       {errorBanner && (
-        <div className="bg-red-950/80 border-b border-red-600/50 px-4 py-1.5 text-xs text-red-200 flex items-center justify-between">
+        <div className="bg-[#150A0A] border-b border-[#EF4444]/50 px-4 py-1.5 text-xs text-red-200 flex items-center justify-between">
           <span>{errorBanner}</span>
-          <button type="button" onClick={() => setErrorBanner('')} className="text-red-300 hover:text-white font-semibold">
+          <button type="button" onClick={() => setErrorBanner('')} className="text-[#EF4444] hover:text-white font-semibold">
             Dismiss
           </button>
         </div>
       )}
       {toastMsg && !errorBanner && (
-        <div className="bg-emerald-950/80 border-b border-emerald-600/50 px-4 py-1 text-xs text-emerald-200 flex items-center justify-between">
+        <div className="bg-[#101010] border-b border-[#00D68F]/40 px-4 py-1 text-xs text-[#00D68F] flex items-center justify-between">
           <span>{toastMsg}</span>
-          <button type="button" onClick={() => setToastMsg('')} className="text-emerald-300 hover:text-white font-semibold">
+          <button type="button" onClick={() => setToastMsg('')} className="text-[#00D68F] hover:text-white font-semibold">
             OK
           </button>
         </div>
@@ -342,6 +398,7 @@ export default function App() {
             onSendCameraFrame={handleSendCameraFrame}
             onResetCamera={handleResetCamera}
             onSwitchProcessingMode={handleSwitchProcessingMode}
+            onSelectObjectModel={handleSelectObjectModel}
             onFlagHitl={handleFlagHitl}
             onNavigateTab={setActiveTab}
           />
@@ -368,6 +425,7 @@ export default function App() {
             mode={activeTab}
             detections={state?.recent_detections || []}
             plates={state?.plate_records || []}
+            ocrTelemetry={state?.ocr_telemetry}
             query={searchQuery}
             onQueryChange={setSearchQuery}
           />
@@ -379,6 +437,11 @@ export default function App() {
           <SettingsView
             settings={state?.settings}
             hardware={state?.hardware}
+            liveMetrics={{
+              latencyMs: state?.latency_ms,
+              objDetMs: state?.stage_timings_ms?.obj_det_ms,
+              fps: state?.fps,
+            }}
             onSaveSettings={handleSaveSettings}
             hitlData={hitlData}
             onVerifyHitl={handleVerifyHitl}

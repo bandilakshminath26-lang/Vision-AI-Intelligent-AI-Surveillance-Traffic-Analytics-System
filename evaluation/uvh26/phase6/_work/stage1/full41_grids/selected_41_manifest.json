@@ -1,0 +1,585 @@
+[
+  {
+    "frame_key": "V1_urban_gantry__F0030",
+    "video_id": "V1_urban_gantry",
+    "frame_index": 30,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V1_urban_gantry/frame_0030.bmp",
+    "source_bmp_sha256": "D5189CA8219D6999425F50391D7FEB645F4C621522ECDA01B2217035DDDCC190",
+    "selection_reason": "Early clip: two light commercial trucks, silver/white hatchbacks and two-wheelers approaching gantry.",
+    "crop_files": [
+      "F0030_left_mid_grid.png",
+      "F0030_horizon_grid.png",
+      "F0030_right_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V1_urban_gantry__F0120",
+    "video_id": "V1_urban_gantry",
+    "frame_index": 120,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V1_urban_gantry/frame_0120.bmp",
+    "source_bmp_sha256": "831F94A1A5C061FD3FF5CA1B8CB71238BB2AB895A8F603C6BCA3E5CA7E552260",
+    "selection_reason": "Early-mid clip: BEST bus and container truck in opposing lanes, heavy multi-lane hatchback/taxi mix.",
+    "crop_files": [
+      "F0120_left_mid_grid.png",
+      "F0120_horizon_grid.png",
+      "F0120_right_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V1_urban_gantry__F0195",
+    "video_id": "V1_urban_gantry",
+    "frame_index": 195,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V1_urban_gantry/frame_0195.bmp",
+    "source_bmp_sha256": "330B85D40A29AFD0286850AD05E8800CA40A2100A8826F51CA3D2DDBE6063E39",
+    "selection_reason": "Pre-pilot frame: BEST bus behind gantry on right lanes, yellow taxi foreground, container truck.",
+    "crop_files": [
+      "F0195_left_mid_grid.png",
+      "F0195_horizon_grid.png",
+      "F0195_right_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V1_urban_gantry__F0300",
+    "video_id": "V1_urban_gantry",
+    "frame_index": 300,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V1_urban_gantry/frame_0300.bmp",
+    "source_bmp_sha256": "6663F3553BF9C6E30C47FE68FC54E13DD4E19DD2B075CDC59EBE597369E4E022",
+    "selection_reason": "Mid clip: white ambulance/van, dense oncoming two-wheelers on left lane, distant heavy vehicles.",
+    "crop_files": [
+      "F0300_left_mid_grid.png",
+      "F0300_horizon_grid.png",
+      "F0300_right_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V1_urban_gantry__F0360",
+    "video_id": "V1_urban_gantry",
+    "frame_index": 360,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V1_urban_gantry/frame_0360.bmp",
+    "source_bmp_sha256": "55ECADAE70C56FFB62CF42C4CD36791EEC9E57F90346A0B486E8758E09DF49BA",
+    "selection_reason": "Mid clip: orange-striped cargo truck foreground right, dense mid-frame taxis and two-wheelers.",
+    "crop_files": [
+      "F0360_left_mid_grid.png",
+      "F0360_horizon_grid.png",
+      "F0360_right_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V1_urban_gantry__F0500",
+    "video_id": "V1_urban_gantry",
+    "frame_index": 500,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V1_urban_gantry/frame_0500.bmp",
+    "source_bmp_sha256": "181EC67096BE181DAEC5A1271CE1FF9B81B7B5A893D947EA62F38F4C3CA7EA03",
+    "selection_reason": "Late-mid clip: foreground yellow-top taxi pair, blue LCV truck, crossing motorcycles.",
+    "crop_files": [
+      "F0500_left_mid_grid.png",
+      "F0500_horizon_grid.png",
+      "F0500_right_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V1_urban_gantry__F0600",
+    "video_id": "V1_urban_gantry",
+    "frame_index": 600,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V1_urban_gantry/frame_0600.bmp",
+    "source_bmp_sha256": "61030C9361BA4AA61DF44754AED27F987B2C13F04BC9E5E0E5016F9FECC971DA",
+    "selection_reason": "End clip: white box truck exiting left, dark SUV/MUV foreground right, distant traffic queue.",
+    "crop_files": [
+      "F0600_left_mid_grid.png",
+      "F0600_horizon_grid.png",
+      "F0600_right_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V2_highway_street_60fps__F0030",
+    "video_id": "V2_highway_street_60fps",
+    "frame_index": 30,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V2_highway_street_60fps/frame_0030.bmp",
+    "source_bmp_sha256": "F2317E8C1D1A3028AEE5DEBBFE75C77E74CACB2BDEAEA74C8940A4767619A5EC",
+    "selection_reason": "Early dashcam frame: blue open-bed LCV pickup ahead, oncoming scooters, occluded distant sedan.",
+    "crop_files": [
+      "F0030_horizon_mid_grid.png",
+      "F0030_left_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V2_highway_street_60fps__F0095",
+    "video_id": "V2_highway_street_60fps",
+    "frame_index": 95,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V2_highway_street_60fps/frame_0095.bmp",
+    "source_bmp_sha256": "570A75C654A8D5CDD6948A4D19870CA0B69B606F9F735607E591D91CDFCBA2B8",
+    "selection_reason": "Early-mid frame: white MUV (Ertiga) full rear view foreground, dense oncoming scooters on right.",
+    "crop_files": [
+      "F0095_horizon_mid_grid.png",
+      "F0095_left_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V2_highway_street_60fps__F0145",
+    "video_id": "V2_highway_street_60fps",
+    "frame_index": 145,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V2_highway_street_60fps/frame_0145.bmp",
+    "source_bmp_sha256": "46305072A43810FEC0AA4E9BF9B36B7B453F0B899B1A4D211ADA33B578F3427F",
+    "selection_reason": "Mid frame: occluded two-wheeler with pillion in foreground left, white MUV receding.",
+    "crop_files": [
+      "F0145_horizon_mid_grid.png",
+      "F0145_left_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V2_highway_street_60fps__F0290",
+    "video_id": "V2_highway_street_60fps",
+    "frame_index": 290,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V2_highway_street_60fps/frame_0290.bmp",
+    "source_bmp_sha256": "C867854B8CFF07BBCE20181B794DDCD814B7B997BF77DF6E74A3108E0F632AAB",
+    "selection_reason": "Mid frame: large white SUV (Bolero) truncated at left edge, distant highway flow.",
+    "crop_files": [
+      "F0290_horizon_mid_grid.png",
+      "F0290_left_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V2_highway_street_60fps__F0355",
+    "video_id": "V2_highway_street_60fps",
+    "frame_index": 355,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V2_highway_street_60fps/frame_0355.bmp",
+    "source_bmp_sha256": "553E9AD290E6D4E35707320C3DE903E6F438FDCFA53365F3F9A0C4F1B096BD40",
+    "selection_reason": "Mid frame: white WagonR Hatchback closeup with commercial yellow plate, rear SUV/MUV.",
+    "crop_files": [
+      "F0355_horizon_mid_grid.png",
+      "F0355_left_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V2_highway_street_60fps__F0420",
+    "video_id": "V2_highway_street_60fps",
+    "frame_index": 420,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V2_highway_street_60fps/frame_0420.bmp",
+    "source_bmp_sha256": "87AA14A85A53A2AD92B6D287B571AAFBCDF371F91A69B94511976A60D48BFC97",
+    "selection_reason": "Mid frame: overtaking two-wheeler foreground, WagonR mid, yellow LCV and sedan ahead.",
+    "crop_files": [
+      "F0420_horizon_mid_grid.png",
+      "F0420_left_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V2_highway_street_60fps__F0610",
+    "video_id": "V2_highway_street_60fps",
+    "frame_index": 610,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V2_highway_street_60fps/frame_0610.bmp",
+    "source_bmp_sha256": "B87B992E389EB001A4BF10055DDCDB317E43AD93E57B195E525D2E01F0BBCD62",
+    "selection_reason": "Late frame: motorcycle rider foreground left, white Hatchback ahead, oncoming scooter closeup.",
+    "crop_files": [
+      "F0610_horizon_mid_grid.png",
+      "F0610_left_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V2_highway_street_60fps__F0725",
+    "video_id": "V2_highway_street_60fps",
+    "frame_index": 725,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V2_highway_street_60fps/frame_0725.bmp",
+    "source_bmp_sha256": "1796773B0473B4CA696754DEBA284C9EA92E7734590702C30F60CED527CFBAD9",
+    "selection_reason": "End frame: heavy cargo Truck closeup truncated at left edge, mid-road scooter and distant cars.",
+    "crop_files": [
+      "F0725_horizon_mid_grid.png",
+      "F0725_left_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V3_dense_auto_junction__F0035",
+    "video_id": "V3_dense_auto_junction",
+    "frame_index": 35,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V3_dense_auto_junction/frame_0035.bmp",
+    "source_bmp_sha256": "C26386D829B4328AD36405FD1A11413B01BC61343A08CB470E57CA1E337619B2",
+    "selection_reason": "Early junction frame: dark SUV bottom-left, beige box LCV bottom-center, dense auto-rickshaw queue.",
+    "crop_files": [
+      "F0035_top_queue_grid.png",
+      "F0035_mid_pack_grid.png",
+      "F0035_lower_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V3_dense_auto_junction__F0195",
+    "video_id": "V3_dense_auto_junction",
+    "frame_index": 195,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V3_dense_auto_junction/frame_0195.bmp",
+    "source_bmp_sha256": "6D54C03789EC8A00E6AE8B2727BE3EAAED84BD81E0BBD3D1EC2ACE804AE42E62",
+    "selection_reason": "Early-mid frame: BEST red bus at top queue, black-yellow Three-wheeler crossing upper left bridge.",
+    "crop_files": [
+      "F0195_top_queue_grid.png",
+      "F0195_mid_pack_grid.png",
+      "F0195_lower_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V3_dense_auto_junction__F0315",
+    "video_id": "V3_dense_auto_junction",
+    "frame_index": 315,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V3_dense_auto_junction/frame_0315.bmp",
+    "source_bmp_sha256": "09129160EC0FDDCFE53D874AB75774221E62F3DE6268B905DC77229BAC9D3791",
+    "selection_reason": "Mid frame: crossing pedestrian confounder in red on right, white Ertiga mid-left, Eeco Van right.",
+    "crop_files": [
+      "F0315_top_queue_grid.png",
+      "F0315_mid_pack_grid.png",
+      "F0315_lower_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V3_dense_auto_junction__F0370",
+    "video_id": "V3_dense_auto_junction",
+    "frame_index": 370,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V3_dense_auto_junction/frame_0370.bmp",
+    "source_bmp_sha256": "C3B1ADFF074B2D608E5A49C225343F2FE0311BFB7D7DA5229A7E157E62AFE407",
+    "selection_reason": "Mid frame: blue Hatchback mid-pack surrounded by dense auto-rickshaws and BEST bus top.",
+    "crop_files": [
+      "F0370_top_queue_grid.png",
+      "F0370_mid_pack_grid.png",
+      "F0370_lower_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V3_dense_auto_junction__F0415",
+    "video_id": "V3_dense_auto_junction",
+    "frame_index": 415,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V3_dense_auto_junction/frame_0415.bmp",
+    "source_bmp_sha256": "7A400C5312461AA8FFC293BAD4505744D9F5820944E51EAFE825CF78CA3ED480",
+    "selection_reason": "Mid-late frame: staggered auto-rickshaw platoons, scooters threading lanes, Eeco van foreground right.",
+    "crop_files": [
+      "F0415_top_queue_grid.png",
+      "F0415_mid_pack_grid.png",
+      "F0415_lower_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V3_dense_auto_junction__F0535",
+    "video_id": "V3_dense_auto_junction",
+    "frame_index": 535,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V3_dense_auto_junction/frame_0535.bmp",
+    "source_bmp_sha256": "FEFC6E13251E763EAE8AD09E58525565F1E61D28797784B80082E9840FA71FCC",
+    "selection_reason": "Late frame: high queue progression, clear separation of mid-pack auto-rickshaws and MUV.",
+    "crop_files": [
+      "F0535_top_queue_grid.png",
+      "F0535_mid_pack_grid.png",
+      "F0535_lower_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V3_dense_auto_junction__F0595",
+    "video_id": "V3_dense_auto_junction",
+    "frame_index": 595,
+    "image_width": 960,
+    "image_height": 540,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V3_dense_auto_junction/frame_0595.bmp",
+    "source_bmp_sha256": "EAE9EEEAD19E65A6FDEC1B32202120E0ED3FF4392F187044B7EC27CF8557F59B",
+    "selection_reason": "End frame: motorcycles riding upper-left flyover lane, red/green BEST buses and departing autos.",
+    "crop_files": [
+      "F0595_top_queue_grid.png",
+      "F0595_mid_pack_grid.png",
+      "F0595_lower_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V4_portrait_highway__F0020",
+    "video_id": "V4_portrait_highway",
+    "frame_index": 20,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V4_portrait_highway/frame_0020.bmp",
+    "source_bmp_sha256": "52E9FB46023978AEC17325BA23BEE2B26F27936F9A6F34966DBB12E7FB3E47F8",
+    "selection_reason": "Early portrait frame: red open-bed Truck foreground right, distant yellow trucks and multi-lane highway flow.",
+    "crop_files": [
+      "F0020_top_horizon_grid.png",
+      "F0020_mid_road_grid.png",
+      "F0020_bot_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V4_portrait_highway__F0110",
+    "video_id": "V4_portrait_highway",
+    "frame_index": 110,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V4_portrait_highway/frame_0110.bmp",
+    "source_bmp_sha256": "98FA1FBE14CA1480230A727CF021CB52C8EAB63CA6BD19ABBDC116E4F0F9D2C4",
+    "selection_reason": "Early-mid frame: green-white DTC Bus foreground, silver Hatchback truncated bottom-left, dense far horizon.",
+    "crop_files": [
+      "F0110_top_horizon_grid.png",
+      "F0110_mid_road_grid.png",
+      "F0110_bot_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V4_portrait_highway__F0150",
+    "video_id": "V4_portrait_highway",
+    "frame_index": 150,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V4_portrait_highway/frame_0150.bmp",
+    "source_bmp_sha256": "F72DA35C5B442ECD4C699AE98AB29EF30E4E11A66DD6D4C8C9C6C61C6EE75245",
+    "selection_reason": "Mid frame: Bus and enclosed container Truck abreast, adjacent silver car, distant opposite-lane buses.",
+    "crop_files": [
+      "F0150_top_horizon_grid.png",
+      "F0150_mid_road_grid.png",
+      "F0150_bot_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V4_portrait_highway__F0265",
+    "video_id": "V4_portrait_highway",
+    "frame_index": 265,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V4_portrait_highway/frame_0265.bmp",
+    "source_bmp_sha256": "DF3F444D7384F0214CF3F62FA294DBF7368E2C89A0338244FCF2D8BD0AC7891C",
+    "selection_reason": "Mid-late frame: blue Eicher canvas Truck foreground, green cargo LCV, blue DTC bus opposite lane.",
+    "crop_files": [
+      "F0265_top_horizon_grid.png",
+      "F0265_mid_road_grid.png",
+      "F0265_bot_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V4_portrait_highway__F0305",
+    "video_id": "V4_portrait_highway",
+    "frame_index": 305,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V4_portrait_highway/frame_0305.bmp",
+    "source_bmp_sha256": "729284BAC962E9CBE46A4017C9BADB6442909BA68F3F499E4B36641183487EBC",
+    "selection_reason": "Late frame: white Swift Hatchback foreground, cyclist on left shoulder, brown/gray MUV and Sedan right.",
+    "crop_files": [
+      "F0305_top_horizon_grid.png",
+      "F0305_mid_road_grid.png",
+      "F0305_bot_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V4_portrait_highway__F0370",
+    "video_id": "V4_portrait_highway",
+    "frame_index": 370,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V4_portrait_highway/frame_0370.bmp",
+    "source_bmp_sha256": "662E6B1E09FB07F95D689166F4CFE863B7CF41C419831FE2D1346A3E50F8212E",
+    "selection_reason": "End frame: dark SUV foreground center, yellow Three-wheeler right, multiple two-wheelers and cyclist.",
+    "crop_files": [
+      "F0370_top_horizon_grid.png",
+      "F0370_mid_road_grid.png",
+      "F0370_bot_fg_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V5_portrait_dense_market__F0015",
+    "video_id": "V5_portrait_dense_market",
+    "frame_index": 15,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V5_portrait_dense_market/frame_0015.bmp",
+    "source_bmp_sha256": "0A836E55ED943825150A326734E1528B34C76C46FFD737EE8EE75BEEBCC3C5D2",
+    "selection_reason": "Early market frame: white Swift Hatchback lower-left, blue E-rickshaws, dense scooterists and shoppers.",
+    "crop_files": [
+      "F0015_top_street_grid.png",
+      "F0015_mid_market_grid.png",
+      "F0015_bot_crowd_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V5_portrait_dense_market__F0065",
+    "video_id": "V5_portrait_dense_market",
+    "frame_index": 65,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V5_portrait_dense_market/frame_0065.bmp",
+    "source_bmp_sha256": "B90CF198CA74A4955B98BD88EC3C96AFD520D1FED09B64092627B0178D47FE81",
+    "selection_reason": "Early-mid frame: Swift advancing near bottom edge, cyclists, blue E-rickshaw center, pedestrians.",
+    "crop_files": [
+      "F0065_top_street_grid.png",
+      "F0065_mid_market_grid.png",
+      "F0065_bot_crowd_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V5_portrait_dense_market__F0125",
+    "video_id": "V5_portrait_dense_market",
+    "frame_index": 125,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V5_portrait_dense_market/frame_0125.bmp",
+    "source_bmp_sha256": "284D3966AE8A1A8593A579468AABC44FEE5B6D39C17AB21222EB03385D6F11D6",
+    "selection_reason": "Mid frame: white Creta SUV mid-lane, blue E-rickshaws, foreground cyclists and walking confounders.",
+    "crop_files": [
+      "F0125_top_street_grid.png",
+      "F0125_mid_market_grid.png",
+      "F0125_bot_crowd_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V5_portrait_dense_market__F0165",
+    "video_id": "V5_portrait_dense_market",
+    "frame_index": 165,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V5_portrait_dense_market/frame_0165.bmp",
+    "source_bmp_sha256": "3C2AAE0D83EECFD28392ABD76BCB449B1C9A42B95B8B51C50A0113DAEC0EB4E1",
+    "selection_reason": "Mid-late frame: Creta SUV, blue E-rickshaw, close cyclist bottom, blue LCV pickup upper lane, scooterists.",
+    "crop_files": [
+      "F0165_top_street_grid.png",
+      "F0165_mid_market_grid.png",
+      "F0165_bot_crowd_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V5_portrait_dense_market__F0205",
+    "video_id": "V5_portrait_dense_market",
+    "frame_index": 205,
+    "image_width": 540,
+    "image_height": 960,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V5_portrait_dense_market/frame_0205.bmp",
+    "source_bmp_sha256": "AE60FAE2551DD10D5D9F33C88DB5E7D261F55216F609806B27777B8546BF5B62",
+    "selection_reason": "End frame: new oncoming scooterist upper-mid, receding crowd/handcart confounders, blue LCV and Creta.",
+    "crop_files": [
+      "F0205_top_street_grid.png",
+      "F0205_mid_market_grid.png",
+      "F0205_bot_crowd_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V6_indian_street_closeup__F0005",
+    "video_id": "V6_indian_street_closeup",
+    "frame_index": 5,
+    "image_width": 960,
+    "image_height": 576,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V6_indian_street_closeup/frame_0005.bmp",
+    "source_bmp_sha256": "7E2CDC54FF9F4C4E7EF05F2B7049AFD1AEED17DFF091296146B1C1D26CC318B5",
+    "selection_reason": "Early closeup frame: two auto-rickshaws left/center, white parked Hatchback upper-left, white Ertiga MUV right.",
+    "crop_files": [
+      "F0005_bg_upper_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V6_indian_street_closeup__F0018",
+    "video_id": "V6_indian_street_closeup",
+    "frame_index": 18,
+    "image_width": 960,
+    "image_height": 576,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V6_indian_street_closeup/frame_0018.bmp",
+    "source_bmp_sha256": "5512365B488F4D79364CE4A37087493F092A02416595A0FF7E9105CC9240640E",
+    "selection_reason": "Early-mid closeup frame: foreground auto-rickshaw shifting left, silver Hatchback nose entering lower-right.",
+    "crop_files": [
+      "F0018_bg_upper_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V6_indian_street_closeup__F0048",
+    "video_id": "V6_indian_street_closeup",
+    "frame_index": 48,
+    "image_width": 960,
+    "image_height": 576,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V6_indian_street_closeup/frame_0048.bmp",
+    "source_bmp_sha256": "1F1E6F18DBA37D0B986E9DC34F52D34146A3F1C096701A310DF326E6F530C4B5",
+    "selection_reason": "Mid-late closeup frame: foreground silver car front quarter bottom-right, full Ertiga MUV, rear silver car.",
+    "crop_files": [
+      "F0048_bg_upper_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V6_indian_street_closeup__F0070",
+    "video_id": "V6_indian_street_closeup",
+    "frame_index": 70,
+    "image_width": 960,
+    "image_height": 576,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V6_indian_street_closeup/frame_0070.bmp",
+    "source_bmp_sha256": "B24910DC24EDD57198F00F8493F35975A67498CA8B913ACFF970E2900AA0CDC4",
+    "selection_reason": "End closeup frame: auto-rickshaw exiting left, white Ertiga MUV center, silver Hatchback foreground right.",
+    "crop_files": [
+      "F0070_bg_upper_grid.png"
+    ]
+  },
+  {
+    "frame_key": "V7_overhead_sparse_road__F0080",
+    "video_id": "V7_overhead_sparse_road",
+    "frame_index": 80,
+    "image_width": 768,
+    "image_height": 432,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V7_overhead_sparse_road/frame_0080.bmp",
+    "source_bmp_sha256": "9E8F2E6F893B7A9A757492C7B241CB947E0A8D6F7688511DCD55FE4D3DE8973B",
+    "selection_reason": "Overhead active single vehicle: full white Prius-style liftback hatchback traversing frame cleanly.",
+    "crop_files": []
+  },
+  {
+    "frame_key": "V7_overhead_sparse_road__F0140",
+    "video_id": "V7_overhead_sparse_road",
+    "frame_index": 140,
+    "image_width": 768,
+    "image_height": 432,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V7_overhead_sparse_road/frame_0140.bmp",
+    "source_bmp_sha256": "37273033BBB222E357542192D4CF1DCF369E9F00B43276CB655C110F2DEB6D17",
+    "selection_reason": "Overhead sparse/empty road interval: tests zero false-positive resistance on empty asphalt between cars.",
+    "crop_files": []
+  },
+  {
+    "frame_key": "V7_overhead_sparse_road__F0200",
+    "video_id": "V7_overhead_sparse_road",
+    "frame_index": 200,
+    "image_width": 768,
+    "image_height": 432,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V7_overhead_sparse_road/frame_0200.bmp",
+    "source_bmp_sha256": "6C3BE332393DF7C1B333EEB7EA52DA50F955708ABE7B8EB3EAEAC3533D1FF5DE",
+    "selection_reason": "Overhead two-vehicle passing interval: full silver hatchback left and entering red sedan truncated bottom.",
+    "crop_files": []
+  },
+  {
+    "frame_key": "V7_overhead_sparse_road__F0335",
+    "video_id": "V7_overhead_sparse_road",
+    "frame_index": 335,
+    "image_width": 768,
+    "image_height": 432,
+    "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V7_overhead_sparse_road/frame_0335.bmp",
+    "source_bmp_sha256": "590B96D2F8E516314D9A662C8132B542E6E067CFAB9E80E98B08CDE9739C650D",
+    "selection_reason": "Overhead late single vehicle: white luxury liftback/sedan with sunroof passing lower center.",
+    "crop_files": []
+  }
+]

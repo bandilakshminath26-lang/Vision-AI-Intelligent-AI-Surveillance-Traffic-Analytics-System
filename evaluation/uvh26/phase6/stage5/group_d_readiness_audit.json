@@ -1,0 +1,110 @@
+{
+  "stage": "Phase 6 - Stage 5 Group D Retraining Readiness Audit",
+  "training_executed": false,
+  "blocker_status": [
+    "BLOCKER-1: Zero unseen V8+ training/validation videos or labels exist on disk.",
+    "BLOCKER-2: Local host has torch.cuda.is_available()=False (CPU + Intel UHD 15.7GB UMA only; offline CUDA GPU server required for multi-epoch YOLOv11 training).",
+    "BLOCKER-3: Stock ultralytics 8.4.231 requires custom DetectionTrainer / v8DetectionLoss subclasses for D2 NWD, Seesaw hierarchical loss, and teacher-student distillation, plus an acquired YOLOv11-L teacher."
+  ],
+  "compute_environment": {
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "disk_free_gb": 118.16
+  },
+  "ultralytics_and_yaml_readiness": {
+    "ultralytics_version": "8.4.231",
+    "pyyaml_installed_directly": false,
+    "ultralytics_yaml_loader_ok": true,
+    "d1_hyperparameters_supported_natively": {
+      "epochs": true,
+      "batch": true,
+      "imgsz": true,
+      "close_mosaic": true,
+      "optimizer": true,
+      "lr0": true,
+      "lrf": true,
+      "cos_lr": true,
+      "warmup_epochs": true,
+      "mosaic": true,
+      "mixup": true,
+      "copy_paste": true,
+      "scale": true,
+      "perspective": true,
+      "hsv_h": true,
+      "hsv_s": true,
+      "hsv_v": true
+    },
+    "all_d1_hyperparams_native": true,
+    "d1_custom_requirements": [
+      "New V8+ train_v2/val_v2 dataset YAML with class 14='person'",
+      "Repeat-factor oversampled image list generator"
+    ],
+    "d2_native_vs_custom": {
+      "erasing_in_default_cfg": true,
+      "rect_in_default_cfg": true,
+      "nwd_loss_native_in_ultralytics": false,
+      "seesaw_hierarchical_native_in_ultralytics": false,
+      "teacher_student_distill_native_in_ultralytics": false
+    },
+    "d2_custom_modules_required": [
+      "CustomDetectionLoss subclass overriding v8DetectionLoss bbox term with 0.55*CIoU + 0.45*NWD",
+      "CustomHierarchicalSeesawLoss head/criterion on 14-fine + 4-coarse logits",
+      "CustomDistillationTrainer loading frozen YOLOv11-L teacher for KL + CWD FPN distill"
+    ],
+    "local_assets_on_disk": {
+      "uvh26_yolov11s_pt_exists": true,
+      "yolo11l_teacher_on_disk": false,
+      "coco_person_cutout_pool_images": 204,
+      "coco_person_cutout_pool_boxes": 793
+    },
+    "d1_yaml_keys_checked": 23,
+    "d2_yaml_keys_checked": 6
+  },
+  "prototype_math_unit_checks": {
+    "nwd_tiny_box_gradient_test": {
+      "far_zero_iou_nwd_loss": 0.8466,
+      "near_overlap_nwd_loss": 0.2684,
+      "far_grad_norm_nonzero": 0.008472,
+      "monotonic_decrease": true,
+      "near_grad_finite": true
+    },
+    "hierarchical_14to4_projection_test": {
+      "coarse_prob_sum_mean": 1.0,
+      "loss_val": 1.8149,
+      "grad_finite": true
+    },
+    "repeat_factor_formula_demo_on_s1_counts": {
+      "Hatchback": 1.0,
+      "Sedan": 1.101,
+      "SUV": 1.208,
+      "MUV": 1.018,
+      "Bus": 1.463,
+      "Truck": 1.208,
+      "Three-wheeler": 1.0,
+      "Two-wheeler": 1.0,
+      "LCV": 1.0,
+      "Mini-bus": 2.834,
+      "tempo-traveller": "MISSING_DATA_CANNOT_OVERSAMPLE",
+      "bicycle": 1.488,
+      "Van": 1.44,
+      "Others": "MISSING_DATA_CANNOT_OVERSAMPLE"
+    }
+  },
+  "stage1_frozen_validator_baseline": {
+    "validation_passed": true,
+    "error_count": 0,
+    "errors": [],
+    "warning_count": 0,
+    "warnings": [],
+    "high_overlap_pairs_ge_055": [],
+    "ignore_gt_conflicts_ge_050": [],
+    "canonical_vs_coco_parity": {
+      "image_count_match": true,
+      "vehicle_count_match": true,
+      "ignore_count_match": true,
+      "per_class_count_match": true,
+      "all_bbox_xywh_match": true
+    },
+    "phase5_disjoint_verified": true
+  }
+}

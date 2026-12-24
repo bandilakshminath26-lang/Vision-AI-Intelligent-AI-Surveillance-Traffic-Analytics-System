@@ -1,0 +1,159 @@
+{
+  "passes": {
+    "conf010": {
+      "frame_count_recalc": 3035,
+      "matches_bench_count": true,
+      "inf_mean_recalc": 27.342,
+      "inf_median_recalc": 24.899,
+      "inf_p95_recalc": 40.281,
+      "inf_p99_recalc": 71.337,
+      "inf_max_recalc": 237.69,
+      "pipeline_fps_excl_disk_recalc": 26.182,
+      "wall_fps_incl_disk_recalc": 14.97,
+      "matches_reported_exactly": false,
+      "typeperf_csv_audit": {
+        "total_csv_data_rows": 196,
+        "blank_warmup_rows_turned_into_zeros_by_phase5_parser": 1,
+        "valid_non_blank_rows": 195,
+        "gpu_engine_columns": 449,
+        "distinct_gpu_pids_in_header_top5": [
+          [
+            "12552",
+            30
+          ],
+          [
+            "1492",
+            30
+          ],
+          [
+            "17376",
+            30
+          ],
+          [
+            "34536",
+            30
+          ],
+          [
+            "4",
+            30
+          ]
+        ],
+        "avail_ram_valid_min_mb": 1810.0,
+        "avail_ram_valid_max_mb": 2725.0,
+        "avail_ram_valid_mean_mb": 2147.6,
+        "cpu_valid_mean_pct": 26.79
+      },
+      "per_video_mean_inf_ms": {
+        "V1_urban_gantry": 28.513,
+        "V2_highway_street_60fps": 26.585,
+        "V3_dense_auto_junction": 27.261,
+        "V4_portrait_highway": 27.378,
+        "V5_portrait_dense_market": 26.315,
+        "V6_indian_street_closeup": 28.958,
+        "V7_overhead_sparse_road": 27.264
+      }
+    },
+    "conf015": {
+      "frame_count_recalc": 3035,
+      "matches_bench_count": true,
+      "inf_mean_recalc": 36.554,
+      "inf_median_recalc": 34.043,
+      "inf_p95_recalc": 56.319,
+      "inf_p99_recalc": 93.282,
+      "inf_max_recalc": 241.474,
+      "pipeline_fps_excl_disk_recalc": 19.305,
+      "wall_fps_incl_disk_recalc": 15.756,
+      "matches_reported_exactly": true,
+      "typeperf_csv_audit": {
+        "total_csv_data_rows": 185,
+        "blank_warmup_rows_turned_into_zeros_by_phase5_parser": 1,
+        "valid_non_blank_rows": 184,
+        "gpu_engine_columns": 449,
+        "distinct_gpu_pids_in_header_top5": [
+          [
+            "12552",
+            30
+          ],
+          [
+            "1492",
+            30
+          ],
+          [
+            "17376",
+            30
+          ],
+          [
+            "34536",
+            30
+          ],
+          [
+            "4",
+            30
+          ]
+        ],
+        "avail_ram_valid_min_mb": 493.0,
+        "avail_ram_valid_max_mb": 1744.0,
+        "avail_ram_valid_mean_mb": 1085.2,
+        "cpu_valid_mean_pct": 34.0
+      },
+      "per_video_mean_inf_ms": {
+        "V1_urban_gantry": 33.394,
+        "V2_highway_street_60fps": 37.06,
+        "V3_dense_auto_junction": 38.513,
+        "V4_portrait_highway": 41.16,
+        "V5_portrait_dense_market": 36.534,
+        "V6_indian_street_closeup": 37.676,
+        "V7_overhead_sparse_road": 32.729
+      }
+    }
+  },
+  "c010_to_c015_mean_inf_slowdown_pct": 33.69,
+  "c010_to_c015_per_video_slowdown_pct": {
+    "V1_urban_gantry": 17.12,
+    "V2_highway_street_60fps": 39.4,
+    "V3_dense_auto_junction": 41.28,
+    "V4_portrait_highway": 50.34,
+    "V5_portrait_dense_market": 38.83,
+    "V6_indian_street_closeup": 30.11,
+    "V7_overhead_sparse_road": 20.04
+  },
+  "soak_300s_audit": {
+    "total_frames_sum_across_minutes": 6167,
+    "reported_total_frames": 6167,
+    "weighted_mean_inf_ms_from_minutes": 28.188,
+    "reported_overall_mean_inf_ms": 28.188,
+    "note_on_postprocess_in_soak": "In run_phase5_gpu_soak.py line 198, top_k=:1000 slice was taken without argsort, though conf=0.10 frame det counts rarely exceed ~60 (<1000).",
+    "typeperf_csv_audit": {
+      "total_csv_data_rows": 292,
+      "blank_warmup_rows_turned_into_zeros_by_phase5_parser": 1,
+      "valid_non_blank_rows": 291,
+      "gpu_engine_columns": 449,
+      "distinct_gpu_pids_in_header_top5": [
+        [
+          "12552",
+          30
+        ],
+        [
+          "1492",
+          30
+        ],
+        [
+          "17376",
+          30
+        ],
+        [
+          "34536",
+          30
+        ],
+        [
+          "4",
+          30
+        ]
+      ],
+      "avail_ram_valid_min_mb": 1171.0,
+      "avail_ram_valid_max_mb": 2279.0,
+      "avail_ram_valid_mean_mb": 1774.9,
+      "cpu_valid_mean_pct": 27.24
+    }
+  }
+}

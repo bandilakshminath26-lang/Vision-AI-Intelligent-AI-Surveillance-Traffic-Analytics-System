@@ -1,0 +1,3809 @@
+{
+  "info": {
+    "description": "VisionGuard AI Phase 6 Independent Vehicle GT (phase6_pilot_v1.1)",
+    "version": "1.1",
+    "date_created": "2026-12-11T18:22:00+05:30",
+    "detector_predictions_used": false
+  },
+  "images": [
+    {
+      "id": 1,
+      "file_name": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V1_urban_gantry/frame_0240.bmp",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "frame_key": "V1_urban_gantry__F0240",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": 2,
+      "file_name": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V3_dense_auto_junction/frame_0260.bmp",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 260,
+      "frame_key": "V3_dense_auto_junction__F0260",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": 3,
+      "file_name": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V5_portrait_dense_market/frame_0145.bmp",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "frame_key": "V5_portrait_dense_market__F0145",
+      "width": 540,
+      "height": 960
+    }
+  ],
+  "categories": [
+    {
+      "id": 0,
+      "name": "Hatchback",
+      "supercategory": "passenger_vehicle"
+    },
+    {
+      "id": 1,
+      "name": "Sedan",
+      "supercategory": "passenger_vehicle"
+    },
+    {
+      "id": 2,
+      "name": "SUV",
+      "supercategory": "passenger_vehicle"
+    },
+    {
+      "id": 3,
+      "name": "MUV",
+      "supercategory": "passenger_vehicle"
+    },
+    {
+      "id": 4,
+      "name": "Bus",
+      "supercategory": "heavy_commercial"
+    },
+    {
+      "id": 5,
+      "name": "Truck",
+      "supercategory": "heavy_commercial"
+    },
+    {
+      "id": 6,
+      "name": "Three-wheeler",
+      "supercategory": "three_wheeler"
+    },
+    {
+      "id": 7,
+      "name": "Two-wheeler",
+      "supercategory": "two_wheeler"
+    },
+    {
+      "id": 8,
+      "name": "LCV",
+      "supercategory": "heavy_commercial"
+    },
+    {
+      "id": 9,
+      "name": "Mini-bus",
+      "supercategory": "heavy_commercial"
+    },
+    {
+      "id": 10,
+      "name": "tempo-traveller",
+      "supercategory": "heavy_commercial"
+    },
+    {
+      "id": 11,
+      "name": "bicycle",
+      "supercategory": "two_wheeler"
+    },
+    {
+      "id": 12,
+      "name": "Van",
+      "supercategory": "passenger_vehicle"
+    },
+    {
+      "id": 13,
+      "name": "Others",
+      "supercategory": "others"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "annotation_id_canonical": "V1_F0240_A001",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        492.0,
+        47.0,
+        48.0
+      ],
+      "area": 2256.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": true,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 2,
+      "annotation_id_canonical": "V1_F0240_A002",
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        266.0,
+        478.0,
+        100.0,
+        62.0
+      ],
+      "area": 6200.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": true,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 3,
+      "annotation_id_canonical": "V1_F0240_A003",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        58.0,
+        376.0,
+        90.0,
+        63.0
+      ],
+      "area": 5670.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 4,
+      "annotation_id_canonical": "V1_F0240_A004",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        128.0,
+        399.0,
+        24.0,
+        57.0
+      ],
+      "area": 1368.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 5,
+      "annotation_id_canonical": "V1_F0240_A005",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        11.0,
+        319.0,
+        23.0,
+        30.0
+      ],
+      "area": 690.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 6,
+      "annotation_id_canonical": "V1_F0240_A006",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        53.0,
+        323.0,
+        23.0,
+        34.0
+      ],
+      "area": 782.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 7,
+      "annotation_id_canonical": "V1_F0240_A007",
+      "image_id": 1,
+      "category_id": 11,
+      "bbox": [
+        92.0,
+        317.0,
+        19.0,
+        43.0
+      ],
+      "area": 817.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 8,
+      "annotation_id_canonical": "V1_F0240_A008",
+      "image_id": 1,
+      "category_id": 3,
+      "bbox": [
+        216.0,
+        308.0,
+        58.0,
+        49.0
+      ],
+      "area": 2842.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 9,
+      "annotation_id_canonical": "V1_F0240_A009",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        183.0,
+        318.0,
+        21.0,
+        42.0
+      ],
+      "area": 882.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 10,
+      "annotation_id_canonical": "V1_F0240_A010",
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        210.0,
+        286.0,
+        40.0,
+        35.0
+      ],
+      "area": 1400.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 11,
+      "annotation_id_canonical": "V1_F0240_A011",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        210.0,
+        273.0,
+        14.0,
+        17.0
+      ],
+      "area": 238.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 12,
+      "annotation_id_canonical": "V1_F0240_A012",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        244.0,
+        248.0,
+        14.0,
+        26.0
+      ],
+      "area": 364.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 13,
+      "annotation_id_canonical": "V1_F0240_A013",
+      "image_id": 1,
+      "category_id": 9,
+      "bbox": [
+        168.0,
+        232.0,
+        58.0,
+        43.0
+      ],
+      "area": 2494.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 14,
+      "annotation_id_canonical": "V1_F0240_A014",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        220.0,
+        224.0,
+        25.0,
+        34.0
+      ],
+      "area": 850.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 15,
+      "annotation_id_canonical": "V1_F0240_A015",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        150.0,
+        256.0,
+        21.0,
+        26.0
+      ],
+      "area": 546.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 16,
+      "annotation_id_canonical": "V1_F0240_A016",
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        353.0,
+        300.0,
+        39.0,
+        40.0
+      ],
+      "area": 1560.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 17,
+      "annotation_id_canonical": "V1_F0240_A017",
+      "image_id": 1,
+      "category_id": 3,
+      "bbox": [
+        368.0,
+        257.0,
+        28.0,
+        35.0
+      ],
+      "area": 980.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 18,
+      "annotation_id_canonical": "V1_F0240_A018",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        294.0,
+        261.0,
+        29.0,
+        32.0
+      ],
+      "area": 928.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 19,
+      "annotation_id_canonical": "V1_F0240_A019",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        324.0,
+        240.0,
+        12.0,
+        21.0
+      ],
+      "area": 252.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 20,
+      "annotation_id_canonical": "V1_F0240_A020",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        319.0,
+        222.0,
+        12.0,
+        18.0
+      ],
+      "area": 216.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 21,
+      "annotation_id_canonical": "V1_F0240_A021",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        375.0,
+        240.0,
+        22.0,
+        22.0
+      ],
+      "area": 484.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 22,
+      "annotation_id_canonical": "V1_F0240_A022",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        356.0,
+        220.0,
+        20.0,
+        17.0
+      ],
+      "area": 340.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 23,
+      "annotation_id_canonical": "V1_F0240_A023",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        384.0,
+        206.0,
+        21.0,
+        32.0
+      ],
+      "area": 672.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 24,
+      "annotation_id_canonical": "V1_F0240_A024",
+      "image_id": 1,
+      "category_id": 5,
+      "bbox": [
+        364.0,
+        202.0,
+        20.0,
+        29.0
+      ],
+      "area": 580.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 25,
+      "annotation_id_canonical": "V1_F0240_A025",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        276.0,
+        212.0,
+        20.0,
+        29.0
+      ],
+      "area": 580.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 26,
+      "annotation_id_canonical": "V1_F0240_A026",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        305.0,
+        206.0,
+        15.0,
+        18.0
+      ],
+      "area": 270.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 27,
+      "annotation_id_canonical": "V1_F0240_A027",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        320.0,
+        198.0,
+        15.0,
+        16.0
+      ],
+      "area": 240.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 28,
+      "annotation_id_canonical": "V1_F0240_A028",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        335.0,
+        193.0,
+        14.0,
+        20.0
+      ],
+      "area": 280.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 29,
+      "annotation_id_canonical": "V1_F0240_A029",
+      "image_id": 1,
+      "category_id": 5,
+      "bbox": [
+        348.0,
+        190.0,
+        17.0,
+        20.0
+      ],
+      "area": 340.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 30,
+      "annotation_id_canonical": "V1_F0240_A030",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        378.0,
+        196.0,
+        13.0,
+        12.0
+      ],
+      "area": 156.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 31,
+      "annotation_id_canonical": "V1_F0240_A031",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        383.0,
+        187.0,
+        12.0,
+        12.0
+      ],
+      "area": 144.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 32,
+      "annotation_id_canonical": "V1_F0240_A032",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        387.0,
+        178.0,
+        11.0,
+        12.0
+      ],
+      "area": 132.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 33,
+      "annotation_id_canonical": "V1_F0240_A033",
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        558.0,
+        412.0,
+        124.0,
+        114.0
+      ],
+      "area": 14136.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 34,
+      "annotation_id_canonical": "V1_F0240_A034",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        458.0,
+        389.0,
+        68.0,
+        96.0
+      ],
+      "area": 6528.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 35,
+      "annotation_id_canonical": "V1_F0240_A035",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        438.0,
+        305.0,
+        55.0,
+        95.0
+      ],
+      "area": 5225.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 36,
+      "annotation_id_canonical": "V1_F0240_A036",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        504.0,
+        327.0,
+        20.0,
+        18.0
+      ],
+      "area": 360.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 37,
+      "annotation_id_canonical": "V1_F0240_A037",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        526.0,
+        316.0,
+        23.0,
+        27.0
+      ],
+      "area": 621.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 38,
+      "annotation_id_canonical": "V1_F0240_A038",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        533.0,
+        370.0,
+        33.0,
+        38.0
+      ],
+      "area": 1254.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 39,
+      "annotation_id_canonical": "V1_F0240_A039",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        555.0,
+        325.0,
+        21.0,
+        19.0
+      ],
+      "area": 399.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 40,
+      "annotation_id_canonical": "V1_F0240_A040",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        580.0,
+        367.0,
+        26.0,
+        48.0
+      ],
+      "area": 1248.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 41,
+      "annotation_id_canonical": "V1_F0240_A041",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        489.0,
+        286.0,
+        37.0,
+        42.0
+      ],
+      "area": 1554.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 42,
+      "annotation_id_canonical": "V1_F0240_A042",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        432.0,
+        280.0,
+        33.0,
+        38.0
+      ],
+      "area": 1254.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 43,
+      "annotation_id_canonical": "V1_F0240_A043",
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        464.0,
+        272.0,
+        33.0,
+        37.0
+      ],
+      "area": 1221.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 44,
+      "annotation_id_canonical": "V1_F0240_A044",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        478.0,
+        258.0,
+        28.0,
+        31.0
+      ],
+      "area": 868.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 45,
+      "annotation_id_canonical": "V1_F0240_A045",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        448.0,
+        246.0,
+        28.0,
+        32.0
+      ],
+      "area": 896.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 46,
+      "annotation_id_canonical": "V1_F0240_A046",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        422.0,
+        248.0,
+        27.0,
+        35.0
+      ],
+      "area": 945.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 47,
+      "annotation_id_canonical": "V1_F0240_A047",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        464.0,
+        244.0,
+        19.0,
+        23.0
+      ],
+      "area": 437.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 48,
+      "annotation_id_canonical": "V1_F0240_A048",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        422.0,
+        232.0,
+        27.0,
+        23.0
+      ],
+      "area": 621.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 49,
+      "annotation_id_canonical": "V1_F0240_A049",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        450.0,
+        235.0,
+        18.0,
+        17.0
+      ],
+      "area": 306.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 50,
+      "annotation_id_canonical": "V1_F0240_A050",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        482.0,
+        236.0,
+        13.0,
+        21.0
+      ],
+      "area": 273.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 51,
+      "annotation_id_canonical": "V1_F0240_A051",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        470.0,
+        232.0,
+        12.0,
+        19.0
+      ],
+      "area": 228.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 52,
+      "annotation_id_canonical": "V1_F0240_A052",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        497.0,
+        222.0,
+        20.0,
+        25.0
+      ],
+      "area": 500.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 53,
+      "annotation_id_canonical": "V1_F0240_A053",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        478.0,
+        210.0,
+        18.0,
+        23.0
+      ],
+      "area": 414.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 54,
+      "annotation_id_canonical": "V1_F0240_A054",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        458.0,
+        210.0,
+        17.0,
+        17.0
+      ],
+      "area": 289.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 55,
+      "annotation_id_canonical": "V1_F0240_A055",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        437.0,
+        215.0,
+        16.0,
+        16.0
+      ],
+      "area": 256.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 56,
+      "annotation_id_canonical": "V1_F0240_A056",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        417.0,
+        214.0,
+        17.0,
+        17.0
+      ],
+      "area": 289.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 57,
+      "annotation_id_canonical": "V1_F0240_A057",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        432.0,
+        198.0,
+        14.0,
+        18.0
+      ],
+      "area": 252.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 58,
+      "annotation_id_canonical": "V1_F0240_A058",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        417.0,
+        198.0,
+        14.0,
+        16.0
+      ],
+      "area": 224.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 59,
+      "annotation_id_canonical": "V1_F0240_A059",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        497.0,
+        204.0,
+        17.0,
+        16.0
+      ],
+      "area": 272.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 60,
+      "annotation_id_canonical": "V1_F0240_A060",
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        477.0,
+        193.0,
+        16.0,
+        16.0
+      ],
+      "area": 256.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 61,
+      "annotation_id_canonical": "V1_F0240_A061",
+      "image_id": 1,
+      "category_id": 4,
+      "bbox": [
+        746.0,
+        322.0,
+        214.0,
+        218.0
+      ],
+      "area": 46652.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 62,
+      "annotation_id_canonical": "V1_F0240_A062",
+      "image_id": 1,
+      "category_id": 5,
+      "bbox": [
+        790.0,
+        245.0,
+        170.0,
+        120.0
+      ],
+      "area": 20400.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 63,
+      "annotation_id_canonical": "V1_F0240_A063",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        658.0,
+        294.0,
+        25.0,
+        28.0
+      ],
+      "area": 700.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 64,
+      "annotation_id_canonical": "V1_F0240_A064",
+      "image_id": 1,
+      "category_id": 7,
+      "bbox": [
+        623.0,
+        276.0,
+        18.0,
+        44.0
+      ],
+      "area": 792.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 65,
+      "annotation_id_canonical": "V1_F0240_A065",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        694.0,
+        293.0,
+        50.0,
+        50.0
+      ],
+      "area": 2500.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 66,
+      "annotation_id_canonical": "V1_F0240_A066",
+      "image_id": 1,
+      "category_id": 3,
+      "bbox": [
+        641.0,
+        265.0,
+        42.0,
+        40.0
+      ],
+      "area": 1680.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 67,
+      "annotation_id_canonical": "V1_F0240_A067",
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        626.0,
+        254.0,
+        34.0,
+        35.0
+      ],
+      "area": 1190.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 68,
+      "annotation_id_canonical": "V1_F0240_A068",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        584.0,
+        258.0,
+        32.0,
+        35.0
+      ],
+      "area": 1120.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 69,
+      "annotation_id_canonical": "V1_F0240_A069",
+      "image_id": 1,
+      "category_id": 5,
+      "bbox": [
+        530.0,
+        236.0,
+        54.0,
+        61.0
+      ],
+      "area": 3294.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 70,
+      "annotation_id_canonical": "V1_F0240_A070",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        598.0,
+        245.0,
+        25.0,
+        32.0
+      ],
+      "area": 800.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 71,
+      "annotation_id_canonical": "V1_F0240_A071",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        577.0,
+        236.0,
+        23.0,
+        27.0
+      ],
+      "area": 621.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 72,
+      "annotation_id_canonical": "V1_F0240_A072",
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        546.0,
+        222.0,
+        30.0,
+        20.0
+      ],
+      "area": 600.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 73,
+      "annotation_id_canonical": "V1_F0240_A073",
+      "image_id": 1,
+      "category_id": 6,
+      "bbox": [
+        570.0,
+        212.0,
+        24.0,
+        18.0
+      ],
+      "area": 432.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 74,
+      "annotation_id_canonical": "V1_F0240_A074",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        525.0,
+        212.0,
+        19.0,
+        15.0
+      ],
+      "area": 285.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 75,
+      "annotation_id_canonical": "V1_F0240_A075",
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        546.0,
+        214.0,
+        22.0,
+        13.0
+      ],
+      "area": 286.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 76,
+      "annotation_id_canonical": "V1_F0240_A076",
+      "image_id": 1,
+      "category_id": 6,
+      "bbox": [
+        524.0,
+        227.0,
+        16.0,
+        15.0
+      ],
+      "area": 240.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 77,
+      "annotation_id_canonical": "V3_F0260_A001",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        0.0,
+        243.0,
+        47.0,
+        46.0
+      ],
+      "area": 2162.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 78,
+      "annotation_id_canonical": "V3_F0260_A002",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        76.0,
+        179.0,
+        52.0,
+        47.0
+      ],
+      "area": 2444.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 79,
+      "annotation_id_canonical": "V3_F0260_A003",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        150.0,
+        181.0,
+        50.0,
+        66.0
+      ],
+      "area": 3300.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 80,
+      "annotation_id_canonical": "V3_F0260_A004",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        195.0,
+        113.0,
+        38.0,
+        47.0
+      ],
+      "area": 1786.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 81,
+      "annotation_id_canonical": "V3_F0260_A005",
+      "image_id": 2,
+      "category_id": 7,
+      "bbox": [
+        265.0,
+        81.0,
+        24.0,
+        39.0
+      ],
+      "area": 936.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "distant",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 82,
+      "annotation_id_canonical": "V3_F0260_A006",
+      "image_id": 2,
+      "category_id": 7,
+      "bbox": [
+        161.0,
+        498.0,
+        56.0,
+        42.0
+      ],
+      "area": 2352.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 83,
+      "annotation_id_canonical": "V3_F0260_A007",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        160.0,
+        379.0,
+        95.0,
+        134.0
+      ],
+      "area": 12730.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 84,
+      "annotation_id_canonical": "V3_F0260_A008",
+      "image_id": 2,
+      "category_id": 7,
+      "bbox": [
+        195.0,
+        333.0,
+        53.0,
+        62.0
+      ],
+      "area": 3286.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 85,
+      "annotation_id_canonical": "V3_F0260_A009",
+      "image_id": 2,
+      "category_id": 7,
+      "bbox": [
+        249.0,
+        415.0,
+        49.0,
+        119.0
+      ],
+      "area": 5831.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 86,
+      "annotation_id_canonical": "V3_F0260_A010",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        335.0,
+        494.0,
+        83.0,
+        46.0
+      ],
+      "area": 3818.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "heavy",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 87,
+      "annotation_id_canonical": "V3_F0260_A011",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        320.0,
+        396.0,
+        72.0,
+        120.0
+      ],
+      "area": 8640.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 88,
+      "annotation_id_canonical": "V3_F0260_A012",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        398.0,
+        394.0,
+        81.0,
+        141.0
+      ],
+      "area": 11421.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 89,
+      "annotation_id_canonical": "V3_F0260_A013",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        495.0,
+        405.0,
+        79.0,
+        135.0
+      ],
+      "area": 10665.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 90,
+      "annotation_id_canonical": "V3_F0260_A014",
+      "image_id": 2,
+      "category_id": 3,
+      "bbox": [
+        268.0,
+        286.0,
+        86.0,
+        110.0
+      ],
+      "area": 9460.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 91,
+      "annotation_id_canonical": "V3_F0260_A015",
+      "image_id": 2,
+      "category_id": 12,
+      "bbox": [
+        330.0,
+        207.0,
+        54.0,
+        87.0
+      ],
+      "area": 4698.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 92,
+      "annotation_id_canonical": "V3_F0260_A016",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        404.0,
+        304.0,
+        60.0,
+        92.0
+      ],
+      "area": 5520.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 93,
+      "annotation_id_canonical": "V3_F0260_A017",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        398.0,
+        236.0,
+        54.0,
+        80.0
+      ],
+      "area": 4320.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 94,
+      "annotation_id_canonical": "V3_F0260_A018",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        454.0,
+        266.0,
+        58.0,
+        94.0
+      ],
+      "area": 5452.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 95,
+      "annotation_id_canonical": "V3_F0260_A019",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        452.0,
+        202.0,
+        46.0,
+        74.0
+      ],
+      "area": 3404.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 96,
+      "annotation_id_canonical": "V3_F0260_A020",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        514.0,
+        246.0,
+        62.0,
+        98.0
+      ],
+      "area": 6076.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 97,
+      "annotation_id_canonical": "V3_F0260_A021",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        512.0,
+        206.0,
+        46.0,
+        66.0
+      ],
+      "area": 3036.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 98,
+      "annotation_id_canonical": "V3_F0260_A022",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        512.0,
+        174.0,
+        44.0,
+        50.0
+      ],
+      "area": 2200.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 99,
+      "annotation_id_canonical": "V3_F0260_A023",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        446.0,
+        172.0,
+        42.0,
+        54.0
+      ],
+      "area": 2268.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 100,
+      "annotation_id_canonical": "V3_F0260_A024",
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        377.0,
+        174.0,
+        59.0,
+        72.0
+      ],
+      "area": 4248.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 101,
+      "annotation_id_canonical": "V3_F0260_A025",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        334.0,
+        152.0,
+        48.0,
+        56.0
+      ],
+      "area": 2688.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 102,
+      "annotation_id_canonical": "V3_F0260_A026",
+      "image_id": 2,
+      "category_id": 3,
+      "bbox": [
+        329.0,
+        108.0,
+        47.0,
+        62.0
+      ],
+      "area": 2914.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 103,
+      "annotation_id_canonical": "V3_F0260_A027",
+      "image_id": 2,
+      "category_id": 4,
+      "bbox": [
+        357.0,
+        50.0,
+        55.0,
+        78.0
+      ],
+      "area": 4290.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 104,
+      "annotation_id_canonical": "V3_F0260_A028",
+      "image_id": 2,
+      "category_id": 4,
+      "bbox": [
+        375.0,
+        18.0,
+        59.0,
+        78.0
+      ],
+      "area": 4602.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 105,
+      "annotation_id_canonical": "V3_F0260_A029",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        389.0,
+        127.0,
+        42.0,
+        44.0
+      ],
+      "area": 1848.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 106,
+      "annotation_id_canonical": "V3_F0260_A030",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        406.0,
+        102.0,
+        36.0,
+        36.0
+      ],
+      "area": 1296.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 107,
+      "annotation_id_canonical": "V3_F0260_A031",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        432.0,
+        146.0,
+        39.0,
+        54.0
+      ],
+      "area": 2106.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 108,
+      "annotation_id_canonical": "V3_F0260_A032",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        427.0,
+        124.0,
+        36.0,
+        36.0
+      ],
+      "area": 1296.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 109,
+      "annotation_id_canonical": "V3_F0260_A033",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        440.0,
+        100.0,
+        38.0,
+        36.0
+      ],
+      "area": 1368.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 110,
+      "annotation_id_canonical": "V3_F0260_A034",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        460.0,
+        118.0,
+        36.0,
+        52.0
+      ],
+      "area": 1872.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 111,
+      "annotation_id_canonical": "V3_F0260_A035",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        473.0,
+        146.0,
+        40.0,
+        59.0
+      ],
+      "area": 2360.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 112,
+      "annotation_id_canonical": "V3_F0260_A036",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        492.0,
+        124.0,
+        39.0,
+        48.0
+      ],
+      "area": 1872.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 113,
+      "annotation_id_canonical": "V3_F0260_A037",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        502.0,
+        92.0,
+        38.0,
+        46.0
+      ],
+      "area": 1748.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 114,
+      "annotation_id_canonical": "V3_F0260_A038",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        512.0,
+        127.0,
+        46.0,
+        67.0
+      ],
+      "area": 3082.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 115,
+      "annotation_id_canonical": "V3_F0260_A039",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        432.0,
+        60.0,
+        34.0,
+        34.0
+      ],
+      "area": 1156.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 116,
+      "annotation_id_canonical": "V3_F0260_A040",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        448.0,
+        82.0,
+        34.0,
+        36.0
+      ],
+      "area": 1224.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 117,
+      "annotation_id_canonical": "V3_F0260_A041",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        478.0,
+        74.0,
+        32.0,
+        34.0
+      ],
+      "area": 1088.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 118,
+      "annotation_id_canonical": "V3_F0260_A042",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        508.0,
+        76.0,
+        34.0,
+        42.0
+      ],
+      "area": 1428.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 119,
+      "annotation_id_canonical": "V3_F0260_A043",
+      "image_id": 2,
+      "category_id": 3,
+      "bbox": [
+        738.0,
+        326.0,
+        166.0,
+        214.0
+      ],
+      "area": 35524.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 120,
+      "annotation_id_canonical": "V3_F0260_A044",
+      "image_id": 2,
+      "category_id": 7,
+      "bbox": [
+        773.0,
+        490.0,
+        72.0,
+        50.0
+      ],
+      "area": 3600.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 121,
+      "annotation_id_canonical": "V3_F0260_A045",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        876.0,
+        224.0,
+        84.0,
+        73.0
+      ],
+      "area": 6132.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 122,
+      "annotation_id_canonical": "V3_F0260_A046",
+      "image_id": 2,
+      "category_id": 12,
+      "bbox": [
+        799.0,
+        166.0,
+        102.0,
+        78.0
+      ],
+      "area": 7956.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 123,
+      "annotation_id_canonical": "V3_F0260_A047",
+      "image_id": 2,
+      "category_id": 7,
+      "bbox": [
+        886.0,
+        138.0,
+        46.0,
+        50.0
+      ],
+      "area": 2300.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 124,
+      "annotation_id_canonical": "V3_F0260_A048",
+      "image_id": 2,
+      "category_id": 12,
+      "bbox": [
+        864.0,
+        54.0,
+        92.0,
+        64.0
+      ],
+      "area": 5888.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 125,
+      "annotation_id_canonical": "V3_F0260_A049",
+      "image_id": 2,
+      "category_id": 2,
+      "bbox": [
+        672.0,
+        82.0,
+        86.0,
+        49.0
+      ],
+      "area": 4214.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 126,
+      "annotation_id_canonical": "V3_F0260_A050",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        700.0,
+        115.0,
+        48.0,
+        51.0
+      ],
+      "area": 2448.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 127,
+      "annotation_id_canonical": "V3_F0260_A051",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        638.0,
+        114.0,
+        40.0,
+        44.0
+      ],
+      "area": 1760.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 128,
+      "annotation_id_canonical": "V3_F0260_A052",
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        606.0,
+        86.0,
+        49.0,
+        36.0
+      ],
+      "area": 1764.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 129,
+      "annotation_id_canonical": "V5_F0145_A001",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        0.0,
+        820.0,
+        84.0,
+        140.0
+      ],
+      "area": 11760.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 130,
+      "annotation_id_canonical": "V5_F0145_A002",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        306.0,
+        790.0,
+        89.0,
+        170.0
+      ],
+      "area": 15130.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 131,
+      "annotation_id_canonical": "V5_F0145_A003",
+      "image_id": 3,
+      "category_id": 11,
+      "bbox": [
+        150.0,
+        717.0,
+        56.0,
+        160.0
+      ],
+      "area": 8960.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 132,
+      "annotation_id_canonical": "V5_F0145_A004",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        177.0,
+        655.0,
+        71.0,
+        140.0
+      ],
+      "area": 9940.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 133,
+      "annotation_id_canonical": "V5_F0145_A005",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        172.0,
+        620.0,
+        58.0,
+        118.0
+      ],
+      "area": 6844.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 134,
+      "annotation_id_canonical": "V5_F0145_A006",
+      "image_id": 3,
+      "category_id": 11,
+      "bbox": [
+        360.0,
+        657.0,
+        58.0,
+        136.0
+      ],
+      "area": 7888.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 135,
+      "annotation_id_canonical": "V5_F0145_A007",
+      "image_id": 3,
+      "category_id": 11,
+      "bbox": [
+        412.0,
+        715.0,
+        26.0,
+        73.0
+      ],
+      "area": 1898.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 136,
+      "annotation_id_canonical": "V5_F0145_A008",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        484.0,
+        704.0,
+        56.0,
+        146.0
+      ],
+      "area": 8176.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 137,
+      "annotation_id_canonical": "V5_F0145_A009",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        488.0,
+        855.0,
+        52.0,
+        93.0
+      ],
+      "area": 4836.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": true,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 138,
+      "annotation_id_canonical": "V5_F0145_A010",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        242.0,
+        554.0,
+        57.0,
+        129.0
+      ],
+      "area": 7353.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 139,
+      "annotation_id_canonical": "V5_F0145_A011",
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        322.0,
+        558.0,
+        83.0,
+        164.0
+      ],
+      "area": 13612.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 140,
+      "annotation_id_canonical": "V5_F0145_A012",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        336.0,
+        514.0,
+        55.0,
+        48.0
+      ],
+      "area": 2640.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 141,
+      "annotation_id_canonical": "V5_F0145_A013",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        342.0,
+        488.0,
+        53.0,
+        47.0
+      ],
+      "area": 2491.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 142,
+      "annotation_id_canonical": "V5_F0145_A014",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        52.0,
+        541.0,
+        62.0,
+        116.0
+      ],
+      "area": 7192.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 143,
+      "annotation_id_canonical": "V5_F0145_A015",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        106.0,
+        478.0,
+        46.0,
+        98.0
+      ],
+      "area": 4508.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 144,
+      "annotation_id_canonical": "V5_F0145_A016",
+      "image_id": 3,
+      "category_id": 2,
+      "bbox": [
+        319.0,
+        414.0,
+        119.0,
+        121.0
+      ],
+      "area": 14399.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 145,
+      "annotation_id_canonical": "V5_F0145_A017",
+      "image_id": 3,
+      "category_id": 8,
+      "bbox": [
+        375.0,
+        367.0,
+        91.0,
+        95.0
+      ],
+      "area": 8645.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "heavy_commercial"
+      }
+    },
+    {
+      "id": 146,
+      "annotation_id_canonical": "V5_F0145_A018",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        200.0,
+        424.0,
+        40.0,
+        94.0
+      ],
+      "area": 3760.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 147,
+      "annotation_id_canonical": "V5_F0145_A019",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        246.0,
+        354.0,
+        30.0,
+        56.0
+      ],
+      "area": 1680.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "heavy",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 148,
+      "annotation_id_canonical": "V5_F0145_A020",
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        143.0,
+        334.0,
+        57.0,
+        82.0
+      ],
+      "area": 4674.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 149,
+      "annotation_id_canonical": "V5_F0145_A021",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        74.0,
+        380.0,
+        36.0,
+        64.0
+      ],
+      "area": 2304.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 150,
+      "annotation_id_canonical": "V5_F0145_A022",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        36.0,
+        384.0,
+        40.0,
+        72.0
+      ],
+      "area": 2880.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 151,
+      "annotation_id_canonical": "V5_F0145_A023",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        0.0,
+        394.0,
+        36.0,
+        74.0
+      ],
+      "area": 2664.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 152,
+      "annotation_id_canonical": "V5_F0145_A024",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        106.0,
+        362.0,
+        36.0,
+        43.0
+      ],
+      "area": 1548.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 153,
+      "annotation_id_canonical": "V5_F0145_A025",
+      "image_id": 3,
+      "category_id": 3,
+      "bbox": [
+        352.0,
+        262.0,
+        80.0,
+        76.0
+      ],
+      "area": 6080.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "passenger_vehicle"
+      }
+    },
+    {
+      "id": 154,
+      "annotation_id_canonical": "V5_F0145_A026",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        306.0,
+        320.0,
+        36.0,
+        66.0
+      ],
+      "area": 2376.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "none",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 155,
+      "annotation_id_canonical": "V5_F0145_A027",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        332.0,
+        285.0,
+        33.0,
+        65.0
+      ],
+      "area": 2145.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 156,
+      "annotation_id_canonical": "V5_F0145_A028",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        292.0,
+        286.0,
+        36.0,
+        60.0
+      ],
+      "area": 2160.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 157,
+      "annotation_id_canonical": "V5_F0145_A029",
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        458.0,
+        360.0,
+        78.0,
+        102.0
+      ],
+      "area": 7956.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "near",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 158,
+      "annotation_id_canonical": "V5_F0145_A030",
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        404.0,
+        318.0,
+        74.0,
+        58.0
+      ],
+      "area": 4292.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 159,
+      "annotation_id_canonical": "V5_F0145_A031",
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        464.0,
+        276.0,
+        74.0,
+        68.0
+      ],
+      "area": 5032.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 160,
+      "annotation_id_canonical": "V5_F0145_A032",
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        476.0,
+        312.0,
+        28.0,
+        50.0
+      ],
+      "area": 1400.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "two_wheeler"
+      }
+    },
+    {
+      "id": 161,
+      "annotation_id_canonical": "V5_F0145_A033",
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        492.0,
+        220.0,
+        48.0,
+        56.0
+      ],
+      "area": 2688.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": true,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 162,
+      "annotation_id_canonical": "V5_F0145_A034",
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        450.0,
+        236.0,
+        46.0,
+        50.0
+      ],
+      "area": 2300.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": false,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 163,
+      "annotation_id_canonical": "V5_F0145_A035",
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        406.0,
+        236.0,
+        46.0,
+        48.0
+      ],
+      "area": 2208.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 164,
+      "annotation_id_canonical": "V5_F0145_A036",
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        348.0,
+        224.0,
+        48.0,
+        50.0
+      ],
+      "area": 2400.0,
+      "iscrowd": 0,
+      "ignore": 0,
+      "attributes": {
+        "distance_bin": "mid",
+        "occlusion": "partial",
+        "truncated": false,
+        "ambiguous": true,
+        "coarse_group": "three_wheeler"
+      }
+    },
+    {
+      "id": 165,
+      "annotation_id_canonical": "V1_F0240_IG001",
+      "image_id": 1,
+      "category_id": 13,
+      "bbox": [
+        388.0,
+        152.0,
+        15.0,
+        26.0
+      ],
+      "area": 390.0,
+      "iscrowd": 1,
+      "ignore": 1,
+      "attributes": {
+        "ignore_type": "unresolvable_tiny_crowd"
+      }
+    },
+    {
+      "id": 166,
+      "annotation_id_canonical": "V1_F0240_IG002",
+      "image_id": 1,
+      "category_id": 13,
+      "bbox": [
+        410.0,
+        155.0,
+        46.0,
+        41.0
+      ],
+      "area": 1886.0,
+      "iscrowd": 1,
+      "ignore": 1,
+      "attributes": {
+        "ignore_type": "unresolvable_tiny_crowd"
+      }
+    },
+    {
+      "id": 167,
+      "annotation_id_canonical": "V3_F0260_IG001",
+      "image_id": 2,
+      "category_id": 13,
+      "bbox": [
+        412.0,
+        0.0,
+        103.0,
+        58.0
+      ],
+      "area": 5974.0,
+      "iscrowd": 1,
+      "ignore": 1,
+      "attributes": {
+        "ignore_type": "unresolvable_tiny_crowd"
+      }
+    },
+    {
+      "id": 168,
+      "annotation_id_canonical": "V5_F0145_IG001",
+      "image_id": 3,
+      "category_id": 13,
+      "bbox": [
+        152.0,
+        260.0,
+        143.0,
+        65.0
+      ],
+      "area": 9295.0,
+      "iscrowd": 1,
+      "ignore": 1,
+      "attributes": {
+        "ignore_type": "unresolvable_dense_overlap"
+      }
+    },
+    {
+      "id": 169,
+      "annotation_id_canonical": "V5_F0145_IG002",
+      "image_id": 3,
+      "category_id": 13,
+      "bbox": [
+        305.0,
+        180.0,
+        235.0,
+        40.0
+      ],
+      "area": 9400.0,
+      "iscrowd": 1,
+      "ignore": 1,
+      "attributes": {
+        "ignore_type": "unresolvable_dense_overlap"
+      }
+    }
+  ]
+}

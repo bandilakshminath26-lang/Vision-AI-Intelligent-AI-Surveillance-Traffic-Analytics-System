@@ -1,0 +1,91 @@
+{
+  "backend": "YOLO26n_OpenVINO_AUTO",
+  "requested_device": "AUTO",
+  "execution_devices": [
+    "GPU.0"
+  ],
+  "cpu_fallback": false,
+  "loaded_from_cache": "True",
+  "precision_hint": "unavailable",
+  "battery_before": {
+    "BatteryStatus": 1,
+    "power_source": "Battery",
+    "EstimatedChargeRemaining": 57
+  },
+  "battery_after": {
+    "BatteryStatus": 1,
+    "power_source": "Battery",
+    "EstimatedChargeRemaining": 57
+  },
+  "load_compile_ms": 1262.65,
+  "cold_first_infer_ms": 49.66,
+  "passes": 3,
+  "frames_per_pass": 44,
+  "total_iterations": 132,
+  "total_detections": 1308,
+  "preprocess_ms": {
+    "count": 132,
+    "mean": 6.642,
+    "median": 6.747,
+    "std": 0.813,
+    "p90": 7.589,
+    "p95": 7.755,
+    "min": 4.207,
+    "max": 9.981
+  },
+  "inference_ms": {
+    "count": 132,
+    "mean": 17.659,
+    "median": 17.526,
+    "std": 1.347,
+    "p90": 18.823,
+    "p95": 20.491,
+    "min": 15.462,
+    "max": 22.885
+  },
+  "postprocess_ms": {
+    "count": 132,
+    "mean": 5.436,
+    "median": 5.521,
+    "std": 0.717,
+    "p90": 6.122,
+    "p95": 6.226,
+    "min": 3.219,
+    "max": 8.927
+  },
+  "end_to_end_ms": {
+    "count": 132,
+    "mean": 29.742,
+    "median": 29.849,
+    "std": 1.89,
+    "p90": 32.199,
+    "p95": 32.844,
+    "min": 25.418,
+    "max": 34.61
+  },
+  "effective_end_to_end_fps": 33.622,
+  "pure_inference_fps": 56.63,
+  "sustained_50iter_infer_ms": {
+    "count": 50,
+    "mean": 17.049,
+    "median": 16.777,
+    "std": 1.322,
+    "p90": 18.114,
+    "p95": 18.853,
+    "min": 14.631,
+    "max": 22.771
+  },
+  "sustained_single_frame_infer_fps": 58.653,
+  "memory": {
+    "rss_before_mb": 293.0,
+    "rss_after_mb": 535.03,
+    "peak_wset_mb": 557.82,
+    "gpu_memory_after": {
+      "cl_mem": 0,
+      "unknown": 0,
+      "usm_device": 48932480,
+      "usm_host": 67950,
+      "usm_shared": 0
+    }
+  }
+}

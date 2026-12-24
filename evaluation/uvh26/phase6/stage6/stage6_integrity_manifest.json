@@ -1,0 +1,203 @@
+{
+  "stage": "Phase 6 - Stage 6 Integrity Manifest",
+  "timestamp": "2026-12-23T21:58:57+05:30",
+  "battery_postflight": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 74,
+    "is_ac_power": true
+  },
+  "git_head": "3964069bcb96d63f574a52c819a2b636dda11f28",
+  "git_status_short": [
+    " M backend/server.py",
+    " M frontend/src/App.jsx",
+    " M frontend/src/components/LiveView.jsx",
+    " M frontend/src/components/SecondaryViews.jsx",
+    " M src/image_processor.py",
+    " M src/object_tracker.py",
+    " M src/ocr_engine.py",
+    " M src/pipeline.py",
+    " M src/video_processor.py",
+    " M tests/test_intel_gpu_backend.py",
+    "?? documentation/PHASE_E_OCR_OPTIMIZATION_REPORT.md",
+    "?? documentation/PHASE_F1_READ_ONLY_AUDIT_REPORT.md",
+    "?? documentation/PHASE_F211_LOWLIGHT_VALIDATION_REPORT.md",
+    "?? documentation/PHASE_F212_PRODUCTION_INTEGRATION_REPORT.md",
+    "?? documentation/PHASE_F23_STAGE_B_OPTIMIZATION_REPORT.md",
+    "?? documentation/PHASE_F23_STAGE_C_COMBINED_BENCHMARK_REPORT.md",
+    "?? documentation/PHASE_F23_STAGE_D_PRODUCTION_INTEGRATION_REPORT.md",
+    "?? documentation/PHASE_F24_STAGE_0_READ_ONLY_AUDIT_REPORT.md",
+    "?? documentation/PHASE_F24_STAGE_1_SESSION_LIFECYCLE_REPORT.md",
+    "?? documentation/PHASE_F24_STAGE_2_CACHE_CORRECTNESS_REPORT.md",
+    "?? documentation/PHASE_F2_1_GPU_EXECUTION_INTEGRITY_REPORT.md",
+    "?? documentation/PHASE_F2_2_OCR_MEMORY_OPTIMIZATION_REPORT.md",
+    "?? evaluation/",
+    "?? models/benchmarks/",
+    "?? models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/",
+    "?? models/object_detection/yolo26s_640_openvino_model/",
+    "?? results/experiments/",
+    "?? results/metrics/phase_e_ocr_ablations.json",
+    "?? results/metrics/phase_e_ocr_after.json",
+    "?? results/metrics/phase_e_ocr_baseline.json",
+    "?? results/metrics/phase_e_ocr_comparison.csv",
+    "?? results/metrics/phase_e_ocr_comparison.json",
+    "?? results/metrics/phase_e_stability_10min.json",
+    "?? results/metrics/phase_f211_lowlight/",
+    "?? results/metrics/phase_f23_stage_b/",
+    "?? results/metrics/phase_f23_stage_c/",
+    "?? results/metrics/phase_f23_stage_d/",
+    "?? results/metrics/phase_f24_stage_0/",
+    "?? results/metrics/phase_f24_stage_1/",
+    "?? results/metrics/phase_f24_stage_2/",
+    "?? scripts/exp_phase_e_ocr_ablations.py",
+    "?? scripts/exp_phase_e_ocr_baseline_and_eval.py",
+    "?? scripts/exp_phase_f211_lowlight.py",
+    "?? scripts/exp_phase_f23_stage_b.py",
+    "?? scripts/exp_phase_f23_stage_b_paired.py",
+    "?? scripts/exp_phase_f23_stage_c.py",
+    "?? tests/test_f2_1_2_e5b_integration.py",
+    "?? tests/test_f2_1_gpu_execution_integrity.py",
+    "?? tests/test_f2_2_ocr_memory_hygiene.py",
+    "?? tests/test_f2_4_1_session_lifecycle.py",
+    "?? tests/test_f2_4_2_cache_correctness.py",
+    "?? tests/test_ocr_phase_e.py",
+    "?? tests/test_stage6_fixes.py"
+  ],
+  "all_frozen_stages_and_nontarget_weights_untouched": true,
+  "authorized_stage6_source_modifications": [
+    "backend/server.py",
+    "src/object_tracker.py",
+    "src/ocr_engine.py",
+    "src/pipeline.py"
+  ],
+  "unexpected_stage0_mismatches": [],
+  "unexpected_production_asset_changes": [],
+  "prior_stage_checks": {
+    "stage0": {
+      "checked": 277,
+      "mismatches": [
+        "backend/server.py",
+        "src/object_tracker.py",
+        "src/ocr_engine.py",
+        "src/pipeline.py"
+      ],
+      "missing": [],
+      "ok": false
+    },
+    "stage1": {
+      "checked": 60,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage2": {
+      "checked": 65,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage3": {
+      "checked": 103,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage4": {
+      "checked": 59,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage5": {
+      "checked": 8,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "models_and_nontarget_assets_unchanged": true
+  },
+  "modified_files_stage6": {
+    "backend/server.py": {
+      "pre_stage6_sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "post_stage6_sha256": "5E209458A5F642E6799C16166C374D7F1773B61CD5BE0DCA376D816E07C82800",
+      "size_bytes": 78597
+    },
+    "src/pipeline.py": {
+      "pre_stage6_sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "post_stage6_sha256": "DA55AE32947A9DE31B09D390DEA2031D029E82A06B48F38860F6078F9EB8FBC8",
+      "size_bytes": 43851
+    },
+    "src/ocr_engine.py": {
+      "pre_stage6_sha256": "B5845B280C660D8975769B71FFA08E15E1D422E8332155C8B32B82DEB65034B5",
+      "post_stage6_sha256": "A2DB96D642EFE5B8D1BD88C5AA12F8AAEFB99877834A07E652CCD6A890C8D443",
+      "size_bytes": 87265
+    },
+    "src/object_tracker.py": {
+      "pre_stage6_sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "post_stage6_sha256": "FDAB27D6FF3072A60DA2DF8C1F5D596815C07C471D26775CEB1F16E28D3C502D",
+      "size_bytes": 23506
+    },
+    "evaluation/uvh26/phase6/_work/stage5/isolated_candidate_pipeline.py": {
+      "pre_stage6_sha256": "CC740CB1F630CC032D6C2B18B0FD7C6FE5B273E36AE18CA3F29C68A736F70478",
+      "post_stage6_sha256": "BFC85C0227C26233DC8673954722865FE4EC4397FFF06194FAD7ADD1646ECDB1",
+      "size_bytes": 24336
+    }
+  },
+  "unchanged_snapshot_files": [
+    "src/object_detector.py",
+    "src/image_processor.py",
+    "src/video_processor.py",
+    "src/plate_detector.py",
+    "src/accel_backend.py",
+    "tests/test_intel_gpu_backend.py",
+    "tests/test_ocr_phase_e.py",
+    "tests/test_visionguard_api.py",
+    "tests/test_f2_4_1_session_lifecycle.py",
+    "tests/test_f2_4_2_cache_correctness.py",
+    "tests/test_system.py"
+  ],
+  "stage6_deliverables": {
+    "stage6_preflight.json": {
+      "size_bytes": 12723,
+      "sha256": "02F6C09AD4A09059FCA80B6C23FA1B580545911A46F28E61A584EB5F7066EEBD"
+    },
+    "stage6_bug_audit.json": {
+      "size_bytes": 8733,
+      "sha256": "1F53E9A8D07D4FFF6B5A7D5AF0E81367AE29DCF0C18EA355A9E36EFBE34A4F65"
+    },
+    "stage6_tracking_performance_report.json": {
+      "size_bytes": 6377,
+      "sha256": "44A3992AAAB1638D1A5227B8E6E1B8756C502874A0C696A753072D3DE8E79E28"
+    },
+    "stage6_detection_error_analysis.md": {
+      "size_bytes": 14895,
+      "sha256": "1C2680A0257F4AC3838A776AFFB466242B0FB5EE36AFC77088E166737C6775B9"
+    },
+    "stage6_training_readiness.json": {
+      "size_bytes": 1806,
+      "sha256": "02C908AB786D5D98BD99A415221D9AECB4E9646789E6BD3FA61771E78533E8E9"
+    },
+    "stage6_backend_regression_report.json": {
+      "size_bytes": 11113,
+      "sha256": "1B9FE79A42E1C16A6403FA0B4959CD7773E1FCF1EBE17E8BEEC423977009B222"
+    },
+    "stage6_ocr_validation_report.json": {
+      "size_bytes": 15974,
+      "sha256": "89BF109A5BAAFD3FBF57D552F8B2EB005835210B60B656C10AECB9E23456D837"
+    },
+    "stage6_full_regression_report.json": {
+      "size_bytes": 29415,
+      "sha256": "248588774A7BB5ACF1F4A0AF3EC3623A3B61B3BA4D331559A744053F5C1FE83D"
+    },
+    "stage6_execution_log.md": {
+      "size_bytes": 3493,
+      "sha256": "E5056A99682FA205D03BB0E338B2866AF5B3E57BC9960D0AC7AB74BC887C58CD"
+    },
+    "stage6_final_summary.md": {
+      "size_bytes": 4060,
+      "sha256": "1F7DE323EA64E1552FD2B485F2828C10DF61B314A71169E19742A6EEFC675662"
+    }
+  },
+  "missing_deliverables": [],
+  "stage6_integrity_passed": true
+}

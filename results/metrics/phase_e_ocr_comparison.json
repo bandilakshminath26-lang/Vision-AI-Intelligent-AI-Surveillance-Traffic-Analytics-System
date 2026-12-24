@@ -1,0 +1,158 @@
+{
+  "comparison_table": [
+    {
+      "metric": "Exact-match OCR accuracy (25 GT Clean)",
+      "before": "21/25 (84.0%)",
+      "after": "23/25 (92.0%)"
+    },
+    {
+      "metric": "Character accuracy (25 GT Clean)",
+      "before": "95.24%",
+      "after": "96.10%"
+    },
+    {
+      "metric": "Character Error Rate (25 GT Clean)",
+      "before": "0.0476",
+      "after": "0.0390"
+    },
+    {
+      "metric": "Exact-match OCR accuracy (Low-Light 25)",
+      "before": "18/25 (72.0%)",
+      "after": "20/25 (80.0%)"
+    },
+    {
+      "metric": "Exact-match OCR accuracy (Motion-Blur 25)",
+      "before": "18/25 (72.0%)",
+      "after": "20/25 (80.0%)"
+    },
+    {
+      "metric": "Average OCR latency (25 GT Clean Balanced)",
+      "before": "1288.81 ms",
+      "after": "94.4 ms"
+    },
+    {
+      "metric": "P50 OCR latency (25 GT Clean Balanced)",
+      "before": "1095.43 ms",
+      "after": "77.59 ms"
+    },
+    {
+      "metric": "P95 OCR latency (25 GT Clean Balanced)",
+      "before": "2865.3 ms",
+      "after": "161.84 ms"
+    },
+    {
+      "metric": "Average OCR latency (5 Multi-Plate Images)",
+      "before": "2691.89 ms",
+      "after": "133.42 ms"
+    },
+    {
+      "metric": "Average OCR latency (75f Video Balanced)",
+      "before": "675.76 ms/frame",
+      "after": "28.81 ms/frame"
+    },
+    {
+      "metric": "OCR calls per frame (75f Video Balanced)",
+      "before": "0.64",
+      "after": "0.653"
+    },
+    {
+      "metric": "OCR calls per unique track (75f Balanced)",
+      "before": "5.33",
+      "after": "5.44"
+    },
+    {
+      "metric": "Complete pipeline FPS (5 Multi-Plate Balanced)",
+      "before": "0.31 FPS",
+      "after": "3.17 FPS"
+    },
+    {
+      "metric": "Complete pipeline FPS (75f Video Balanced)",
+      "before": "0.92 FPS",
+      "after": "5.79 FPS"
+    },
+    {
+      "metric": "Complete pipeline FPS (75f Video Real-Time)",
+      "before": "1.33 FPS",
+      "after": "8.5 FPS"
+    },
+    {
+      "metric": "Complete pipeline FPS (Live Camera WS 20f)",
+      "before": "0.46 FPS",
+      "after": "2.83 FPS"
+    },
+    {
+      "metric": "Peak RAM (Balanced 5-Img + 75f Vid)",
+      "before": "958.5 MB",
+      "after": "1286.2 MB"
+    },
+    {
+      "metric": "CPU Utilization (Balanced 5-Img + 75f Vid)",
+      "before": "14.9%",
+      "after": "6.1%"
+    },
+    {
+      "metric": "Real Scene Plate-to-Vehicle Association (5-img / 75f)",
+      "before": "11/11 (100.0% on 5-img)",
+      "after": "11/11 (100.0% 5-img / 96.8% 75f)"
+    },
+    {
+      "metric": "Adversarial Overlap/Degenerate Association Suite",
+      "before": "4/6 (66.7%)",
+      "after": "6/6 (100.0%)"
+    }
+  ],
+  "adversarial_association_suite": [
+    {
+      "case": "overlapping_fg_car_vs_bg_bus",
+      "expected": 10,
+      "before": 10,
+      "after": 10
+    },
+    {
+      "case": "degenerate_tiny_box_on_plate",
+      "expected": 10,
+      "before": 10,
+      "after": 10
+    },
+    {
+      "case": "off_vehicle_floating_sign",
+      "expected": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "case": "adjacent_wrong_lane_car",
+      "expected": 20,
+      "before": 20,
+      "after": 20
+    },
+    {
+      "case": "degenerate_only_box_rejected",
+      "expected": null,
+      "before": 30,
+      "after": null
+    },
+    {
+      "case": "centered_auto_rickshaw_lower",
+      "expected": 40,
+      "before": 41,
+      "after": 40
+    }
+  ],
+  "real_scene_association": {
+    "before_5img_linked": 11,
+    "before_5img_total": 11,
+    "after_5img_rate": 1.0,
+    "after_75f_rate": 0.9684
+  },
+  "power_conditions": {
+    "baseline": {
+      "battery_status": 1,
+      "charge_pct": 61
+    },
+    "after": {
+      "battery_status": 2,
+      "charge_pct": 97
+    }
+  }
+}

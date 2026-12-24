@@ -1,0 +1,1258 @@
+{
+  "B0_Base_conf010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 30,
+      "match_thresh": 0.8,
+      "fuse_score": true
+    },
+    "unique_track_ids": 214,
+    "duration_frames": {
+      "mean": 123.25,
+      "median": 89.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 13,
+    "medium_tracks_3_9f": 24,
+    "stable_tracks_ge_10f": 177,
+    "very_stable_ge_100f": 100,
+    "fragmented_tracks": 48,
+    "fragmented_pct": 22.43,
+    "total_gap_events": 79,
+    "total_missing_gap_frames": 523,
+    "raw_class_switches": 992,
+    "handoff_candidates_count": 11,
+    "top_handoffs": [
+      {
+        "ended_id": 133,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 262,
+        "started_id": 722,
+        "started_cls": "Two-wheeler",
+        "started_f": 273,
+        "gap": 11,
+        "iou": 0.764,
+        "dist": 4.93
+      },
+      {
+        "ended_id": 229,
+        "ended_cls": "LCV",
+        "ended_f": 222,
+        "started_id": 625,
+        "started_cls": "LCV",
+        "started_f": 231,
+        "gap": 9,
+        "iou": 0.613,
+        "dist": 8.65
+      },
+      {
+        "ended_id": 338,
+        "ended_cls": "Hatchback",
+        "ended_f": 115,
+        "started_id": 409,
+        "started_cls": "Two-wheeler",
+        "started_f": 126,
+        "gap": 11,
+        "iou": 0.613,
+        "dist": 3.23
+      },
+      {
+        "ended_id": 575,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 224,
+        "started_id": 627,
+        "started_cls": "SUV",
+        "started_f": 234,
+        "gap": 10,
+        "iou": 0.598,
+        "dist": 0.84
+      },
+      {
+        "ended_id": 219,
+        "ended_cls": "Hatchback",
+        "ended_f": 69,
+        "started_id": 275,
+        "started_cls": "Hatchback",
+        "started_f": 78,
+        "gap": 9,
+        "iou": 0.584,
+        "dist": 7.83
+      },
+      {
+        "ended_id": 625,
+        "ended_cls": "LCV",
+        "ended_f": 244,
+        "started_id": 655,
+        "started_cls": "LCV",
+        "started_f": 249,
+        "gap": 5,
+        "iou": 0.579,
+        "dist": 9.28
+      },
+      {
+        "ended_id": 59,
+        "ended_cls": "LCV",
+        "ended_f": 249,
+        "started_id": 677,
+        "started_cls": "LCV",
+        "started_f": 260,
+        "gap": 11,
+        "iou": 0.565,
+        "dist": 9.31
+      },
+      {
+        "ended_id": 32,
+        "ended_cls": "Hatchback",
+        "ended_f": 96,
+        "started_id": 342,
+        "started_cls": "LCV",
+        "started_f": 101,
+        "gap": 5,
+        "iou": 0.41,
+        "dist": 23.6
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 133,
+      "tid_at_f276": 722,
+      "id_switch_eliminated": false
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B0_Base_conf015": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 30,
+      "match_thresh": 0.8,
+      "fuse_score": true
+    },
+    "unique_track_ids": 224,
+    "duration_frames": {
+      "mean": 113.0,
+      "median": 78.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 18,
+    "medium_tracks_3_9f": 28,
+    "stable_tracks_ge_10f": 178,
+    "very_stable_ge_100f": 97,
+    "fragmented_tracks": 68,
+    "fragmented_pct": 30.36,
+    "total_gap_events": 130,
+    "total_missing_gap_frames": 1042,
+    "raw_class_switches": 918,
+    "handoff_candidates_count": 15,
+    "top_handoffs": [
+      {
+        "ended_id": 133,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 262,
+        "started_id": 739,
+        "started_cls": "Two-wheeler",
+        "started_f": 273,
+        "gap": 11,
+        "iou": 0.764,
+        "dist": 4.93
+      },
+      {
+        "ended_id": 223,
+        "ended_cls": "LCV",
+        "ended_f": 222,
+        "started_id": 637,
+        "started_cls": "LCV",
+        "started_f": 231,
+        "gap": 9,
+        "iou": 0.613,
+        "dist": 8.65
+      },
+      {
+        "ended_id": 582,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 223,
+        "started_id": 639,
+        "started_cls": "SUV",
+        "started_f": 234,
+        "gap": 11,
+        "iou": 0.59,
+        "dist": 0.84
+      },
+      {
+        "ended_id": 213,
+        "ended_cls": "Hatchback",
+        "ended_f": 69,
+        "started_id": 269,
+        "started_cls": "Hatchback",
+        "started_f": 78,
+        "gap": 9,
+        "iou": 0.584,
+        "dist": 7.83
+      },
+      {
+        "ended_id": 637,
+        "ended_cls": "LCV",
+        "ended_f": 244,
+        "started_id": 666,
+        "started_cls": "LCV",
+        "started_f": 249,
+        "gap": 5,
+        "iou": 0.579,
+        "dist": 9.28
+      },
+      {
+        "ended_id": 59,
+        "ended_cls": "LCV",
+        "ended_f": 249,
+        "started_id": 694,
+        "started_cls": "LCV",
+        "started_f": 260,
+        "gap": 11,
+        "iou": 0.565,
+        "dist": 9.31
+      },
+      {
+        "ended_id": 333,
+        "ended_cls": "Hatchback",
+        "ended_f": 114,
+        "started_id": 410,
+        "started_cls": "Two-wheeler",
+        "started_f": 126,
+        "gap": 12,
+        "iou": 0.547,
+        "dist": 4.28
+      },
+      {
+        "ended_id": 199,
+        "ended_cls": "Hatchback",
+        "ended_f": 154,
+        "started_id": 495,
+        "started_cls": "Hatchback",
+        "started_f": 159,
+        "gap": 5,
+        "iou": 0.541,
+        "dist": 10.06
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 133,
+      "tid_at_f276": 739,
+      "id_switch_eliminated": false
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B1_Thresh20_Init20_c010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.2,
+      "track_buffer": 30,
+      "match_thresh": 0.8,
+      "fuse_score": true
+    },
+    "unique_track_ids": 241,
+    "duration_frames": {
+      "mean": 103.88,
+      "median": 63.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 20,
+    "medium_tracks_3_9f": 34,
+    "stable_tracks_ge_10f": 187,
+    "very_stable_ge_100f": 94,
+    "fragmented_tracks": 103,
+    "fragmented_pct": 42.74,
+    "total_gap_events": 255,
+    "total_missing_gap_frames": 1084,
+    "raw_class_switches": 886,
+    "handoff_candidates_count": 22,
+    "top_handoffs": [
+      {
+        "ended_id": 97,
+        "ended_cls": "Hatchback",
+        "ended_f": 163,
+        "started_id": 1480,
+        "started_cls": "Two-wheeler",
+        "started_f": 170,
+        "gap": 7,
+        "iou": 0.935,
+        "dist": 0.84
+      },
+      {
+        "ended_id": 222,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 262,
+        "started_id": 2280,
+        "started_cls": "Two-wheeler",
+        "started_f": 273,
+        "gap": 11,
+        "iou": 0.764,
+        "dist": 4.93
+      },
+      {
+        "ended_id": 558,
+        "ended_cls": "LCV",
+        "ended_f": 206,
+        "started_id": 1815,
+        "started_cls": "LCV",
+        "started_f": 220,
+        "gap": 14,
+        "iou": 0.616,
+        "dist": 12.12
+      },
+      {
+        "ended_id": 531,
+        "ended_cls": "Hatchback",
+        "ended_f": 68,
+        "started_id": 662,
+        "started_cls": "Hatchback",
+        "started_f": 78,
+        "gap": 10,
+        "iou": 0.6,
+        "dist": 7.12
+      },
+      {
+        "ended_id": 1739,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 224,
+        "started_id": 1927,
+        "started_cls": "SUV",
+        "started_f": 234,
+        "gap": 10,
+        "iou": 0.598,
+        "dist": 0.84
+      },
+      {
+        "ended_id": 59,
+        "ended_cls": "LCV",
+        "ended_f": 11,
+        "started_id": 208,
+        "started_cls": "LCV",
+        "started_f": 23,
+        "gap": 12,
+        "iou": 0.596,
+        "dist": 10.92
+      },
+      {
+        "ended_id": 208,
+        "ended_cls": "LCV",
+        "ended_f": 249,
+        "started_id": 2146,
+        "started_cls": "LCV",
+        "started_f": 260,
+        "gap": 11,
+        "iou": 0.565,
+        "dist": 9.31
+      },
+      {
+        "ended_id": 492,
+        "ended_cls": "Hatchback",
+        "ended_f": 153,
+        "started_id": 1418,
+        "started_cls": "Hatchback",
+        "started_f": 159,
+        "gap": 6,
+        "iou": 0.51,
+        "dist": 11.07
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 222,
+      "tid_at_f276": 2280,
+      "id_switch_eliminated": false
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B2a_Buf45_c010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.8,
+      "fuse_score": true
+    },
+    "unique_track_ids": 213,
+    "duration_frames": {
+      "mean": 123.84,
+      "median": 89.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 13,
+    "medium_tracks_3_9f": 24,
+    "stable_tracks_ge_10f": 176,
+    "very_stable_ge_100f": 100,
+    "fragmented_tracks": 49,
+    "fragmented_pct": 23.0,
+    "total_gap_events": 81,
+    "total_missing_gap_frames": 577,
+    "raw_class_switches": 994,
+    "handoff_candidates_count": 11,
+    "top_handoffs": [
+      {
+        "ended_id": 133,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 262,
+        "started_id": 721,
+        "started_cls": "Two-wheeler",
+        "started_f": 273,
+        "gap": 11,
+        "iou": 0.764,
+        "dist": 4.93
+      },
+      {
+        "ended_id": 228,
+        "ended_cls": "LCV",
+        "ended_f": 222,
+        "started_id": 624,
+        "started_cls": "LCV",
+        "started_f": 231,
+        "gap": 9,
+        "iou": 0.613,
+        "dist": 8.65
+      },
+      {
+        "ended_id": 337,
+        "ended_cls": "Hatchback",
+        "ended_f": 115,
+        "started_id": 408,
+        "started_cls": "Two-wheeler",
+        "started_f": 126,
+        "gap": 11,
+        "iou": 0.613,
+        "dist": 3.23
+      },
+      {
+        "ended_id": 574,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 224,
+        "started_id": 626,
+        "started_cls": "SUV",
+        "started_f": 234,
+        "gap": 10,
+        "iou": 0.598,
+        "dist": 0.84
+      },
+      {
+        "ended_id": 218,
+        "ended_cls": "Hatchback",
+        "ended_f": 69,
+        "started_id": 274,
+        "started_cls": "Hatchback",
+        "started_f": 78,
+        "gap": 9,
+        "iou": 0.584,
+        "dist": 7.83
+      },
+      {
+        "ended_id": 624,
+        "ended_cls": "LCV",
+        "ended_f": 244,
+        "started_id": 654,
+        "started_cls": "LCV",
+        "started_f": 249,
+        "gap": 5,
+        "iou": 0.579,
+        "dist": 9.28
+      },
+      {
+        "ended_id": 59,
+        "ended_cls": "LCV",
+        "ended_f": 249,
+        "started_id": 676,
+        "started_cls": "LCV",
+        "started_f": 260,
+        "gap": 11,
+        "iou": 0.565,
+        "dist": 9.31
+      },
+      {
+        "ended_id": 32,
+        "ended_cls": "Hatchback",
+        "ended_f": 96,
+        "started_id": 341,
+        "started_cls": "LCV",
+        "started_f": 101,
+        "gap": 5,
+        "iou": 0.41,
+        "dist": 23.6
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 133,
+      "tid_at_f276": 721,
+      "id_switch_eliminated": false
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B2b_Buf60_c010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 60,
+      "match_thresh": 0.8,
+      "fuse_score": true
+    },
+    "unique_track_ids": 211,
+    "duration_frames": {
+      "mean": 125.05,
+      "median": 90.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 13,
+    "medium_tracks_3_9f": 23,
+    "stable_tracks_ge_10f": 175,
+    "very_stable_ge_100f": 100,
+    "fragmented_tracks": 52,
+    "fragmented_pct": 24.64,
+    "total_gap_events": 85,
+    "total_missing_gap_frames": 797,
+    "raw_class_switches": 994,
+    "handoff_candidates_count": 10,
+    "top_handoffs": [
+      {
+        "ended_id": 133,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 262,
+        "started_id": 719,
+        "started_cls": "Two-wheeler",
+        "started_f": 273,
+        "gap": 11,
+        "iou": 0.764,
+        "dist": 4.93
+      },
+      {
+        "ended_id": 228,
+        "ended_cls": "LCV",
+        "ended_f": 222,
+        "started_id": 623,
+        "started_cls": "LCV",
+        "started_f": 231,
+        "gap": 9,
+        "iou": 0.613,
+        "dist": 8.65
+      },
+      {
+        "ended_id": 337,
+        "ended_cls": "Hatchback",
+        "ended_f": 115,
+        "started_id": 407,
+        "started_cls": "Two-wheeler",
+        "started_f": 126,
+        "gap": 11,
+        "iou": 0.613,
+        "dist": 3.23
+      },
+      {
+        "ended_id": 573,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 224,
+        "started_id": 625,
+        "started_cls": "SUV",
+        "started_f": 234,
+        "gap": 10,
+        "iou": 0.598,
+        "dist": 0.84
+      },
+      {
+        "ended_id": 218,
+        "ended_cls": "Hatchback",
+        "ended_f": 69,
+        "started_id": 274,
+        "started_cls": "Hatchback",
+        "started_f": 78,
+        "gap": 9,
+        "iou": 0.584,
+        "dist": 7.83
+      },
+      {
+        "ended_id": 59,
+        "ended_cls": "LCV",
+        "ended_f": 249,
+        "started_id": 675,
+        "started_cls": "LCV",
+        "started_f": 260,
+        "gap": 11,
+        "iou": 0.565,
+        "dist": 9.31
+      },
+      {
+        "ended_id": 32,
+        "ended_cls": "Hatchback",
+        "ended_f": 96,
+        "started_id": 341,
+        "started_cls": "LCV",
+        "started_f": 101,
+        "gap": 5,
+        "iou": 0.41,
+        "dist": 23.6
+      },
+      {
+        "ended_id": 66,
+        "ended_cls": "SUV",
+        "ended_f": 269,
+        "started_id": 723,
+        "started_cls": "Three-wheeler",
+        "started_f": 275,
+        "gap": 6,
+        "iou": 0.135,
+        "dist": 46.43
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 133,
+      "tid_at_f276": 719,
+      "id_switch_eliminated": false
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B3a_Buf45_Match85_c010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": true
+    },
+    "unique_track_ids": 194,
+    "duration_frames": {
+      "mean": 137.32,
+      "median": 111.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 7,
+    "medium_tracks_3_9f": 20,
+    "stable_tracks_ge_10f": 167,
+    "very_stable_ge_100f": 101,
+    "fragmented_tracks": 38,
+    "fragmented_pct": 19.59,
+    "total_gap_events": 60,
+    "total_missing_gap_frames": 607,
+    "raw_class_switches": 1020,
+    "handoff_candidates_count": 4,
+    "top_handoffs": [
+      {
+        "ended_id": 32,
+        "ended_cls": "Hatchback",
+        "ended_f": 99,
+        "started_id": 295,
+        "started_cls": "LCV",
+        "started_f": 101,
+        "gap": 2,
+        "iou": 0.744,
+        "dist": 6.29
+      },
+      {
+        "ended_id": 25,
+        "ended_cls": "Hatchback",
+        "ended_f": 54,
+        "started_id": 186,
+        "started_cls": "LCV",
+        "started_f": 56,
+        "gap": 2,
+        "iou": 0.547,
+        "dist": 21.06
+      },
+      {
+        "ended_id": 66,
+        "ended_cls": "Sedan",
+        "ended_f": 269,
+        "started_id": 605,
+        "started_cls": "Hatchback",
+        "started_f": 280,
+        "gap": 11,
+        "iou": 0.068,
+        "dist": 57.69
+      },
+      {
+        "ended_id": 79,
+        "ended_cls": "Three-wheeler",
+        "ended_f": 10,
+        "started_id": 92,
+        "started_cls": "Hatchback",
+        "started_f": 12,
+        "gap": 2,
+        "iou": 0.061,
+        "dist": 29.94
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 10,
+      "tid_at_f276": 10,
+      "id_switch_eliminated": true
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B3b_Buf45_Match85_NoFuse_c010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": false
+    },
+    "unique_track_ids": 200,
+    "duration_frames": {
+      "mean": 136.68,
+      "median": 115.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 10,
+    "medium_tracks_3_9f": 13,
+    "stable_tracks_ge_10f": 177,
+    "very_stable_ge_100f": 105,
+    "fragmented_tracks": 48,
+    "fragmented_pct": 24.0,
+    "total_gap_events": 81,
+    "total_missing_gap_frames": 927,
+    "raw_class_switches": 1070,
+    "handoff_candidates_count": 4,
+    "top_handoffs": [
+      {
+        "ended_id": 68,
+        "ended_cls": "Hatchback",
+        "ended_f": 38,
+        "started_id": 117,
+        "started_cls": "LCV",
+        "started_f": 51,
+        "gap": 13,
+        "iou": 0.368,
+        "dist": 27.79
+      },
+      {
+        "ended_id": 30,
+        "ended_cls": "Three-wheeler",
+        "ended_f": 187,
+        "started_id": 207,
+        "started_cls": "Three-wheeler",
+        "started_f": 194,
+        "gap": 7,
+        "iou": 0.348,
+        "dist": 32.22
+      },
+      {
+        "ended_id": 68,
+        "ended_cls": "Hatchback",
+        "ended_f": 38,
+        "started_id": 112,
+        "started_cls": "Hatchback",
+        "started_f": 45,
+        "gap": 7,
+        "iou": 0.196,
+        "dist": 25.72
+      },
+      {
+        "ended_id": 215,
+        "ended_cls": "Three-wheeler",
+        "ended_f": 242,
+        "started_id": 240,
+        "started_cls": "Three-wheeler",
+        "started_f": 253,
+        "gap": 11,
+        "iou": 0.192,
+        "dist": 39.94
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 10,
+      "tid_at_f276": 10,
+      "id_switch_eliminated": true
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B3c_High20_New25_Buf45_Match85_c010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": true
+    },
+    "unique_track_ids": 194,
+    "duration_frames": {
+      "mean": 137.46,
+      "median": 111.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 7,
+    "medium_tracks_3_9f": 21,
+    "stable_tracks_ge_10f": 166,
+    "very_stable_ge_100f": 101,
+    "fragmented_tracks": 58,
+    "fragmented_pct": 29.9,
+    "total_gap_events": 93,
+    "total_missing_gap_frames": 758,
+    "raw_class_switches": 1021,
+    "handoff_candidates_count": 5,
+    "top_handoffs": [
+      {
+        "ended_id": 32,
+        "ended_cls": "Hatchback",
+        "ended_f": 99,
+        "started_id": 301,
+        "started_cls": "LCV",
+        "started_f": 101,
+        "gap": 2,
+        "iou": 0.744,
+        "dist": 6.29
+      },
+      {
+        "ended_id": 25,
+        "ended_cls": "Hatchback",
+        "ended_f": 54,
+        "started_id": 188,
+        "started_cls": "LCV",
+        "started_f": 56,
+        "gap": 2,
+        "iou": 0.547,
+        "dist": 21.06
+      },
+      {
+        "ended_id": 452,
+        "ended_cls": "Hatchback",
+        "ended_f": 192,
+        "started_id": 463,
+        "started_cls": "Three-wheeler",
+        "started_f": 194,
+        "gap": 2,
+        "iou": 0.307,
+        "dist": 34.49
+      },
+      {
+        "ended_id": 230,
+        "ended_cls": "SUV",
+        "ended_f": 269,
+        "started_id": 615,
+        "started_cls": "Hatchback",
+        "started_f": 280,
+        "gap": 11,
+        "iou": 0.068,
+        "dist": 57.69
+      },
+      {
+        "ended_id": 79,
+        "ended_cls": "Three-wheeler",
+        "ended_f": 10,
+        "started_id": 92,
+        "started_cls": "Hatchback",
+        "started_f": 12,
+        "gap": 2,
+        "iou": 0.061,
+        "dist": 29.94
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 10,
+      "tid_at_f276": 10,
+      "id_switch_eliminated": true
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B4a_D4Clean_BaseBT_c010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 30,
+      "match_thresh": 0.8,
+      "fuse_score": true
+    },
+    "unique_track_ids": 200,
+    "duration_frames": {
+      "mean": 130.64,
+      "median": 96.5,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 6,
+    "medium_tracks_3_9f": 21,
+    "stable_tracks_ge_10f": 173,
+    "very_stable_ge_100f": 99,
+    "fragmented_tracks": 48,
+    "fragmented_pct": 24.0,
+    "total_gap_events": 90,
+    "total_missing_gap_frames": 541,
+    "raw_class_switches": 984,
+    "handoff_candidates_count": 12,
+    "top_handoffs": [
+      {
+        "ended_id": 129,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 262,
+        "started_id": 679,
+        "started_cls": "Two-wheeler",
+        "started_f": 273,
+        "gap": 11,
+        "iou": 0.764,
+        "dist": 4.93
+      },
+      {
+        "ended_id": 210,
+        "ended_cls": "LCV",
+        "ended_f": 222,
+        "started_id": 588,
+        "started_cls": "LCV",
+        "started_f": 231,
+        "gap": 9,
+        "iou": 0.613,
+        "dist": 8.65
+      },
+      {
+        "ended_id": 315,
+        "ended_cls": "Hatchback",
+        "ended_f": 115,
+        "started_id": 377,
+        "started_cls": "Two-wheeler",
+        "started_f": 126,
+        "gap": 11,
+        "iou": 0.613,
+        "dist": 3.23
+      },
+      {
+        "ended_id": 537,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 224,
+        "started_id": 590,
+        "started_cls": "SUV",
+        "started_f": 234,
+        "gap": 10,
+        "iou": 0.598,
+        "dist": 0.84
+      },
+      {
+        "ended_id": 200,
+        "ended_cls": "Hatchback",
+        "ended_f": 69,
+        "started_id": 254,
+        "started_cls": "Hatchback",
+        "started_f": 78,
+        "gap": 9,
+        "iou": 0.584,
+        "dist": 7.83
+      },
+      {
+        "ended_id": 588,
+        "ended_cls": "LCV",
+        "ended_f": 244,
+        "started_id": 615,
+        "started_cls": "LCV",
+        "started_f": 249,
+        "gap": 5,
+        "iou": 0.579,
+        "dist": 9.28
+      },
+      {
+        "ended_id": 58,
+        "ended_cls": "LCV",
+        "ended_f": 249,
+        "started_id": 637,
+        "started_cls": "LCV",
+        "started_f": 260,
+        "gap": 11,
+        "iou": 0.565,
+        "dist": 9.31
+      },
+      {
+        "ended_id": 32,
+        "ended_cls": "Hatchback",
+        "ended_f": 96,
+        "started_id": 319,
+        "started_cls": "LCV",
+        "started_f": 101,
+        "gap": 5,
+        "iou": 0.41,
+        "dist": 23.6
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 129,
+      "tid_at_f276": 679,
+      "id_switch_eliminated": false
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B4b_D4Clean_TunedBT_c010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": false
+    },
+    "unique_track_ids": 194,
+    "duration_frames": {
+      "mean": 142.94,
+      "median": 121.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 8,
+    "medium_tracks_3_9f": 14,
+    "stable_tracks_ge_10f": 172,
+    "very_stable_ge_100f": 104,
+    "fragmented_tracks": 63,
+    "fragmented_pct": 32.47,
+    "total_gap_events": 119,
+    "total_missing_gap_frames": 1106,
+    "raw_class_switches": 1082,
+    "handoff_candidates_count": 0,
+    "top_handoffs": [],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 10,
+      "tid_at_f276": 10,
+      "id_switch_eliminated": true
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B4c_D4Clean_TunedBT_c015": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": false
+    },
+    "unique_track_ids": 194,
+    "duration_frames": {
+      "mean": 137.32,
+      "median": 115.5,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 10,
+    "medium_tracks_3_9f": 14,
+    "stable_tracks_ge_10f": 170,
+    "very_stable_ge_100f": 102,
+    "fragmented_tracks": 88,
+    "fragmented_pct": 45.36,
+    "total_gap_events": 211,
+    "total_missing_gap_frames": 1914,
+    "raw_class_switches": 1008,
+    "handoff_candidates_count": 0,
+    "top_handoffs": [],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 94,
+      "tid_at_f276": 94,
+      "id_switch_eliminated": true
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B4d_D4Clean_B3aTuned_c010": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": true
+    },
+    "unique_track_ids": 185,
+    "duration_frames": {
+      "mean": 142.51,
+      "median": 129.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 1,
+    "medium_tracks_3_9f": 17,
+    "stable_tracks_ge_10f": 167,
+    "very_stable_ge_100f": 99,
+    "fragmented_tracks": 40,
+    "fragmented_pct": 21.62,
+    "total_gap_events": 70,
+    "total_missing_gap_frames": 626,
+    "raw_class_switches": 1007,
+    "handoff_candidates_count": 5,
+    "top_handoffs": [
+      {
+        "ended_id": 32,
+        "ended_cls": "Hatchback",
+        "ended_f": 99,
+        "started_id": 277,
+        "started_cls": "LCV",
+        "started_f": 101,
+        "gap": 2,
+        "iou": 0.744,
+        "dist": 6.29
+      },
+      {
+        "ended_id": 25,
+        "ended_cls": "Hatchback",
+        "ended_f": 54,
+        "started_id": 171,
+        "started_cls": "LCV",
+        "started_f": 56,
+        "gap": 2,
+        "iou": 0.547,
+        "dist": 21.06
+      },
+      {
+        "ended_id": 43,
+        "ended_cls": "SUV",
+        "ended_f": 269,
+        "started_id": 550,
+        "started_cls": "Three-wheeler",
+        "started_f": 275,
+        "gap": 6,
+        "iou": 0.135,
+        "dist": 46.43
+      },
+      {
+        "ended_id": 43,
+        "ended_cls": "SUV",
+        "ended_f": 269,
+        "started_id": 565,
+        "started_cls": "Hatchback",
+        "started_f": 280,
+        "gap": 11,
+        "iou": 0.068,
+        "dist": 57.69
+      },
+      {
+        "ended_id": 76,
+        "ended_cls": "Three-wheeler",
+        "ended_f": 10,
+        "started_id": 87,
+        "started_cls": "Hatchback",
+        "started_f": 12,
+        "gap": 2,
+        "iou": 0.061,
+        "dist": 29.94
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 10,
+      "tid_at_f276": 10,
+      "id_switch_eliminated": true
+    },
+    "verified_case_80_3w_track": null
+  },
+  "B4e_D4Clean_B3aTuned_c015": {
+    "bytetrack_config": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": true
+    },
+    "unique_track_ids": 189,
+    "duration_frames": {
+      "mean": 134.2,
+      "median": 111.0,
+      "p95": 293.0,
+      "max": 293
+    },
+    "short_tracks_lt_3f": 5,
+    "medium_tracks_3_9f": 19,
+    "stable_tracks_ge_10f": 165,
+    "very_stable_ge_100f": 97,
+    "fragmented_tracks": 63,
+    "fragmented_pct": 33.33,
+    "total_gap_events": 126,
+    "total_missing_gap_frames": 1291,
+    "raw_class_switches": 930,
+    "handoff_candidates_count": 7,
+    "top_handoffs": [
+      {
+        "ended_id": 25,
+        "ended_cls": "Hatchback",
+        "ended_f": 54,
+        "started_id": 165,
+        "started_cls": "LCV",
+        "started_f": 56,
+        "gap": 2,
+        "iou": 0.547,
+        "dist": 21.06
+      },
+      {
+        "ended_id": 203,
+        "ended_cls": "Sedan",
+        "ended_f": 120,
+        "started_id": 312,
+        "started_cls": "Sedan",
+        "started_f": 124,
+        "gap": 4,
+        "iou": 0.314,
+        "dist": 23.6
+      },
+      {
+        "ended_id": 48,
+        "ended_cls": "Three-wheeler",
+        "ended_f": 196,
+        "started_id": 427,
+        "started_cls": "Two-wheeler",
+        "started_f": 200,
+        "gap": 4,
+        "iou": 0.204,
+        "dist": 42.27
+      },
+      {
+        "ended_id": 43,
+        "ended_cls": "SUV",
+        "ended_f": 265,
+        "started_id": 567,
+        "started_cls": "Three-wheeler",
+        "started_f": 275,
+        "gap": 10,
+        "iou": 0.163,
+        "dist": 43.48
+      },
+      {
+        "ended_id": 43,
+        "ended_cls": "SUV",
+        "ended_f": 265,
+        "started_id": 582,
+        "started_cls": "Hatchback",
+        "started_f": 280,
+        "gap": 15,
+        "iou": 0.083,
+        "dist": 55.26
+      },
+      {
+        "ended_id": 427,
+        "ended_cls": "Two-wheeler",
+        "ended_f": 206,
+        "started_id": 455,
+        "started_cls": "Three-wheeler",
+        "started_f": 212,
+        "gap": 6,
+        "iou": 0.045,
+        "dist": 51.29
+      },
+      {
+        "ended_id": 57,
+        "ended_cls": "Hatchback",
+        "ended_f": 38,
+        "started_id": 143,
+        "started_cls": "Hatchback",
+        "started_f": 45,
+        "gap": 7,
+        "iou": 0.038,
+        "dist": 49.96
+      }
+    ],
+    "verified_case_133_rider_260_to_276": {
+      "tid_at_f260": 10,
+      "tid_at_f276": 10,
+      "id_switch_eliminated": true
+    },
+    "verified_case_80_3w_track": null
+  }
+}

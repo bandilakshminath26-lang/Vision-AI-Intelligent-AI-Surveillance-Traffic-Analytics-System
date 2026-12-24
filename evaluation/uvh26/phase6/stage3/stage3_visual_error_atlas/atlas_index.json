@@ -1,0 +1,388 @@
+{
+  "rendered_all_frames": 44,
+  "spotlight_counts": {
+    "fn_examples": 12,
+    "fp_examples": 12,
+    "class_confusion_examples": 12,
+    "localization_examples": 12
+  },
+  "videos_covered": [
+    "V1_urban_gantry",
+    "V2_highway_street_60fps",
+    "V3_dense_auto_junction",
+    "V4_portrait_highway",
+    "V5_portrait_dense_market",
+    "V6_indian_street_closeup",
+    "V7_overhead_sparse_road"
+  ],
+  "all_evidence_paths_verified_on_disk": true,
+  "collections": {
+    "fn_examples": [
+      {
+        "atlas_id": "FN_01",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_01_V1_F0030_A016_distant_small_V1.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "annotation_id": "V1_F0030_A016",
+        "category": "Distant vehicle missed"
+      },
+      {
+        "atlas_id": "FN_02",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_02_V1_F0030_A004_heavy_occlusion_gantry_V1.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "annotation_id": "V1_F0030_A004",
+        "category": "Heavy occlusion"
+      },
+      {
+        "atlas_id": "FN_03",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_03_V2_F0725_A011_truncated_scooter_V2.png",
+        "frame_key": "V2_highway_street_60fps__F0725",
+        "annotation_id": "V2_F0725_A011",
+        "category": "Truncated vehicle"
+      },
+      {
+        "atlas_id": "FN_04",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_04_V2_F0095_A004_dense_overlap_V2_agnostic.png",
+        "frame_key": "V2_highway_street_60fps__F0095",
+        "annotation_id": "V2_F0095_A004",
+        "category": "Dense traffic overlap"
+      },
+      {
+        "atlas_id": "FN_05",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_05_V3_F0035_A001_low_conf_raw_V3.png",
+        "frame_key": "V3_dense_auto_junction__F0035",
+        "annotation_id": "V3_F0035_A001",
+        "category": "Low-confidence detection"
+      },
+      {
+        "atlas_id": "FN_06",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_06_V3_F0035_A035_dense_queue_miss_V3.png",
+        "frame_key": "V3_dense_auto_junction__F0035",
+        "annotation_id": "V3_F0035_A035",
+        "category": "Dense traffic overlap"
+      },
+      {
+        "atlas_id": "FN_07",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_07_V4_F0370_A024_fp16_coord_drop_V4.png",
+        "frame_key": "V4_portrait_highway__F0370",
+        "annotation_id": "V4_F0370_A024",
+        "category": "Preprocessing or coordinate transformation issue"
+      },
+      {
+        "atlas_id": "FN_08",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_08_V4_F0020_A018_small_or_distant_V4.png",
+        "frame_key": "V4_portrait_highway__F0020",
+        "annotation_id": "V4_F0020_A018",
+        "category": "Distant vehicle missed"
+      },
+      {
+        "atlas_id": "FN_09",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_09_V5_F0065_A007_pedestrian_bisect_V5.png",
+        "frame_key": "V5_portrait_dense_market__F0065",
+        "annotation_id": "V5_F0065_A007",
+        "category": "Unknown failure"
+      },
+      {
+        "atlas_id": "FN_10",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_10_V5_F0015_A021_subthreshold_auto_V5.png",
+        "frame_key": "V5_portrait_dense_market__F0015",
+        "annotation_id": "V5_F0015_A021",
+        "category": "Unknown failure"
+      },
+      {
+        "atlas_id": "FN_11",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_11_V6_F0070_A004_partial_occ_closeup_V6.png",
+        "frame_key": "V6_indian_street_closeup__F0070",
+        "annotation_id": "V6_F0070_A004",
+        "category": "Heavy occlusion"
+      },
+      {
+        "atlas_id": "FN_12",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_12_V7_F0335_A001_overhead_miss_V7.png",
+        "frame_key": "V7_overhead_sparse_road__F0335",
+        "annotation_id": "V7_F0335_A001",
+        "category": "Localization failure"
+      }
+    ],
+    "fp_examples": [
+      {
+        "atlas_id": "FP_01",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_01_V1_urban_gantry__F0030_pedestrian_V1_CF001.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "pred_index": 25,
+        "category": "Pedestrian"
+      },
+      {
+        "atlas_id": "FP_02",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_02_V1_urban_gantry__F0360_pedestrian_group_V1.png",
+        "frame_key": "V1_urban_gantry__F0360",
+        "pred_index": 12,
+        "category": "Pedestrian group"
+      },
+      {
+        "atlas_id": "FP_03",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_03_V1_urban_gantry__F0030_static_curb_hotspot_V1.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "pred_index": 13,
+        "category": "Static background"
+      },
+      {
+        "atlas_id": "FP_04",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_04_V2_highway_street_60fps__F0290_duplicate_4stack_V2.png",
+        "frame_key": "V2_highway_street_60fps__F0290",
+        "pred_index": 6,
+        "category": "Duplicate detection"
+      },
+      {
+        "atlas_id": "FP_05",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_05_V3_dense_auto_junction__F0595_roadside_fixture_V3_CF002.png",
+        "frame_key": "V3_dense_auto_junction__F0595",
+        "pred_index": 24,
+        "category": "Roadside fixture"
+      },
+      {
+        "atlas_id": "FP_06",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_06_V3_dense_auto_junction__F0195_pedestrian_V3_highconf.png",
+        "frame_key": "V3_dense_auto_junction__F0195",
+        "pred_index": 15,
+        "category": "Pedestrian"
+      },
+      {
+        "atlas_id": "FP_07",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_07_V4_portrait_highway__F0020_duplicate_triple_truck_V4.png",
+        "frame_key": "V4_portrait_highway__F0020",
+        "pred_index": 2,
+        "category": "Duplicate detection"
+      },
+      {
+        "atlas_id": "FP_08",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_08_V4_portrait_highway__F0020_portrait_border_LCV_V4.png",
+        "frame_key": "V4_portrait_highway__F0020",
+        "pred_index": 34,
+        "category": "Static background"
+      },
+      {
+        "atlas_id": "FP_09",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_09_V5_portrait_dense_market__F0015_static_unknown_V5_market.png",
+        "frame_key": "V5_portrait_dense_market__F0015",
+        "pred_index": 2,
+        "category": "Pedestrian group"
+      },
+      {
+        "atlas_id": "FP_10",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_10_V6_indian_street_closeup__F0005_duplicate_closeup_V6.png",
+        "frame_key": "V6_indian_street_closeup__F0005",
+        "pred_index": 1,
+        "category": "Duplicate detection"
+      },
+      {
+        "atlas_id": "FP_11",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_11_V7_overhead_sparse_road__F0080_border_sliver_V7_F0080.png",
+        "frame_key": "V7_overhead_sparse_road__F0080",
+        "pred_index": 3,
+        "category": "Static background"
+      },
+      {
+        "atlas_id": "FP_12",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_12_V7_overhead_sparse_road__F0140_negative_frame_0_fps.png",
+        "frame_key": "V7_overhead_sparse_road__F0140",
+        "category": "Negative_frame_0_FPs"
+      }
+    ],
+    "class_confusion_examples": [
+      {
+        "atlas_id": "CLS_01",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_01_V1_F0030_A024_Hatchback_to_Sedan_V1.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "annotation_id": "V1_F0030_A024",
+        "true_class": "Hatchback",
+        "pred_class": "Sedan"
+      },
+      {
+        "atlas_id": "CLS_02",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_02_V1_F0030_A033_Sedan_to_Hatchback_V3.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "annotation_id": "V1_F0030_A033",
+        "true_class": "Sedan",
+        "pred_class": "Hatchback"
+      },
+      {
+        "atlas_id": "CLS_03",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_03_V1_F0360_A022_SUV_to_Sedan_V1.png",
+        "frame_key": "V1_urban_gantry__F0360",
+        "annotation_id": "V1_F0360_A022",
+        "true_class": "SUV",
+        "pred_class": "Sedan"
+      },
+      {
+        "atlas_id": "CLS_04",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_04_V1_F0240_A017_MUV_to_SUV_V4.png",
+        "frame_key": "V1_urban_gantry__F0240",
+        "annotation_id": "V1_F0240_A017",
+        "true_class": "MUV",
+        "pred_class": "SUV"
+      },
+      {
+        "atlas_id": "CLS_05",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_05_V1_F0120_A003_Minibus_to_Bus_LOWSUP_V1.png",
+        "frame_key": "V1_urban_gantry__F0120",
+        "annotation_id": "V1_F0120_A003",
+        "true_class": "Mini-bus",
+        "pred_class": "Bus"
+      },
+      {
+        "atlas_id": "CLS_06",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_06_V2_F0030_A006_Truck_to_LCV_V2.png",
+        "frame_key": "V2_highway_street_60fps__F0030",
+        "annotation_id": "V2_F0030_A006",
+        "true_class": "Truck",
+        "pred_class": "LCV"
+      },
+      {
+        "atlas_id": "CLS_07",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_07_V3_F0035_A012_Van_to_Hatchback_V3.png",
+        "frame_key": "V3_dense_auto_junction__F0035",
+        "annotation_id": "V3_F0035_A012",
+        "true_class": "Van",
+        "pred_class": "Hatchback"
+      },
+      {
+        "atlas_id": "CLS_08",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_08_V3_F0035_A039_MUV_to_tempo_NA_V3.png",
+        "frame_key": "V3_dense_auto_junction__F0035",
+        "annotation_id": "V3_F0035_A039",
+        "true_class": "MUV",
+        "pred_class": "tempo-traveller"
+      },
+      {
+        "atlas_id": "CLS_09",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_09_V2_F0355_A010_LCV_to_ThreeWh_V4.png",
+        "frame_key": "V2_highway_street_60fps__F0355",
+        "annotation_id": "V2_F0355_A010",
+        "true_class": "LCV",
+        "pred_class": "Three-wheeler"
+      },
+      {
+        "atlas_id": "CLS_10",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_10_V1_F0195_A012_Bicycle_to_TwoWh_V5.png",
+        "frame_key": "V1_urban_gantry__F0195",
+        "annotation_id": "V1_F0195_A012",
+        "true_class": "bicycle",
+        "pred_class": "Two-wheeler"
+      },
+      {
+        "atlas_id": "CLS_11",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_11_V6_F0005_A001_Closeup_ThreeWh_Truck_V6.png",
+        "frame_key": "V6_indian_street_closeup__F0005",
+        "annotation_id": "V6_F0005_A001",
+        "true_class": "Three-wheeler",
+        "pred_class": "Truck"
+      },
+      {
+        "atlas_id": "CLS_12",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_12_V7_F0080_A001_Overhead_confusion_V7.png",
+        "frame_key": "V7_overhead_sparse_road__F0080",
+        "annotation_id": "V7_F0080_A001",
+        "true_class": "Hatchback",
+        "pred_class": "MUV"
+      }
+    ],
+    "localization_examples": [
+      {
+        "atlas_id": "LOC_01",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_01_V1_F0030_A039_drifted_bus_V1.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "annotation_id": "V1_F0030_A039",
+        "iou": 0.1664,
+        "category": "Unknown failure"
+      },
+      {
+        "atlas_id": "LOC_02",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_02_V1_F0030_A003_queue_shift_auto_V1.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "annotation_id": "V1_F0030_A003",
+        "iou": 0.3765,
+        "category": "Localization failure"
+      },
+      {
+        "atlas_id": "LOC_03",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_03_V2_F0145_A009_loose_truck_V2.png",
+        "frame_key": "V2_highway_street_60fps__F0145",
+        "annotation_id": "V2_F0145_A009",
+        "iou": 0.2976,
+        "category": "Dense traffic overlap"
+      },
+      {
+        "atlas_id": "LOC_04",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_04_V3_F0035_A015_dense_auto_bleed_V3.png",
+        "frame_key": "V3_dense_auto_junction__F0035",
+        "annotation_id": "V3_F0035_A015",
+        "iou": 0.4452,
+        "category": "Localization failure"
+      },
+      {
+        "atlas_id": "LOC_05",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_05_V3_F0035_A024_scooter_shift_V3.png",
+        "frame_key": "V3_dense_auto_junction__F0035",
+        "annotation_id": "V3_F0035_A024",
+        "iou": 0.3542,
+        "category": "Localization failure"
+      },
+      {
+        "atlas_id": "LOC_06",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_06_V4_F0370_A029_fp16_boundary_0498_V4.png",
+        "frame_key": "V4_portrait_highway__F0370",
+        "annotation_id": "V4_F0370_A029",
+        "iou": 0.4978,
+        "category": "Preprocessing or coordinate transformation issue"
+      },
+      {
+        "atlas_id": "LOC_07",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_07_V4_F0020_A003_portrait_mid_drift_V4.png",
+        "frame_key": "V4_portrait_highway__F0020",
+        "annotation_id": "V4_F0020_A003",
+        "iou": 0.4268,
+        "category": "Localization failure"
+      },
+      {
+        "atlas_id": "LOC_08",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_08_V5_F0125_A026_fp16_boundary_0500_V5.png",
+        "frame_key": "V5_portrait_dense_market__F0125",
+        "annotation_id": "V5_F0125_A026",
+        "iou": 0.4998,
+        "category": "Preprocessing or coordinate transformation issue"
+      },
+      {
+        "atlas_id": "LOC_09",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_09_V5_F0015_A026_portrait_market_drift_V5.png",
+        "frame_key": "V5_portrait_dense_market__F0015",
+        "annotation_id": "V5_F0015_A026",
+        "iou": 0.3614,
+        "category": "Dense traffic overlap"
+      },
+      {
+        "atlas_id": "LOC_10",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_10_V1_F0030_A008_weak_overlap_urban.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "annotation_id": "V1_F0030_A008",
+        "iou": 0.4179,
+        "category": "Dense traffic overlap"
+      },
+      {
+        "atlas_id": "LOC_11",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_11_V3_F0035_A003_weak_overlap_junction.png",
+        "frame_key": "V3_dense_auto_junction__F0035",
+        "annotation_id": "V3_F0035_A003",
+        "iou": 0.4289,
+        "category": "Localization failure"
+      },
+      {
+        "atlas_id": "LOC_12",
+        "path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_12_V1_F0030_A009_same_class_miss_highconf_V3.png",
+        "frame_key": "V1_urban_gantry__F0030",
+        "annotation_id": "V1_F0030_A009",
+        "iou": 0.433,
+        "category": "Localization failure"
+      }
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "stage": "Phase 6 - Stage 5 Preflight Audit & Dataset Inventory",
+  "timestamp": "2026-12-22T21:45:42+05:30",
+  "power_state": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 92,
+    "is_ac_power": true
+  },
+  "all_protected_checks_passed": true,
+  "protected_stages": {
+    "stage0": {
+      "checked": 277,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage1": {
+      "checked": 60,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage2": {
+      "checked": 65,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage3": {
+      "checked": 103,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage4": {
+      "checked": 59,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    }
+  },
+  "production_assets_unchanged": true,
+  "production_assets": {
+    "requirements.txt": {
+      "exists": true,
+      "sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+      "matches_stage0_baseline": true
+    },
+    "src/pipeline.py": {
+      "exists": true,
+      "sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "matches_stage0_baseline": true
+    },
+    "src/object_detector.py": {
+      "exists": true,
+      "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "matches_stage0_baseline": true
+    },
+    "src/object_tracker.py": {
+      "exists": true,
+      "sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "matches_stage0_baseline": true
+    },
+    "src/ocr_engine.py": {
+      "exists": true,
+      "sha256": "B5845B280C660D8975769B71FFA08E15E1D422E8332155C8B32B82DEB65034B5",
+      "matches_stage0_baseline": true
+    },
+    "src/image_processor.py": {
+      "exists": true,
+      "sha256": "5FB3D29067ADDEF884A94F38AE0D5688D33930A7F76385E137824E341D60EDF4",
+      "matches_stage0_baseline": true
+    },
+    "src/video_processor.py": {
+      "exists": true,
+      "sha256": "8AE28B44B3E672C4FD5989F1B6CE3FDDFD0F2688CB7E0CFE42D1E5217ED51498",
+      "matches_stage0_baseline": true
+    },
+    "backend/server.py": {
+      "exists": true,
+      "sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "matches_stage0_baseline": true
+    },
+    "models/object_detection/yolo26n.pt": {
+      "exists": true,
+      "sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "matches_stage0_baseline": true
+    },
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml": {
+      "exists": true,
+      "sha256": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB",
+      "matches_stage0_baseline": true
+    },
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin": {
+      "exists": true,
+      "sha256": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37",
+      "matches_stage0_baseline": true
+    },
+    "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+      "exists": true,
+      "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+      "matches_stage0_baseline": true
+    },
+    "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.xml": {
+      "exists": true,
+      "sha256": "C0DA0C9A4D6F8121F2FF68469D62C5098B1B724ECF96FD2299C1E9DB26C463C9",
+      "matches_stage0_baseline": true
+    },
+    "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.bin": {
+      "exists": true,
+      "sha256": "1CBD05F8940A4C52EB6F822E48958AC0700B0ED9E780D15070669FE8FA7D932C",
+      "matches_stage0_baseline": true
+    }
+  },
+  "git_identical_to_stage0": true,
+  "git_modified_tracked_files": [
+    "backend/server.py",
+    "frontend/src/App.jsx",
+    "frontend/src/components/LiveView.jsx",
+    "frontend/src/components/SecondaryViews.jsx",
+    "src/image_processor.py",
+    "src/object_tracker.py",
+    "src/ocr_engine.py",
+    "src/pipeline.py",
+    "src/video_processor.py",
+    "tests/test_intel_gpu_backend.py"
+  ],
+  "dataset_inventory": {
+    "datasets_subdirs": {
+      "coco": {
+        "total_files": 803,
+        "extensions": {
+          ".zip": 1,
+          ".yaml": 1,
+          ".jpg": 400,
+          ".cache": 1,
+          ".txt": 400
+        },
+        "sample_paths": [
+          "coco/coco2017_val_stratified/data.yaml",
+          "coco/coco2017_val_stratified/images/val/000000000139.jpg",
+          "coco/coco2017_val_stratified/images/val/000000000632.jpg",
+          "coco/coco2017_val_stratified/images/val/000000005992.jpg",
+          "coco/coco2017_val_stratified/images/val/000000007278.jpg",
+          "coco/coco2017_val_stratified/images/val/000000007795.jpg",
+          "coco/coco2017_val_stratified/images/val/000000009590.jpg",
+          "coco/coco2017_val_stratified/images/val/000000011511.jpg",
+          "coco/coco2017_val_stratified/images/val/000000012576.jpg",
+          "coco/coco2017_val_stratified/images/val/000000012670.jpg",
+          "coco/coco2017_val_stratified/images/val/000000013774.jpg",
+          "coco/coco2017_val_stratified/images/val/000000014007.jpg"
+        ]
+      },
+      "hitl_curated": {
+        "total_files": 1,
+        "extensions": {
+          ".json": 1
+        },
+        "sample_paths": [
+          "hitl_curated/pending_queue.json"
+        ]
+      },
+      "imagenet": {
+        "total_files": 5451,
+        "extensions": {
+          ".json": 1,
+          ".jpg": 5450
+        },
+        "sample_paths": [
+          "imagenet/imagenet500_val_sample/00500/3109923377538648.jpg",
+          "imagenet/imagenet500_val_sample/00500/32990461986516006.jpg",
+          "imagenet/imagenet500_val_sample/00500/458303769338494.jpg",
+          "imagenet/imagenet500_val_sample/00500/5632966993421855.jpg",
+          "imagenet/imagenet500_val_sample/00501/493144557333391.jpg",
+          "imagenet/imagenet500_val_sample/00501/517569548091256.jpg",
+          "imagenet/imagenet500_val_sample/00501/6545131867273897.jpg",
+          "imagenet/imagenet500_val_sample/00501/866349702331276.jpg",
+          "imagenet/imagenet500_val_sample/00502/2973615839443184.jpg",
+          "imagenet/imagenet500_val_sample/00502/4983821505358215.jpg",
+          "imagenet/imagenet500_val_sample/00502/516788163419029.jpg",
+          "imagenet/imagenet500_val_sample/00502/9722971255904664.jpg"
+        ]
+      },
+      "indian_number_plates": {
+        "total_files": 6956,
+        "extensions": {
+          ".yaml": 2,
+          ".json": 2,
+          ".jpg": 3498,
+          ".cache": 4,
+          ".txt": 3401,
+          ".xml": 47,
+          ".ini": 1,
+          ".zip": 1
+        },
+        "sample_paths": [
+          "indian_number_plates/datacluster_eval/data.yaml",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (1).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (101).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (11).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (16).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (18).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (22).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (36).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (38).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (4).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (49).jpg",
+          "indian_number_plates/datacluster_eval/images/test/Datacluster_number_plates (5).jpg"
+        ]
+      },
+      "sample_videos": {
+        "total_files": 2,
+        "extensions": {
+          ".mp4": 2
+        },
+        "sample_paths": [
+          "sample_videos/multi_vehicle_indian_street_gt.mp4",
+          "sample_videos/real_traffic_sample.mp4"
+        ]
+      },
+      "uploaded_media": {
+        "total_files": 18,
+        "extensions": {
+          ".jpg": 4,
+          ".png": 1,
+          ".webp": 2,
+          ".mp4": 11
+        },
+        "sample_paths": [
+          "uploaded_media/images/Datacluster_number_plates (22).jpg",
+          "uploaded_media/images/dc_auto_image_000021_bMXgvtud5K.jpg",
+          "uploaded_media/images/istockphoto-1247667822-612x612.jpg",
+          "uploaded_media/images/sample.jpg",
+          "uploaded_media/images/sample.png",
+          "uploaded_media/images/sample.webp",
+          "uploaded_media/images/street-scene-showing-people-traffic-bangalore-karnataka-india-march-447599603.webp",
+          "uploaded_media/videos/1796475786_13654799_1920_1080_30fps.mp4",
+          "uploaded_media/videos/1796564971_13654799_1920_1080_30fps.mp4",
+          "uploaded_media/videos/1796823284_13654799_1920_1080_30fps.mp4",
+          "uploaded_media/videos/1796823420_14571103_3840_2160_60fps.mp4",
+          "uploaded_media/videos/1796823548_15035729_2160_3840_30fps.mp4"
+        ]
+      }
+    },
+    "video_files_in_datasets": [
+      "datasets/sample_videos/multi_vehicle_indian_street_gt.mp4",
+      "datasets/sample_videos/real_traffic_sample.mp4",
+      "datasets/uploaded_media/videos/1796475786_13654799_1920_1080_30fps.mp4",
+      "datasets/uploaded_media/videos/1796564971_13654799_1920_1080_30fps.mp4",
+      "datasets/uploaded_media/videos/1796823284_13654799_1920_1080_30fps.mp4",
+      "datasets/uploaded_media/videos/1796823420_14571103_3840_2160_60fps.mp4",
+      "datasets/uploaded_media/videos/1796823548_15035729_2160_3840_30fps.mp4",
+      "datasets/uploaded_media/videos/1796823640_15035729_2160_3840_30fps.mp4",
+      "datasets/uploaded_media/videos/1796828350_14386292_2160_3840_30fps.mp4",
+      "datasets/uploaded_media/videos/1796828468_13275503_3840_2160_30fps.mp4",
+      "datasets/uploaded_media/videos/1796828791_13269027_3840_2160_30fps.mp4",
+      "datasets/uploaded_media/videos/1796829077_13269027_3840_2160_30fps.mp4",
+      "datasets/uploaded_media/videos/1796913707_13275503_3840_2160_30fps.mp4"
+    ],
+    "phase5_validation_video_dirs": [
+      "V1_urban_gantry",
+      "V2_highway_street_60fps",
+      "V3_dense_auto_junction",
+      "V4_portrait_highway",
+      "V5_portrait_dense_market",
+      "V6_indian_street_closeup",
+      "V7_overhead_sparse_road"
+    ],
+    "v8_plus_videos_detected": [],
+    "v8_plus_data_present": false
+  }
+}

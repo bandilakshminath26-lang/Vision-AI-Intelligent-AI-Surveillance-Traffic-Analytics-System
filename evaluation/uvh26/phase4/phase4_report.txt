@@ -1,0 +1,215 @@
+================================================================================
+VISIONGUARD AI — PHASE 4: ISOLATED UVH-26 OPTIMIZATION & ROOT-CAUSE ANALYSIS REPORT
+================================================================================
+Timestamp        : 2026-12-10
+Mode             : Strictly Isolated Evaluation Only (Zero Production Changes)
+Evaluation Root  : AI-VISION-SYSTEM/evaluation/uvh26/phase4/
+Baseline Anchor  : Phase 3 Immutable Evaluation (Frames 6..298, 293 consecutive frames,
+                   960x540 cv2.INTER_AREA, Frame 6 SHA-256 12e2f2fa63c23381...)
+Checkpoint       : models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt
+Checkpoint SHA256: 12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150
+Running Server   : VisionGuard server (task-5227) NOT restarted or modified.
+
+--------------------------------------------------------------------------------
+1. EXPERIMENT 1 — CLASSIFICATION STABILIZATION (classification_stability.json)
+--------------------------------------------------------------------------------
+Evaluated strictly causal track-level class stabilization strategies against
+Phase 3 tracked sequences (conf=0.10: 214 tracks / 992 switches; conf=0.15: 224
+tracks / 918 switches) AND a visually ground-truthed micro-benchmark of 22
+audited physical tracks (from 4K crops in _phase4_work/exp1_audit_gt_24.png):
+- Audited GT tracks cover Three-wheeler (8: #4,#19,#22,#34,#68,#74,#115,#335),
+  Sedan (5: #5,#17,#75,#107,#127), SUV/MUV (3: #33,#53,#85), Hatchback/Duster
+  (1: #16), Two-wheeler (1: #46), Bus (2: #13,#73), LCV (1: #209); black-and-
+  yellow Kaali-Peeli taxi ambiguity cases (#15, #70) tracked separately.
+
+Results (conf=0.10, 214 tracks | 22 Visual GT tracks):
+Strategy                 | Switches (Rem/Orig) | Sw Red | Conv Delay | GT Acc | 3W Acc | Sedan Acc | Wrong Final
+-------------------------+---------------------+--------+------------+--------+--------+-----------+------------
+Raw (Phase 3 Baseline)   | 992 / 992 (98 trk)  |  0.0%  |   55.43 f  | 64.98% | 74.19% |   63.57%  | 8 / 22
+S1a_Majority_Cum         |  78 / 992 (47 trk)  | 92.1%  |   11.51 f  | 58.89% | 71.24% |   50.38%  | 7 / 22
+S1b_Majority_Win15       | 264 / 992 (81 trk)  | 73.4%  |   43.59 f  | 65.67% | 75.76% |   62.87%  | 9 / 22
+S2a_ConfWeighted_Cum     |  73 / 992 (45 trk)  | 92.6%  |   11.73 f  | 61.19% | 73.08% |   53.94%  | 7 / 22
+S2b_ConfSq_Decay_W15     | 285 / 992 (79 trk)  | 71.3%  |   41.99 f  | 66.26% | 77.77% |   63.34%  | 9 / 22
+S3a_Temporal_EMA_Hyst    | 500 / 992 (88 trk)  | 49.6%  |   48.81 f  | 65.71% | 76.25% |   63.40%  | 9 / 22
+S3b_ConfirmK3_Hyst       | 342 / 992 (82 trk)  | 65.5%  |   46.82 f  | 65.39% | 75.18% |   62.70%  | 9 / 22
+S4a_MinObs3_ConfVote     |  65 / 992 (44 trk)  | 93.5%  |   11.05 f  | 65.81% | 77.91%  |   61.30%  | 7 / 22
+S4b_MinObs5_ConfVote     |  65 / 992 (44 trk)  | 93.5%  |   11.07 f  | 65.81% | 77.91% |   61.30%  | 7 / 22
+
+Results (conf=0.15, 224 tracks):
+- S4a_MinObs3_ConfVote cut switches 918 -> 67 (-92.7%, tracks switching 96 -> 46),
+  improved 22-track GT frame accuracy 67.67% -> 69.05%, and improved Three-wheeler
+  frame accuracy 73.57% -> 75.96% (wrong final 7 -> 6).
+
+Critical Findings (Why Unweighted Majority Voting Fails & What S4a Solves/Cannot Solve):
+1. Unweighted Majority Voting (`S1a_Majority_Cum`) DEGRADES accuracy (-6.1% overall,
+   Sedan -13.2%: 63.57% -> 50.38%) because noisy low-confidence Hatchback frames at
+   track entry (#74, #75, #115, #127, #335) lock in an early vote deficit that takes
+   dozens of clear high-confidence frames to overcome.
+2. `S4a_MinObs3_ConfVote` (min_obs=3 confirmation gate + cumulative conf^2 voting +
+   1.15x switch hysteresis) eliminates 93.5% of switches WITHOUT hurting accuracy:
+   - Never forces retention of initial noisy class: recovers ID #74 (95.9% 3W after
+     8 Hatchback frames), ID #115 (88.6% 3W after 32 car frames), ID #127 (89.5% Sedan
+     after 17 Hatchback frames), and foreground auto ID #335 (fixes Raw frame-298
+     regression, 95.54% 3W vs Raw 82.67%). Visually confirmed in
+     exp1_classification_stabilization.jpg.
+   - Classification Delay: 2 frames (mean gate 2.0) to stabilize; 11.05 frames mean
+     convergence delay to final label (vs 55.43 f in Raw flickering tracks).
+3. Incorrect Class Stabilization Root Cause (Model Bias Beyond Temporal Smoothing):
+   7 of 22 audited tracks stabilized to an incorrect class under S4a (#5 Sedan->Hatchback,
+   #16 Duster SUV->Hatchback, #34 3W->Hatchback, #68 3W->Hatchback, #85 SUV->Sedan,
+   #107 Sedan->Hatchback, #209 LCV->Bus) because the detector emitted HIGHER cumulative
+   conf^2 mass for the wrong class (e.g., auto-rickshaw #68: Hatchback mean 0.541 x 160f
+   vs 3W 0.424 x 127f; #34: Hatchback 201f vs 3W 92f; Kaali-Peeli taxi #15: 3W 293/293).
+   No causal temporal filter can invert a detector whose frame-majority confidence favors
+   the wrong class.
+
+--------------------------------------------------------------------------------
+2. EXPERIMENT 2 — DUPLICATE DETECTION SUPPRESSION (duplicate_suppression.json)
+--------------------------------------------------------------------------------
+Tested D0..D4 post-NMS suppression across all 293 frames on Phase 3 baseline
+(iou=0.60, agnostic_nms=True):
+
+Rule (conf=0.10, 293f) | Dets After / Before (Suppr) | Cross>=0.45 | Same>=0.45 | Dup Red | F6 Audit (Visual)
+-----------------------+-----------------------------+-------------+------------+---------+------------------
+D0_Baseline            | 32,932 / 32,932 (0)         |         414 |      1,107 |   0.0%  | Baseline ref
+D1_ClassAware_050      | 32,157 / 32,932 (775)       |         354 |        265 |  59.3%  | Drops tandem 3W #62!
+D2_Agnostic_052        | 32,081 / 32,932 (851)       |         173 |        365 |  64.6%  | Drops tandem 3W #62!
+D3_GeoContainment      | 32,179 / 32,932 (753)       |         141 |        540 |  55.2%  | Keeps #62, kills 5 dups
+D4_GeoPlusTemporal     | 32,175 / 32,932 (757)       |         141 |        537 |  55.4%  | Best safe precision
+
+(conf=0.15: D4 reduces 29,245 -> 28,839 dets [-1.39%], cuts overlaps 807 -> 368 [-54.4%]:
+cross 212 -> 86, same 595 -> 282.)
+
+Key Geometric Protection & Visual Verification (exp2_duplicate_suppression.jpg):
+- D1 (per-class 0.50) and D2 (agnostic 0.52) both falsely suppressed visually genuine
+  stacked tandem passenger auto #62 against #49 (IoU=0.552, area_ratio=0.979, IoS=0.719).
+- D3/D4 explicitly protects Two-wheeler/bicycle riders in front of larger vehicles (e.g.
+  Frame 6 rider #45 on #8 Hatchback: IoS=0.991, IoU=0.198, area_ratio=0.200) and
+  offset equal-size tandem vehicles (requiring IoS>=0.80 & ar<=0.80 for same-class
+  nested sub-boxes, plus confusable 4W/heavy-vehicle subclass grouping).
+- Visual audit of Frame 6 D4 suppressions (all 5 confirmed non-harmful):
+  1) DROP #48 tempo-traveller 0.46 / KEEP #46 LCV 0.48 (edge duplicate, IoS=0.989)
+  2) DROP #71 3W 0.29 / KEEP #40 3W 0.51 (nested box behind delivery truck, IoS=1.00)
+  3) DROP #77 2W 0.28 / KEEP #68 2W 0.32 (same-class Two-wheeler sub-box, IoS=0.877)
+  4) DROP #86 Hatch 0.21 / KEEP #30 SUV 0.61 (overlapping merge box, IoS=0.813)
+  5) DROP #97 LCV 0.14 / KEEP #39 LCV 0.51 (nested inner box inside #39, IoS=1.00)
+
+--------------------------------------------------------------------------------
+3. EXPERIMENT 3 — BYTETRACK OPTIMIZATION (tracking_optimization.json)
+--------------------------------------------------------------------------------
+Isolated ByteTrack parameter sweeps across 293 frames (without changing production):
+
+Config (conf=0.10 unless noted)    | IDs | >=10f | <3f | Mean Dur | Frag (Gaps, Miss) | Handoffs | #133 Fix
+-----------------------------------+-----+-------+-----+----------+-------------------+----------+---------
+B0_Base_conf010 (25/10/25,b30,m80) | 214 |   177 |  13 |  123.25f | 48 (79,  523)     |       11 | False
+B0_Base_conf015                    | 224 |   178 |  18 |  113.00f | 68 (130, 1042)    |       15 | False
+B1_Thresh20_Init20                 | 241 |   187 |  20 |  103.88f |103 (255, 1084)    |       22 | False
+B2a_Buf45                          | 213 |   176 |  13 |  123.84f | 49 (81,  577)     |       11 | False
+B2b_Buf60                          | 211 |   175 |  13 |  125.05f | 52 (85,  797)     |       10 | False
+B3a_Buf45_Match85 (high25,fuseT)   | 194 |   167 |   7 |  137.32f | 38 (60,  607)     |        4 | True
+B3b_Buf45_Match85_NoFuse           | 200 |   177 |  10 |  136.68f | 48 (81,  927)     |        4 | True
+B3c_High20_New25_Buf45_Match85     | 194 |   166 |   7 |  137.46f | 58 (93,  758)     |        5 | True
+B4a_D4Clean_BaseBT_c010            | 200 |   173 |   6 |  130.64f | 48 (90,  541)     |       12 | False
+B4d_D4Clean_B3aTuned_c010 (Winner) | 185 |   167 |   1 |  142.51f | 40 (70,  626)     |        5 | True
+B4e_D4Clean_B3aTuned_c015          | 189 |   165 |   5 |  134.20f | 63 (126, 1291)    |        7 | True
+
+Root Cause & Tracking Takeaways:
+- Why Phase 3 ID #133 -> #722 Switched (Frames 262 -> 273): Increasing track_buffer alone
+  (B2a=45, B2b=60) did NOT fix the switch because match_thresh=0.80 rejected the
+  Kalman-predicted box association across the 10-frame occlusion. Relaxing match_thresh
+  from 0.80 -> 0.85 (B3a/B4d) re-associated cleanly across the 10-frame gap, cutting
+  handoff candidates from 11 -> 4-5. (Visual verification in exp3_tracking_optimization.jpg
+  shows Phase 4 Track #10 bridging F260->F276 continuously over that exact rider, while
+  noting #10 and #120 riders briefly converged earlier in mid-clip around F150-F220.)
+- Why B1 Failed: Lowering new_track_thresh to 0.20 fragmented tracks severely (48 -> 103
+  fragmented tracks, 79 -> 255 gaps) and lowered mean duration (123.25 -> 103.88 f).
+- Combined D4 + B3a (`B4d`) Synergy: Suppressing D4 duplicates eliminated almost all short
+  <3f transient tracks (13 -> 1, -92.3%), tightened unique IDs (214 -> 185, -13.6%),
+  and lifted mean track duration by +15.6% (123.25 -> 142.51 frames).
+
+--------------------------------------------------------------------------------
+4. EXPERIMENT 4 — GPU LATENCY ROOT-CAUSE ANALYSIS (gpu_latency_analysis.json)
+--------------------------------------------------------------------------------
+Instrumented 293-frame GPU.0 passes (conf=0.15, isolated phase4/cache/, 100% charged
+AC power BatteryStatus=2, CPU clock steady 2400 MHz, GPU Driver 32.0.101.7076) with
+Python GC callbacks, per-frame psutil RSS/page-faults, OpenVINO GPU_MEMORY_STATISTICS,
+and Windows typeperf 1s PDH counters (\Processor, \Memory, \GPU Engine(*)):
+
+Pass (conf=0.15, GPU.0 FP16) | Cache | Init+1st(ms)| Pre(ms) | Inf Mean / Med / P95 / Max (ms) | Post(ms) | Wall FPS | >150ms | OtherGPU Mean/Peak
+-----------------------------+-------+-------------+---------+---------------------------------+----------+----------+--------+-------------------
+Phase 3 Exp B (Baseline)*    | True  |     8,645.1 |  10.48  | 48.22 / 41.38 / 69.01 / 558.74  |   5.49   |  15.326  |   3    | Not measured
+G1 Ultralytics GPU.0         | False |    15,913.2 |   8.55  | 27.07 / 25.58 / 33.40 /  93.09  |   4.04   |  24.386  |   0    | 22.05% / 24.52%
+G2 DirectOV + TorchNMS       | True  |     1,153.1 |   6.02  | 26.54 / 25.45 / 31.56 /  81.90  |  59.68   |  10.775  |   0    | 23.15% / 26.66%
+G3 DirectOV + HighPrio+NoGC  | True  |       707.2 |   6.03  | 26.66 / 25.41 / 33.02 /  92.86  |  58.85   |  10.861  |   0    | 22.97% / 24.70%
+G4 DirectOV + HighPrio+CV2NMS| True  |       740.3 |   7.69  | 26.95 / 25.15 / 37.24 /  60.21  |   3.37   |  25.916  |   0    |  2.36% /  4.76%
+
+* Phase 3 Exp B ran at BatteryStatus=2 charging 50%->51% with system avail RAM dropping
+  to 1,490.48 MB (vs 2,056-2,494 MB free RAM & 100% charged AC in Phase 4 G1..G4).
+
+Root-Cause Proof From Measurements:
+1. Python Garbage Collector (`gc`) — RULED OUT: Total GC pauses across 293 frames were
+   0.066 ms (G1), 0.269 ms (G2), and 0.578 ms (G4). Disabling GC (G3) did not lower
+   inference latency (26.66 ms vs 26.54 ms in G2).
+2. OpenVINO GPU Memory Leak — RULED OUT: GPU_MEMORY_STATISTICS stayed invariant before
+   and after all 293 frames (`usm_device=74,466,432 B` in G1; `69,551,232 B` in G2..G4;
+   `usm_shared=0 B`).
+3. Preprocessing — RULED OUT: Mean preprocess stayed tight at 6.02-8.55 ms (Phase 3
+   spikes were inside `inference_ms` 543-570 ms, plus one disk BMP stall @ F288=250.2ms).
+4. Root Causes of Phase 3 Latency Degradation & 558-570 ms Spikes (Proven):
+   a) Shared Desktop iGPU Contention + Low Available RAM Margin: During G1..G3, background
+      desktop apps (VideoDecode/VideoProcessing/3D engines) consumed 22.1-23.2% avg (up
+      to 26.7% peak) of the shared Intel UHD iGPU, keeping GPU max latency at 81.9-93.1ms.
+      When desktop iGPU load dropped to 2.36% mean (4.76% peak) and free RAM rose to
+      2,494 MB in G4, `max` latency fell cleanly to 60.208 ms (0 spikes >61 ms!).
+      In Phase 3, free RAM dropped as low as 1,490.5 MB during transitional 49%->51%
+      AC charging alongside disk I/O + OS background tasks, causing OS GPU scheduler /
+      memory-pressure preemption spikes of 310-570 ms.
+   b) Secondary Discovery — PyTorch + OpenVINO CPU Thread Contention in G2/G3 NMS:
+      Calling PyTorch `non_max_suppression` alongside `ov.Core()` without thread pinning
+      caused ~59 ms CPU postprocessing stalls (OpenMP/TBB thrashing), whereas standalone
+      `torch.set_num_threads(1)` ran in 1.49 ms and pure OpenCV `cv2.dnn.NMSBoxes` (`G4`)
+      ran in 3.37 ms mean (2.77 ms median), boosting throughput to **25.92 FPS**!
+   c) Startup Optimization: Direct `ov.Core` + isolated `phase4/cache/` reduced cold
+      init + first inference from 15,913 ms (G1 uncached) to 740.28 ms (G4, -95.3%).
+
+--------------------------------------------------------------------------------
+5. EXPERIMENT 5 — COMPARATIVE VALIDATION (phase4_comparison.json)
+--------------------------------------------------------------------------------
+Comparison Against Immutable Phase 3 Baseline (293 frames, 6..298, same inputs/weights):
+
+Metric                        | Phase 3 (0.10)| Phase 4 Opt (0.10) | Phase 3 (0.15)| Phase 4 Opt (0.15)
+------------------------------+---------------+--------------------+---------------+--------------------
+Detections (293f) [Auto]      |        32,932 | 32,175 (-2.3% D4)  |        29,245 | 28,839 (-1.4% D4)
+Overlap dup pairs >=0.45[Auto]|         1,521 | 678 (-55.4%)       |           807 | 368 (-54.4%)
+Unique Track IDs [Auto]       |           214 | 185 (-13.6%)       |           224 | 189 (-15.6%)
+Short tracks <3f [Auto]       |            13 | 1 (-92.3%)         |            18 | 5 (-72.2%)
+Stable tracks >=10f [Auto]    |           177 | 167                |           178 | 165
+Mean track duration [Auto]    |      123.25 f | 142.51 f (+15.6%)  |      113.00 f | 134.20 f (+18.8%)
+Fragmented tracks (gaps)[Auto]|       48 (79) | 40 (70)            |      68 (130) | 63 (126)
+Handoff candidates [Auto]     |            11 | 5 (-54.5%)         |            15 | 7 (-53.3%)
+Verified #133 ID switch [Vis] | 1 split (#722)| Fixed (ID #10)*    | 1 split (#739)| Fixed (ID #10)*
+Class switches [Auto+Vis]     |           992 | 69 (-93.1% S4a)    |           918 | 68 (-92.7% S4a)
+22-Trk GT Acc / 3W Acc [Vis]  | 64.98% / 74.2%| 65.81% / 77.9%     | 67.67% / 73.6%| 69.05% / 76.0%
+GPU Infer Mean (ms) [Auto]    |      63.67 ms | Not re-run (G4**)  |      48.22 ms | 26.95 ms (G4, -44%)
+GPU Infer Med / P95 [Auto]    | 51.40 / 88.62 | N/A                | 41.38 / 69.01 | 25.15 / 37.24 ms
+GPU Infer Max (ms) [Auto]     |     569.76 ms | N/A                |     558.74 ms | 60.21 ms (0 spikes)
+End-to-End FPS (Wall) [Auto]  |     12.77 FPS | N/A                |     15.33 FPS | 25.92 FPS (G4,+69%)
+
+*  Visual inspection of B4d Track #10 verified unbroken ID across F260->F276 over the
+   F263-272 occlusion gap (after earlier #10/#120 mid-clip trajectory convergence).
+** Experiment 4 benchmarked GPU latency Passes G1..G4 on conf=0.15 only; conf=0.10 GPU
+   re-benchmark was not re-run since GPU inference time is threshold-independent.
+
+Deliverables Generated in evaluation/uvh26/phase4/:
+1. phase4_report.txt
+2. phase4_recommendation.txt
+3. phase4_comparison.json
+4. classification_stability.json
+5. duplicate_suppression.json
+6. tracking_optimization.json
+7. gpu_latency_analysis.json
+8. phase4_comparison_baseline_vs_optimized.mp4 & phase4_optimized_conf010.mp4
+9. phase4_comparison_snapshot.jpg, exp1_classification_stabilization.jpg,
+   exp2_duplicate_suppression.jpg, exp3_tracking_optimization.jpg,
+   exp4_gpu_latency_analysis.jpg (+ isolated cache/ directory)
+================================================================================

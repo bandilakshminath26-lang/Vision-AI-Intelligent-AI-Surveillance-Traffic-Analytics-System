@@ -1,0 +1,6 @@
+{
+  "yolo26n_640_ov_fp32_sec": 16.38,
+  "yolo26n_640_ov_fp16_sec": 10.97,
+  "plate_yolo26s_416_ov_fp32_sec": 11.46,
+  "plate_yolo26n_416_ov_fp32_sec": 10.46
+}

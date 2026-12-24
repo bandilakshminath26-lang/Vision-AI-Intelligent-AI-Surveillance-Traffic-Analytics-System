@@ -1,0 +1,8 @@
+{
+  "validation_reason": "skipped_severely_blurry",
+  "execution_backend": "skipped",
+  "frame_ocr_calls_made": 1,
+  "track_ocr_calls": 1,
+  "det_gpu_calls": 0,
+  "ort_cpu_calls": 0
+}

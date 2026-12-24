@@ -1,0 +1,240 @@
+{
+  "stage": "Phase 6 - Stage 5 Candidate Pipeline Isolation & Hardware Validation",
+  "timestamp": "2026-12-22T21:56:19+05:30",
+  "candidate_id": "EXP-COMB1_DUAL_ASPECT_D4FIX_SLIVER + EXP-E3",
+  "independent_validation_status": "PENDING_V8_PLUS_UNSEEN_DATA (existing 44-frame comparison is exploratory only; REF_P34 is contiguous non-Stage-1 stream without box GT)",
+  "battery_start": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 95,
+    "is_ac_power": true
+  },
+  "battery_end": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 96,
+    "is_ac_power": true
+  },
+  "unit_and_contract_tests": {
+    "dual_aspect_routing_passed": true,
+    "letterbox_inverse_errors_px": {
+      "land_960x540": 0.0,
+      "port_540x960": 0.0,
+      "land_960x576": 0.5138,
+      "land_768x432": 0.0
+    },
+    "letterbox_inverse_passed": true,
+    "sliver_vs_truncated_passed": true,
+    "d4fix_tie_intragroup_and_vru_shield_passed": true,
+    "all_unit_tests_passed": true
+  },
+  "stage4_exploratory_parity_exact_match": true,
+  "gpu_device_validation_and_10x_soak": {
+    "requested_device": "GPU",
+    "strict_gpu": true,
+    "execution_devices_landscape": [
+      "GPU.0"
+    ],
+    "execution_devices_portrait": [
+      "GPU.0"
+    ],
+    "cpu_fallback_detected": false,
+    "aspect_branch_routing_counts_44frames": {
+      "landscape": 32,
+      "portrait": 12
+    },
+    "soak_passes": 10,
+    "total_inferences_timed": 440,
+    "latency_ms": {
+      "preprocess_mean": 21.577,
+      "infer_mean": 32.007,
+      "infer_p95": 39.316,
+      "postprocess_mean": 8.957,
+      "e2e_mean": 62.541,
+      "e2e_p95": 87.943,
+      "pure_infer_fps": 31.243,
+      "e2e_fps": 15.989
+    },
+    "memory_stability_mb": {
+      "rss_start_mb": 293.3,
+      "rss_post_init_mb": 645.58,
+      "rss_per_pass_mb": [
+        647.14,
+        648.16,
+        647.48,
+        647.48,
+        647.48,
+        647.48,
+        647.48,
+        647.55,
+        647.55,
+        647.55
+      ],
+      "rss_drift_pass1_to_final_mb": 0.41,
+      "e2e_ms_per_pass": [
+        60.18,
+        60.059,
+        58.251,
+        61.0,
+        63.036,
+        63.33,
+        66.531,
+        66.14,
+        66.042,
+        60.843
+      ],
+      "rss_post_idempotent_close_mb": 646.11,
+      "gpu_usm_memory_stats": {
+        "cl_mem": 0,
+        "unknown": 0,
+        "usm_device": 166809872,
+        "usm_host": 14265436,
+        "usm_shared": 0
+      }
+    },
+    "stage1_exploratory_parity_not_independent_v8": {
+      "exploratory_only": true,
+      "pred_count_total": 1342,
+      "exact_precision": 0.3713,
+      "exact_recall": 0.3829,
+      "exact_f1": 0.377,
+      "coarse_f1": 0.4789,
+      "distant_exact_recall": 0.1886,
+      "dup_fp_count": 40,
+      "same_dup_pairs": 2,
+      "negative_frame_V7_F0140_fps": 0
+    },
+    "non_stage1_stream_validation_ref_p34": {
+      "video_id": "REF_P34_highway_non_stage1",
+      "frames": 299,
+      "total_wall_ms_incl_4k_decode": 80427.87,
+      "4k_mp4_decode_resize_ms_mean": 89.293,
+      "detector_e2e_ms_mean": 137.395,
+      "detector_e2e_fps": 7.278,
+      "bytetrack_e3_cpu_ms_mean": 40.88,
+      "detector_plus_tracker_ms_mean": 178.274,
+      "detector_plus_tracker_fps": 5.609,
+      "raw_detector_detections_total": 37838,
+      "tracked_observations_total": 33020,
+      "unique_tracks_emitted": 206,
+      "raw_intra_track_class_switches": 1188,
+      "smoothed_intra_track_class_switches": 115,
+      "flicker_reduction_pct": 90.32,
+      "coasted_frames_emitted": 0,
+      "active_frame_overlap_pairs_iou45": 108,
+      "tracker_reset_isolation_passed": true
+    }
+  },
+  "auto_device_validation": {
+    "execution_devices_landscape": [
+      "GPU.0"
+    ],
+    "execution_devices_portrait": [
+      "GPU.0"
+    ],
+    "cpu_fallback_detected": false,
+    "latency_ms": {
+      "preprocess_mean": 24.843,
+      "infer_mean": 35.156,
+      "infer_p95": 47.627,
+      "postprocess_mean": 8.996,
+      "e2e_mean": 68.995,
+      "e2e_p95": 107.661,
+      "pure_infer_fps": 28.445,
+      "e2e_fps": 14.494
+    }
+  },
+  "lifecycle_teardown_5cycles": [
+    {
+      "cycle": 1,
+      "land_dets": 53,
+      "port_dets": 47,
+      "rss_before_mb": 231.95,
+      "rss_active_mb": 584.46,
+      "rss_after_close_mb": 483.35
+    },
+    {
+      "cycle": 2,
+      "land_dets": 53,
+      "port_dets": 47,
+      "rss_before_mb": 483.35,
+      "rss_active_mb": 585.33,
+      "rss_after_close_mb": 485.27
+    },
+    {
+      "cycle": 3,
+      "land_dets": 53,
+      "port_dets": 47,
+      "rss_before_mb": 485.27,
+      "rss_active_mb": 591.47,
+      "rss_after_close_mb": 491.63
+    },
+    {
+      "cycle": 4,
+      "land_dets": 53,
+      "port_dets": 47,
+      "rss_before_mb": 491.63,
+      "rss_active_mb": 592.2,
+      "rss_after_close_mb": 491.47
+    },
+    {
+      "cycle": 5,
+      "land_dets": 53,
+      "port_dets": 47,
+      "rss_before_mb": 491.47,
+      "rss_active_mb": 591.75,
+      "rss_after_close_mb": 499.21
+    }
+  ],
+  "stage4_full_3334frame_stream_reference_separate_metrics": {
+    "raw_detector_s1_exploratory": {
+      "precision": 0.3713,
+      "recall": 0.3829,
+      "f1": 0.377,
+      "map50": 0.2114,
+      "dup_fp_count": 40
+    },
+    "tracked_e3_stream_metrics_3334frames": {
+      "total_tracks_emitted": 808,
+      "suppressed_transient_orphan_tracks": 0,
+      "suppressed_duplicate_co_moving_tracks": 10,
+      "stable_tracks_ge10_frames": 732,
+      "short_tracks_le3_frames": 20,
+      "total_tracked_observations": 116299,
+      "intra_track_class_switches": 334,
+      "overlapping_active_track_pairs_iou45": 454,
+      "class_switches_per_100_obs": 0.287,
+      "mean_track_length_frames": 143.93
+    },
+    "tracked_e3_s1_exploratory_separate": {
+      "tp": 479,
+      "fp": 683,
+      "fp_ignored": 12,
+      "fn": 806,
+      "precision": 0.4122,
+      "recall": 0.3728,
+      "f1": 0.3915,
+      "map50_12supp": 0.1943,
+      "map75_12supp": 0.0251,
+      "map50_95_12supp": 0.0641,
+      "mean_matched_iou": 0.6773,
+      "per_class_ap50": {
+        "Hatchback": 0.0889,
+        "Sedan": 0.1369,
+        "SUV": 0.1267,
+        "MUV": 0.3613,
+        "Bus": 0.2639,
+        "Truck": 0.3291,
+        "Three-wheeler": 0.3551,
+        "Two-wheeler": 0.2547,
+        "LCV": 0.1699,
+        "Mini-bus": 0.0,
+        "tempo-traveller": "N/A",
+        "bicycle": 0.2252,
+        "Van": 0.0198,
+        "Others": "N/A"
+      }
+    },
+    "note": "Detector metrics (raw) and ByteTrack E3 metrics are kept strictly separate."
+  }
+}

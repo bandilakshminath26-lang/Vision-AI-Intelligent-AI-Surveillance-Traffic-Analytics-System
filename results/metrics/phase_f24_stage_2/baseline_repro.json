@@ -1,0 +1,71 @@
+{
+  "c1_mae_blind_spot": {
+    "mae_8x16_KL35H5834_vs_KL35H5888": 1.148,
+    "mae_8x16_KL35H5834_vs_KL35H5839": 0.812,
+    "uncertain_at_interval_subtle_b_triggered_ocr": false,
+    "uncertain_at_interval_subtle_c_triggered_ocr": false,
+    "mae_occluded_vs_MH12DE1433": 65.469,
+    "sharp_occluded_vs_readable": [
+      11271.0,
+      4286.88
+    ],
+    "unreadable_dramatic_change_in_cooldown_triggered_ocr": false,
+    "uncertain_dramatic_change_in_cooldown_triggered_ocr": false,
+    "uncertain_width_2_3x_expansion_same_height_triggered_ocr": false,
+    "mae_identical_plate_plus20_brightness": 20.0
+  },
+  "c2_sharp0_and_skipped": {
+    "flat_sharp": 0.0,
+    "crisp_sharp": 4783.71,
+    "track_best_crop_sharpness_after_flat": 0.0,
+    "should_run_ocr_after_flat_sharp0_at_f2": false,
+    "tiny_skip_frame0": {
+      "validation_reason": "skipped_too_small",
+      "execution_backend": "skipped",
+      "frame_ocr_calls_made": 1,
+      "track_ocr_calls_after_tiny_skip": 1
+    },
+    "valid_crop_frame1_after_tiny_skip": {
+      "frame_ocr_calls_made": 0,
+      "frame_ocr_cache_hits": 1,
+      "plate_text": "",
+      "validation_reason": "track_negative_cache_reuse",
+      "execution_backend": "cached"
+    }
+  },
+  "c3_c4_realtime_vs_balanced": {
+    "locked_track_comparison": {
+      "balanced": {
+        "frame_ocr_calls_made": 0,
+        "frame_ocr_cache_hits": 1,
+        "frame_roi_vehicles_inspected": 1,
+        "frame_roi_vehicles_skipped": 0,
+        "tracker_total_ocr_cache_hits": 1,
+        "plate_detection_mode": "full_frame",
+        "ocr_validation_reason": "track_cache_reuse",
+        "ocr_execution_backend": "unknown",
+        "ocr_execution_device": "",
+        "ocr_status": "OK",
+        "ocr_recognition_status": "Confirmed",
+        "track_last_plate_det_frame_after": 3
+      },
+      "realtime": {
+        "frame_ocr_calls_made": 0,
+        "frame_ocr_cache_hits": 2,
+        "frame_roi_vehicles_inspected": 0,
+        "frame_roi_vehicles_skipped": 1,
+        "tracker_total_ocr_cache_hits": 1,
+        "plate_detection_mode": "track_roi_cache",
+        "ocr_validation_reason": "track_roi_cache",
+        "ocr_execution_backend": "unknown",
+        "ocr_execution_device": "",
+        "ocr_status": "OK",
+        "ocr_recognition_status": "Confirmed",
+        "track_last_plate_det_frame_after": 3
+      }
+    },
+    "uncertain_cached_confidence": 0.85,
+    "uncertain_cached_status": "Uncertain",
+    "unattempted_track_ocr_calls0_interval300_at_f0": false
+  }
+}

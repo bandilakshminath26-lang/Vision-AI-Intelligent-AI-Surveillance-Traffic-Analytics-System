@@ -1,0 +1,376 @@
+{
+  "conf010_extra_raw_detections_iou_lt_050": {
+    "total_unmatched_3w_in_015": 378,
+    "total_unmatched_2w_in_015": 539,
+    "sample_3w_2w_missed": [
+      {
+        "frame_index": 6,
+        "index": 103,
+        "class_id": 7,
+        "class_name": "Two-wheeler",
+        "confidence": 0.11768,
+        "bbox_xyxy": [
+          676.5,
+          125.81,
+          690.0,
+          148.31
+        ]
+      },
+      {
+        "frame_index": 6,
+        "index": 104,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.11279,
+        "bbox_xyxy": [
+          530.25,
+          135.66,
+          555.0,
+          159.84
+        ]
+      },
+      {
+        "frame_index": 7,
+        "index": 99,
+        "class_id": 7,
+        "class_name": "Two-wheeler",
+        "confidence": 0.12756,
+        "bbox_xyxy": [
+          676.69,
+          126.28,
+          689.81,
+          148.22
+        ]
+      },
+      {
+        "frame_index": 8,
+        "index": 95,
+        "class_id": 7,
+        "class_name": "Two-wheeler",
+        "confidence": 0.14612,
+        "bbox_xyxy": [
+          364.03,
+          189.38,
+          380.72,
+          220.88
+        ]
+      },
+      {
+        "frame_index": 8,
+        "index": 98,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.12299,
+        "bbox_xyxy": [
+          531.0,
+          135.38,
+          555.0,
+          159.0
+        ]
+      },
+      {
+        "frame_index": 8,
+        "index": 99,
+        "class_id": 7,
+        "class_name": "Two-wheeler",
+        "confidence": 0.11841,
+        "bbox_xyxy": [
+          676.69,
+          126.66,
+          689.81,
+          148.59
+        ]
+      },
+      {
+        "frame_index": 8,
+        "index": 100,
+        "class_id": 7,
+        "class_name": "Two-wheeler",
+        "confidence": 0.11816,
+        "bbox_xyxy": [
+          135.0,
+          216.94,
+          152.44,
+          249.56
+        ]
+      },
+      {
+        "frame_index": 8,
+        "index": 103,
+        "class_id": 7,
+        "class_name": "Two-wheeler",
+        "confidence": 0.10156,
+        "bbox_xyxy": [
+          478.88,
+          166.88,
+          498.38,
+          193.12
+        ]
+      },
+      {
+        "frame_index": 9,
+        "index": 101,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.10016,
+        "bbox_xyxy": [
+          531.19,
+          135.28,
+          554.81,
+          158.72
+        ]
+      },
+      {
+        "frame_index": 10,
+        "index": 94,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.14587,
+        "bbox_xyxy": [
+          201.47,
+          209.44,
+          232.78,
+          242.06
+        ]
+      },
+      {
+        "frame_index": 10,
+        "index": 95,
+        "class_id": 7,
+        "class_name": "Two-wheeler",
+        "confidence": 0.1427,
+        "bbox_xyxy": [
+          677.25,
+          126.94,
+          690.0,
+          149.06
+        ]
+      },
+      {
+        "frame_index": 10,
+        "index": 97,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.12634,
+        "bbox_xyxy": [
+          531.56,
+          135.0,
+          554.44,
+          158.25
+        ]
+      },
+      {
+        "frame_index": 10,
+        "index": 98,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.12463,
+        "bbox_xyxy": [
+          797.62,
+          153.28,
+          828.38,
+          188.72
+        ]
+      },
+      {
+        "frame_index": 11,
+        "index": 95,
+        "class_id": 7,
+        "class_name": "Two-wheeler",
+        "confidence": 0.11871,
+        "bbox_xyxy": [
+          160.97,
+          249.75,
+          183.66,
+          282.75
+        ]
+      },
+      {
+        "frame_index": 11,
+        "index": 96,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.11743,
+        "bbox_xyxy": [
+          831.38,
+          358.88,
+          866.62,
+          447.38
+        ]
+      },
+      {
+        "frame_index": 11,
+        "index": 99,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.1037,
+        "bbox_xyxy": [
+          532.31,
+          134.72,
+          555.19,
+          157.78
+        ]
+      },
+      {
+        "frame_index": 11,
+        "index": 100,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.10101,
+        "bbox_xyxy": [
+          201.75,
+          209.62,
+          232.88,
+          241.88
+        ]
+      },
+      {
+        "frame_index": 12,
+        "index": 92,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.12939,
+        "bbox_xyxy": [
+          802.12,
+          156.28,
+          835.88,
+          195.47
+        ]
+      },
+      {
+        "frame_index": 12,
+        "index": 94,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.12573,
+        "bbox_xyxy": [
+          201.84,
+          209.81,
+          233.16,
+          241.69
+        ]
+      },
+      {
+        "frame_index": 12,
+        "index": 97,
+        "class_id": 6,
+        "class_name": "Three-wheeler",
+        "confidence": 0.11572,
+        "bbox_xyxy": [
+          531.75,
+          134.06,
+          555.0,
+          156.94
+        ]
+      }
+    ]
+  },
+  "stable_tracks_unique_to_conf010_ge_10f": [],
+  "gpu_latency_spikes_gt_150ms": {
+    "conf010_count": 8,
+    "conf010_frames": [
+      {
+        "frame_index": 13,
+        "preprocess_ms": 50.611,
+        "inference_ms": 411.714,
+        "postprocess_ms": 2.957,
+        "wall_ms": 466.31,
+        "disk_read_ms": 61.16,
+        "det_count": 103
+      },
+      {
+        "frame_index": 172,
+        "preprocess_ms": 12.442,
+        "inference_ms": 569.755,
+        "postprocess_ms": 2.868,
+        "wall_ms": 585.873,
+        "disk_read_ms": 40.077,
+        "det_count": 107
+      },
+      {
+        "frame_index": 250,
+        "preprocess_ms": 26.501,
+        "inference_ms": 556.023,
+        "postprocess_ms": 2.968,
+        "wall_ms": 589.624,
+        "disk_read_ms": 58.3,
+        "det_count": 114
+      },
+      {
+        "frame_index": 262,
+        "preprocess_ms": 10.023,
+        "inference_ms": 542.208,
+        "postprocess_ms": 2.564,
+        "wall_ms": 555.54,
+        "disk_read_ms": 31.076,
+        "det_count": 111
+      },
+      {
+        "frame_index": 269,
+        "preprocess_ms": 15.714,
+        "inference_ms": 546.546,
+        "postprocess_ms": 2.871,
+        "wall_ms": 565.997,
+        "disk_read_ms": 54.674,
+        "det_count": 114
+      },
+      {
+        "frame_index": 282,
+        "preprocess_ms": 6.908,
+        "inference_ms": 529.026,
+        "postprocess_ms": 5.191,
+        "wall_ms": 541.948,
+        "disk_read_ms": 38.244,
+        "det_count": 126
+      },
+      {
+        "frame_index": 288,
+        "preprocess_ms": 24.503,
+        "inference_ms": 309.611,
+        "postprocess_ms": 2.884,
+        "wall_ms": 337.962,
+        "disk_read_ms": 250.186,
+        "det_count": 123
+      },
+      {
+        "frame_index": 298,
+        "preprocess_ms": 19.387,
+        "inference_ms": 527.923,
+        "postprocess_ms": 2.761,
+        "wall_ms": 550.956,
+        "disk_read_ms": 47.989,
+        "det_count": 124
+      }
+    ],
+    "conf015_count": 3,
+    "conf015_frames": [
+      {
+        "frame_index": 50,
+        "preprocess_ms": 34.673,
+        "inference_ms": 557.094,
+        "postprocess_ms": 3.067,
+        "wall_ms": 595.635,
+        "disk_read_ms": 18.69,
+        "det_count": 95
+      },
+      {
+        "frame_index": 146,
+        "preprocess_ms": 19.941,
+        "inference_ms": 558.736,
+        "postprocess_ms": 2.9,
+        "wall_ms": 582.422,
+        "disk_read_ms": 16.34,
+        "det_count": 101
+      },
+      {
+        "frame_index": 181,
+        "preprocess_ms": 40.961,
+        "inference_ms": 543.157,
+        "postprocess_ms": 2.783,
+        "wall_ms": 587.643,
+        "disk_read_ms": 12.478,
+        "det_count": 99
+      }
+    ]
+  }
+}

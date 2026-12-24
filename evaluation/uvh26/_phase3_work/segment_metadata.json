@@ -1,0 +1,17 @@
+{
+  "video_path": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\uploaded_media\\videos\\1796829077_13269027_3840_2160_30fps.mp4",
+  "original_dimensions": "3840x2160",
+  "original_fps": 30.0,
+  "video_total_frames_header": 299,
+  "total_frames_decoded_or_reached": 299,
+  "requested_frames_from_frame6": 300,
+  "actual_start_frame": 6,
+  "actual_end_frame": 298,
+  "actual_frames_processed": 293,
+  "resize_method": "cv2.INTER_AREA",
+  "resized_dimensions": "960x540",
+  "frame6_raw_sha256": "12e2f2fa63c23381d98642a67d6321f6c046e1a02c627eb510774aa23a0ae496",
+  "frame6_sha256_verified": true,
+  "extraction_and_resize_seconds": 63.822,
+  "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\_phase3_work\\frames_bmp"
+}

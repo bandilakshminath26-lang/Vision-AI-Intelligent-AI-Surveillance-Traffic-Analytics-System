@@ -1,0 +1,36 @@
+# Group D Experimental Training Configuration D1: Person Hard-Negative Supervision + Balanced Oversampling
+# STATUS: EXPERIMENTAL RESEARCH CONFIG ONLY - DO NOT RUN ON FROZEN STAGE 1 HOLDOUT OR WITHOUT V8+ DATA
+
+task: detect
+model: models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt
+data: evaluation/uvh26/phase6/stage4/training_research_and_configurations/data_uvh26_v8plus_15cls_with_person.yaml
+
+# Taxonomy extends 14 Indian vehicle classes with class 14: 'person' (pedestrian/group background sink)
+# Inference runtime discards class_id == 14 before postproc -> removes Stage 3's 21 Pedestrian Two-wheeler FPs
+nc_experimental: 15
+ignore_class_at_inference: [14]
+
+# Hyperparameters (YOLOv11-S Ultralytics fine-tune)
+epochs: 80
+batch: 16
+imgsz: 640
+close_mosaic: 20
+optimizer: AdamW
+lr0: 0.0005
+lrf: 0.01
+cos_lr: true
+warmup_epochs: 3.0
+
+# Augmentations
+mosaic: 0.8
+mixup: 0.1
+copy_paste: 0.3          # Targets dense traffic overlap (94 FNs) & rare classes
+scale: 0.5               # Multi-scale 0.5x..1.5x
+perspective: 0.0005
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.4               # Covers shadows + dim twilight exposure shifts
+
+# Repeat-factor / class-balanced sampler requirement (implemented via dataset manifest oversampling):
+# Ensure minimum epoch exposure >= 150 instances/epoch for Van, Mini-bus, tempo-traveller, SUV, Truck, bicycle.
+notes: "Training requires unseen V8+ video-disjoint train_v2/val_v2 split + offline CUDA server; Intel UHD iGPU 15.7GB UMA not suitable for 80-epoch YOLOv11-S backprop."

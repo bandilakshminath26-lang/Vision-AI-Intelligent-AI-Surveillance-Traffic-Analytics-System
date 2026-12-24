@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-10T21:07:20+0530",
+  "python_version": "3.11.18",
+  "os": "Windows-10-10.0.26300-SP0",
+  "openvino_version": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+  "openvino_available_devices": [
+    "CPU",
+    "GPU"
+  ],
+  "ultralytics_version": "8.4.231",
+  "opencv_version": "5.1.0",
+  "numpy_version": "2.4.6",
+  "torch_version": "2.15.0+cpu",
+  "bytetrack_impl": "ultralytics.trackers.byte_tracker.BYTETracker",
+  "lap_version": "0.5.14",
+  "wmi_hardware": {
+    "battery": {
+      "BatteryStatus": 2,
+      "EstimatedChargeRemaining": 100
+    },
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "CurrentClockSpeed": 2400,
+      "MaxClockSpeed": 2400
+    },
+    "gpu": {
+      "Name": "Intel(R) UHD Graphics",
+      "DriverVersion": "32.0.101.7076",
+      "AdapterRAM": 2147479552
+    }
+  },
+  "ram_total_gb": 15.7,
+  "ram_available_gb": 1.74,
+  "disk_free_gb": 124.35,
+  "disk_total_gb": 474.72,
+  "isolated_cache_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase5\\run_20261210_210034\\cache",
+  "uvh26_pt_sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150"
+}

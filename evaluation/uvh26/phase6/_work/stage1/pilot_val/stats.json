@@ -1,0 +1,77 @@
+{
+  "total_annotated_frames": 3,
+  "total_vehicle_instances": 164,
+  "total_ignore_regions": 5,
+  "total_non_vehicle_confounders": 15,
+  "per_class_counts": {
+    "Hatchback": 29,
+    "Sedan": 6,
+    "SUV": 3,
+    "MUV": 7,
+    "Bus": 3,
+    "Truck": 4,
+    "Three-wheeler": 47,
+    "Two-wheeler": 44,
+    "LCV": 13,
+    "Mini-bus": 1,
+    "tempo-traveller": 0,
+    "bicycle": 4,
+    "Van": 3,
+    "Others": 0
+  },
+  "statistically_underrepresented_classes_lt_15": {
+    "Sedan": 6,
+    "SUV": 3,
+    "MUV": 7,
+    "Bus": 3,
+    "Truck": 4,
+    "LCV": 13,
+    "Mini-bus": 1,
+    "tempo-traveller": 0,
+    "bicycle": 4,
+    "Van": 3,
+    "Others": 0
+  },
+  "absent_classes_0_instances": [
+    "tempo-traveller",
+    "Others"
+  ],
+  "coarse_group_counts": {
+    "passenger_vehicle": 48,
+    "two_wheeler": 48,
+    "heavy_commercial": 21,
+    "three_wheeler": 47
+  },
+  "per_video_frame_counts": {
+    "V1_urban_gantry": 1,
+    "V3_dense_auto_junction": 1,
+    "V5_portrait_dense_market": 1
+  },
+  "per_video_vehicle_counts": {
+    "V1_urban_gantry": 76,
+    "V3_dense_auto_junction": 52,
+    "V5_portrait_dense_market": 36
+  },
+  "distance_bin_counts": {
+    "mid": 86,
+    "distant": 54,
+    "near": 24
+  },
+  "occlusion_counts": {
+    "partial": 92,
+    "none": 56,
+    "heavy": 16
+  },
+  "truncated_count": 17,
+  "ambiguous_count": 55,
+  "ignore_type_counts": {
+    "unresolvable_tiny_crowd": 3,
+    "unresolvable_dense_overlap": 2
+  },
+  "confounder_type_counts": {
+    "pedestrian": 12,
+    "roadside_fixture": 1,
+    "handcart": 1,
+    "pedestrian_group": 1
+  }
+}

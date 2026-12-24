@@ -1,0 +1,27 @@
+description: UVH-26-MV-YOLOv11-S Indian Vehicle Detector (Hugging Face iisc-aim/UVH-26
+  -> ONNX -> OpenVINO FP16)
+author: iisc-aim / VisionGuard Integration
+date: '2026-12-24T20:57:07.182319+05:30'
+version: 8.4.226
+stride: 32
+task: detect
+head: Detect
+batch: 1
+imgsz:
+- 640
+- 640
+names:
+  0: Hatchback
+  1: Sedan
+  2: SUV
+  3: MUV
+  4: Bus
+  5: Truck
+  6: Three-wheeler
+  7: Two-wheeler
+  8: LCV
+  9: Mini-bus
+  10: tempo-traveller
+  11: bicycle
+  12: Van
+  13: Others

@@ -1,0 +1,70 @@
+================================================================================
+VISIONGUARD AI — PHASE 5 FINAL RESEARCH RECOMMENDATION
+================================================================================
+Date              : 2026-12-11
+Evaluation Run    : evaluation/uvh26/phase5/run_20261210_210034/
+Production Impact : ZERO production code, weights, configs, caches, or server changes.
+
+--------------------------------------------------------------------------------
+FINAL RECOMMENDATION: B. NEEDS MORE OPTIMIZATION
+(with Explicit Data-Gap Caveat: Scenario D [Night] & Scenario E [Rain] Missing)
+--------------------------------------------------------------------------------
+Evidence Justification:
+1. Why NOT D (NOT SUITABLE FOR CURRENT HARDWARE):
+   UVH-26-MV-YOLOv11-S FP16 (OpenVINO GPU.0 G4 stack) achieved 27.342 ms mean /
+   24.899 ms median latency (26.182 FPS pipeline) on 3,035 held-out frames at
+   conf=0.10 and sustained 28.188 ms mean / 25.444 ms median / 41.156 ms P95
+   (25.875 FPS pipeline) across 6,167 frames (305.0s continuous soak) with zero
+   thermal degradation, zero CPU fallbacks, and invariant GPU memory (69.55 MB).
+
+2. Why NOT A (READY FOR FULL-PIPELINE RESOURCE EVALUATION):
+   Extended validation across 6 unseen Indian traffic videos (2,658 frames +
+   V7 control) exposed four concrete accuracy, tracking, and resource gaps that
+   preclude advancing cleanly without further optimization or data coverage:
+   a) Classification & Taxonomy Failures Beyond Temporal Smoothing:
+      - Manual GT (10 frames, 314 vehicles) yielded 0.533 exact mAP50 vs 0.793
+        coarse vehicle-group mAP50 (conf=0.10 + D4).
+      - Close-up Cargo Three-wheeler (V6 ID6) had 0% Three-wheeler recall (100%
+        misclassified as `Truck`), Green pickup LCV (V4 ID217) misclassified as
+        `Three-wheeler`, Kaali-Peeli taxis (V1) locked as `Three-wheeler`, and
+        17/29 audited tracks finished with incorrect exact S4a labels (8/29 wrong
+        even coarsely) despite S4a improving frame accuracy (+6.15 pp exact,
+        +24.25 pp passenger 3W) and cutting switches by 93.79%.
+      - UVH-26 lacks a `person` class and frequently fires False-Positive
+        `Two-wheeler` boxes on walking pedestrians (V1, V4, V5).
+   b) Close-Up Halo Boxes & ByteTrack ID Issues:
+      - Close-up/overhead scales (V6, V7, V2) still induce multi-box halos and
+        cross-class splits; in V2 fast traffic, overlapping boxes caused ByteTrack
+        ID drift (ID12, ID45, ID52); overall 186/583 tracks fragmented (31.9%),
+        and 8/10 audited top handoffs were confirmed occlusion ID switches.
+   c) Host RAM / Shared Desktop iGPU Sensitivity:
+      - During conf=0.15, when background `other_gpu` reached 29.92% mean and
+        available RAM fell to 493 MB, GPU mean inference jumped +33.7% (27.34 ->
+        36.55 ms, max 241.5 ms, postprocess spike 534.5 ms). Shared coexistence
+        with Plate Detection + PP-OCRv4 will require tighter memory/GPU budgeting.
+   d) Missing Difficult-Visibility Coverage (Data Gap):
+      - ZERO Night (Scenario D) and ZERO Rain/Glare (Scenario E) clips exist in
+        the project workspace; clips V1..V6 are 5.0-20.8s (<30s preference).
+
+3. Why Choose B (NEEDS MORE OPTIMIZATION) Over C (INSUFFICIENT VALIDATION DATA):
+   While Night and Rain scenarios indeed lack footage, our 3,035 held-out daytime
+   frames, 314 manual GT objects, 6,846 audited track-frames, and 6,167 soak
+   frames already conclusively demonstrated actionable defects in daytime traffic
+   alone (Cargo 3W=Truck, pedestrian->2W FPs, V2 close-up ID drift, exact class
+   mAP50=0.533, and OS iGPU contention vulnerability).
+
+--------------------------------------------------------------------------------
+RECOMMENDED NEXT ISOLATED WORK (ONLY UPON EXPLICIT USER APPROVAL)
+--------------------------------------------------------------------------------
+1. Keep conf=0.10 + D4 + B4d + S4a + G4 as the retained baseline candidate over
+   conf=0.15 (+6.4 pp overall recall, +12.1 pp distant recall, -16.6% track
+   fragmentation, +9.2 pp 3W recall).
+2. Add pedestrian/class-taxonomy remediation study (e.g., coarse 4W grouping or
+   hybrid person/plate filtering) + close-up large-box halo suppression.
+3. Obtain and test true Night (Scenario D), Rain (Scenario E), and >=30-60s clips
+   before conducting any Full-Pipeline (Detector + Plate-Det + PP-OCRv4) test.
+
+STOPPING IMMEDIATELY PER PHASE 5 PROTOCOL.
+Do not integrate UVH-26 or modify VisionGuard production files without explicit
+approval.
+================================================================================

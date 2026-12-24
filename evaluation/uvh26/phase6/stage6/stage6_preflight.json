@@ -1,0 +1,260 @@
+{
+  "stage": "Phase 6 - Stage 6 Preflight Protection & Backup Manifest",
+  "timestamp": "2026-12-23T21:16:59+05:30",
+  "power_state": {
+    "BatteryStatus": 1,
+    "power_source": "Battery/Other(1)",
+    "EstimatedChargeRemaining": 33,
+    "is_ac_power": false
+  },
+  "git_head": "3964069bcb96d63f574a52c819a2b636dda11f28",
+  "git_status_lines": [
+    " M backend/server.py",
+    " M frontend/src/App.jsx",
+    " M frontend/src/components/LiveView.jsx",
+    " M frontend/src/components/SecondaryViews.jsx",
+    " M src/image_processor.py",
+    " M src/object_tracker.py",
+    " M src/ocr_engine.py",
+    " M src/pipeline.py",
+    " M src/video_processor.py",
+    " M tests/test_intel_gpu_backend.py",
+    "?? documentation/PHASE_E_OCR_OPTIMIZATION_REPORT.md",
+    "?? documentation/PHASE_F1_READ_ONLY_AUDIT_REPORT.md",
+    "?? documentation/PHASE_F211_LOWLIGHT_VALIDATION_REPORT.md",
+    "?? documentation/PHASE_F212_PRODUCTION_INTEGRATION_REPORT.md",
+    "?? documentation/PHASE_F23_STAGE_B_OPTIMIZATION_REPORT.md",
+    "?? documentation/PHASE_F23_STAGE_C_COMBINED_BENCHMARK_REPORT.md",
+    "?? documentation/PHASE_F23_STAGE_D_PRODUCTION_INTEGRATION_REPORT.md",
+    "?? documentation/PHASE_F24_STAGE_0_READ_ONLY_AUDIT_REPORT.md",
+    "?? documentation/PHASE_F24_STAGE_1_SESSION_LIFECYCLE_REPORT.md",
+    "?? documentation/PHASE_F24_STAGE_2_CACHE_CORRECTNESS_REPORT.md",
+    "?? documentation/PHASE_F2_1_GPU_EXECUTION_INTEGRITY_REPORT.md",
+    "?? documentation/PHASE_F2_2_OCR_MEMORY_OPTIMIZATION_REPORT.md",
+    "?? evaluation/",
+    "?? models/benchmarks/",
+    "?? models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/",
+    "?? models/object_detection/yolo26s_640_openvino_model/",
+    "?? results/experiments/",
+    "?? results/metrics/phase_e_ocr_ablations.json",
+    "?? results/metrics/phase_e_ocr_after.json",
+    "?? results/metrics/phase_e_ocr_baseline.json",
+    "?? results/metrics/phase_e_ocr_comparison.csv",
+    "?? results/metrics/phase_e_ocr_comparison.json",
+    "?? results/metrics/phase_e_stability_10min.json",
+    "?? results/metrics/phase_f211_lowlight/",
+    "?? results/metrics/phase_f23_stage_b/",
+    "?? results/metrics/phase_f23_stage_c/",
+    "?? results/metrics/phase_f23_stage_d/",
+    "?? results/metrics/phase_f24_stage_0/",
+    "?? results/metrics/phase_f24_stage_1/",
+    "?? results/metrics/phase_f24_stage_2/",
+    "?? scripts/exp_phase_e_ocr_ablations.py",
+    "?? scripts/exp_phase_e_ocr_baseline_and_eval.py",
+    "?? scripts/exp_phase_f211_lowlight.py",
+    "?? scripts/exp_phase_f23_stage_b.py",
+    "?? scripts/exp_phase_f23_stage_b_paired.py",
+    "?? scripts/exp_phase_f23_stage_c.py",
+    "?? tests/test_f2_1_2_e5b_integration.py",
+    "?? tests/test_f2_1_gpu_execution_integrity.py",
+    "?? tests/test_f2_2_ocr_memory_hygiene.py",
+    "?? tests/test_f2_4_1_session_lifecycle.py",
+    "?? tests/test_f2_4_2_cache_correctness.py",
+    "?? tests/test_ocr_phase_e.py"
+  ],
+  "all_protected_checks_passed": true,
+  "protected_stages": {
+    "stage0": {
+      "checked": 277,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage1": {
+      "checked": 60,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage2": {
+      "checked": 65,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage3": {
+      "checked": 103,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage4": {
+      "checked": 59,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage5": {
+      "checked": 8,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    }
+  },
+  "production_assets_unchanged": true,
+  "production_assets": {
+    "requirements.txt": {
+      "exists": true,
+      "sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+      "matches_stage0_baseline": true
+    },
+    "src/pipeline.py": {
+      "exists": true,
+      "sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "matches_stage0_baseline": true
+    },
+    "src/object_detector.py": {
+      "exists": true,
+      "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "matches_stage0_baseline": true
+    },
+    "src/object_tracker.py": {
+      "exists": true,
+      "sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "matches_stage0_baseline": true
+    },
+    "src/ocr_engine.py": {
+      "exists": true,
+      "sha256": "B5845B280C660D8975769B71FFA08E15E1D422E8332155C8B32B82DEB65034B5",
+      "matches_stage0_baseline": true
+    },
+    "src/image_processor.py": {
+      "exists": true,
+      "sha256": "5FB3D29067ADDEF884A94F38AE0D5688D33930A7F76385E137824E341D60EDF4",
+      "matches_stage0_baseline": true
+    },
+    "src/video_processor.py": {
+      "exists": true,
+      "sha256": "8AE28B44B3E672C4FD5989F1B6CE3FDDFD0F2688CB7E0CFE42D1E5217ED51498",
+      "matches_stage0_baseline": true
+    },
+    "backend/server.py": {
+      "exists": true,
+      "sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "matches_stage0_baseline": true
+    },
+    "models/object_detection/yolo26n.pt": {
+      "exists": true,
+      "sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "matches_stage0_baseline": true
+    },
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml": {
+      "exists": true,
+      "sha256": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB",
+      "matches_stage0_baseline": true
+    },
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin": {
+      "exists": true,
+      "sha256": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37",
+      "matches_stage0_baseline": true
+    },
+    "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+      "exists": true,
+      "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+      "matches_stage0_baseline": true
+    },
+    "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.xml": {
+      "exists": true,
+      "sha256": "C0DA0C9A4D6F8121F2FF68469D62C5098B1B724ECF96FD2299C1E9DB26C463C9",
+      "matches_stage0_baseline": true
+    },
+    "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.bin": {
+      "exists": true,
+      "sha256": "1CBD05F8940A4C52EB6F822E48958AC0700B0ED9E780D15070669FE8FA7D932C",
+      "matches_stage0_baseline": true
+    }
+  },
+  "backup_dir": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658",
+  "source_snapshots_pre_stage6": {
+    "backend/server.py": {
+      "size_bytes": 65971,
+      "sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\backend__server.py.pre_stage6"
+    },
+    "src/pipeline.py": {
+      "size_bytes": 42694,
+      "sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\src__pipeline.py.pre_stage6"
+    },
+    "src/ocr_engine.py": {
+      "size_bytes": 82402,
+      "sha256": "B5845B280C660D8975769B71FFA08E15E1D422E8332155C8B32B82DEB65034B5",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\src__ocr_engine.py.pre_stage6"
+    },
+    "src/object_tracker.py": {
+      "size_bytes": 21279,
+      "sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\src__object_tracker.py.pre_stage6"
+    },
+    "src/object_detector.py": {
+      "size_bytes": 10173,
+      "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\src__object_detector.py.pre_stage6"
+    },
+    "src/image_processor.py": {
+      "size_bytes": 9865,
+      "sha256": "5FB3D29067ADDEF884A94F38AE0D5688D33930A7F76385E137824E341D60EDF4",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\src__image_processor.py.pre_stage6"
+    },
+    "src/video_processor.py": {
+      "size_bytes": 9184,
+      "sha256": "8AE28B44B3E672C4FD5989F1B6CE3FDDFD0F2688CB7E0CFE42D1E5217ED51498",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\src__video_processor.py.pre_stage6"
+    },
+    "src/plate_detector.py": {
+      "size_bytes": 14305,
+      "sha256": "A69F9964B4CC2360F5CE908397C4C827FBA6E88E611ACA0E57EC466F761F9AC5",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\src__plate_detector.py.pre_stage6"
+    },
+    "src/accel_backend.py": {
+      "size_bytes": 6605,
+      "sha256": "EC6205D27E19606C27637633F32ED3BE75F83228F3A094506190D37C67C65436",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\src__accel_backend.py.pre_stage6"
+    },
+    "tests/test_intel_gpu_backend.py": {
+      "size_bytes": 16449,
+      "sha256": "E9DE7EC84934B4180D6FF2A50EAB39CD260A6D738A0AB3BB17BED383FF249A70",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\tests__test_intel_gpu_backend.py.pre_stage6"
+    },
+    "tests/test_ocr_phase_e.py": {
+      "size_bytes": 11993,
+      "sha256": "397D728BD52D8F4DFA8D429DEE017A82CF7D618195657C89048ED1F5AFA14404",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\tests__test_ocr_phase_e.py.pre_stage6"
+    },
+    "tests/test_visionguard_api.py": {
+      "size_bytes": 8118,
+      "sha256": "AA417903A35ACE1312E7DCB864D6DEC989B639D841204E95E7A86046EDD006A8",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\tests__test_visionguard_api.py.pre_stage6"
+    },
+    "tests/test_f2_4_1_session_lifecycle.py": {
+      "size_bytes": 16178,
+      "sha256": "59F127B3CA8A77FDF00FCF00B6DA7E52FE46862541F4EE0138F8C9BEF99DCEF1",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\tests__test_f2_4_1_session_lifecycle.py.pre_stage6"
+    },
+    "tests/test_f2_4_2_cache_correctness.py": {
+      "size_bytes": 20602,
+      "sha256": "0B76254E6AD5DD4DA7EC79295C904B03584C9B35CAC3B270C1258CBF6B3ED7BD",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\tests__test_f2_4_2_cache_correctness.py.pre_stage6"
+    },
+    "tests/test_system.py": {
+      "size_bytes": 4595,
+      "sha256": "1A54BB3F68C71D4FFDCA58FE55B3B3C28E4C492B652E7443CFF825E95B69D758",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\tests__test_system.py.pre_stage6"
+    },
+    "evaluation/uvh26/phase6/_work/stage5/isolated_candidate_pipeline.py": {
+      "size_bytes": 14698,
+      "sha256": "CC740CB1F630CC032D6C2B18B0FD7C6FE5B273E36AE18CA3F29C68A736F70478",
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage6_backup_20261223_211658\\evaluation__uvh26__phase6___work__stage5__isolated_candidate_pipeline.py.pre_stage6"
+    }
+  }
+}

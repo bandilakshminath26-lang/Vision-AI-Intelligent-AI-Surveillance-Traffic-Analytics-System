@@ -1,0 +1,179 @@
+{
+  "stage": "Phase 6 - Stage 7 Preflight Audit & Protection Manifest",
+  "timestamp": "2026-12-23T22:07:59+05:30",
+  "power_state": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 82,
+    "is_ac_power": true
+  },
+  "git_head": "3964069bcb96d63f574a52c819a2b636dda11f28",
+  "git_status_short": [
+    " M backend/server.py",
+    " M frontend/src/App.jsx",
+    " M frontend/src/components/LiveView.jsx",
+    " M frontend/src/components/SecondaryViews.jsx",
+    " M src/image_processor.py",
+    " M src/object_tracker.py",
+    " M src/ocr_engine.py",
+    " M src/pipeline.py",
+    " M src/video_processor.py",
+    " M tests/test_intel_gpu_backend.py",
+    "?? documentation/PHASE_E_OCR_OPTIMIZATION_REPORT.md",
+    "?? documentation/PHASE_F1_READ_ONLY_AUDIT_REPORT.md",
+    "?? documentation/PHASE_F211_LOWLIGHT_VALIDATION_REPORT.md",
+    "?? documentation/PHASE_F212_PRODUCTION_INTEGRATION_REPORT.md",
+    "?? documentation/PHASE_F23_STAGE_B_OPTIMIZATION_REPORT.md",
+    "?? documentation/PHASE_F23_STAGE_C_COMBINED_BENCHMARK_REPORT.md",
+    "?? documentation/PHASE_F23_STAGE_D_PRODUCTION_INTEGRATION_REPORT.md",
+    "?? documentation/PHASE_F24_STAGE_0_READ_ONLY_AUDIT_REPORT.md",
+    "?? documentation/PHASE_F24_STAGE_1_SESSION_LIFECYCLE_REPORT.md",
+    "?? documentation/PHASE_F24_STAGE_2_CACHE_CORRECTNESS_REPORT.md",
+    "?? documentation/PHASE_F2_1_GPU_EXECUTION_INTEGRITY_REPORT.md",
+    "?? documentation/PHASE_F2_2_OCR_MEMORY_OPTIMIZATION_REPORT.md",
+    "?? evaluation/",
+    "?? models/benchmarks/",
+    "?? models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/",
+    "?? models/object_detection/yolo26s_640_openvino_model/",
+    "?? results/experiments/",
+    "?? results/metrics/phase_e_ocr_ablations.json",
+    "?? results/metrics/phase_e_ocr_after.json",
+    "?? results/metrics/phase_e_ocr_baseline.json",
+    "?? results/metrics/phase_e_ocr_comparison.csv",
+    "?? results/metrics/phase_e_ocr_comparison.json",
+    "?? results/metrics/phase_e_stability_10min.json",
+    "?? results/metrics/phase_f211_lowlight/",
+    "?? results/metrics/phase_f23_stage_b/",
+    "?? results/metrics/phase_f23_stage_c/",
+    "?? results/metrics/phase_f23_stage_d/",
+    "?? results/metrics/phase_f24_stage_0/",
+    "?? results/metrics/phase_f24_stage_1/",
+    "?? results/metrics/phase_f24_stage_2/",
+    "?? scripts/exp_phase_e_ocr_ablations.py",
+    "?? scripts/exp_phase_e_ocr_baseline_and_eval.py",
+    "?? scripts/exp_phase_f211_lowlight.py",
+    "?? scripts/exp_phase_f23_stage_b.py",
+    "?? scripts/exp_phase_f23_stage_b_paired.py",
+    "?? scripts/exp_phase_f23_stage_c.py",
+    "?? tests/test_f2_1_2_e5b_integration.py",
+    "?? tests/test_f2_1_gpu_execution_integrity.py",
+    "?? tests/test_f2_2_ocr_memory_hygiene.py",
+    "?? tests/test_f2_4_1_session_lifecycle.py",
+    "?? tests/test_f2_4_2_cache_correctness.py",
+    "?? tests/test_ocr_phase_e.py",
+    "?? tests/test_stage6_fixes.py"
+  ],
+  "all_protected_checks_passed": true,
+  "stage_checks": {
+    "stage0_non_target_mismatches": [],
+    "stage1": {
+      "checked": 60,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage2": {
+      "checked": 65,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage3": {
+      "checked": 103,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage4": {
+      "checked": 59,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage5": {
+      "checked": 8,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage6": {
+      "checked": 10,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "models_and_nontarget_assets_ok": true
+  },
+  "backup_dir": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage7_backup_20261223_220810",
+  "pre_stage7_snapshots": {
+    "backend/server.py": {
+      "sha256": "5E209458A5F642E6799C16166C374D7F1773B61CD5BE0DCA376D816E07C82800",
+      "size_bytes": 78597,
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage7_backup_20261223_220810\\backend__server.py.pre_stage7"
+    },
+    "src/pipeline.py": {
+      "sha256": "DA55AE32947A9DE31B09D390DEA2031D029E82A06B48F38860F6078F9EB8FBC8",
+      "size_bytes": 43851,
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage7_backup_20261223_220810\\src__pipeline.py.pre_stage7"
+    },
+    "src/object_detector.py": {
+      "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "size_bytes": 10173,
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage7_backup_20261223_220810\\src__object_detector.py.pre_stage7"
+    },
+    "src/object_tracker.py": {
+      "sha256": "FDAB27D6FF3072A60DA2DF8C1F5D596815C07C471D26775CEB1F16E28D3C502D",
+      "size_bytes": 23506,
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage7_backup_20261223_220810\\src__object_tracker.py.pre_stage7"
+    },
+    "src/ocr_engine.py": {
+      "sha256": "A2DB96D642EFE5B8D1BD88C5AA12F8AAEFB99877834A07E652CCD6A890C8D443",
+      "size_bytes": 87265,
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage7_backup_20261223_220810\\src__ocr_engine.py.pre_stage7"
+    },
+    "src/accel_backend.py": {
+      "sha256": "EC6205D27E19606C27637633F32ED3BE75F83228F3A094506190D37C67C65436",
+      "size_bytes": 6605,
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage7_backup_20261223_220810\\src__accel_backend.py.pre_stage7"
+    },
+    "evaluation/uvh26/phase6/_work/stage5/isolated_candidate_pipeline.py": {
+      "sha256": "BFC85C0227C26233DC8673954722865FE4EC4397FFF06194FAD7ADD1646ECDB1",
+      "size_bytes": 24336,
+      "backup_path": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\phase6_stage7_backup_20261223_220810\\evaluation__uvh26__phase6___work__stage5__isolated_candidate_pipeline.py.pre_stage7"
+    }
+  },
+  "video_inventory_count": 13,
+  "unique_video_sha256_count": 8,
+  "video_sha256_groups": {
+    "5E3383DFBD3C25B501CB8A5E78C7B7D46A85DAA8C3270F1327C8F4525D040ADC": [
+      "datasets/sample_videos/multi_vehicle_indian_street_gt.mp4"
+    ],
+    "D31E0EBF194CC16E50EEA784E7C3B0B1BB7976A4FB9B3FEC26CB92A6704CCA34": [
+      "datasets/sample_videos/real_traffic_sample.mp4"
+    ],
+    "BB0DAFBA7C4B99E73BC3154998FCAD4ABE637059915D6AD89B19220DC19F6312": [
+      "datasets/uploaded_media/videos/1796475786_13654799_1920_1080_30fps.mp4",
+      "datasets/uploaded_media/videos/1796564971_13654799_1920_1080_30fps.mp4",
+      "datasets/uploaded_media/videos/1796823284_13654799_1920_1080_30fps.mp4"
+    ],
+    "211207F2E3D1AA6DC0219259F2B720D230CF60D000CAB0BB3B6ACDF60B1C61B7": [
+      "datasets/uploaded_media/videos/1796823420_14571103_3840_2160_60fps.mp4"
+    ],
+    "5C458DD5BA0715DF36CE69B046CE90F8CFBA9D958AE135EC3DA1C888F4F05F71": [
+      "datasets/uploaded_media/videos/1796823548_15035729_2160_3840_30fps.mp4",
+      "datasets/uploaded_media/videos/1796823640_15035729_2160_3840_30fps.mp4"
+    ],
+    "DDEA6F5567EA8D0AC705748B175C536BDC775B4D32410F84D3C0A71A0749F14D": [
+      "datasets/uploaded_media/videos/1796828350_14386292_2160_3840_30fps.mp4"
+    ],
+    "6C739296AE47B9A260E190E3CACEAB782F7F2EBF3DD7ECAA9E3F6E59F259C618": [
+      "datasets/uploaded_media/videos/1796828468_13275503_3840_2160_30fps.mp4",
+      "datasets/uploaded_media/videos/1796913707_13275503_3840_2160_30fps.mp4"
+    ],
+    "9D87C61E8334C7205CDDEFE4C280BE2D74B70592C7586E6588B0C725B795B6A7": [
+      "datasets/uploaded_media/videos/1796828791_13269027_3840_2160_30fps.mp4",
+      "datasets/uploaded_media/videos/1796829077_13269027_3840_2160_30fps.mp4"
+    ]
+  },
+  "v8_plus_detected": []
+}

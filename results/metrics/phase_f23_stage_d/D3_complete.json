@@ -1,0 +1,626 @@
+{
+  "power": {
+    "battery_status": 2,
+    "charge_pct": 95
+  },
+  "model_checksums": {
+    "det_onnx_sha256": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+    "rec_onnx_sha256": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b"
+  },
+  "ctc_dict_len": 6625,
+  "ctc_dict_sha256": "7a5562d5c30b843dd37112e77fdbbea11b7d633dfc67233bc1b14fb57594506b",
+  "ort_sessions_live": 0,
+  "production_checksums": {
+    "ocr_engine.py": "ff26fe3f542e332dd493a2f402303cffcd61ce8adab9adf9e2f874941922225a",
+    "pipeline.py": "f3536386787c2b7b0c46a811613533eb878ff5c36f55c2ea212b30e263c2cb95",
+    "object_tracker.py": "838ab68a6d72447c4e37d13149ef91dc96d0d2112a6f66eb1fea8ddc058826cf",
+    "accel_backend.py": "ec6205d27e19606c27637633f32ed3be75f83228f3a094506190d37c67c65436"
+  },
+  "init_ms": 6532.39,
+  "warmup_ms": 262.16,
+  "memory": {
+    "baseline": {
+      "ws_mb": 250.54,
+      "peak_ws_mb": 250.54,
+      "priv_mb": 706.68,
+      "uss_mb": 199.89
+    },
+    "post_init": {
+      "ws_mb": 592.36,
+      "peak_ws_mb": 603.49,
+      "priv_mb": 1075.34,
+      "uss_mb": 498.99
+    },
+    "post_warmup": {
+      "ws_mb": 640.14,
+      "peak_ws_mb": 642.12,
+      "priv_mb": 1095.26,
+      "uss_mb": 544.15
+    },
+    "end_ocr": {
+      "ws_mb": 709.09,
+      "peak_ws_mb": 836.05,
+      "priv_mb": 1154.97,
+      "uss_mb": 610.72
+    },
+    "post_del_ocr": {
+      "ws_mb": 917.93,
+      "peak_ws_mb": 1218.48,
+      "priv_mb": 1309.41,
+      "uss_mb": 766.49
+    },
+    "end_video": {
+      "ws_mb": 1219.82,
+      "peak_ws_mb": 1320.06,
+      "priv_mb": 1622.94,
+      "uss_mb": 1024.89
+    }
+  },
+  "ocr_datasets": {
+    "lowlight": {
+      "raw_exact": 19,
+      "repaired_exact": 20,
+      "raw_cer": 0.1732,
+      "repaired_cer": 0.1688,
+      "mean_ms": 76.52,
+      "p50_ms": 62.63,
+      "p95_ms": 109.75,
+      "total_ms": 1913.09
+    },
+    "clean": {
+      "raw_exact": 22,
+      "repaired_exact": 23,
+      "raw_cer": 0.0433,
+      "repaired_cer": 0.039,
+      "mean_ms": 53.87,
+      "p50_ms": 48.58,
+      "p95_ms": 88.78,
+      "total_ms": 1346.87
+    },
+    "motion_blur": {
+      "raw_exact": 18,
+      "repaired_exact": 20,
+      "raw_cer": 0.1818,
+      "repaired_cer": 0.1688,
+      "mean_ms": 60.13,
+      "p50_ms": 54.04,
+      "p95_ms": 118.03,
+      "total_ms": 1503.34
+    }
+  },
+  "ocr_per_sample": {
+    "lowlight": [
+      {
+        "gt": "KL34A465",
+        "pred": "",
+        "raw": "AL",
+        "conf": 0.5259
+      },
+      {
+        "gt": "KL34A465",
+        "pred": "",
+        "raw": "",
+        "conf": 0.0
+      },
+      {
+        "gt": "KL34F",
+        "pred": "",
+        "raw": "",
+        "conf": 0.0
+      },
+      {
+        "gt": "KL35F4337",
+        "pred": "KL35F4337",
+        "raw": "KL35F4337",
+        "conf": 0.9854
+      },
+      {
+        "gt": "KL35H5834",
+        "pred": "KL35H5834",
+        "raw": "KL35H5834",
+        "conf": 0.9924
+      },
+      {
+        "gt": "KL03S6894",
+        "pred": "",
+        "raw": "",
+        "conf": 0.0
+      },
+      {
+        "gt": "UP84AE9889",
+        "pred": "UP84AE9889",
+        "raw": "UP84AE9889",
+        "conf": 0.9718
+      },
+      {
+        "gt": "GJ01DY6855",
+        "pred": "GJ01DY6855",
+        "raw": "GJO10Y6855",
+        "conf": 0.8162
+      },
+      {
+        "gt": "KL498262",
+        "pred": "KL498262",
+        "raw": "KL498262",
+        "conf": 0.9862
+      },
+      {
+        "gt": "WB42AX7446",
+        "pred": "WB42AX7446",
+        "raw": "WB42AX7446",
+        "conf": 0.9188
+      },
+      {
+        "gt": "MP07L7524",
+        "pred": "MP07L7524",
+        "raw": "MP07L7524",
+        "conf": 0.9443
+      },
+      {
+        "gt": "MP04PA0434",
+        "pred": "MP04PA0434",
+        "raw": "MP04PA0434",
+        "conf": 0.9417
+      },
+      {
+        "gt": "RJ11GB1829",
+        "pred": "RJ11GB1829",
+        "raw": "RJ11GB1829",
+        "conf": 0.9046
+      },
+      {
+        "gt": "KL41L7001",
+        "pred": "KL41L7001",
+        "raw": "KL41L7001",
+        "conf": 0.9045
+      },
+      {
+        "gt": "TN58D5353",
+        "pred": "TN58D5353",
+        "raw": "TN58D5353",
+        "conf": 0.9329
+      },
+      {
+        "gt": "KL07BX7197",
+        "pred": "KL07BX7197",
+        "raw": "KL07BX7197",
+        "conf": 0.9659
+      },
+      {
+        "gt": "UP84AE6664",
+        "pred": "UP84AE6664",
+        "raw": "UP84AE6664",
+        "conf": 0.8932
+      },
+      {
+        "gt": "KL10AG7249",
+        "pred": "KL10AG7249",
+        "raw": "KL10AG7249",
+        "conf": 0.9943
+      },
+      {
+        "gt": "TN58AP5280",
+        "pred": "TN58AP5280",
+        "raw": "TN58AP5280",
+        "conf": 0.9649
+      },
+      {
+        "gt": "DL3CD1210",
+        "pred": "DL3CD1210",
+        "raw": "DL3CD1210",
+        "conf": 0.9974
+      },
+      {
+        "gt": "RJ11GB8850",
+        "pred": "RJ11GB8850",
+        "raw": "RJ11GB8850",
+        "conf": 0.9914
+      },
+      {
+        "gt": "MP13GA9462",
+        "pred": "MP13GA9462",
+        "raw": "MP13GA9462",
+        "conf": 0.9805
+      },
+      {
+        "gt": "KA09C2763",
+        "pred": "KA09C2763",
+        "raw": "KA09C2763",
+        "conf": 0.9801
+      },
+      {
+        "gt": "MH18AA1002",
+        "pred": "MH18AA1002",
+        "raw": "MH18AA1002",
+        "conf": 0.9187
+      },
+      {
+        "gt": "KA01AJ7533",
+        "pred": "XAOUTER",
+        "raw": "XAOUTER",
+        "conf": 0.6437
+      }
+    ],
+    "clean": [
+      {
+        "gt": "KL34A465",
+        "pred": "KL34A465",
+        "raw": "KL34A465",
+        "conf": 0.9889
+      },
+      {
+        "gt": "KL34A465",
+        "pred": "",
+        "raw": "",
+        "conf": 0.0
+      },
+      {
+        "gt": "KL34F",
+        "pred": "KL34F",
+        "raw": "KL34F",
+        "conf": 0.81
+      },
+      {
+        "gt": "KL35F4337",
+        "pred": "KL35F4337",
+        "raw": "KL35F4337",
+        "conf": 0.9881
+      },
+      {
+        "gt": "KL35H5834",
+        "pred": "KL35H5834",
+        "raw": "KL35H5834",
+        "conf": 0.9919
+      },
+      {
+        "gt": "KL03S6894",
+        "pred": "XL03S6894",
+        "raw": "XL03S6894",
+        "conf": 0.9497
+      },
+      {
+        "gt": "UP84AE9889",
+        "pred": "UP84AE9889",
+        "raw": "UP84AE9889",
+        "conf": 0.9946
+      },
+      {
+        "gt": "GJ01DY6855",
+        "pred": "GJ01DY6855",
+        "raw": "GJ010Y6855",
+        "conf": 0.9326
+      },
+      {
+        "gt": "KL498262",
+        "pred": "KL498262",
+        "raw": "KL498262",
+        "conf": 0.97
+      },
+      {
+        "gt": "WB42AX7446",
+        "pred": "WB42AX7446",
+        "raw": "WB42AX7446",
+        "conf": 0.9687
+      },
+      {
+        "gt": "MP07L7524",
+        "pred": "MP07L7524",
+        "raw": "MP07L7524",
+        "conf": 0.9684
+      },
+      {
+        "gt": "MP04PA0434",
+        "pred": "MP04PA0434",
+        "raw": "MP04PA0434",
+        "conf": 0.961
+      },
+      {
+        "gt": "RJ11GB1829",
+        "pred": "RJ11GB1829",
+        "raw": "RJ11GB1829",
+        "conf": 0.9914
+      },
+      {
+        "gt": "KL41L7001",
+        "pred": "KL41L7001",
+        "raw": "KL41L7001",
+        "conf": 0.9744
+      },
+      {
+        "gt": "TN58D5353",
+        "pred": "TN58D5353",
+        "raw": "TN58D5353",
+        "conf": 0.9585
+      },
+      {
+        "gt": "KL07BX7197",
+        "pred": "KL07BX7197",
+        "raw": "KL07BX7197",
+        "conf": 0.9673
+      },
+      {
+        "gt": "UP84AE6664",
+        "pred": "UP84AE6664",
+        "raw": "UP84AE6664",
+        "conf": 0.8937
+      },
+      {
+        "gt": "KL10AG7249",
+        "pred": "KL10AG7249",
+        "raw": "KL10AG7249",
+        "conf": 0.996
+      },
+      {
+        "gt": "TN58AP5280",
+        "pred": "TN58AP5280",
+        "raw": "TN58AP5280",
+        "conf": 0.9958
+      },
+      {
+        "gt": "DL3CD1210",
+        "pred": "DL3CD1210",
+        "raw": "DL3CD1210",
+        "conf": 0.9971
+      },
+      {
+        "gt": "RJ11GB8850",
+        "pred": "RJ11GB8850",
+        "raw": "RJ11GB8850",
+        "conf": 0.9929
+      },
+      {
+        "gt": "MP13GA9462",
+        "pred": "MP13GA9462",
+        "raw": "MP13GA9462",
+        "conf": 0.9762
+      },
+      {
+        "gt": "KA09C2763",
+        "pred": "KA09C2763",
+        "raw": "KA09C2763",
+        "conf": 0.993
+      },
+      {
+        "gt": "MH18AA1002",
+        "pred": "MH18AA1002",
+        "raw": "MH18AA1002",
+        "conf": 0.9651
+      },
+      {
+        "gt": "KA01AJ7533",
+        "pred": "KA01AJ7533",
+        "raw": "KA01AJ7533",
+        "conf": 0.9946
+      }
+    ],
+    "motion_blur": [
+      {
+        "gt": "KL34A465",
+        "pred": "KL34A465",
+        "raw": "KL34A465",
+        "conf": 0.9664
+      },
+      {
+        "gt": "KL34A465",
+        "pred": "",
+        "raw": "",
+        "conf": 0.0
+      },
+      {
+        "gt": "KL34F",
+        "pred": "",
+        "raw": "",
+        "conf": 0.0
+      },
+      {
+        "gt": "KL35F4337",
+        "pred": "KL35F4337",
+        "raw": "KL35F4337",
+        "conf": 0.989
+      },
+      {
+        "gt": "KL35H5834",
+        "pred": "KL35H5834",
+        "raw": "KL35H5834",
+        "conf": 0.9947
+      },
+      {
+        "gt": "KL03S6894",
+        "pred": "",
+        "raw": "L",
+        "conf": 0.6172
+      },
+      {
+        "gt": "UP84AE9889",
+        "pred": "UP84AE9889",
+        "raw": "UP84AE9889",
+        "conf": 0.9948
+      },
+      {
+        "gt": "GJ01DY6855",
+        "pred": "6316153",
+        "raw": "6316153",
+        "conf": 0.7983
+      },
+      {
+        "gt": "KL498262",
+        "pred": "KL498262",
+        "raw": "KL498262",
+        "conf": 0.9713
+      },
+      {
+        "gt": "WB42AX7446",
+        "pred": "WB42AX7446",
+        "raw": "WB42AX7446",
+        "conf": 0.9794
+      },
+      {
+        "gt": "MP07L7524",
+        "pred": "MP07L7524",
+        "raw": "MP07L7524",
+        "conf": 0.9831
+      },
+      {
+        "gt": "MP04PA0434",
+        "pred": "",
+        "raw": "",
+        "conf": 0.0
+      },
+      {
+        "gt": "RJ11GB1829",
+        "pred": "RJ11GB1829",
+        "raw": "RJ116B1829",
+        "conf": 0.896
+      },
+      {
+        "gt": "KL41L7001",
+        "pred": "KL41L7001",
+        "raw": "KL41L7001",
+        "conf": 0.9766
+      },
+      {
+        "gt": "TN58D5353",
+        "pred": "TN58D5353",
+        "raw": "TN58D5353",
+        "conf": 0.9568
+      },
+      {
+        "gt": "KL07BX7197",
+        "pred": "KL07BX7197",
+        "raw": "KL07BX7197",
+        "conf": 0.9779
+      },
+      {
+        "gt": "UP84AE6664",
+        "pred": "UP84AE6664",
+        "raw": "UP84AE6664",
+        "conf": 0.9056
+      },
+      {
+        "gt": "KL10AG7249",
+        "pred": "KL10AG7249",
+        "raw": "KL10AG7249",
+        "conf": 0.9964
+      },
+      {
+        "gt": "TN58AP5280",
+        "pred": "TN58AP5280",
+        "raw": "TN58AP5280",
+        "conf": 0.998
+      },
+      {
+        "gt": "DL3CD1210",
+        "pred": "DL3CD1210",
+        "raw": "DL3CD1210SLC",
+        "conf": 0.7914
+      },
+      {
+        "gt": "RJ11GB8850",
+        "pred": "RJ11GB8850",
+        "raw": "RJ11GB8850",
+        "conf": 0.9914
+      },
+      {
+        "gt": "MP13GA9462",
+        "pred": "MP13GA9462",
+        "raw": "MP13GA9462",
+        "conf": 0.9851
+      },
+      {
+        "gt": "KA09C2763",
+        "pred": "KA09C2763",
+        "raw": "KA09C2763",
+        "conf": 0.9954
+      },
+      {
+        "gt": "MH18AA1002",
+        "pred": "MH18AA1002",
+        "raw": "MH18AA1002",
+        "conf": 0.9417
+      },
+      {
+        "gt": "KA01AJ7533",
+        "pred": "KA01AJ7533",
+        "raw": "KA01AJ7533",
+        "conf": 0.9952
+      }
+    ]
+  },
+  "ocr_settled_75_rounds_ms": [
+    4476.6,
+    4149.38,
+    3956.15,
+    3707.76
+  ],
+  "ocr_settled_mean_75_ms": 4072.47,
+  "ocr_settled_mean_per_crop_ms": 54.3,
+  "diffs_vs_c0": 0,
+  "diffs_vs_c1": 0,
+  "ocr_gpu_integrity": {
+    "det_gpu_calls": 88,
+    "rec_gpu_calls": 90,
+    "det_gpu_coverage_pct": 100.0,
+    "rec_gpu_coverage_pct": 100.0,
+    "cpu_fallbacks": 0,
+    "rejected_shapes_count": 0,
+    "det_bucket_counts": {
+      "1x3x192x352": 41,
+      "1x3x352x352": 7,
+      "1x3x416x416": 43
+    },
+    "rec_bucket_counts": {
+      "1x3x48x480": 10,
+      "1x3x48x320": 113
+    }
+  },
+  "video_runs": [
+    {
+      "run": "round_1",
+      "total_elapsed_sec": 13.52,
+      "processing_fps": 5.55,
+      "mean_frame_latency_ms": 167.92,
+      "mean_obj_det_ms": 65.41,
+      "mean_plate_det_ms": 86.09,
+      "mean_ocr_ms": 16.4,
+      "actual_ocr_executions": 31,
+      "ocr_calls_saved_by_cache": 159,
+      "positive_cache_hits": 141,
+      "negative_cache_hits": 18,
+      "retry_count": 18,
+      "det_gpu_calls": 49,
+      "rec_gpu_calls": 49,
+      "cpu_fallbacks": 0,
+      "track4_ocr_calls": 13,
+      "recognized_tracks": {
+        "1": "KL35F4337",
+        "3": "KL34A465",
+        "5": "KL35",
+        "14": "KL34A465"
+      }
+    },
+    {
+      "run": "round_2",
+      "total_elapsed_sec": 10.46,
+      "processing_fps": 7.17,
+      "mean_frame_latency_ms": 129.59,
+      "mean_obj_det_ms": 32.74,
+      "mean_plate_det_ms": 79.98,
+      "mean_ocr_ms": 16.84,
+      "actual_ocr_executions": 31,
+      "ocr_calls_saved_by_cache": 159,
+      "positive_cache_hits": 141,
+      "negative_cache_hits": 18,
+      "retry_count": 18,
+      "det_gpu_calls": 49,
+      "rec_gpu_calls": 49,
+      "cpu_fallbacks": 0,
+      "track4_ocr_calls": 13,
+      "recognized_tracks": {
+        "1": "KL35F4337",
+        "3": "KL34A465",
+        "5": "KL35",
+        "14": "KL34A465"
+      }
+    }
+  ]
+}

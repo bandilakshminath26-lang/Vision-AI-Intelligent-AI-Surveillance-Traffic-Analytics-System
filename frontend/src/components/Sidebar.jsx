@@ -31,19 +31,19 @@ export default function Sidebar({ activeTab, onSelectTab, alertCount, mobileOpen
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/75 lg:hidden"
           onClick={onCloseMobile}
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-[205px] shrink-0 bg-[#0B121F] border-r border-[#182439] flex flex-col justify-between transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-[205px] shrink-0 bg-[#080808] border-r border-[#292929] flex flex-col justify-between transition-transform duration-200 lg:static lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div>
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#182439] lg:hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-[#292929] lg:hidden">
             <span className="text-sm font-semibold text-white">Navigation</span>
-            <button type="button" onClick={onCloseMobile} className="text-slate-400 hover:text-white">
+            <button type="button" onClick={onCloseMobile} className="text-[#A3A3A3] hover:text-white">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -60,14 +60,18 @@ export default function Sidebar({ activeTab, onSelectTab, alertCount, mobileOpen
                     onSelectTab(item.id)
                     onCloseMobile()
                   }}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13px] transition-colors text-left ${
+                  className={`group w-full flex items-center justify-between px-3 py-2 rounded-[9px] text-[13px] transition-all duration-200 text-left ${
                     isActive
-                      ? 'bg-[#1D6CF2] text-white font-medium shadow-sm'
-                      : 'text-slate-400 hover:text-slate-100 hover:bg-[#131E33]'
+                      ? 'bg-[#D9A441] hover:bg-[#F0BD55] text-[#000000] font-semibold shadow-sm'
+                      : 'text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#202020]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 truncate">
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                    <Icon
+                      className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
+                        isActive ? 'text-[#000000]' : 'text-[#737373] group-hover:text-[#D9A441]'
+                      }`}
+                    />
                     <span className="truncate">{item.label}</span>
                   </span>
 
@@ -82,9 +86,9 @@ export default function Sidebar({ activeTab, onSelectTab, alertCount, mobileOpen
           </nav>
         </div>
 
-        <div className="px-4 py-4 text-[11px] leading-snug text-slate-500 border-t border-[#141F32]/60">
-          <div>Smarter Surveillance</div>
-          <div>Precision AI ANPR</div>
+        <div className="px-4 py-4 text-[11px] leading-snug text-[#737373] border-t border-[#292929]">
+          <div className="text-[#A3A3A3] font-medium">Precision Surveillance</div>
+          <div>Gold Edition ANPR</div>
         </div>
       </aside>
     </>

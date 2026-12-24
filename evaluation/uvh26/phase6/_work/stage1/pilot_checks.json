@@ -1,0 +1,26 @@
+{
+  "1_valid_xyxy": true,
+  "2_within_bounds": true,
+  "3_valid_classes": true,
+  "4_unique_ids": true,
+  "5_high_overlap_pairs_iou_ge_055": [],
+  "6_distance_bins_exact": true,
+  "7_occlusion_truncation_valid": true,
+  "8_ambiguous_explained": true,
+  "9_ignore_and_confounders_separate": true,
+  "10_total_annotations": 164,
+  "class_counts": {
+    "Hatchback": 29,
+    "Sedan": 6,
+    "Two-wheeler": 44,
+    "bicycle": 4,
+    "MUV": 7,
+    "Mini-bus": 1,
+    "LCV": 13,
+    "Truck": 4,
+    "Bus": 3,
+    "SUV": 3,
+    "Three-wheeler": 47,
+    "Van": 3
+  }
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import weakref
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Union
@@ -10,7 +11,7 @@ from typing import Dict, List, Optional, Tuple, Union
 import cv2
 import numpy as np
 
-from .object_detector import DetectedObject, load_image_bgr
+from .object_detector import DetectedObject, classify_detection_bucket, load_image_bgr
 from .ocr_engine import OCRResult
 from .plate_detector import DetectedPlate
 
@@ -80,6 +81,24 @@ def _color_for_class(class_id: int) -> Tuple[int, int, int]:
     return palette[class_id % len(palette)]
 
 
+def _color_for_detection(obj: DetectedObject) -> Tuple[int, int, int]:
+    """Semantic BGR color mapping supporting both COCO-80 and UVH-26 14-class detections."""
+    bucket = classify_detection_bucket(obj.class_name, obj.class_id, obj.taxonomy)
+    bucket_bgr = {
+        "people": (94, 197, 34),          # Green
+        "bicycles": (11, 158, 245),       # Amber
+        "cars": (246, 130, 59),           # Blue
+        "motorcycles": (8, 179, 234),     # Yellow
+        "buses": (68, 68, 239),           # Red
+        "trucks": (247, 85, 168),         # Purple
+        "three_wheelers": (0, 165, 255),  # Distinct Vivid Orange for Three-wheeler auto-rickshaws
+        "other_vehicles": (65, 164, 217), # Warm Gold-Amber
+    }
+    if bucket in bucket_bgr:
+        return bucket_bgr[bucket]
+    return _color_for_class(obj.class_id)
+
+
 def draw_frame_annotations(
     image_bgr: np.ndarray,
     objects: List[DetectedObject],
@@ -110,7 +129,7 @@ def draw_frame_annotations(
     # 1. Draw general detected objects
     for idx, obj in enumerate(objects):
         x1, y1, x2, y2 = [int(round(v)) for v in obj.bbox_xyxy]
-        color = _color_for_class(obj.class_id)
+        color = _color_for_detection(obj)
         cv2.rectangle(canvas, (x1, y1), (x2, y2), color, thickness)
 
         parts = []
@@ -196,7 +215,19 @@ class ImageProcessor:
     """Validates, processes, annotates, and exports single-image predictions."""
 
     def __init__(self, pipeline) -> None:
-        self.pipeline = pipeline
+        self._pipeline_ref = weakref.ref(pipeline) if pipeline is not None else None
+
+    @property
+    def pipeline(self):
+        """Return parent AIVisionPipeline via non-owning weak reference."""
+        if self._pipeline_ref is None:
+            raise RuntimeError("ImageProcessor has no parent AIVisionPipeline.")
+        pipe = self._pipeline_ref()
+        if pipe is None:
+            raise RuntimeError("Parent AIVisionPipeline has been garbage-collected.")
+        if getattr(pipe, "is_closed", False):
+            raise RuntimeError("Parent AIVisionPipeline has been closed.")
+        return pipe
 
     @staticmethod
     def validate_image_path(path: Union[str, Path]) -> Path:

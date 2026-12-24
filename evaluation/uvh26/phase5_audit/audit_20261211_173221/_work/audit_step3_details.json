@@ -1,0 +1,246 @@
+{
+  "typeperf_clean_excluding_blank_row0": {
+    "conf010": {
+      "inferred_our_pid": "8188",
+      "valid_samples": 195,
+      "cpu_mean_clean": 26.79,
+      "our_gpu_max_mean_clean": 27.07,
+      "our_gpu_max_peak_clean": 41.02,
+      "other_gpu_sum_mean_clean": 3.48,
+      "other_gpu_sum_peak_clean": 23.02,
+      "avail_ram_min_mb": 1810.0,
+      "avail_ram_mean_mb": 2147.6
+    },
+    "conf015": {
+      "inferred_our_pid": "21232",
+      "valid_samples": 184,
+      "cpu_mean_clean": 34.0,
+      "our_gpu_max_mean_clean": 30.8,
+      "our_gpu_max_peak_clean": 44.68,
+      "other_gpu_sum_mean_clean": 30.09,
+      "other_gpu_sum_peak_clean": 35.33,
+      "avail_ram_min_mb": 493.0,
+      "avail_ram_mean_mb": 1085.2
+    },
+    "soak_300s": {
+      "inferred_our_pid": "29176",
+      "valid_samples": 291,
+      "cpu_mean_clean": 27.24,
+      "our_gpu_max_mean_clean": 38.09,
+      "our_gpu_max_peak_clean": 64.89,
+      "other_gpu_sum_mean_clean": 2.53,
+      "other_gpu_sum_peak_clean": 10.6,
+      "avail_ram_min_mb": 1171.0,
+      "avail_ram_mean_mb": 1774.9
+    }
+  },
+  "visual_and_deliverables": {
+    "videos": {
+      "annotated_video_conf010.mp4": {
+        "exists": true,
+        "size_bytes": 41560179,
+        "wh": [
+          960,
+          540
+        ],
+        "fps": 20.0,
+        "frame_count": 815,
+        "first_decodable": true,
+        "last_decodable": true
+      },
+      "annotated_video_conf015.mp4": {
+        "exists": true,
+        "size_bytes": 41277224,
+        "wh": [
+          960,
+          540
+        ],
+        "fps": 20.0,
+        "frame_count": 815,
+        "first_decodable": true,
+        "last_decodable": true
+      },
+      "phase5_comparison_video.mp4": {
+        "exists": true,
+        "size_bytes": 38077608,
+        "wh": [
+          1280,
+          390
+        ],
+        "fps": 20.0,
+        "frame_count": 815,
+        "first_decodable": true,
+        "last_decodable": true
+      }
+    },
+    "deliverables_part14_check": {
+      "reports/phase5_report.txt": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "reports/phase5_recommendation.txt": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "datasets/phase5_dataset_manifest.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "reports/phase5_environment.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "config/phase5_configuration.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "detections/detections_conf010.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "detections/detections_conf015.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "reports/detection_metrics.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "tracking/tracking_conf010.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "tracking/tracking_conf015.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "tracking/tracking_metrics.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "classification/classification_stability_conf010.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "classification/classification_stability_conf015.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "reports/duplicate_suppression_metrics.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "benchmarks/gpu_benchmark_conf010.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "benchmarks/gpu_benchmark_conf015.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "benchmarks/gpu_telemetry.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "reports/phase5_comparison.json": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "diagnostic_images/phase5_comparison.jpg": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "visualizations/annotated_video_conf010.mp4": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "visualizations/annotated_video_conf015.mp4": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "visualizations/phase5_comparison_video.mp4": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "diagnostic_images/contact_sheet.jpg": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "diagnostic_images/three_wheeler_examples.jpg": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "diagnostic_images/two_wheeler_examples.jpg": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "diagnostic_images/classification_flicker_examples.jpg": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "diagnostic_images/track_fragmentation_examples.jpg": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "diagnostic_images/duplicate_suppression_examples.jpg": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "diagnostic_images/distant_vehicle_examples.jpg": {
+        "expected_present": true,
+        "actually_exists": true
+      },
+      "diagnostic_images/night_traffic_examples.jpg": {
+        "expected_present": false,
+        "actually_exists": false
+      },
+      "diagnostic_images/dense_traffic_examples.jpg": {
+        "expected_present": true,
+        "actually_exists": true
+      }
+    }
+  },
+  "scripts_and_consistency": {
+    "scripts_read_config_json": {
+      "build_and_eval_manual_gt.py": false,
+      "build_phase5_visuals_and_comparison.py": false,
+      "inspect_gt_candidates_and_zoom.py": false,
+      "prepare_phase5_datasets.py": true,
+      "render_audit_sheets.py": false,
+      "run_phase5_gpu_passes.py": false,
+      "run_phase5_gpu_soak.py": false,
+      "run_phase5_postproc_track_class.py": false,
+      "run_phase5_track_gt_audit.py": false,
+      "step1_manifest_and_parity.py": false
+    },
+    "scripts_import_prod": {
+      "build_and_eval_manual_gt.py": false,
+      "build_phase5_visuals_and_comparison.py": false,
+      "inspect_gt_candidates_and_zoom.py": false,
+      "prepare_phase5_datasets.py": false,
+      "render_audit_sheets.py": false,
+      "run_phase5_gpu_passes.py": false,
+      "run_phase5_gpu_soak.py": false,
+      "run_phase5_postproc_track_class.py": false,
+      "run_phase5_track_gt_audit.py": false,
+      "step1_manifest_and_parity.py": false
+    },
+    "algorithm_and_hyperparam_checks": {
+      "bytetrack_B4d_matches_phase4_exact": true,
+      "compile_config_matches_G4": true,
+      "s4a_params_match_phase4": false,
+      "d4_params_match_phase4": true,
+      "soak_script_top_k_diff": true
+    },
+    "report_consistency_checks": {
+      "conf010_d4_coarse_mAP50_in_cmp": [
+        0.7929,
+        0.7929
+      ],
+      "conf015_v1_v7_d4_missing_in_report_table": true,
+      "dist_rec_iou45_not_explicit_in_report_table_header": true,
+      "phase5_report_c015_soak_note_valid": true,
+      "phase4_metrics_in_phase5_comparison_match_phase4": true
+    }
+  }
+}

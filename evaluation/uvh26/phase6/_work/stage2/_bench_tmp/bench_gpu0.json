@@ -1,0 +1,100 @@
+{
+  "backend": "OpenVINO_FP16_GPU.0",
+  "requested_device": "GPU.0",
+  "execution_devices": [
+    "GPU.0"
+  ],
+  "cpu_fallback": false,
+  "loaded_from_cache": "True",
+  "precision_hint": "<Type: 'float16'>",
+  "battery_before": {
+    "BatteryStatus": 1,
+    "power_source": "Battery",
+    "EstimatedChargeRemaining": 70
+  },
+  "battery_after": {
+    "BatteryStatus": 1,
+    "power_source": "Battery",
+    "EstimatedChargeRemaining": 69
+  },
+  "load_compile_ms": 798.16,
+  "cold_first_infer_ms": 87.03,
+  "warmup_10_iters_ms": 508.87,
+  "passes": 3,
+  "frames_per_pass": 44,
+  "total_iterations": 132,
+  "total_detections_across_passes": 3795,
+  "preprocess_ms": {
+    "count": 132,
+    "mean": 6.978,
+    "median": 6.332,
+    "std": 1.855,
+    "p90": 9.214,
+    "p95": 10.548,
+    "min": 5.273,
+    "max": 16.982
+  },
+  "inference_ms": {
+    "count": 132,
+    "mean": 24.316,
+    "median": 22.833,
+    "std": 4.802,
+    "p90": 27.846,
+    "p95": 29.785,
+    "min": 21.462,
+    "max": 65.835
+  },
+  "postprocess_ms": {
+    "count": 132,
+    "mean": 2.779,
+    "median": 2.434,
+    "std": 1.412,
+    "p90": 4.537,
+    "p95": 4.861,
+    "min": 1.161,
+    "max": 12.903
+  },
+  "end_to_end_ms": {
+    "count": 132,
+    "mean": 34.079,
+    "median": 32.157,
+    "std": 5.814,
+    "p90": 40.898,
+    "p95": 43.112,
+    "min": 29.078,
+    "max": 75.992
+  },
+  "effective_end_to_end_fps": 29.344,
+  "pure_inference_fps": 41.124,
+  "sustained_50iter_single_frame_infer_ms": {
+    "count": 50,
+    "mean": 25.636,
+    "median": 24.35,
+    "std": 4.503,
+    "p90": 27.751,
+    "p95": 32.345,
+    "min": 22.425,
+    "max": 49.562
+  },
+  "sustained_single_frame_infer_fps": 39.008,
+  "memory": {
+    "rss_before_mb": 293.32,
+    "rss_after_mb": 497.97,
+    "peak_wset_mb": 500.75,
+    "avail_system_ram_mb": 2678.2,
+    "gpu_memory_before": {
+      "cl_mem": 0,
+      "unknown": 0,
+      "usm_device": 69551232,
+      "usm_host": 685658,
+      "usm_shared": 0
+    },
+    "gpu_memory_after": {
+      "cl_mem": 0,
+      "unknown": 0,
+      "usm_device": 69551232,
+      "usm_host": 5600858,
+      "usm_shared": 0
+    }
+  }
+}

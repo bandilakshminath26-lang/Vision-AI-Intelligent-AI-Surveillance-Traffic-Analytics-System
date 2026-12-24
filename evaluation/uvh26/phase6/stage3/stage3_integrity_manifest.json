@@ -1,0 +1,582 @@
+{
+  "stage": "Phase 6 - Stage 3 (Deep Detection Error Analysis, Failure Investigation & Model Improvement Research)",
+  "generated_at": "2026-12-22T19:09:20+0530",
+  "before_and_after_immutability": {
+    "stage0_protected_files_checked": 277,
+    "stage0_all_intact": true,
+    "stage1_deliverables_checked": 60,
+    "stage1_all_intact": true,
+    "stage2_deliverables_checked": 65,
+    "stage2_all_intact": true,
+    "trusted_anchors_ok": true,
+    "trusted_anchors": {
+      "requirements.txt": {
+        "expected": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+        "actual": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+        "match": true
+      },
+      "src/pipeline.py": {
+        "expected": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+        "actual": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+        "match": true
+      },
+      "src/object_detector.py": {
+        "expected": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+        "actual": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+        "match": true
+      },
+      "src/object_tracker.py": {
+        "expected": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+        "actual": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+        "match": true
+      },
+      "backend/server.py": {
+        "expected": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+        "actual": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+        "match": true
+      },
+      "models/object_detection/yolo26n.pt": {
+        "expected": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+        "actual": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+        "match": true
+      },
+      "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+        "expected": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+        "actual": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+        "match": true
+      }
+    },
+    "git_tracked_modifications_unchanged": true
+  },
+  "evidence_links_verified": {
+    "false_negative_records": 815,
+    "countable_false_positive_records": 789,
+    "ignored_fp_records": 6,
+    "atlas_all_frames_count": 44,
+    "atlas_spotlight_counts": {
+      "fn_examples": 12,
+      "fp_examples": 12,
+      "class_confusion_examples": 12,
+      "localization_examples": 12
+    },
+    "all_paths_exist_on_disk": true
+  },
+  "stage3_deliverables_count": 103,
+  "stage3_deliverables": [
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_class_confusion_analysis.json",
+      "size_bytes": 194176,
+      "sha256": "401E8957EE24ADEF8D01AC7BE7D71FE6B9E9687FAC1091B5C74F83197E2B6F4E"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_dataset_gap_analysis.md",
+      "size_bytes": 11166,
+      "sha256": "AD306CD9AB840E861410A07E717F3360C22C429F7B54D897D90B8D532979B7CC"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_difficulty_analysis.json",
+      "size_bytes": 44182,
+      "sha256": "C7F6F58681C5389FE06649815C2E4F7FACC49FCE52C218B79AC741EDFD7304AD"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_error_analysis_report.md",
+      "size_bytes": 18328,
+      "sha256": "2DCCF3DDD3081A7FBD1504B144D99CF011BEB8BBED7F851E0ACC8C8B38418C42"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_execution_log.md",
+      "size_bytes": 2217,
+      "sha256": "55EA9649275147E15A732E8516EDBC219B82536AA8897B38B2AF4DFA33AE3991"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_false_negative_analysis.json",
+      "size_bytes": 1577683,
+      "sha256": "1BBAC9BB7E904B094EE0D88D050CB99688C69FABF26E0AF3F48BCFE409F8816C"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_false_positive_analysis.json",
+      "size_bytes": 725579,
+      "sha256": "7402A1BE6C223034466E4A33A83339F0844478DFBE5DAC67C45812CA38F870E5"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_model_improvement_research.md",
+      "size_bytes": 25228,
+      "sha256": "C072938F98CB4105700CF18F52A9A0BA834E9130383A892D89A4E86522048A09"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_preflight_audit.json",
+      "size_bytes": 4115,
+      "sha256": "7A850E46C6B3CEB72728D4162A164582A36A1F5F9F6B5A6A3068401BDA502C38"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_recommendations.md",
+      "size_bytes": 8401,
+      "sha256": "4E09837F66F6D7F514C694AFBB462F32DB486DEF46C8BB5EDBEB56C5CB1FA2D1"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V1_urban_gantry__F0030_diag.png",
+      "size_bytes": 874568,
+      "sha256": "F90BC2D9D9014CC1E1062C231314C9414332CDED0794A948D3B079F724F7C25C"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V1_urban_gantry__F0120_diag.png",
+      "size_bytes": 872174,
+      "sha256": "6EB4078E8AB22EF4CFC4DD2769164E95A2A8A42BD381A0E60A7C22A480915D0F"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V1_urban_gantry__F0195_diag.png",
+      "size_bytes": 874550,
+      "sha256": "1C375E09D06F0CC1FB732D6B11CC8811ED3F74AD20A5DADEA7EFC6EED89549F5"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V1_urban_gantry__F0240_diag.png",
+      "size_bytes": 855795,
+      "sha256": "9C20475FB92D018761979937BD5F39C8304BE534670413C2CEE9D72F40A716D7"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V1_urban_gantry__F0300_diag.png",
+      "size_bytes": 855615,
+      "sha256": "F3E33F592B9CF3DE939BC81B513B7A93085D4729B7978CBEB9CDC38BC0C26D80"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V1_urban_gantry__F0360_diag.png",
+      "size_bytes": 860834,
+      "sha256": "5A13CBB80405FF6A8D151BDFB57A8A66B7E7CEB70807E7CFBFF74E63FBDC3286"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V1_urban_gantry__F0500_diag.png",
+      "size_bytes": 834273,
+      "sha256": "B763F4688DB2A31A01BD0313BCBA2AE2FEA93BD164FA35614D3972342D26BCB8"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V1_urban_gantry__F0600_diag.png",
+      "size_bytes": 853004,
+      "sha256": "DFEB75B08D5DC5BAAA8CF7350A860B3B33CD545BA543F191455BBDE15E0931D7"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V2_highway_street_60fps__F0030_diag.png",
+      "size_bytes": 825723,
+      "sha256": "0CE7629452B2427F9F93B7BE72511162ABF004C2A66CFD6A7E4A5689E80835B7"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V2_highway_street_60fps__F0095_diag.png",
+      "size_bytes": 764725,
+      "sha256": "6194A491D15F737BA86C478667D0EBA2EF505E6DDADED81928BEFDDC29BAEFA2"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V2_highway_street_60fps__F0145_diag.png",
+      "size_bytes": 878857,
+      "sha256": "6C127CB84CF998A7E1128E7DCC9C9FECB6A7647D75A5D85076894663E48C89E6"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V2_highway_street_60fps__F0290_diag.png",
+      "size_bytes": 785732,
+      "sha256": "38512D4963B95DE3257AA8A7ADE783F287B09EA15A640C17C39B62FAE55052C9"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V2_highway_street_60fps__F0355_diag.png",
+      "size_bytes": 760950,
+      "sha256": "05490FE467130057F4D47655860A70B08748D7536C8476B541A692FC70E5A590"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V2_highway_street_60fps__F0420_diag.png",
+      "size_bytes": 835778,
+      "sha256": "855703DFBD6F89B1DEDAA0430175D8453A2240A99898D89C2A867F404A068DD0"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V2_highway_street_60fps__F0610_diag.png",
+      "size_bytes": 832971,
+      "sha256": "45B5944310183D4E1AED088D9E03C398C794535EA0D8FD2E47228B44B1B4E18B"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V2_highway_street_60fps__F0725_diag.png",
+      "size_bytes": 814780,
+      "sha256": "162E91B25D37269484F66CBA23090ABC6D16B6ADC698E508F7702928C764B2ED"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V3_dense_auto_junction__F0035_diag.png",
+      "size_bytes": 778897,
+      "sha256": "5AE5827025BDFE5E3EE29CF2EE05BC57343D868F5CEC08989D58CFE41D0E165C"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V3_dense_auto_junction__F0195_diag.png",
+      "size_bytes": 789017,
+      "sha256": "30E46BF1B9384E42F060E4700F6BF429173984B2D7F9661F88E2A9B043ECD388"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V3_dense_auto_junction__F0260_diag.png",
+      "size_bytes": 772213,
+      "sha256": "1828BF4724AC25600C897F00CDF16EC3934CA2B9C8E0E7E2CCE3DDC3CAE76D81"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V3_dense_auto_junction__F0315_diag.png",
+      "size_bytes": 788637,
+      "sha256": "205A6764C00FCF6DE8EB51172D33717CD7A640EEB4C2CB6F59E53FDAEB319ACE"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V3_dense_auto_junction__F0370_diag.png",
+      "size_bytes": 794161,
+      "sha256": "1AB7BF6595CB24C7B25AA45123C168BAE76A26250CAB47C8DC70003AB3C68A37"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V3_dense_auto_junction__F0415_diag.png",
+      "size_bytes": 786584,
+      "sha256": "63BC3AB9913D043484377F92B97C9D7A1F792083CD5AF2B0E2E2721D39C28B9E"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V3_dense_auto_junction__F0535_diag.png",
+      "size_bytes": 773892,
+      "sha256": "29C57F3DB8C6847FEBA8E7CEA928094442B3B0FCDADB798704EDEB528EEC151E"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V3_dense_auto_junction__F0595_diag.png",
+      "size_bytes": 795469,
+      "sha256": "1F4949D34449BC95CCA6CF8FC9D46251BF065931FAE26B3D41D101076B6F7399"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V4_portrait_highway__F0020_diag.png",
+      "size_bytes": 562819,
+      "sha256": "57C3A1F74D5C9B46F1B409FB162FF6D78D78AD368B4F4720A29A827F7E5733C8"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V4_portrait_highway__F0110_diag.png",
+      "size_bytes": 593950,
+      "sha256": "874EF80CCEBDE6D66267ECF53DAF84CD18BFC2EC0C3DBFED9FBD39CDA7C2D731"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V4_portrait_highway__F0150_diag.png",
+      "size_bytes": 583330,
+      "sha256": "CA1E0EF6E6B8C177A728057893C727C10C6D9D38A3363E046A6A3CE56A179230"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V4_portrait_highway__F0265_diag.png",
+      "size_bytes": 597994,
+      "sha256": "58C42FB41E65EBD180CE3C084B243E931F7BE291E35DC03E458DAE5D39A9AC07"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V4_portrait_highway__F0305_diag.png",
+      "size_bytes": 570176,
+      "sha256": "0B18FF0D93E2E94BE5EBA69422F8B321B6856FCCC5C5076E14018DFC1AE1655E"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V4_portrait_highway__F0370_diag.png",
+      "size_bytes": 568389,
+      "sha256": "0C34521075039931AADDE544C8EDCCA30B8FE26CB2A3EC190623DB33B6227AB0"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V5_portrait_dense_market__F0015_diag.png",
+      "size_bytes": 998974,
+      "sha256": "F8669A8E7A73F2C899651D6641B5978F270EC929DB286D83C4DC53539188835B"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V5_portrait_dense_market__F0065_diag.png",
+      "size_bytes": 1008825,
+      "sha256": "D4E3A8471156FAFB30A1DB59D5939755AB536B9A687C689888B67E96115D1405"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V5_portrait_dense_market__F0125_diag.png",
+      "size_bytes": 1025111,
+      "sha256": "B033BAE7308BBB181C56F6D8C517CD793E5A6387795D30CE970EAB50BAD337E9"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V5_portrait_dense_market__F0145_diag.png",
+      "size_bytes": 1017517,
+      "sha256": "3E2CA173E3040787406AC93C86522E81EB6E5CD7018A1F9DDDCD3466C744A034"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V5_portrait_dense_market__F0165_diag.png",
+      "size_bytes": 1022916,
+      "sha256": "6020254FAB52B330A53B13E11F4B92F50075D673D33212D919C08082EC75E183"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V5_portrait_dense_market__F0205_diag.png",
+      "size_bytes": 1037408,
+      "sha256": "9BC57ED2258AFA101820F4CBEC5F945BDCA63D064D6D98466F98719A8BAB0CA5"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V6_indian_street_closeup__F0005_diag.png",
+      "size_bytes": 428370,
+      "sha256": "103F964558A265C17815B3334E44CF73DBB03F7CDFA61606AFDA26ED302D156D"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V6_indian_street_closeup__F0018_diag.png",
+      "size_bytes": 449827,
+      "sha256": "2EAD0AEB50CE4A564DF11DE7690AC76C63D7B93EC5C4BF2CDE850B650527BA50"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V6_indian_street_closeup__F0048_diag.png",
+      "size_bytes": 428163,
+      "sha256": "097822662FB70B8C2EDCBEB47DF55EF3DE62F051A8AD4F0B2265CC29F0A97942"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V6_indian_street_closeup__F0070_diag.png",
+      "size_bytes": 500641,
+      "sha256": "CA69E26ACA92A5FFC6E6409BC56F6A0384121CE63F5460D623C6BC72357A6C6B"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V7_overhead_sparse_road__F0080_diag.png",
+      "size_bytes": 113006,
+      "sha256": "3A1A872A7A4D2BA340641682C2EA797887A878C955F79C178C79B41DB14440FF"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V7_overhead_sparse_road__F0140_diag.png",
+      "size_bytes": 191879,
+      "sha256": "DA5E14A46F7D788B0612106C2759D0A20532506725EB926CE752165059E4DC49"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V7_overhead_sparse_road__F0200_diag.png",
+      "size_bytes": 231257,
+      "sha256": "1216ED9BF126F32A8B2DDE7A8D19DA2A65A402DF6448C656E178F81F33A8F5B9"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/all_frames/V7_overhead_sparse_road__F0335_diag.png",
+      "size_bytes": 107063,
+      "sha256": "8C97A6C8910EDCB91C60055964E2E7DE273CE083BDF5150551CC5F611B0B0E88"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/atlas_index.json",
+      "size_bytes": 16981,
+      "sha256": "5A0B5FCD178185D665A96BE1C6A72A25B802DF5C4F8A2D40736D6524A64A5E91"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_01_V1_F0030_A024_Hatchback_to_Sedan_V1.png",
+      "size_bytes": 874113,
+      "sha256": "A80296E1BAE759FA9175D94E59465BA8B4DCDFA767DBE5C656E2080ABFB5042A"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_02_V1_F0030_A033_Sedan_to_Hatchback_V3.png",
+      "size_bytes": 760793,
+      "sha256": "3A2C4374FB9981AAF5DEC5625655406B34B8DA9924037696E4B655B6A4782478"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_03_V1_F0360_A022_SUV_to_Sedan_V1.png",
+      "size_bytes": 730172,
+      "sha256": "CC3904F6C8E50DC072310E66F7EEDB334A57B4BF39508691DAD25CF6FF21E70D"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_04_V1_F0240_A017_MUV_to_SUV_V4.png",
+      "size_bytes": 757181,
+      "sha256": "973BAEC698D5A16E3271FE11562D431EA4AEBA7FA0E9D584CE546F4740C8CDF7"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_05_V1_F0120_A003_Minibus_to_Bus_LOWSUP_V1.png",
+      "size_bytes": 745535,
+      "sha256": "76E884C40D89E4460261DFDD08D478925A0558E6830A6F44D5AD718C62D2F9FE"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_06_V2_F0030_A006_Truck_to_LCV_V2.png",
+      "size_bytes": 709269,
+      "sha256": "1349E9C4C91497DBE648AFC07043FE4EA73A9E771DC31995F9C4B0CC1329BDF2"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_07_V3_F0035_A012_Van_to_Hatchback_V3.png",
+      "size_bytes": 645681,
+      "sha256": "689508604164FD5392CDDA449CEBE17C24D64FB7393D2A462BEB111C6E98C94B"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_08_V3_F0035_A039_MUV_to_tempo_NA_V3.png",
+      "size_bytes": 722591,
+      "sha256": "F53C670613966E057FAA99DE581BF13BCF3AA47B63C1D223D242D74A3632B6BF"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_09_V2_F0355_A010_LCV_to_ThreeWh_V4.png",
+      "size_bytes": 709031,
+      "sha256": "5D3596F4D515C7A3B08D097267B975D92799EB22985BC1A46BAC11DD853054A8"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_10_V1_F0195_A012_Bicycle_to_TwoWh_V5.png",
+      "size_bytes": 614023,
+      "sha256": "2D0B080559FC178877ADF926631567DE986719C657ADC1729CA2ED5DAD3DC433"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_11_V6_F0005_A001_Closeup_ThreeWh_Truck_V6.png",
+      "size_bytes": 447858,
+      "sha256": "C00DE502F857B82ABECD8D57E3011183CF4CCF3E7A74552649D9AABFBC96012C"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/class_confusion_examples/cls_12_V7_F0080_A001_Overhead_confusion_V7.png",
+      "size_bytes": 192546,
+      "sha256": "CED4106D67E2C8DC6E247EBBF9434D632AADD628CBF1535109FE6356D82A95FC"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_01_V1_F0030_A016_distant_small_V1.png",
+      "size_bytes": 760277,
+      "sha256": "6060B06FB6DF94CC8044A6BD18AC26AFBE82832089CB7442FA0B2F5760CCD54D"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_02_V1_F0030_A004_heavy_occlusion_gantry_V1.png",
+      "size_bytes": 746972,
+      "sha256": "9EF956EF5F52207B17BF8888736CA1436AB8F4CD553434B47D133FCA61FC717E"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_03_V2_F0725_A011_truncated_scooter_V2.png",
+      "size_bytes": 677598,
+      "sha256": "EC0A1B8CC55E593BD94FC2F3F7EDCB6F9DFE35099590C1437AAC025854E37BFC"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_04_V2_F0095_A004_dense_overlap_V2_agnostic.png",
+      "size_bytes": 700390,
+      "sha256": "37F129C308DCA97645D71F0FBB02B283E227DAFABE584575CF6FA1B9CFADF611"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_05_V3_F0035_A001_low_conf_raw_V3.png",
+      "size_bytes": 697142,
+      "sha256": "8A686DB7528A3C48BAC77684EFF05E27A1B3A9167C6054C430D62C8091D3CC09"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_06_V3_F0035_A035_dense_queue_miss_V3.png",
+      "size_bytes": 768545,
+      "sha256": "BFC8EFDA147B0C70BD5A3C122826DCA2BE10EC8F981411C2861290D189F8673E"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_07_V4_F0370_A024_fp16_coord_drop_V4.png",
+      "size_bytes": 510829,
+      "sha256": "0155F3027D62802573D82157E55A207984FDF0ECCD57D0E6E6790A9FAF376D32"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_08_V4_F0020_A018_small_or_distant_V4.png",
+      "size_bytes": 500649,
+      "sha256": "9B45A35B7317ADAA2D34DD00E48451FBB32CA5F731BA670185C1B0AF6201E617"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_09_V5_F0065_A007_pedestrian_bisect_V5.png",
+      "size_bytes": 517607,
+      "sha256": "A29D5342E84A0552D249FF7F66CC1657A07422890389D93F53C366A0710AD5F7"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_10_V5_F0015_A021_subthreshold_auto_V5.png",
+      "size_bytes": 629454,
+      "sha256": "01A452A03A7FA296A960901B576844E31FA9DAAC947797622C6AE41DC45DC3F3"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_11_V6_F0070_A004_partial_occ_closeup_V6.png",
+      "size_bytes": 522043,
+      "sha256": "8591A00058A806E5146D9F44080F245769A345C65738DFE6B66F4849BBCF2CED"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fn_examples/fn_12_V7_F0335_A001_overhead_miss_V7.png",
+      "size_bytes": 207995,
+      "sha256": "7A6E8DA37D6EECA16F3B39B7D99BACD5B82BA7C4FB4CABBFBB9E8F8093A4087A"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_01_V1_urban_gantry__F0030_pedestrian_V1_CF001.png",
+      "size_bytes": 588448,
+      "sha256": "C92BEA9147E2F0E4F7625588ACFC40319F6F0C1F044822BDA5279A53DF78BDE1"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_02_V1_urban_gantry__F0360_pedestrian_group_V1.png",
+      "size_bytes": 602430,
+      "sha256": "FF88457D668B0151FCC97F4DB5674C1067A2C86DB9ECE11AF689F2DB4D6BA2F9"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_03_V1_urban_gantry__F0030_static_curb_hotspot_V1.png",
+      "size_bytes": 768263,
+      "sha256": "6FA9EF63B366C5098C22A0FB251B474D4ECBAF49F121A5D01EF414D857C1F249"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_04_V2_highway_street_60fps__F0290_duplicate_4stack_V2.png",
+      "size_bytes": 710565,
+      "sha256": "552BF82914243E53DA4E55AF65FAFC793D2E8CFC5FD689BDDD83C227CFD5B278"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_05_V3_dense_auto_junction__F0595_roadside_fixture_V3_CF002.png",
+      "size_bytes": 719097,
+      "sha256": "0C1DB9551331639EB4C29D7572228D14C18587F77D2564212D59753131DA6FE4"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_06_V3_dense_auto_junction__F0195_pedestrian_V3_highconf.png",
+      "size_bytes": 730090,
+      "sha256": "449216A5DA1697F88DB46EA60E951DB46EDC63A3501D3C1C1F60327F0365D974"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_07_V4_portrait_highway__F0020_duplicate_triple_truck_V4.png",
+      "size_bytes": 361510,
+      "sha256": "DD5614434792705E4AC80A92BCB86020BC61ECD9C8178F64C92C0970928F52CB"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_08_V4_portrait_highway__F0020_portrait_border_LCV_V4.png",
+      "size_bytes": 357722,
+      "sha256": "DC146D4ECD2FF090D748A415B98466DCDA07E9FA893ACE37AFC52883B00AEC2D"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_09_V5_portrait_dense_market__F0015_static_unknown_V5_market.png",
+      "size_bytes": 488580,
+      "sha256": "A95945F2A2162E0F63BA72E1DD5DCA136E16BAC787721D8CA11567B084CC891D"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_10_V6_indian_street_closeup__F0005_duplicate_closeup_V6.png",
+      "size_bytes": 458842,
+      "sha256": "BC92F7ABAC0B2A226EF4C80A9784F27C7A986F484B267196148A78D0CC3A610C"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_11_V7_overhead_sparse_road__F0080_border_sliver_V7_F0080.png",
+      "size_bytes": 168493,
+      "sha256": "8FFD2C2089ED912A3B6FA3DFFDAB90A1DBCD3A32D366D312344D149D404A6F56"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/fp_examples/fp_12_V7_overhead_sparse_road__F0140_negative_frame_0_fps.png",
+      "size_bytes": 324667,
+      "sha256": "47149755756E80CE65B3D1B8E33DA2CE575D7CEF091B0757B12AE1C9E0185159"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_01_V1_F0030_A039_drifted_bus_V1.png",
+      "size_bytes": 764979,
+      "sha256": "9DB3847102BAB6EB08F037551C1230D50CEBF8B3DED80377C7F8CA468CFC4C00"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_02_V1_F0030_A003_queue_shift_auto_V1.png",
+      "size_bytes": 744660,
+      "sha256": "5D0EDBE8D928C03FB28A1034AF09683E799FB907D323A152316BDC892B1A4A89"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_03_V2_F0145_A009_loose_truck_V2.png",
+      "size_bytes": 652269,
+      "sha256": "FC8B5A4ED6DD6B31BF678E4CCBBBD9861E870F0FC10498512D54DB80320CACC6"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_04_V3_F0035_A015_dense_auto_bleed_V3.png",
+      "size_bytes": 714434,
+      "sha256": "A1E855E2765006B08AC3F457B0E89AD62C77A701F17AB01FE9DE61B53DD2D37D"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_05_V3_F0035_A024_scooter_shift_V3.png",
+      "size_bytes": 705034,
+      "sha256": "F18B9CA24F9A27879853348E98CBEFD62086BB6013F7DCBEDB49CB09B4ED5526"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_06_V4_F0370_A029_fp16_boundary_0498_V4.png",
+      "size_bytes": 465718,
+      "sha256": "F4B86C92712F926A0E14D329E207148FD49BCA18DDF2A28CAB0BF6FBE706035A"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_07_V4_F0020_A003_portrait_mid_drift_V4.png",
+      "size_bytes": 468929,
+      "sha256": "C7E6C3885D7E73F1EBF2E16DB85664463FD256BA6D292C85964C1D8D20FD47A7"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_08_V5_F0125_A026_fp16_boundary_0500_V5.png",
+      "size_bytes": 547200,
+      "sha256": "F29FC72A3C5A652E481DBFB54264D56A2892193DC865BE6F823026EF36818164"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_09_V5_F0015_A026_portrait_market_drift_V5.png",
+      "size_bytes": 555752,
+      "sha256": "FF1131428105451D3038E05DEC6AFB317EABB75F06D41957894671360BDC31C7"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_10_V1_F0030_A008_weak_overlap_urban.png",
+      "size_bytes": 774502,
+      "sha256": "A2897B372AFA18D1EE4F7B6A5B744C871A274BEB4B605C2807F7D5B6B0A2DEAF"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_11_V3_F0035_A003_weak_overlap_junction.png",
+      "size_bytes": 669472,
+      "sha256": "A2D509A5755F2DE2403071EDDCE99BF1D8CBCE4DBDB68072D31B7806126EFFA4"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/stage3/stage3_visual_error_atlas/localization_examples/loc_12_V1_F0030_A009_same_class_miss_highconf_V3.png",
+      "size_bytes": 620467,
+      "sha256": "3F156F758262D5B4D9C9896E58CEC4F44A27DA796FA7CBDA4A0C9483E04CC7AA"
+    }
+  ]
+}

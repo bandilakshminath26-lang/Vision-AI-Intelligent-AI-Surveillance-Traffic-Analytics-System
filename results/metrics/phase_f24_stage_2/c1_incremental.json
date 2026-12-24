@@ -1,0 +1,20 @@
+{
+  "live_gpu_swap": {
+    "crop_a_text": "KL35H5834",
+    "triggered_at_interval": true,
+    "crop_b_text": "KL35H5888"
+  },
+  "video_75_after_c1": {
+    "frames": 75,
+    "ocr_calls_made": 31,
+    "ocr_cache_hits": 159,
+    "pos_cache_hits": 141,
+    "neg_cache_hits": 18,
+    "recognized_plates": {
+      "1": "KL35F4337",
+      "3": "KL34A465",
+      "5": "KL35",
+      "14": "KL34A465"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "battery_status": 2,
+  "tests": [
+    {
+      "test": "tests/test_f2_2_ocr_memory_hygiene.py",
+      "exit_code": 0,
+      "elapsed_sec": 56.35,
+      "tail": [
+        "[PASS] test_ctc_character_dictionary_exact_parity",
+        "[PASS] test_zero_ort_sessions_under_openvino_paths",
+        "[PASS] test_explicit_ort_cpu_and_runtime_fallback_integrity",
+        "[PASS] test_clean_dataset_parity_zero_ort",
+        "ALL PHASE F2.2 OCR MEMORY HYGIENE TESTS PASSED!"
+      ],
+      "err_tail": []
+    },
+    {
+      "test": "tests/test_f2_1_2_e5b_integration.py",
+      "exit_code": 0,
+      "elapsed_sec": 46.81,
+      "tail": [
+        "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...",
+        "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+        "E5B_INTEGRATION_SUMMARY: {'lowlight': {'exact': 20, 'raw_exact': 19, 'cer': 0.1688}, 'clean': {'exact': 23, 'raw_exact': 22, 'cer': 0.039}, 'motion_blur': {'exact': 20, 'raw_exact': 18, 'cer': 0.1688}} STATS: {'requested_ocr_runtime': 'ov_gpu', 'strict_gpu': True, 'cls_enabled': False, 'cls_loaded': False, 'det_limit_side_len': 416, 'upscale_max_width': 284, 'max_plate_height': 200, 'preserve_aspect': True, 'execution_device_label': 'OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)', 'last_execution_backend': 'openvino_gpu', 'last_execution_device': 'OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)', 'det_gpu_calls': 88, 'det_cpu_calls': 0, 'det_cpu_fallback_calls': 0, 'det_gpu_coverage_pct': 100.0, 'det_static_buckets': [[1, 3, 192, 352], [1, 3, 352, 352], [1, 3, 416, 416]], 'det_bucket_counts': {'1x3x192x352': 41, '1x3x352x352': 7, '1x3x416x416': 43}, 'rec_gpu_calls': 90, 'rec_cpu_calls': 0, 'rec_cpu_fallback_calls': 0, 'rec_gpu_coverage_pct': 100.0, 'rec_static_buckets': [[1, 3, 48, 320], [1, 3, 48, 480]], 'rec_bucket_counts': {'1x3x48x480': 10, '1x3x48x320': 113}, 'ort_cpu_calls': 0, 'failed_calls': 0, 'rejected_shapes_count': 0, 'rejected_shapes': [], 'fallback_used': False, 'fallback_count': 0, 'fallback_reason': None}",
+        "[PASS] test_gpu_e5b_buckets_aspect_strict_rejection_and_datasets",
+        "ALL PHASE F2.1.2 E5B INTEGRATION TESTS PASSED!"
+      ],
+      "err_tail": []
+    },
+    {
+      "test": "tests/test_f2_1_gpu_execution_integrity.py",
+      "exit_code": 0,
+      "elapsed_sec": 46.36,
+      "tail": [
+        "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+        "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...",
+        "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+        "[PASS] test_gpu_all_buckets_crop_variants_and_off_bucket_telemetry",
+        "ALL PHASE F2.1 GPU EXECUTION INTEGRITY TESTS PASSED!"
+      ],
+      "err_tail": []
+    },
+    {
+      "test": "tests/test_ocr_phase_e.py",
+      "exit_code": 0,
+      "elapsed_sec": 70.39,
+      "tail": [
+        "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+        "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+        "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+        "[PASS] test_ocr_telemetry_and_streaming_api",
+        "ALL PHASE E OCR TESTS PASSED!"
+      ],
+      "err_tail": []
+    },
+    {
+      "test": "tests/test_intel_gpu_backend.py",
+      "exit_code": 0,
+      "elapsed_sec": 176.96,
+      "tail": [
+        "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+        "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...",
+        "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+        "[PASS] test_frontend_dist_and_api_intel_gpu_default_e2e",
+        "ALL INTEL GPU BACKEND & REGRESSION TESTS PASSED!"
+      ],
+      "err_tail": []
+    },
+    {
+      "test": "tests/test_system.py",
+      "exit_code": 0,
+      "elapsed_sec": 16.63,
+      "tail": [
+        "[PASS] test_track_plate_cache_and_majority_vote",
+        "[PASS] test_colab_notebook_structure",
+        "[PASS] test_exif_transpose_image_loader",
+        "[PASS] test_extension_validators",
+        "ALL 6 UNIT & NOTEBOOK TESTS PASSED!"
+      ],
+      "err_tail": []
+    },
+    {
+      "test": "tests/test_visionguard_api.py",
+      "exit_code": 0,
+      "elapsed_sec": 70.7,
+      "tail": [
+        "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+        "[PASS] WS /ws/stream video ByteTrack streamed 4 frames & wrote readable MP4",
+        "[PASS] WS /ws/stream live camera frame processed & reset cleanly",
+        "[PASS] GET /api/{benchmarks,reports,recordings,export/csv}, HITL API & POST /api/settings verified",
+        "ALL VISIONGUARD FASTAPI + WEBSOCKET END-TO-END TESTS PASSED!"
+      ],
+      "err_tail": []
+    }
+  ]
+}

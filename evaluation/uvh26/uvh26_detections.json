@@ -1,0 +1,2139 @@
+{
+  "model_name": "UVH-26-MV-YOLOv11-S",
+  "checkpoint_path": "c:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\uvh26\\weights\\YOLOv11-S\\UVH-26-MV-YOLOv11-S.pt",
+  "checkpoint_size_bytes": 57142241,
+  "checkpoint_sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+  "checkpoint_sha256_verified": true,
+  "environment": {
+    "python_executable": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\.venv-uvh-test\\Scripts\\python.exe",
+    "python_version": "3.11.18",
+    "torch_version": "2.15.0+cpu",
+    "ultralytics_version": "8.4.231",
+    "opencv_version": "5.1.0"
+  },
+  "model_metadata": {
+    "loaded": true,
+    "model_class": "DetectionModel",
+    "task": "detect",
+    "yaml_file": "yolo11s.yaml",
+    "yaml_nc": 14,
+    "detect_head_end2end": false,
+    "model_info_summary": "",
+    "info_metrics": [
+      181,
+      9433210,
+      0,
+      21.6944128
+    ],
+    "num_classes": 14,
+    "class_names": {
+      "0": "Hatchback",
+      "1": "Sedan",
+      "2": "SUV",
+      "3": "MUV",
+      "4": "Bus",
+      "5": "Truck",
+      "6": "Three-wheeler",
+      "7": "Two-wheeler",
+      "8": "LCV",
+      "9": "Mini-bus",
+      "10": "tempo-traveller",
+      "11": "bicycle",
+      "12": "Van",
+      "13": "Others"
+    },
+    "load_warnings": []
+  },
+  "source_video": "c:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\uploaded_media\\videos\\1796829077_13269027_3840_2160_30fps.mp4",
+  "frame_index": 6,
+  "reused_saved_image": false,
+  "reused_saved_image_note": "Previous YOLO26n folder held only annotated PNGs and a JPEG preview; extracted raw frame 6 from original video via cv2.INTER_AREA and verified identical raw SHA-256 prefix 12e2f2fa63c23381.",
+  "image_dimensions": {
+    "width": 960,
+    "height": 540,
+    "channels": 3
+  },
+  "frame_raw_sha256": "12e2f2fa63c23381d98642a67d6321f6c046e1a02c627eb510774aa23a0ae496",
+  "inference_settings": {
+    "imgsz": 640,
+    "conf": 0.1,
+    "iou": 0.6,
+    "max_det": 1000,
+    "device": "cpu",
+    "verbose": false
+  },
+  "timing_ms": {
+    "model_load_ms": 463.38,
+    "first_inference": {
+      "run": 1,
+      "wall_ms": 88355.3,
+      "preprocess_ms": 45.72,
+      "inference_ms": 1306.27,
+      "postprocess_ms": 584.77
+    },
+    "subsequent_runs": [
+      {
+        "run": 2,
+        "wall_ms": 4964.76,
+        "preprocess_ms": 974.83,
+        "inference_ms": 3983.2,
+        "postprocess_ms": 4.84
+      },
+      {
+        "run": 3,
+        "wall_ms": 1041.22,
+        "preprocess_ms": 6.91,
+        "inference_ms": 1028.38,
+        "postprocess_ms": 3.69
+      },
+      {
+        "run": 4,
+        "wall_ms": 1920.86,
+        "preprocess_ms": 7.73,
+        "inference_ms": 1907.1,
+        "postprocess_ms": 4.51
+      },
+      {
+        "run": 5,
+        "wall_ms": 758.78,
+        "preprocess_ms": 6.44,
+        "inference_ms": 743.78,
+        "postprocess_ms": 6.81
+      }
+    ],
+    "subsequent_mean_wall_ms": 2171.41,
+    "subsequent_mean_inference_ms": 1915.62,
+    "subsequent_mean_preprocess_ms": 248.98,
+    "subsequent_mean_postprocess_ms": 4.96
+  },
+  "detection_count": 122,
+  "per_class_counts": {
+    "LCV": 10,
+    "Three-wheeler": 20,
+    "Sedan": 21,
+    "Two-wheeler": 8,
+    "Hatchback": 49,
+    "Bus": 3,
+    "SUV": 6,
+    "tempo-traveller": 1,
+    "Truck": 1,
+    "MUV": 3
+  },
+  "overlap_pairs_iou_ge_045": [
+    {
+      "det_a": "#2 Sedan (0.848)",
+      "det_b": "#79 Sedan (0.256)",
+      "iou": 0.5028,
+      "same_class": true
+    },
+    {
+      "det_a": "#12 Hatchback (0.766)",
+      "det_b": "#105 Hatchback (0.148)",
+      "iou": 0.5754,
+      "same_class": true
+    },
+    {
+      "det_a": "#18 Three-wheeler (0.684)",
+      "det_b": "#72 Sedan (0.278)",
+      "iou": 0.9708,
+      "same_class": false
+    },
+    {
+      "det_a": "#18 Three-wheeler (0.684)",
+      "det_b": "#81 Hatchback (0.243)",
+      "iou": 0.9522,
+      "same_class": false
+    },
+    {
+      "det_a": "#23 Three-wheeler (0.639)",
+      "det_b": "#76 Hatchback (0.266)",
+      "iou": 0.9299,
+      "same_class": false
+    },
+    {
+      "det_a": "#23 Three-wheeler (0.639)",
+      "det_b": "#78 Two-wheeler (0.260)",
+      "iou": 0.9224,
+      "same_class": false
+    },
+    {
+      "det_a": "#25 Hatchback (0.635)",
+      "det_b": "#54 Sedan (0.382)",
+      "iou": 0.9633,
+      "same_class": false
+    },
+    {
+      "det_a": "#29 Sedan (0.579)",
+      "det_b": "#45 Hatchback (0.456)",
+      "iou": 0.7741,
+      "same_class": false
+    },
+    {
+      "det_a": "#29 Sedan (0.579)",
+      "det_b": "#67 SUV (0.311)",
+      "iou": 0.7179,
+      "same_class": false
+    },
+    {
+      "det_a": "#35 SUV (0.541)",
+      "det_b": "#49 Hatchback (0.416)",
+      "iou": 0.963,
+      "same_class": false
+    },
+    {
+      "det_a": "#37 Hatchback (0.528)",
+      "det_b": "#86 Sedan (0.222)",
+      "iou": 0.9508,
+      "same_class": false
+    },
+    {
+      "det_a": "#38 Hatchback (0.526)",
+      "det_b": "#74 Sedan (0.271)",
+      "iou": 0.9559,
+      "same_class": false
+    },
+    {
+      "det_a": "#39 LCV (0.518)",
+      "det_b": "#44 tempo-traveller (0.477)",
+      "iou": 0.6031,
+      "same_class": false
+    },
+    {
+      "det_a": "#39 LCV (0.518)",
+      "det_b": "#80 Hatchback (0.252)",
+      "iou": 0.5414,
+      "same_class": false
+    },
+    {
+      "det_a": "#40 Three-wheeler (0.505)",
+      "det_b": "#70 Hatchback (0.291)",
+      "iou": 0.9114,
+      "same_class": false
+    },
+    {
+      "det_a": "#41 LCV (0.495)",
+      "det_b": "#110 LCV (0.126)",
+      "iou": 0.4942,
+      "same_class": true
+    },
+    {
+      "det_a": "#42 Hatchback (0.492)",
+      "det_b": "#62 MUV (0.342)",
+      "iou": 0.9607,
+      "same_class": false
+    },
+    {
+      "det_a": "#44 tempo-traveller (0.477)",
+      "det_b": "#80 Hatchback (0.252)",
+      "iou": 0.8782,
+      "same_class": false
+    },
+    {
+      "det_a": "#45 Hatchback (0.456)",
+      "det_b": "#67 SUV (0.311)",
+      "iou": 0.8971,
+      "same_class": false
+    },
+    {
+      "det_a": "#46 Three-wheeler (0.442)",
+      "det_b": "#68 Three-wheeler (0.302)",
+      "iou": 0.5835,
+      "same_class": true
+    },
+    {
+      "det_a": "#46 Three-wheeler (0.442)",
+      "det_b": "#99 Hatchback (0.165)",
+      "iou": 0.8952,
+      "same_class": false
+    },
+    {
+      "det_a": "#47 SUV (0.424)",
+      "det_b": "#66 Hatchback (0.321)",
+      "iou": 0.9641,
+      "same_class": false
+    },
+    {
+      "det_a": "#47 SUV (0.424)",
+      "det_b": "#94 Sedan (0.195)",
+      "iou": 0.8966,
+      "same_class": false
+    },
+    {
+      "det_a": "#48 Three-wheeler (0.423)",
+      "det_b": "#90 Three-wheeler (0.204)",
+      "iou": 0.568,
+      "same_class": true
+    },
+    {
+      "det_a": "#52 Hatchback (0.397)",
+      "det_b": "#92 SUV (0.198)",
+      "iou": 0.964,
+      "same_class": false
+    },
+    {
+      "det_a": "#53 Truck (0.387)",
+      "det_b": "#91 LCV (0.199)",
+      "iou": 0.9232,
+      "same_class": false
+    },
+    {
+      "det_a": "#55 Hatchback (0.377)",
+      "det_b": "#60 MUV (0.351)",
+      "iou": 0.8916,
+      "same_class": false
+    },
+    {
+      "det_a": "#56 Hatchback (0.367)",
+      "det_b": "#88 Two-wheeler (0.210)",
+      "iou": 0.7077,
+      "same_class": false
+    },
+    {
+      "det_a": "#59 Hatchback (0.355)",
+      "det_b": "#71 Sedan (0.279)",
+      "iou": 0.9402,
+      "same_class": false
+    },
+    {
+      "det_a": "#61 Hatchback (0.343)",
+      "det_b": "#98 Sedan (0.177)",
+      "iou": 0.9022,
+      "same_class": false
+    },
+    {
+      "det_a": "#65 Hatchback (0.321)",
+      "det_b": "#102 SUV (0.155)",
+      "iou": 0.972,
+      "same_class": false
+    },
+    {
+      "det_a": "#66 Hatchback (0.321)",
+      "det_b": "#94 Sedan (0.195)",
+      "iou": 0.9143,
+      "same_class": false
+    },
+    {
+      "det_a": "#68 Three-wheeler (0.302)",
+      "det_b": "#99 Hatchback (0.165)",
+      "iou": 0.6433,
+      "same_class": false
+    },
+    {
+      "det_a": "#72 Sedan (0.278)",
+      "det_b": "#81 Hatchback (0.243)",
+      "iou": 0.9634,
+      "same_class": false
+    },
+    {
+      "det_a": "#73 SUV (0.273)",
+      "det_b": "#83 Hatchback (0.240)",
+      "iou": 0.8605,
+      "same_class": false
+    },
+    {
+      "det_a": "#73 SUV (0.273)",
+      "det_b": "#119 Sedan (0.102)",
+      "iou": 0.9182,
+      "same_class": false
+    },
+    {
+      "det_a": "#76 Hatchback (0.266)",
+      "det_b": "#78 Two-wheeler (0.260)",
+      "iou": 0.923,
+      "same_class": false
+    },
+    {
+      "det_a": "#79 Sedan (0.256)",
+      "det_b": "#96 Hatchback (0.182)",
+      "iou": 0.5386,
+      "same_class": false
+    },
+    {
+      "det_a": "#79 Sedan (0.256)",
+      "det_b": "#104 Sedan (0.152)",
+      "iou": 0.5481,
+      "same_class": true
+    },
+    {
+      "det_a": "#83 Hatchback (0.240)",
+      "det_b": "#119 Sedan (0.102)",
+      "iou": 0.9259,
+      "same_class": false
+    },
+    {
+      "det_a": "#95 Hatchback (0.194)",
+      "det_b": "#112 Sedan (0.126)",
+      "iou": 0.9683,
+      "same_class": false
+    },
+    {
+      "det_a": "#96 Hatchback (0.182)",
+      "det_b": "#104 Sedan (0.152)",
+      "iou": 0.9511,
+      "same_class": false
+    },
+    {
+      "det_a": "#100 Three-wheeler (0.165)",
+      "det_b": "#115 LCV (0.116)",
+      "iou": 0.8752,
+      "same_class": false
+    },
+    {
+      "det_a": "#106 Sedan (0.143)",
+      "det_b": "#111 Hatchback (0.126)",
+      "iou": 0.9622,
+      "same_class": false
+    },
+    {
+      "det_a": "#109 Sedan (0.132)",
+      "det_b": "#114 Hatchback (0.116)",
+      "iou": 0.9558,
+      "same_class": false
+    }
+  ],
+  "yolo26n_frame6_reference": {
+    "source_json": "c:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\results\\experiments\\conf_025_vs_010\\A1_vs_B1_detection_comparison.json",
+    "yolo26n_conf025_total": 20,
+    "yolo26n_conf025_per_class": {
+      "car": 13,
+      "truck": 2,
+      "bus": 4,
+      "person": 1
+    },
+    "yolo26n_conf010_total": 36,
+    "yolo26n_conf010_per_class": {
+      "car": 23,
+      "truck": 5,
+      "bus": 6,
+      "person": 2
+    },
+    "yolo26n_openvino_gpu_conf010_timings_ms": {
+      "repeats": 5,
+      "preprocess_mean_ms": 9.9,
+      "inference_mean_ms": 17.32,
+      "nms_postprocess_mean_ms": 3.0,
+      "total_wall_mean_ms": 31.97,
+      "total_wall_p50_ms": 32.32
+    },
+    "uvh26_detections_without_yolo26n_010_match_iou45": 81
+  },
+  "detections": [
+    {
+      "index": 0,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.8747,
+      "bbox_xyxy": [
+        63.71,
+        332.64,
+        193.17,
+        489.52
+      ],
+      "width_px": 129.47,
+      "height_px": 156.87
+    },
+    {
+      "index": 1,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.85072,
+      "bbox_xyxy": [
+        494.82,
+        419.82,
+        574.09,
+        511.26
+      ],
+      "width_px": 79.27,
+      "height_px": 91.43
+    },
+    {
+      "index": 2,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.84809,
+      "bbox_xyxy": [
+        763.12,
+        263.93,
+        825.63,
+        316.11
+      ],
+      "width_px": 62.52,
+      "height_px": 52.18
+    },
+    {
+      "index": 3,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.83549,
+      "bbox_xyxy": [
+        423.12,
+        233.33,
+        444.48,
+        275.6
+      ],
+      "width_px": 21.36,
+      "height_px": 42.27
+    },
+    {
+      "index": 4,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.82149,
+      "bbox_xyxy": [
+        865.71,
+        355.11,
+        957.95,
+        424.84
+      ],
+      "width_px": 92.24,
+      "height_px": 69.73
+    },
+    {
+      "index": 5,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.81859,
+      "bbox_xyxy": [
+        325.55,
+        263.24,
+        387.65,
+        315.2
+      ],
+      "width_px": 62.1,
+      "height_px": 51.95
+    },
+    {
+      "index": 6,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.8112,
+      "bbox_xyxy": [
+        293.64,
+        271.82,
+        318.33,
+        319.14
+      ],
+      "width_px": 24.69,
+      "height_px": 47.32
+    },
+    {
+      "index": 7,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.79835,
+      "bbox_xyxy": [
+        359.27,
+        240.38,
+        407.95,
+        284.37
+      ],
+      "width_px": 48.68,
+      "height_px": 44.0
+    },
+    {
+      "index": 8,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.77752,
+      "bbox_xyxy": [
+        614.89,
+        442.99,
+        725.71,
+        540.0
+      ],
+      "width_px": 110.82,
+      "height_px": 97.01
+    },
+    {
+      "index": 9,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.77373,
+      "bbox_xyxy": [
+        809.01,
+        271.51,
+        897.93,
+        375.41
+      ],
+      "width_px": 88.92,
+      "height_px": 103.9
+    },
+    {
+      "index": 10,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.7728,
+      "bbox_xyxy": [
+        517.23,
+        462.79,
+        575.39,
+        537.37
+      ],
+      "width_px": 58.16,
+      "height_px": 74.58
+    },
+    {
+      "index": 11,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.7687,
+      "bbox_xyxy": [
+        738.19,
+        359.69,
+        845.37,
+        521.3
+      ],
+      "width_px": 107.17,
+      "height_px": 161.61
+    },
+    {
+      "index": 12,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.76609,
+      "bbox_xyxy": [
+        407.38,
+        213.45,
+        444.8,
+        248.72
+      ],
+      "width_px": 37.42,
+      "height_px": 35.27
+    },
+    {
+      "index": 13,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.75419,
+      "bbox_xyxy": [
+        731.98,
+        223.65,
+        780.96,
+        266.1
+      ],
+      "width_px": 48.98,
+      "height_px": 42.45
+    },
+    {
+      "index": 14,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.74607,
+      "bbox_xyxy": [
+        291.17,
+        122.1,
+        348.56,
+        180.48
+      ],
+      "width_px": 57.39,
+      "height_px": 58.39
+    },
+    {
+      "index": 15,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.74559,
+      "bbox_xyxy": [
+        65.42,
+        472.13,
+        185.97,
+        540.0
+      ],
+      "width_px": 120.55,
+      "height_px": 67.87
+    },
+    {
+      "index": 16,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.73873,
+      "bbox_xyxy": [
+        153.88,
+        318.47,
+        228.24,
+        378.27
+      ],
+      "width_px": 74.36,
+      "height_px": 59.8
+    },
+    {
+      "index": 17,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.6898,
+      "bbox_xyxy": [
+        534.95,
+        225.29,
+        574.07,
+        274.86
+      ],
+      "width_px": 39.12,
+      "height_px": 49.57
+    },
+    {
+      "index": 18,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.68388,
+      "bbox_xyxy": [
+        584.34,
+        376.88,
+        696.91,
+        498.48
+      ],
+      "width_px": 112.57,
+      "height_px": 121.6
+    },
+    {
+      "index": 19,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.67333,
+      "bbox_xyxy": [
+        198.07,
+        259.01,
+        255.17,
+        305.83
+      ],
+      "width_px": 57.09,
+      "height_px": 46.82
+    },
+    {
+      "index": 20,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.65933,
+      "bbox_xyxy": [
+        0.0,
+        351.42,
+        52.61,
+        426.76
+      ],
+      "width_px": 52.61,
+      "height_px": 75.35
+    },
+    {
+      "index": 21,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.65811,
+      "bbox_xyxy": [
+        416.66,
+        177.41,
+        447.06,
+        203.41
+      ],
+      "width_px": 30.41,
+      "height_px": 26.0
+    },
+    {
+      "index": 22,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.64186,
+      "bbox_xyxy": [
+        784.73,
+        469.18,
+        911.17,
+        539.87
+      ],
+      "width_px": 126.45,
+      "height_px": 70.69
+    },
+    {
+      "index": 23,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.6391,
+      "bbox_xyxy": [
+        365.4,
+        192.38,
+        396.57,
+        225.84
+      ],
+      "width_px": 31.18,
+      "height_px": 33.46
+    },
+    {
+      "index": 24,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.63633,
+      "bbox_xyxy": [
+        509.52,
+        203.87,
+        545.02,
+        249.96
+      ],
+      "width_px": 35.5,
+      "height_px": 46.09
+    },
+    {
+      "index": 25,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.63484,
+      "bbox_xyxy": [
+        800.34,
+        204.64,
+        853.25,
+        248.48
+      ],
+      "width_px": 52.9,
+      "height_px": 43.84
+    },
+    {
+      "index": 26,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.62097,
+      "bbox_xyxy": [
+        878.77,
+        229.56,
+        919.51,
+        280.03
+      ],
+      "width_px": 40.74,
+      "height_px": 50.48
+    },
+    {
+      "index": 27,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.60791,
+      "bbox_xyxy": [
+        620.05,
+        327.18,
+        698.91,
+        397.55
+      ],
+      "width_px": 78.86,
+      "height_px": 70.38
+    },
+    {
+      "index": 28,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.59912,
+      "bbox_xyxy": [
+        766.58,
+        180.0,
+        813.37,
+        219.89
+      ],
+      "width_px": 46.78,
+      "height_px": 39.89
+    },
+    {
+      "index": 29,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.57944,
+      "bbox_xyxy": [
+        882.85,
+        377.08,
+        960.0,
+        455.06
+      ],
+      "width_px": 77.15,
+      "height_px": 77.98
+    },
+    {
+      "index": 30,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.57917,
+      "bbox_xyxy": [
+        853.16,
+        165.52,
+        879.52,
+        194.21
+      ],
+      "width_px": 26.37,
+      "height_px": 28.69
+    },
+    {
+      "index": 31,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.57829,
+      "bbox_xyxy": [
+        381.55,
+        164.36,
+        402.62,
+        191.78
+      ],
+      "width_px": 21.07,
+      "height_px": 27.41
+    },
+    {
+      "index": 32,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.56173,
+      "bbox_xyxy": [
+        636.06,
+        278.75,
+        687.23,
+        332.93
+      ],
+      "width_px": 51.17,
+      "height_px": 54.18
+    },
+    {
+      "index": 33,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.56052,
+      "bbox_xyxy": [
+        69.92,
+        207.04,
+        128.14,
+        277.04
+      ],
+      "width_px": 58.22,
+      "height_px": 70.0
+    },
+    {
+      "index": 34,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.54246,
+      "bbox_xyxy": [
+        532.78,
+        376.92,
+        598.36,
+        469.11
+      ],
+      "width_px": 65.58,
+      "height_px": 92.19
+    },
+    {
+      "index": 35,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.54114,
+      "bbox_xyxy": [
+        893.14,
+        210.81,
+        948.78,
+        259.49
+      ],
+      "width_px": 55.64,
+      "height_px": 48.67
+    },
+    {
+      "index": 36,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.53809,
+      "bbox_xyxy": [
+        887.94,
+        185.79,
+        936.32,
+        219.55
+      ],
+      "width_px": 48.37,
+      "height_px": 33.76
+    },
+    {
+      "index": 37,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.52814,
+      "bbox_xyxy": [
+        832.29,
+        186.77,
+        875.8,
+        223.05
+      ],
+      "width_px": 43.51,
+      "height_px": 36.27
+    },
+    {
+      "index": 38,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.52581,
+      "bbox_xyxy": [
+        251.59,
+        240.91,
+        303.85,
+        286.69
+      ],
+      "width_px": 52.26,
+      "height_px": 45.78
+    },
+    {
+      "index": 39,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.51826,
+      "bbox_xyxy": [
+        925.1,
+        260.24,
+        959.89,
+        383.57
+      ],
+      "width_px": 34.79,
+      "height_px": 123.33
+    },
+    {
+      "index": 40,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.50458,
+      "bbox_xyxy": [
+        802.56,
+        164.75,
+        839.88,
+        200.71
+      ],
+      "width_px": 37.32,
+      "height_px": 35.96
+    },
+    {
+      "index": 41,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.49511,
+      "bbox_xyxy": [
+        529.55,
+        178.24,
+        600.67,
+        258.01
+      ],
+      "width_px": 71.12,
+      "height_px": 79.76
+    },
+    {
+      "index": 42,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.49209,
+      "bbox_xyxy": [
+        81.16,
+        272.51,
+        139.49,
+        321.39
+      ],
+      "width_px": 58.32,
+      "height_px": 48.88
+    },
+    {
+      "index": 43,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.48156,
+      "bbox_xyxy": [
+        710.47,
+        145.21,
+        744.48,
+        175.78
+      ],
+      "width_px": 34.0,
+      "height_px": 30.58
+    },
+    {
+      "index": 44,
+      "class_id": 10,
+      "class_name": "tempo-traveller",
+      "confidence": 0.4775,
+      "bbox_xyxy": [
+        925.49,
+        260.33,
+        959.66,
+        336.06
+      ],
+      "width_px": 34.17,
+      "height_px": 75.73
+    },
+    {
+      "index": 45,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.45562,
+      "bbox_xyxy": [
+        888.77,
+        380.12,
+        960.0,
+        467.41
+      ],
+      "width_px": 71.23,
+      "height_px": 87.29
+    },
+    {
+      "index": 46,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.44167,
+      "bbox_xyxy": [
+        551.34,
+        311.36,
+        615.43,
+        385.95
+      ],
+      "width_px": 64.09,
+      "height_px": 74.59
+    },
+    {
+      "index": 47,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.42389,
+      "bbox_xyxy": [
+        694.37,
+        295.28,
+        779.67,
+        378.22
+      ],
+      "width_px": 85.31,
+      "height_px": 82.93
+    },
+    {
+      "index": 48,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.42252,
+      "bbox_xyxy": [
+        794.52,
+        357.35,
+        867.91,
+        449.42
+      ],
+      "width_px": 73.38,
+      "height_px": 92.06
+    },
+    {
+      "index": 49,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.41609,
+      "bbox_xyxy": [
+        893.07,
+        211.45,
+        950.01,
+        259.57
+      ],
+      "width_px": 56.93,
+      "height_px": 48.11
+    },
+    {
+      "index": 50,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.40932,
+      "bbox_xyxy": [
+        717.61,
+        353.46,
+        797.32,
+        452.23
+      ],
+      "width_px": 79.71,
+      "height_px": 98.77
+    },
+    {
+      "index": 51,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.40344,
+      "bbox_xyxy": [
+        55.71,
+        299.8,
+        117.17,
+        334.65
+      ],
+      "width_px": 61.46,
+      "height_px": 34.85
+    },
+    {
+      "index": 52,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.3974,
+      "bbox_xyxy": [
+        115.77,
+        255.69,
+        170.43,
+        301.48
+      ],
+      "width_px": 54.65,
+      "height_px": 45.79
+    },
+    {
+      "index": 53,
+      "class_id": 5,
+      "class_name": "Truck",
+      "confidence": 0.38674,
+      "bbox_xyxy": [
+        755.79,
+        108.61,
+        806.01,
+        152.59
+      ],
+      "width_px": 50.22,
+      "height_px": 43.98
+    },
+    {
+      "index": 54,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.38171,
+      "bbox_xyxy": [
+        800.63,
+        205.83,
+        853.29,
+        248.64
+      ],
+      "width_px": 52.66,
+      "height_px": 42.81
+    },
+    {
+      "index": 55,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.37709,
+      "bbox_xyxy": [
+        23.68,
+        322.08,
+        110.97,
+        386.03
+      ],
+      "width_px": 87.29,
+      "height_px": 63.95
+    },
+    {
+      "index": 56,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.36671,
+      "bbox_xyxy": [
+        401.51,
+        199.43,
+        440.26,
+        234.47
+      ],
+      "width_px": 38.75,
+      "height_px": 35.04
+    },
+    {
+      "index": 57,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.36535,
+      "bbox_xyxy": [
+        155.56,
+        283.53,
+        216.69,
+        325.71
+      ],
+      "width_px": 61.13,
+      "height_px": 42.18
+    },
+    {
+      "index": 58,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.36125,
+      "bbox_xyxy": [
+        590.84,
+        243.72,
+        652.31,
+        288.75
+      ],
+      "width_px": 61.47,
+      "height_px": 45.03
+    },
+    {
+      "index": 59,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.35452,
+      "bbox_xyxy": [
+        584.7,
+        270.79,
+        645.74,
+        330.59
+      ],
+      "width_px": 61.03,
+      "height_px": 59.81
+    },
+    {
+      "index": 60,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.35134,
+      "bbox_xyxy": [
+        23.48,
+        322.8,
+        107.49,
+        390.18
+      ],
+      "width_px": 84.01,
+      "height_px": 67.38
+    },
+    {
+      "index": 61,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.34291,
+      "bbox_xyxy": [
+        671.39,
+        251.68,
+        744.43,
+        301.5
+      ],
+      "width_px": 73.04,
+      "height_px": 49.82
+    },
+    {
+      "index": 62,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.34177,
+      "bbox_xyxy": [
+        80.38,
+        271.89,
+        139.71,
+        320.87
+      ],
+      "width_px": 59.33,
+      "height_px": 48.98
+    },
+    {
+      "index": 63,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.331,
+      "bbox_xyxy": [
+        266.33,
+        218.07,
+        311.16,
+        255.24
+      ],
+      "width_px": 44.83,
+      "height_px": 37.17
+    },
+    {
+      "index": 64,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.32519,
+      "bbox_xyxy": [
+        617.06,
+        182.41,
+        662.09,
+        227.8
+      ],
+      "width_px": 45.04,
+      "height_px": 45.4
+    },
+    {
+      "index": 65,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.32133,
+      "bbox_xyxy": [
+        929.86,
+        417.14,
+        960.0,
+        527.35
+      ],
+      "width_px": 30.14,
+      "height_px": 110.21
+    },
+    {
+      "index": 66,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.32109,
+      "bbox_xyxy": [
+        694.11,
+        296.15,
+        778.48,
+        378.98
+      ],
+      "width_px": 84.37,
+      "height_px": 82.83
+    },
+    {
+      "index": 67,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.31108,
+      "bbox_xyxy": [
+        892.14,
+        379.16,
+        960.0,
+        472.13
+      ],
+      "width_px": 67.86,
+      "height_px": 92.97
+    },
+    {
+      "index": 68,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.30232,
+      "bbox_xyxy": [
+        553.18,
+        301.97,
+        625.18,
+        367.65
+      ],
+      "width_px": 72.0,
+      "height_px": 65.67
+    },
+    {
+      "index": 69,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.29742,
+      "bbox_xyxy": [
+        633.02,
+        120.75,
+        676.57,
+        165.53
+      ],
+      "width_px": 43.55,
+      "height_px": 44.78
+    },
+    {
+      "index": 70,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.29117,
+      "bbox_xyxy": [
+        801.71,
+        164.22,
+        839.0,
+        199.55
+      ],
+      "width_px": 37.29,
+      "height_px": 35.33
+    },
+    {
+      "index": 71,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.27926,
+      "bbox_xyxy": [
+        583.51,
+        270.64,
+        644.13,
+        329.79
+      ],
+      "width_px": 60.62,
+      "height_px": 59.14
+    },
+    {
+      "index": 72,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.27778,
+      "bbox_xyxy": [
+        583.19,
+        376.76,
+        698.11,
+        497.49
+      ],
+      "width_px": 114.92,
+      "height_px": 120.72
+    },
+    {
+      "index": 73,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.27303,
+      "bbox_xyxy": [
+        685.67,
+        279.45,
+        766.7,
+        339.52
+      ],
+      "width_px": 81.03,
+      "height_px": 60.08
+    },
+    {
+      "index": 74,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.27116,
+      "bbox_xyxy": [
+        252.14,
+        240.94,
+        303.12,
+        285.8
+      ],
+      "width_px": 50.98,
+      "height_px": 44.85
+    },
+    {
+      "index": 75,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.2662,
+      "bbox_xyxy": [
+        644.75,
+        499.16,
+        698.23,
+        540.0
+      ],
+      "width_px": 53.49,
+      "height_px": 40.84
+    },
+    {
+      "index": 76,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.2655,
+      "bbox_xyxy": [
+        366.15,
+        192.79,
+        397.67,
+        225.9
+      ],
+      "width_px": 31.52,
+      "height_px": 33.11
+    },
+    {
+      "index": 77,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.2602,
+      "bbox_xyxy": [
+        562.3,
+        216.32,
+        602.51,
+        260.5
+      ],
+      "width_px": 40.21,
+      "height_px": 44.17
+    },
+    {
+      "index": 78,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.25966,
+      "bbox_xyxy": [
+        364.57,
+        191.85,
+        397.72,
+        225.96
+      ],
+      "width_px": 33.15,
+      "height_px": 34.11
+    },
+    {
+      "index": 79,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.25579,
+      "bbox_xyxy": [
+        744.48,
+        251.05,
+        817.91,
+        310.51
+      ],
+      "width_px": 73.44,
+      "height_px": 59.47
+    },
+    {
+      "index": 80,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.25215,
+      "bbox_xyxy": [
+        925.09,
+        260.39,
+        959.01,
+        328.9
+      ],
+      "width_px": 33.92,
+      "height_px": 68.5
+    },
+    {
+      "index": 81,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.24334,
+      "bbox_xyxy": [
+        584.1,
+        376.87,
+        698.89,
+        494.89
+      ],
+      "width_px": 114.79,
+      "height_px": 118.02
+    },
+    {
+      "index": 82,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.24088,
+      "bbox_xyxy": [
+        741.44,
+        155.54,
+        783.71,
+        189.64
+      ],
+      "width_px": 42.27,
+      "height_px": 34.1
+    },
+    {
+      "index": 83,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.2402,
+      "bbox_xyxy": [
+        683.83,
+        277.19,
+        772.56,
+        338.06
+      ],
+      "width_px": 88.73,
+      "height_px": 60.87
+    },
+    {
+      "index": 84,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.23149,
+      "bbox_xyxy": [
+        795.32,
+        152.86,
+        828.24,
+        188.42
+      ],
+      "width_px": 32.92,
+      "height_px": 35.56
+    },
+    {
+      "index": 85,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.23063,
+      "bbox_xyxy": [
+        573.66,
+        149.82,
+        609.49,
+        181.53
+      ],
+      "width_px": 35.82,
+      "height_px": 31.71
+    },
+    {
+      "index": 86,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.22162,
+      "bbox_xyxy": [
+        832.43,
+        187.63,
+        875.23,
+        223.42
+      ],
+      "width_px": 42.8,
+      "height_px": 35.79
+    },
+    {
+      "index": 87,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.21507,
+      "bbox_xyxy": [
+        133.87,
+        218.45,
+        151.73,
+        249.84
+      ],
+      "width_px": 17.86,
+      "height_px": 31.38
+    },
+    {
+      "index": 88,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.20963,
+      "bbox_xyxy": [
+        400.4,
+        197.82,
+        435.69,
+        229.41
+      ],
+      "width_px": 35.29,
+      "height_px": 31.59
+    },
+    {
+      "index": 89,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.20927,
+      "bbox_xyxy": [
+        362.65,
+        189.9,
+        380.37,
+        222.59
+      ],
+      "width_px": 17.72,
+      "height_px": 32.69
+    },
+    {
+      "index": 90,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.20417,
+      "bbox_xyxy": [
+        825.0,
+        359.19,
+        868.3,
+        449.09
+      ],
+      "width_px": 43.3,
+      "height_px": 89.9
+    },
+    {
+      "index": 91,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.19867,
+      "bbox_xyxy": [
+        755.42,
+        108.15,
+        804.98,
+        154.52
+      ],
+      "width_px": 49.55,
+      "height_px": 46.37
+    },
+    {
+      "index": 92,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.19781,
+      "bbox_xyxy": [
+        116.87,
+        255.86,
+        170.96,
+        301.34
+      ],
+      "width_px": 54.09,
+      "height_px": 45.48
+    },
+    {
+      "index": 93,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.19658,
+      "bbox_xyxy": [
+        546.36,
+        285.42,
+        615.32,
+        345.48
+      ],
+      "width_px": 68.96,
+      "height_px": 60.06
+    },
+    {
+      "index": 94,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.19534,
+      "bbox_xyxy": [
+        695.64,
+        301.39,
+        778.57,
+        378.6
+      ],
+      "width_px": 82.93,
+      "height_px": 77.21
+    },
+    {
+      "index": 95,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.19384,
+      "bbox_xyxy": [
+        702.09,
+        208.93,
+        757.75,
+        253.57
+      ],
+      "width_px": 55.66,
+      "height_px": 44.64
+    },
+    {
+      "index": 96,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.18209,
+      "bbox_xyxy": [
+        744.84,
+        246.41,
+        802.19,
+        294.55
+      ],
+      "width_px": 57.35,
+      "height_px": 48.14
+    },
+    {
+      "index": 97,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.17935,
+      "bbox_xyxy": [
+        430.2,
+        166.27,
+        458.76,
+        192.77
+      ],
+      "width_px": 28.56,
+      "height_px": 26.5
+    },
+    {
+      "index": 98,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.17662,
+      "bbox_xyxy": [
+        672.29,
+        250.58,
+        747.5,
+        300.08
+      ],
+      "width_px": 75.2,
+      "height_px": 49.5
+    },
+    {
+      "index": 99,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.16541,
+      "bbox_xyxy": [
+        551.55,
+        310.73,
+        619.47,
+        383.01
+      ],
+      "width_px": 67.92,
+      "height_px": 72.27
+    },
+    {
+      "index": 100,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.1652,
+      "bbox_xyxy": [
+        148.83,
+        214.13,
+        183.05,
+        251.41
+      ],
+      "width_px": 34.22,
+      "height_px": 37.28
+    },
+    {
+      "index": 101,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.15869,
+      "bbox_xyxy": [
+        581.81,
+        181.27,
+        619.63,
+        224.03
+      ],
+      "width_px": 37.81,
+      "height_px": 42.76
+    },
+    {
+      "index": 102,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.15513,
+      "bbox_xyxy": [
+        929.36,
+        418.08,
+        960.0,
+        526.96
+      ],
+      "width_px": 30.64,
+      "height_px": 108.88
+    },
+    {
+      "index": 103,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.1536,
+      "bbox_xyxy": [
+        177.3,
+        242.25,
+        246.67,
+        282.29
+      ],
+      "width_px": 69.37,
+      "height_px": 40.03
+    },
+    {
+      "index": 104,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.15164,
+      "bbox_xyxy": [
+        744.89,
+        245.5,
+        803.62,
+        294.84
+      ],
+      "width_px": 58.73,
+      "height_px": 49.33
+    },
+    {
+      "index": 105,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.14808,
+      "bbox_xyxy": [
+        409.16,
+        214.35,
+        444.42,
+        271.02
+      ],
+      "width_px": 35.26,
+      "height_px": 56.67
+    },
+    {
+      "index": 106,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.14295,
+      "bbox_xyxy": [
+        434.47,
+        506.84,
+        565.95,
+        539.02
+      ],
+      "width_px": 131.48,
+      "height_px": 32.19
+    },
+    {
+      "index": 107,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.13833,
+      "bbox_xyxy": [
+        726.12,
+        94.89,
+        758.4,
+        135.82
+      ],
+      "width_px": 32.27,
+      "height_px": 40.93
+    },
+    {
+      "index": 108,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.13282,
+      "bbox_xyxy": [
+        167.17,
+        271.53,
+        245.23,
+        309.56
+      ],
+      "width_px": 78.06,
+      "height_px": 38.02
+    },
+    {
+      "index": 109,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.13194,
+      "bbox_xyxy": [
+        716.1,
+        341.47,
+        800.45,
+        400.19
+      ],
+      "width_px": 84.35,
+      "height_px": 58.72
+    },
+    {
+      "index": 110,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.1262,
+      "bbox_xyxy": [
+        529.92,
+        178.71,
+        583.33,
+        231.2
+      ],
+      "width_px": 53.41,
+      "height_px": 52.49
+    },
+    {
+      "index": 111,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.1262,
+      "bbox_xyxy": [
+        433.96,
+        506.62,
+        563.17,
+        539.24
+      ],
+      "width_px": 129.21,
+      "height_px": 32.62
+    },
+    {
+      "index": 112,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.12603,
+      "bbox_xyxy": [
+        702.11,
+        208.77,
+        758.79,
+        253.13
+      ],
+      "width_px": 56.68,
+      "height_px": 44.36
+    },
+    {
+      "index": 113,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.12539,
+      "bbox_xyxy": [
+        225.59,
+        224.88,
+        267.87,
+        262.21
+      ],
+      "width_px": 42.28,
+      "height_px": 37.32
+    },
+    {
+      "index": 114,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.11616,
+      "bbox_xyxy": [
+        716.66,
+        341.24,
+        798.14,
+        400.61
+      ],
+      "width_px": 81.48,
+      "height_px": 59.37
+    },
+    {
+      "index": 115,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.11601,
+      "bbox_xyxy": [
+        149.55,
+        214.65,
+        181.44,
+        249.66
+      ],
+      "width_px": 31.89,
+      "height_px": 35.02
+    },
+    {
+      "index": 116,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.1146,
+      "bbox_xyxy": [
+        583.26,
+        96.37,
+        618.1,
+        135.23
+      ],
+      "width_px": 34.83,
+      "height_px": 38.86
+    },
+    {
+      "index": 117,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.10662,
+      "bbox_xyxy": [
+        408.42,
+        158.79,
+        431.89,
+        177.24
+      ],
+      "width_px": 23.47,
+      "height_px": 18.45
+    },
+    {
+      "index": 118,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.10337,
+      "bbox_xyxy": [
+        201.52,
+        209.92,
+        233.29,
+        243.35
+      ],
+      "width_px": 31.77,
+      "height_px": 33.43
+    },
+    {
+      "index": 119,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.10227,
+      "bbox_xyxy": [
+        685.42,
+        276.84,
+        768.45,
+        338.4
+      ],
+      "width_px": 83.02,
+      "height_px": 61.57
+    },
+    {
+      "index": 120,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.10062,
+      "bbox_xyxy": [
+        653.3,
+        231.63,
+        711.73,
+        280.85
+      ],
+      "width_px": 58.43,
+      "height_px": 49.23
+    },
+    {
+      "index": 121,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.1004,
+      "bbox_xyxy": [
+        566.25,
+        133.16,
+        597.41,
+        161.05
+      ],
+      "width_px": 31.16,
+      "height_px": 27.89
+    }
+  ],
+  "scratch_zoom_pages": [
+    "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\uvh26_eval\\uvh26_zoom_page_1.png",
+    "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\uvh26_eval\\uvh26_zoom_page_2.png",
+    "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\uvh26_eval\\uvh26_zoom_page_3.png",
+    "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\uvh26_eval\\uvh26_zoom_page_4.png",
+    "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\uvh26_eval\\uvh26_zoom_page_5.png",
+    "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\uvh26_eval\\uvh26_zoom_page_6.png",
+    "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\uvh26_eval\\uvh26_zoom_page_7.png"
+  ]
+}

@@ -1,0 +1,3809 @@
+{
+  "iou_matching_threshold": 0.5,
+  "annotated_frames_count": 10,
+  "total_annotated_objects": 314,
+  "per_class_gt_counts": {
+    "Bus": 14,
+    "Sedan": 13,
+    "Two-wheeler": 81,
+    "Hatchback": 78,
+    "MUV": 13,
+    "Truck": 8,
+    "LCV": 9,
+    "Three-wheeler": 87,
+    "SUV": 5,
+    "Van": 4,
+    "tempo-traveller": 1,
+    "bicycle": 1
+  },
+  "frames": {
+    "V1_urban_gantry__F150": [
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          169.78,
+          234.94,
+          233.72,
+          279.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 2853.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          0.0,
+          399.94,
+          107.06,
+          480.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 8631.2,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          570.19,
+          240.94,
+          661.31,
+          320.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 7209.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          43.9,
+          359.25,
+          76.66,
+          402.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 1400.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          526.5,
+          281.62,
+          545.25,
+          317.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 675.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          497.06,
+          278.44,
+          516.94,
+          315.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 737.9,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          53.25,
+          311.44,
+          82.41,
+          347.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 1038.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          289.5,
+          264.56,
+          304.12,
+          291.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 400.3,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          268.88,
+          264.19,
+          285.0,
+          293.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 477.5,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          697.69,
+          361.69,
+          730.31,
+          409.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 1553.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          545.25,
+          253.69,
+          558.0,
+          278.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 320.3,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          352.88,
+          289.69,
+          394.12,
+          328.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 1592.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          697.88,
+          288.19,
+          751.12,
+          326.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 2056.1,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          190.22,
+          320.25,
+          251.53,
+          367.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 2896.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          263.62,
+          249.0,
+          276.75,
+          269.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 265.9,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          322.5,
+          349.31,
+          392.25,
+          424.69
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 5257.8,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Truck",
+        "bbox_xyxy": [
+          742.31,
+          230.44,
+          960.0,
+          428.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 43019.9,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          652.5,
+          264.38,
+          687.75,
+          299.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 1242.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "LCV",
+        "bbox_xyxy": [
+          377.16,
+          218.06,
+          407.34,
+          255.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 1143.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          531.0,
+          206.44,
+          602.25,
+          249.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 3072.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          0.14,
+          486.75,
+          89.67,
+          538.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 4633.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          592.5,
+          437.62,
+          711.75,
+          540.0
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 12208.8,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          544.12,
+          234.19,
+          565.88,
+          256.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 481.3,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          375.0,
+          249.56,
+          400.5,
+          273.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 621.7,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "SUV",
+        "bbox_xyxy": [
+          311.34,
+          244.31,
+          341.16,
+          267.19
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 682.3,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          468.19,
+          249.94,
+          497.81,
+          278.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 832.9,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          513.38,
+          267.0,
+          529.12,
+          297.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 472.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          458.44,
+          369.19,
+          536.06,
+          473.81
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 8120.6,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Truck",
+        "bbox_xyxy": [
+          415.69,
+          215.81,
+          446.81,
+          255.19
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 1225.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "LCV",
+        "bbox_xyxy": [
+          434.06,
+          262.88,
+          474.94,
+          328.88
+        ],
+        "source": "tp_verified",
+        "area_px2": 2698.1,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          488.62,
+          263.25,
+          501.38,
+          293.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 382.8,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          211.12,
+          225.56,
+          251.25,
+          261.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 1459.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Truck",
+        "bbox_xyxy": [
+          502.69,
+          216.94,
+          538.31,
+          255.56
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 1375.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          299.34,
+          216.56,
+          318.66,
+          236.44
+        ],
+        "source": "tp_verified",
+        "area_px2": 384.1,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          431.06,
+          248.06,
+          452.44,
+          267.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 425.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          565.88,
+          217.12,
+          604.88,
+          248.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 1228.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          471.19,
+          235.31,
+          491.81,
+          253.69
+        ],
+        "source": "tp_verified",
+        "area_px2": 379.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          231.47,
+          240.19,
+          250.03,
+          263.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 438.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          506.44,
+          314.44,
+          558.56,
+          342.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 1465.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          17.65,
+          306.19,
+          37.01,
+          340.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 660.6,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          441.0,
+          311.81,
+          489.0,
+          346.69
+        ],
+        "source": "tp_verified",
+        "area_px2": 1674.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          825.0,
+          450.0,
+          960.0,
+          540.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 12150.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          745.0,
+          360.0,
+          810.0,
+          415.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 3575.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Truck",
+        "bbox_xyxy": [
+          325.0,
+          212.0,
+          362.0,
+          246.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1258.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          375.0,
+          198.0,
+          396.0,
+          216.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 378.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          385.0,
+          178.0,
+          405.0,
+          196.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 360.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          300.0,
+          198.0,
+          324.0,
+          216.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 432.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          454.0,
+          196.0,
+          476.0,
+          214.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 396.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          448.0,
+          218.0,
+          470.0,
+          240.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 484.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          478.0,
+          202.0,
+          502.0,
+          222.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 480.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          495.0,
+          216.0,
+          518.0,
+          236.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 460.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          668.0,
+          240.0,
+          696.0,
+          266.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 728.0,
+        "distance_bin": "distant"
+      }
+    ],
+    "V1_urban_gantry__F450": [
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          551.44,
+          396.75,
+          647.06,
+          489.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 8820.9,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          180.23,
+          248.25,
+          242.39,
+          291.75
+        ],
+        "source": "tp_verified",
+        "area_px2": 2704.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          49.69,
+          458.44,
+          99.66,
+          536.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 3878.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          343.88,
+          295.88,
+          362.25,
+          331.88
+        ],
+        "source": "tp_verified",
+        "area_px2": 661.3,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          539.25,
+          297.56,
+          558.75,
+          332.44
+        ],
+        "source": "tp_verified",
+        "area_px2": 680.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "LCV",
+        "bbox_xyxy": [
+          110.67,
+          327.75,
+          210.7,
+          427.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 9978.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          590.81,
+          270.75,
+          606.19,
+          300.75
+        ],
+        "source": "tp_verified",
+        "area_px2": 461.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          62.91,
+          323.44,
+          92.25,
+          359.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 1045.1,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          552.75,
+          275.25,
+          588.75,
+          309.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 1215.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          196.78,
+          321.0,
+          256.22,
+          365.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 2630.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          916.88,
+          429.38,
+          960.0,
+          512.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 3589.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          707.62,
+          303.94,
+          760.12,
+          344.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 2106.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          355.22,
+          283.12,
+          370.78,
+          310.88
+        ],
+        "source": "tp_verified",
+        "area_px2": 431.9,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          317.62,
+          261.56,
+          347.62,
+          284.44
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 686.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          376.5,
+          279.19,
+          407.25,
+          310.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 956.9,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "LCV",
+        "bbox_xyxy": [
+          440.81,
+          277.5,
+          487.69,
+          361.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 3937.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          165.84,
+          283.69,
+          185.53,
+          316.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 642.3,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          619.12,
+          285.94,
+          634.88,
+          314.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 443.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          338.34,
+          345.75,
+          392.91,
+          405.0
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 3233.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          619.5,
+          308.81,
+          669.75,
+          351.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 2129.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Truck",
+        "bbox_xyxy": [
+          756.94,
+          243.94,
+          959.06,
+          450.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 41762.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          0.0,
+          398.81,
+          83.39,
+          469.69
+        ],
+        "source": "tp_verified",
+        "area_px2": 5910.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          713.25,
+          377.62,
+          798.0,
+          453.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 6420.7,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          222.19,
+          297.38,
+          262.69,
+          329.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 1305.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          535.69,
+          258.38,
+          569.81,
+          283.88
+        ],
+        "source": "tp_verified",
+        "area_px2": 870.1,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          657.19,
+          306.38,
+          677.81,
+          346.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 819.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          384.19,
+          252.19,
+          412.31,
+          277.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 706.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          285.47,
+          253.69,
+          310.03,
+          274.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 506.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          474.94,
+          268.5,
+          501.56,
+          295.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 718.7,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          486.94,
+          474.75,
+          602.06,
+          540.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 7511.6,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          607.69,
+          258.0,
+          635.81,
+          283.5
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 717.1,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          486.75,
+          300.19,
+          532.5,
+          350.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 2315.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "SUV",
+        "bbox_xyxy": [
+          639.0,
+          274.88,
+          696.75,
+          315.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 2338.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          376.12,
+          253.69,
+          385.5,
+          275.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 207.5,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "LCV",
+        "bbox_xyxy": [
+          221.53,
+          237.19,
+          261.47,
+          275.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 1542.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          494.06,
+          286.31,
+          530.44,
+          313.69
+        ],
+        "source": "tp_verified",
+        "area_px2": 996.1,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          594.19,
+          380.81,
+          623.81,
+          414.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 988.7,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          449.44,
+          380.62,
+          537.56,
+          487.12
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 9384.8,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          345.38,
+          242.06,
+          366.75,
+          263.44
+        ],
+        "source": "tp_verified",
+        "area_px2": 456.9,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          823.5,
+          379.5,
+          928.5,
+          450.75
+        ],
+        "source": "tp_verified",
+        "area_px2": 7481.2,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          237.09,
+          254.06,
+          258.66,
+          276.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 493.5,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          535.69,
+          221.25,
+          604.31,
+          261.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 2727.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          367.41,
+          233.25,
+          384.84,
+          250.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 300.7,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          498.38,
+          229.5,
+          517.88,
+          249.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 380.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          468.38,
+          232.12,
+          481.12,
+          249.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 219.9,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          535.69,
+          234.0,
+          554.81,
+          252.0
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 344.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          310.0,
+          236.0,
+          336.0,
+          253.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 442.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          335.0,
+          224.0,
+          358.0,
+          238.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 322.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          356.0,
+          222.0,
+          376.0,
+          236.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 280.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          378.0,
+          206.0,
+          400.0,
+          222.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 352.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          398.0,
+          225.0,
+          422.0,
+          245.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 480.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          450.0,
+          205.0,
+          475.0,
+          225.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 500.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          480.0,
+          212.0,
+          504.0,
+          230.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 432.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          528.0,
+          214.0,
+          558.0,
+          234.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 600.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          175.0,
+          345.0,
+          220.0,
+          390.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 2025.0,
+        "distance_bin": "mid"
+      }
+    ],
+    "V2_highway_street_60fps__F180": [
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          801.38,
+          272.62,
+          890.62,
+          441.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 15060.1,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          374.25,
+          273.19,
+          494.25,
+          485.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 25514.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          702.94,
+          274.5,
+          782.06,
+          445.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 13529.5,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          513.75,
+          283.5,
+          660.75,
+          410.25
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 18632.2,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          652.31,
+          303.19,
+          714.19,
+          364.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 3782.1,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          0.0,
+          292.0,
+          165.0,
+          539.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 40755.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          660.0,
+          292.0,
+          708.0,
+          355.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 3024.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Truck",
+        "bbox_xyxy": [
+          762.0,
+          260.0,
+          818.0,
+          352.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 5152.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          712.0,
+          300.0,
+          742.0,
+          336.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1080.0,
+        "distance_bin": "mid"
+      }
+    ],
+    "V2_highway_street_60fps__F560": [
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          543.19,
+          276.38,
+          592.31,
+          364.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 4309.8,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          773.25,
+          267.56,
+          825.75,
+          366.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 5217.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          203.62,
+          246.75,
+          534.75,
+          488.25
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 79967.9,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          585.75,
+          269.06,
+          672.0,
+          354.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 7407.1,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          2.72,
+          267.38,
+          88.59,
+          363.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 8243.5,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          829.5,
+          233.25,
+          954.0,
+          464.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 28759.5,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "LCV",
+        "bbox_xyxy": [
+          705.75,
+          249.38,
+          778.5,
+          340.88
+        ],
+        "source": "tp_verified",
+        "area_px2": 6656.6,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          900.38,
+          321.56,
+          959.62,
+          540.0
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 12940.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          195.0,
+          325.0,
+          222.0,
+          370.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1215.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          674.0,
+          315.0,
+          706.0,
+          352.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1184.0,
+        "distance_bin": "mid"
+      }
+    ],
+    "V3_dense_auto_junction__F152": [
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          78.45,
+          278.06,
+          123.87,
+          354.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 3491.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          326.34,
+          329.25,
+          401.91,
+          450.75
+        ],
+        "source": "tp_verified",
+        "area_px2": 9181.8,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          357.38,
+          45.28,
+          409.5,
+          115.22
+        ],
+        "source": "tp_verified",
+        "area_px2": 3645.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          408.38,
+          324.19,
+          477.38,
+          451.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 8771.3,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          244.03,
+          431.44,
+          304.97,
+          539.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 6558.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          367.41,
+          266.62,
+          405.84,
+          336.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 2680.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          878.62,
+          221.06,
+          960.0,
+          308.44
+        ],
+        "source": "tp_verified",
+        "area_px2": 7111.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          193.97,
+          323.81,
+          283.78,
+          444.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 10811.3,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          611.06,
+          363.38,
+          666.94,
+          468.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 5867.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          125.11,
+          182.62,
+          159.14,
+          236.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 1837.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          726.75,
+          342.75,
+          903.75,
+          540.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 34913.2,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          522.56,
+          248.44,
+          581.44,
+          345.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 5718.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          483.19,
+          142.97,
+          518.81,
+          199.03
+        ],
+        "source": "tp_verified",
+        "area_px2": 1996.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          883.12,
+          148.88,
+          928.88,
+          202.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 2436.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          455.44,
+          274.69,
+          519.56,
+          382.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 6900.6,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          399.19,
+          195.0,
+          445.31,
+          264.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 3182.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          184.22,
+          419.81,
+          244.03,
+          537.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 7020.5,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          417.19,
+          235.69,
+          473.81,
+          323.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 4989.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          525.75,
+          124.88,
+          561.0,
+          175.88
+        ],
+        "source": "tp_verified",
+        "area_px2": 1797.8,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          452.06,
+          199.5,
+          494.44,
+          267.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 2860.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          435.19,
+          399.94,
+          553.31,
+          518.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 13952.3,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          259.5,
+          217.5,
+          291.75,
+          290.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 2346.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          514.69,
+          205.12,
+          562.31,
+          275.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 3357.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          511.88,
+          170.62,
+          557.62,
+          233.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 2881.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          328.22,
+          441.56,
+          421.78,
+          539.44
+        ],
+        "source": "tp_verified",
+        "area_px2": 9157.7,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          460.88,
+          82.03,
+          486.38,
+          118.22
+        ],
+        "source": "tp_verified",
+        "area_px2": 922.8,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          352.22,
+          131.72,
+          385.03,
+          175.03
+        ],
+        "source": "tp_verified",
+        "area_px2": 1421.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          266.62,
+          75.94,
+          300.75,
+          108.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 1126.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Van",
+        "bbox_xyxy": [
+          799.5,
+          162.19,
+          903.0,
+          244.31
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 8499.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          427.12,
+          134.91,
+          457.12,
+          177.84
+        ],
+        "source": "tp_verified",
+        "area_px2": 1287.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          705.94,
+          115.31,
+          755.06,
+          168.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 2597.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          342.28,
+          152.53,
+          376.97,
+          193.22
+        ],
+        "source": "tp_verified",
+        "area_px2": 1411.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          390.75,
+          129.28,
+          425.25,
+          173.72
+        ],
+        "source": "tp_verified",
+        "area_px2": 1533.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          408.0,
+          89.91,
+          423.75,
+          120.84
+        ],
+        "source": "tp_verified",
+        "area_px2": 487.1,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          492.19,
+          118.69,
+          523.31,
+          155.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 1155.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          445.5,
+          147.47,
+          484.5,
+          202.03
+        ],
+        "source": "tp_verified",
+        "area_px2": 2127.8,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          432.0,
+          109.69,
+          465.0,
+          144.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 1163.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          443.44,
+          173.44,
+          486.56,
+          228.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 2376.8,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          435.38,
+          91.31,
+          463.12,
+          117.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 728.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          328.5,
+          181.12,
+          381.0,
+          261.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 4213.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          220.69,
+          143.25,
+          239.81,
+          187.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 838.8,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          589.88,
+          469.88,
+          718.88,
+          538.88
+        ],
+        "source": "tp_verified",
+        "area_px2": 8901.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          379.22,
+          163.88,
+          436.03,
+          229.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 3706.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          382.12,
+          114.38,
+          399.38,
+          150.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 621.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          423.38,
+          19.31,
+          440.62,
+          45.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 446.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          278.72,
+          225.56,
+          359.53,
+          341.44
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 9364.3,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "tempo-traveller",
+        "bbox_xyxy": [
+          331.12,
+          102.09,
+          377.25,
+          158.16
+        ],
+        "source": "tp_verified",
+        "area_px2": 2586.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          383.16,
+          18.56,
+          425.34,
+          71.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 2214.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "SUV",
+        "bbox_xyxy": [
+          676.88,
+          84.47,
+          764.62,
+          127.78
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 3800.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          453.0,
+          489.94,
+          584.25,
+          540.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 6570.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          822.38,
+          132.56,
+          848.62,
+          165.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 865.9,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          510.0,
+          85.31,
+          536.25,
+          114.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 758.1,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          0.21,
+          327.75,
+          28.95,
+          449.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 3491.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          489.0,
+          75.28,
+          514.5,
+          101.72
+        ],
+        "source": "tp_verified",
+        "area_px2": 674.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          462.38,
+          124.59,
+          477.38,
+          146.91
+        ],
+        "source": "tp_verified",
+        "area_px2": 334.8,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          637.69,
+          112.97,
+          689.81,
+          156.28
+        ],
+        "source": "tp_verified",
+        "area_px2": 2257.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          434.44,
+          102.19,
+          462.56,
+          130.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 790.7,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          625.0,
+          92.0,
+          668.0,
+          134.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1806.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          605.0,
+          5.0,
+          650.0,
+          48.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1935.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          580.0,
+          38.0,
+          616.0,
+          76.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1368.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          578.0,
+          88.0,
+          608.0,
+          128.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1200.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          242.0,
+          42.0,
+          272.0,
+          74.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 960.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Van",
+        "bbox_xyxy": [
+          905.0,
+          15.0,
+          960.0,
+          62.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 2585.0,
+        "distance_bin": "mid"
+      }
+    ],
+    "V3_dense_auto_junction__F456": [
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          304.12,
+          447.19,
+          402.38,
+          539.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 9100.8,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          508.88,
+          367.69,
+          603.38,
+          518.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 14280.8,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          15.19,
+          351.94,
+          80.34,
+          446.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 6131.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          203.34,
+          330.75,
+          250.41,
+          429.75
+        ],
+        "source": "tp_verified",
+        "area_px2": 4659.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          420.19,
+          285.19,
+          493.31,
+          370.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 6224.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          526.31,
+          271.31,
+          585.19,
+          367.69
+        ],
+        "source": "tp_verified",
+        "area_px2": 5674.9,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          882.75,
+          150.56,
+          927.75,
+          203.44
+        ],
+        "source": "tp_verified",
+        "area_px2": 2379.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          877.5,
+          222.56,
+          960.0,
+          309.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 7208.8,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          435.75,
+          124.5,
+          471.75,
+          174.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 1795.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          423.19,
+          362.06,
+          515.81,
+          503.44
+        ],
+        "source": "tp_verified",
+        "area_px2": 13094.6,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          263.91,
+          305.81,
+          369.84,
+          483.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 18789.9,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          344.25,
+          64.03,
+          405.75,
+          156.47
+        ],
+        "source": "tp_verified",
+        "area_px2": 5685.1,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          518.44,
+          217.5,
+          570.56,
+          290.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 3791.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          525.38,
+          123.66,
+          561.38,
+          177.84
+        ],
+        "source": "tp_verified",
+        "area_px2": 1950.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          711.0,
+          131.91,
+          779.25,
+          180.84
+        ],
+        "source": "tp_verified",
+        "area_px2": 3339.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          726.19,
+          343.88,
+          902.81,
+          538.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 34306.7,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          214.5,
+          451.5,
+          278.62,
+          539.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 5626.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          514.12,
+          179.25,
+          558.38,
+          235.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 2489.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          336.0,
+          171.56,
+          378.0,
+          234.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 2662.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          464.25,
+          138.0,
+          504.75,
+          183.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 1822.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          463.69,
+          169.69,
+          508.31,
+          230.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 2727.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          446.62,
+          211.12,
+          493.12,
+          279.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 3174.1,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          313.22,
+          204.75,
+          362.53,
+          276.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 3513.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          465.0,
+          246.75,
+          518.25,
+          337.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 4832.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          390.56,
+          158.34,
+          426.94,
+          201.66
+        ],
+        "source": "tp_verified",
+        "area_px2": 1576.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          410.81,
+          142.5,
+          441.19,
+          192.75
+        ],
+        "source": "tp_verified",
+        "area_px2": 1526.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          379.41,
+          195.56,
+          444.09,
+          273.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 5069.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          435.75,
+          92.34,
+          462.75,
+          124.41
+        ],
+        "source": "tp_verified",
+        "area_px2": 865.9,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          461.25,
+          83.62,
+          486.75,
+          113.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 765.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          456.38,
+          114.84,
+          484.12,
+          148.41
+        ],
+        "source": "tp_verified",
+        "area_px2": 931.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          375.0,
+          44.06,
+          427.5,
+          104.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 3150.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Van",
+        "bbox_xyxy": [
+          798.75,
+          162.84,
+          903.75,
+          245.91
+        ],
+        "source": "tp_verified",
+        "area_px2": 8722.3,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          410.44,
+          98.06,
+          429.56,
+          133.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 674.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          485.44,
+          77.91,
+          513.56,
+          105.84
+        ],
+        "source": "tp_verified",
+        "area_px2": 785.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          494.81,
+          120.75,
+          522.19,
+          163.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 1170.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          323.62,
+          238.88,
+          392.62,
+          349.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 7606.6,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          396.38,
+          456.0,
+          495.38,
+          539.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 8241.8,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          510.56,
+          86.06,
+          536.44,
+          119.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 854.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          317.72,
+          135.0,
+          374.53,
+          204.75
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 3962.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          503.81,
+          139.88,
+          522.19,
+          181.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 758.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          824.62,
+          112.12,
+          858.38,
+          160.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 1620.5,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          898.5,
+          500.62,
+          958.5,
+          540.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 2362.8,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "SUV",
+        "bbox_xyxy": [
+          670.12,
+          85.5,
+          764.62,
+          130.12
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 4216.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          395.62,
+          132.19,
+          413.62,
+          159.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 486.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          458.81,
+          85.22,
+          478.69,
+          117.28
+        ],
+        "source": "tp_verified",
+        "area_px2": 637.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          603.94,
+          85.41,
+          654.56,
+          127.59
+        ],
+        "source": "tp_verified",
+        "area_px2": 2135.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          195.0,
+          108.0,
+          228.0,
+          138.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 990.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          242.0,
+          42.0,
+          272.0,
+          74.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 960.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          602.0,
+          5.0,
+          646.0,
+          48.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1892.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          578.0,
+          38.0,
+          616.0,
+          76.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1444.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          578.0,
+          88.0,
+          608.0,
+          128.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1200.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          650.0,
+          92.0,
+          686.0,
+          136.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 1584.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Van",
+        "bbox_xyxy": [
+          885.0,
+          22.0,
+          960.0,
+          72.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 3750.0,
+        "distance_bin": "mid"
+      }
+    ],
+    "V4_portrait_highway__F190": [
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          387.56,
+          351.38,
+          455.44,
+          409.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 3919.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Truck",
+        "bbox_xyxy": [
+          281.44,
+          421.69,
+          381.56,
+          554.81
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 13328.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          380.44,
+          465.19,
+          441.56,
+          514.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 3002.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Bus",
+        "bbox_xyxy": [
+          180.0,
+          411.94,
+          261.75,
+          542.06
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 10637.3,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          267.19,
+          398.25,
+          283.31,
+          428.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 483.6,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          111.0,
+          402.75,
+          139.5,
+          439.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 1047.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "LCV",
+        "bbox_xyxy": [
+          222.75,
+          352.88,
+          257.25,
+          397.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 1526.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          204.19,
+          367.12,
+          218.81,
+          397.12
+        ],
+        "source": "tp_verified",
+        "area_px2": 438.6,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          183.0,
+          346.12,
+          204.75,
+          369.0
+        ],
+        "source": "tp_verified",
+        "area_px2": 497.6,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          297.0,
+          401.44,
+          315.0,
+          423.56
+        ],
+        "source": "tp_verified",
+        "area_px2": 398.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          142.59,
+          366.47,
+          154.41,
+          391.78
+        ],
+        "source": "tp_verified",
+        "area_px2": 299.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          302.06,
+          378.66,
+          330.94,
+          403.59
+        ],
+        "source": "tp_verified",
+        "area_px2": 720.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          156.47,
+          369.0,
+          181.78,
+          399.75
+        ],
+        "source": "tp_verified",
+        "area_px2": 778.3,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          133.78,
+          431.62,
+          180.47,
+          471.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 1856.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          513.75,
+          407.25,
+          540.0,
+          441.75
+        ],
+        "source": "tp_verified",
+        "area_px2": 905.6,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          141.84,
+          350.25,
+          163.41,
+          368.62
+        ],
+        "source": "tp_verified",
+        "area_px2": 396.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          282.56,
+          359.06,
+          293.44,
+          380.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 228.5,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "LCV",
+        "bbox_xyxy": [
+          405.94,
+          533.81,
+          501.56,
+          639.19
+        ],
+        "source": "tp_verified",
+        "area_px2": 10076.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Truck",
+        "bbox_xyxy": [
+          201.38,
+          322.12,
+          225.38,
+          351.38
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 702.2,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          486.75,
+          441.19,
+          540.0,
+          494.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 2855.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          253.88,
+          355.69,
+          271.88,
+          383.44
+        ],
+        "source": "tp_verified",
+        "area_px2": 499.5,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          502.5,
+          374.91,
+          536.25,
+          397.59
+        ],
+        "source": "tp_verified",
+        "area_px2": 765.4,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          284.44,
+          339.84,
+          309.56,
+          371.16
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 786.8,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          496.12,
+          371.34,
+          514.88,
+          393.66
+        ],
+        "source": "tp_verified",
+        "area_px2": 418.7,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          264.38,
+          331.31,
+          282.38,
+          353.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 391.5,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          158.0,
+          336.0,
+          180.0,
+          358.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 484.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "LCV",
+        "bbox_xyxy": [
+          174.0,
+          326.0,
+          198.0,
+          346.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 480.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          206.0,
+          306.0,
+          224.0,
+          325.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 342.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          215.0,
+          328.0,
+          240.0,
+          348.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 500.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          232.0,
+          314.0,
+          256.0,
+          336.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 528.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          244.0,
+          332.0,
+          266.0,
+          352.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 440.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          270.0,
+          308.0,
+          292.0,
+          328.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 440.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          294.0,
+          312.0,
+          316.0,
+          336.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 528.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          318.0,
+          322.0,
+          342.0,
+          346.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 576.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          335.0,
+          338.0,
+          362.0,
+          360.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 594.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          355.0,
+          328.0,
+          380.0,
+          352.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 600.0,
+        "distance_bin": "distant"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          358.0,
+          342.0,
+          384.0,
+          366.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 624.0,
+        "distance_bin": "distant"
+      }
+    ],
+    "V5_portrait_dense_market__F106": [
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          28.03,
+          549.19,
+          89.72,
+          662.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 7009.2,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          173.16,
+          432.19,
+          222.84,
+          530.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 4899.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          335.06,
+          302.06,
+          372.94,
+          369.94
+        ],
+        "source": "tp_verified",
+        "area_px2": 2571.3,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          78.75,
+          749.81,
+          163.88,
+          916.69
+        ],
+        "source": "tp_verified",
+        "area_px2": 14206.5,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          112.12,
+          827.62,
+          193.5,
+          957.38
+        ],
+        "source": "tp_verified",
+        "area_px2": 10559.9,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          279.19,
+          332.62,
+          320.81,
+          416.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 3480.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          402.38,
+          446.25,
+          449.62,
+          545.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 4676.8,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          317.62,
+          796.12,
+          400.88,
+          958.88
+        ],
+        "source": "tp_verified",
+        "area_px2": 13551.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "bicycle",
+        "bbox_xyxy": [
+          224.25,
+          633.0,
+          278.25,
+          794.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 8707.5,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          296.62,
+          488.44,
+          349.88,
+          602.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 6051.4,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          184.5,
+          386.25,
+          237.0,
+          470.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 4410.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          195.75,
+          597.75,
+          260.25,
+          736.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 8949.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "SUV",
+        "bbox_xyxy": [
+          339.19,
+          396.19,
+          457.31,
+          506.81
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 13066.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          278.62,
+          299.44,
+          316.88,
+          353.81
+        ],
+        "source": "tp_verified",
+        "area_px2": 2080.2,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          0.84,
+          407.25,
+          86.91,
+          481.5
+        ],
+        "source": "tp_verified",
+        "area_px2": 6390.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          339.38,
+          279.0,
+          423.38,
+          352.5
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 6174.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          41.81,
+          382.69,
+          122.44,
+          454.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 5774.7,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          393.94,
+          356.44,
+          492.56,
+          452.06
+        ],
+        "source": "tp_verified",
+        "area_px2": 9430.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          471.38,
+          379.5,
+          540.0,
+          488.25
+        ],
+        "source": "tp_verified",
+        "area_px2": 7462.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          84.0,
+          355.69,
+          145.5,
+          415.31
+        ],
+        "source": "tp_verified",
+        "area_px2": 3666.6,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          352.0,
+          542.0,
+          428.0,
+          705.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 12388.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          145.0,
+          318.0,
+          196.0,
+          405.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 4437.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          445.0,
+          222.0,
+          508.0,
+          295.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 4599.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          468.0,
+          275.0,
+          540.0,
+          352.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 5544.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          375.0,
+          228.0,
+          432.0,
+          285.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 3249.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          175.0,
+          250.0,
+          215.0,
+          310.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 2400.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          195.0,
+          222.0,
+          232.0,
+          280.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 2146.0,
+        "distance_bin": "mid"
+      },
+      {
+        "class_name": "Two-wheeler",
+        "bbox_xyxy": [
+          215.0,
+          235.0,
+          255.0,
+          298.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 2520.0,
+        "distance_bin": "mid"
+      }
+    ],
+    "V6_indian_street_closeup__F36": [
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          0.0,
+          2.25,
+          126.94,
+          112.5
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 13995.1,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          784.5,
+          182.81,
+          960.0,
+          576.0
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 69004.8,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "MUV",
+        "bbox_xyxy": [
+          511.69,
+          0.0,
+          960.0,
+          371.62
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 166601.0,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          887.62,
+          0.75,
+          960.0,
+          201.75
+        ],
+        "source": "tp_verified",
+        "area_px2": 14548.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Three-wheeler",
+        "bbox_xyxy": [
+          115.0,
+          0.0,
+          505.0,
+          315.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 122850.0,
+        "distance_bin": "near"
+      }
+    ],
+    "V7_overhead_sparse_road__F214": [
+      {
+        "class_name": "Sedan",
+        "bbox_xyxy": [
+          307.05,
+          61.35,
+          469.35,
+          310.65
+        ],
+        "source": "tp_class_fixed",
+        "area_px2": 40461.4,
+        "distance_bin": "near"
+      },
+      {
+        "class_name": "Hatchback",
+        "bbox_xyxy": [
+          12.0,
+          165.0,
+          205.0,
+          432.0
+        ],
+        "source": "manual_fn_or_tight",
+        "area_px2": 51531.0,
+        "distance_bin": "near"
+      }
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "release": "VisionGuard AI v1.0.0 \u2014 Phase 7 Final Production Release & Research Handoff",
+  "timestamp": "2026-12-24T19:03:42+05:30",
+  "all_release_checks_passed": true,
+  "phase6_sealed_evidence_intact": true,
+  "phase6_mismatches": [],
+  "stage7g_regression_summary": {
+    "passed": 10,
+    "total": 10,
+    "duration_sec": 644.79,
+    "battery_start": {
+      "BatteryStatus": 2,
+      "power_source": "AC",
+      "EstimatedChargeRemaining": 53,
+      "is_ac_power": true
+    },
+    "battery_end": {
+      "BatteryStatus": 2,
+      "power_source": "AC",
+      "EstimatedChargeRemaining": 67,
+      "is_ac_power": true
+    }
+  },
+  "production_code_and_bundle_hashes": {
+    "backend/server.py": {
+      "sha256": "F5594FA195987AC1DBA2DCEC201CE88278B53AB8E1908EECA68CFAA2CC936F7B",
+      "size_bytes": 79874
+    },
+    "src/pipeline.py": {
+      "sha256": "DA55AE32947A9DE31B09D390DEA2031D029E82A06B48F38860F6078F9EB8FBC8",
+      "size_bytes": 43851
+    },
+    "src/object_detector.py": {
+      "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "size_bytes": 10173
+    },
+    "src/plate_detector.py": {
+      "sha256": "A69F9964B4CC2360F5CE908397C4C827FBA6E88E611ACA0E57EC466F761F9AC5",
+      "size_bytes": 14305
+    },
+    "src/ocr_engine.py": {
+      "sha256": "A2DB96D642EFE5B8D1BD88C5AA12F8AAEFB99877834A07E652CCD6A890C8D443",
+      "size_bytes": 87265
+    },
+    "src/object_tracker.py": {
+      "sha256": "FDAB27D6FF3072A60DA2DF8C1F5D596815C07C471D26775CEB1F16E28D3C502D",
+      "size_bytes": 23506
+    },
+    "src/accel_backend.py": {
+      "sha256": "EC6205D27E19606C27637633F32ED3BE75F83228F3A094506190D37C67C65436",
+      "size_bytes": 6605
+    },
+    "src/image_processor.py": {
+      "sha256": "5FB3D29067ADDEF884A94F38AE0D5688D33930A7F76385E137824E341D60EDF4",
+      "size_bytes": 9865
+    },
+    "src/video_processor.py": {
+      "sha256": "8AE28B44B3E672C4FD5989F1B6CE3FDDFD0F2688CB7E0CFE42D1E5217ED51498",
+      "size_bytes": 9184
+    },
+    "frontend/src/App.jsx": {
+      "sha256": "25A2A97077DEF11EF34FAB223118138E935681F1FF7AAA1616C2C0264D5B163F",
+      "size_bytes": 13455
+    },
+    "frontend/src/components/LiveView.jsx": {
+      "sha256": "6FAB74DB5FC6384EB14119610139477C220228EEA372311CA19E4598187AC4CC",
+      "size_bytes": 43173
+    },
+    "frontend/dist/index.html": {
+      "sha256": "12B2C904057607A25A42818C0613B62195894A73C2EE2198EE553AACC058F629",
+      "size_bytes": 499
+    },
+    "requirements.txt": {
+      "sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+      "size_bytes": 800
+    },
+    "frontend/dist/assets/index-ayWjPoCJ.js": {
+      "sha256": "D105D71DF45DAB2564804CD19EE134D8BF4592641D9B6FB40FE3844FC1A82EE5",
+      "size_bytes": 760136
+    },
+    "frontend/dist/assets/index-COHFdHvC.css": {
+      "sha256": "BF16D5E6319E3D566D7198F4AA090DAE18A8246EE439C6C9344E617B29ED7790",
+      "size_bytes": 39329
+    }
+  },
+  "production_and_candidate_model_hashes": {
+    "models/object_detection/yolo26n.pt": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB",
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37",
+    "models/object_detection/yolo26s.pt": "646F8BC3FE0A656803D95C294F7852321748CB29D13466A1AF8862E2DB384A1B",
+    "models/object_detection/yolo26s_640_openvino_model/yolo26s.xml": "C4639D28F898C2ADCB562D84932D825CE655E49739F22E2D4FB92834A9E94BDB",
+    "models/number_plate/best.pt": "5AF05BED92129D9A81FC75893C55618457C8D4C5C3FA35FB243D6517AD7456AE",
+    "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150"
+  },
+  "missing_release_files": [],
+  "release_files": {
+    "STAGE7A_ARCHITECTURE_AUDIT.md": {
+      "sha256": "7DF6293202F30B71B27A6ED876BF43D0B7918D0765CD582F1F4F4EFE64BEA7DA",
+      "size_bytes": 4902
+    },
+    ".env.example": {
+      "sha256": "33AD88C86474B77446F4B589EB3924E845412D5EB332CBA00776B127C79A2F38",
+      "size_bytes": 739
+    },
+    "requirements-prod.txt": {
+      "sha256": "16213257B4688EDDA7707935D68F92E6FF4082E8AC2A38645B73FB4AFB0A4BA7",
+      "size_bytes": 874
+    },
+    "requirements-verified.txt": {
+      "sha256": "4264CAD8AF2CA53540A4B7B65573C886FB840F39E356936E40C5C778B4D5B63F",
+      "size_bytes": 4880
+    },
+    "run_stage7e_demos.py": {
+      "sha256": "3A118437545A5B4DC29B414FC572925CA1F26F4B89EA66B03B5F47BBE0CA613D",
+      "size_bytes": 14053
+    },
+    "stage7e_demonstration_results.json": {
+      "sha256": "F777F56D0F276C969760CC92B222DF38628B0E4944CA7E5D29BEF6F37252A83B",
+      "size_bytes": 7553
+    },
+    "run_stage7g_final_regression.py": {
+      "sha256": "A082F039A8CEADCC58E1EA1E5C6D82F3888496774BE5D9E51A066D16F9C6D02A",
+      "size_bytes": 4853
+    },
+    "stage7g_regression_results.json": {
+      "sha256": "D012E2A659D640F2E060ECEFE46F900CED15292C83B17E2D0F230360E38BB89C",
+      "size_bytes": 10691
+    },
+    "VISIONGUARD_AI_ARCHITECTURE.md": {
+      "sha256": "A480A4F92F90E2157A3E64962D1A92D6D841611D3639207120550D8E894CF721",
+      "size_bytes": 5034
+    },
+    "VISIONGUARD_AI_INSTALLATION_GUIDE.md": {
+      "sha256": "5075EFD588328230CA2503BEA743048A1590E49CDFAC9858EEBDE2137CDFC460",
+      "size_bytes": 4921
+    },
+    "VISIONGUARD_AI_USER_GUIDE.md": {
+      "sha256": "8BA8A0AA814D186BFFA7873FB0D449E21B7452E9E7B0536F013925EADDD92180",
+      "size_bytes": 3190
+    },
+    "VISIONGUARD_AI_DEMONSTRATION_GUIDE.md": {
+      "sha256": "CCF48B0546AFCDFA3337AB579C8F2878A63909E7C1B91D011C077DF42F053F9D",
+      "size_bytes": 3714
+    },
+    "VISIONGUARD_AI_BENCHMARK_REPORT.md": {
+      "sha256": "E88F07B1CEF58A60BCB29036F151E6DD099D6FECA4DB83A032AC3A80AFF66F03",
+      "size_bytes": 4075
+    },
+    "VISIONGUARD_AI_LIMITATIONS.md": {
+      "sha256": "CC4D79409D3A4759B290580B5DF4085624C13DDBC1A517D4EFD5713D6F85A055",
+      "size_bytes": 2859
+    },
+    "VISIONGUARD_AI_RELEASE_REPORT.md": {
+      "sha256": "ED004FF1EACDD26C3F36396D98DD731EA00674F859DAB49587570B8233B495B7",
+      "size_bytes": 6756
+    },
+    "VISIONGUARD_AI_FINAL_RELEASE_REPORT.md": {
+      "sha256": "0F5544395BA7BD0735B63F84562CCFC02021D260C445F6EBFC02A2CA382149E2",
+      "size_bytes": 8203
+    }
+  }
+}

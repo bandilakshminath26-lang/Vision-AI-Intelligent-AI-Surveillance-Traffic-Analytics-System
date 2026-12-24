@@ -1,0 +1,284 @@
+================================================================================
+VISIONGUARD AI — PHASE 5: EXTENDED VALIDATION OF OPTIMIZED UVH-26
+Multi-Scenario Detection, Tracking, Classification Stability & Sustained GPU Report
+================================================================================
+Run Timestamp     : 2026-12-10 / 2026-12-11
+Run Directory     : evaluation/uvh26/phase5/run_20261210_210034/
+Mode              : Strictly Isolated Research Validation Only (ZERO Production Edits)
+Checkpoint        : models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt
+Checkpoint SHA256 : 12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150
+OpenVINO Model    : evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/ (FP16)
+Config SHA256     : E209B0D48AA750669CD82943FBD8D83490F8AD28AD86C5D8D9ACC12E1D67FB43
+Production Status : ZERO changes to src/, backend/, frontend/, requirements.txt,
+                    weights, ByteTrack configs, OpenVINO configs, or running server.
+
+--------------------------------------------------------------------------------
+1. ENVIRONMENT & BASELINE INTEGRITY VERIFICATION
+--------------------------------------------------------------------------------
+Environment (.venv-uvh-test ONLY):
+- Python / OS     : 3.11.18 / Windows-10-10.0.26300-SP0
+- OpenVINO        : 2026.5.1-23908-ab249a03430-releases/2026/5.1 (['CPU', 'GPU'])
+- Ultralytics / CV: 8.4.231 / OpenCV 5.1.0 / NumPy 2.4.6 / Torch 2.15.0+cpu
+- Tracker / LAP   : ultralytics.trackers.byte_tracker.BYTETracker / lap 0.5.14
+- Hardware        : 13th Gen Intel Core i7-13620H (2400 MHz), 15.70 GB RAM,
+                    Intel(R) UHD Graphics (Driver 32.0.101.7076, AdapterRAM 2.147 GB)
+- AC Power        : Verified BatteryStatus=2 throughout all GPU runs & soak tests.
+
+Previous Phases Preserved:
+- Phase 3 (16 files) and Phase 4 (14 files) verified intact and readable.
+
+Production & Model Integrity Checksums (Start & End Verified Identical):
+- requirements.txt                                   : ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602
+- src/pipeline.py                                    : 92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9
+- src/object_detector.py                             : FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93
+- src/object_tracker.py                              : 645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652
+- backend/server.py                                  : 06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2
+- models/object_detection/yolo26n.pt                 : 9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF
+- models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt : 12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150
+
+--------------------------------------------------------------------------------
+2. DATASET INVENTORY & STRICT HELD-OUT SEPARATION (phase5_dataset_manifest.json)
+--------------------------------------------------------------------------------
+Excluded Reference Anchor (used in Phase 3 & Phase 4 — NOT mixed into Phase 5 metrics):
+- REF_P34_highway: 1796829077_13269027_3840_2160_30fps.mp4 (alias 1796828791),
+  3840x2160 -> 960x540, 299 frames (9.97s), Daytime Highway.
+
+Held-Out Phase 5 Validation Videos (7 unique clips, 3,035 frames, 108.76s source;
+duplicate upload copies in datasets/uploaded_media/videos/ excluded from double-counting):
+  1) V1_urban_gantry          | 1920x1080->960x540 | 625f (20.83s) | Urban arterial + Distant
+  2) V2_highway_street_60fps  | 3840x2160->960x540 | 750f (12.50s) | Street-level 60fps Highway
+  3) V3_dense_auto_junction   | 3840x2160->960x540 | 610f (20.33s) | Dense auto-rickshaw junction + Urban
+  4) V4_portrait_highway      | 2160x3840->540x960 | 383f (12.77s) | Portrait 9:16 Highway + Distant
+  5) V5_portrait_dense_market | 2160x3840->540x960 | 215f ( 7.17s) | Portrait 9:16 Dense market + Pedestrians
+  6) V6_indian_street_closeup |  960x576 ->960x576 |  75f ( 5.00s) | Close-up Indian street (Cargo 3W + MPV)
+  [Control] V7_overhead_sparse_road | 768x432->768x432 | 377f (30.16s) | Sparse overhead asphalt empty-frame control
+  -> Primary Indian Traffic Held-Out (V1..V6): 6 clips, 2,658 frames (78.60s)
+  -> All Held-Out Clips Incl. Control (V1..V7): 7 clips, 3,035 frames (108.76s)
+
+Documented Unavailable Validation Scenarios (HONEST LIMITATION):
+- Scenario D (Night traffic): UNAVAILABLE in project datasets (all clips daytime,
+  mean luma 96.6-136.8). No synthetic night artifact was generated.
+- Scenario E (Rain / difficult visibility): UNAVAILABLE in project datasets (V2 is
+  overcast/dry road with minor damp patches only; no rain, fog, or glare).
+- Clip duration 30-60s target: Only V7 (30.16s) meets >=30s; Indian clips V1..V6
+  range from 5.00s to 20.83s.
+
+Preprocessing Parity Verified:
+- 100% bit-identical preprocessed BGR and float32 LetterBox(640,640) NCHW buffers
+  between conf=0.10 and conf=0.15 (`PREPROC_PARITY_EQ: True` across V1..V7).
+
+--------------------------------------------------------------------------------
+3. LOCKED PHASE 4 OPTIMIZED STACK EVALUATED
+--------------------------------------------------------------------------------
+- Detector        : Direct OpenVINO GPU.0 FP16 InferRequest + preallocated buffer
+                    + cv2.dnn.NMSBoxes (iou=0.60, agnostic_nms=True, max_det=1000)
+- Conf Thresholds : Sequential runs at conf=0.10 (Expt A) and conf=0.15 (Expt B)
+- Dup Suppression : D4_GeoPlusTemporal (exact Phase 4 parameters)
+- ByteTrack (B4d) : track_high_thresh=0.25, track_low_thresh=0.10, new_track_thresh=0.25,
+                    track_buffer=45, match_thresh=0.85, fuse_score=True
+- Class Stabilizer: S4a_MinObs3_ConfVote (min_obs=3, conf^2 voting, 1.15x hysteresis)
+
+--------------------------------------------------------------------------------
+4. DETECTION ACCURACY (MANUALLY VERIFIED GT: 10 FRAMES, 314 OBJECTS)
+--------------------------------------------------------------------------------
+GT Scope: Stratified 10 frames (V1 F150/F450, V2 F180/F560, V3 F152/F456, V4 F190,
+V5 F106, V6 F36, V7 F214), manually audited for TPs, class fixes (e.g. taxis, Cargo
+3W, Ertiga MUV, Santro Hatchback), FP exclusions (pedestrians/halos), and added FNs
+(distant & missed vehicles). Note: ~75% of TP boxes retain detector geometry, so
+mAP50-95 tracks tight IoU matches; focus primary interpretation on P/R/F1/mAP50.
+
+IoU=0.50 Measured Ground-Truth Results:
+  Config            | Exact P | Exact R | Exact F1 | mAP50 (Exact/Coarse) | 3W Rec | 2W Rec | Dist Rec (Any/Cls)
+  ------------------+---------+---------+----------+----------------------+--------+--------+-------------------
+  conf=0.10 Raw     |  0.784  |  0.717  |   0.749  | 0.532 /   --         | 0.828  | 0.938  | 0.710 / 0.654
+  conf=0.10 + D4    |  0.795  |  0.717  |   0.754  | 0.533 / 0.793        | 0.828  | 0.938  | 0.710 / 0.654
+  conf=0.15 Raw     |  0.795  |  0.653  |   0.717  | 0.512 /   --         | 0.736  | 0.877  | 0.589 / 0.551
+  conf=0.15 + D4    |  0.804  |  0.653  |   0.721  | 0.512 / 0.740        | 0.736  | 0.877  | 0.589 / 0.551
+
+Per-Class Highlights (conf=0.10 + D4):
+- Two-wheeler (81 GT)  : P=0.844, R=0.938, F1=0.889, AP50=0.912 (high recall; FPs mostly sidewalk pedestrians)
+- Three-wheeler (87 GT): P=0.911, R=0.828, F1=0.868, AP50=0.814 (strong passenger auto; Cargo 3W failed as Truck)
+- Bus (14 GT)          : P=0.706, R=0.857, F1=0.774, AP50=0.800
+- LCV (9 GT)           : P=0.800, R=0.889, F1=0.842, AP50=0.790
+- 4W Fine Subclasses   : Hatchback AP50=0.408 (R=0.513), Sedan AP50=0.423, MUV AP50=0.385, SUV AP50=0.033
+- Heavy Truck (8 GT)   : Truck AP50=0.250 (R=0.250; confused with LCV/Bus + split halos)
+- Key conf=0.10 Benefit: +6.4 pp overall exact recall (+12.1 pp distant recall, +9.2 pp 3W recall, +6.2 pp 2W recall)
+  with zero recall loss from D4 (+1.1 pp precision gain).
+
+--------------------------------------------------------------------------------
+5. COMPARATIVE SUMMARY TABLE (conf=0.10 vs conf=0.15, V1..V6 + All V1..V7)
+--------------------------------------------------------------------------------
+Metric (Phase 5 Held-Out Stack = G4 + D4 + B4d + S4a)  |  conf=0.10        |  conf=0.15
+---------------------------------------------------------+-------------------+------------------
+Total Raw Detections [Auto] (V1-V6 / V1-V7)              | 88,025 / 88,314   | 80,065 / 80,335
+After D4 Detections [Auto] (V1-V6 / V1-V7)               | 85,230 / 85,468   | 78,341 /   --
+Average Raw Detections / Frame (V1-V6) [Auto]            |  33.12            |  30.12
+GT Precision / Recall / F1 (Exact 14-cls, 10f) [ManualGT]| 0.795/0.717/0.754 | 0.804/0.653/0.721
+GT Coarse Precision / Recall / F1 (10f) [ManualGT]       | 0.880/0.793/0.834 | 0.898/0.729/0.805
+GT mAP50 Exact / Coarse (10f) [ManualGT]                 | 0.533 / 0.793     | 0.512 / 0.740
+Three-wheeler Recall / AP50 [ManualGT]                   | 0.828 / 0.814     | 0.736 / 0.729
+Two-wheeler Recall / AP50 [ManualGT]                     | 0.938 / 0.912     | 0.877 / 0.859
+Distant Vehicle Recall (<32x32 px, Any / Cls) [ManualGT] | 0.710 / 0.654     | 0.589 / 0.551
+Unique Track IDs [Auto] (V1-V6 / V1-V7)                  |   583 / 593       |   578 / 588
+Stable Tracks >=10f [Auto] (V1-V6 / V1-V7)               |   515 / 524       |   498 / 507
+Very Stable >=100f / Short <3f (V1-V6) [Auto]            |   253 / 15        |   245 / 18
+Mean Track Duration (V1-V6 / V1-V7) [Auto]               | 124.97f / 123.17f | 123.06f / 121.28f
+Fragmented Tracks (Gap Events) (V1-V6) [Auto]            | 186 (375 gaps)    | 223 (528 gaps)
+Geometric Handoff Candidates (V1-V6 / V1-V7) [Auto]      |    26 / 27        |    22 / 23
+Confirmed ID Switches (10-pair Visual Audit) [Visual]    | 8 conf, 1 poss, 1 diff | (not sep audited)
+Raw Class Switches (V1-V6 / V1-V7) [Auto]                | 2,658 / 2,694     | 2,571 / 2,607
+S4a Stabilized Switches (V1-V6 / V1-V7) [Auto]           |   165 / 171 (-93.8%)| 166 / 172 (-93.5%)
+Audited Track Frame Acc Before->After S4a Exact [VisGT]  | 41.16% -> 47.31%  | (conf010 tracks)
+Audited Track Frame Acc Before->After S4a Coarse [VisGT] | 75.47% -> 81.13%  | (conf010 tracks)
+Passenger 3W Subset Frame Acc Raw->S4a (5 trk) [VisGT]   | 54.70% -> 78.95%  | (conf010 tracks)
+Remaining Dup Pairs IoU>=0.45 After D4 (V1-V6) [Auto]    | 2,263 (from 5,540)| 1,526 (from 3,535)
+GPU Infer Mean / Median (ms, 3,035f) [Auto]              | 27.342 / 24.899   | 36.554 / 34.043 *
+GPU Infer P95 / Max (ms, 3,035f) [Auto]                  | 40.282 / 237.690  | 56.319 / 241.474 *
+Pipeline FPS (excl BMP disk) / Wall FPS [Auto]           | 26.182 / 14.970   | 19.305 / 15.756 *
+5-Minute Soak (305.0s, 6,167f, conf=0.10): Mean/Med/P95  | 28.188 / 25.444 / 41.156 ms (25.875 pipe FPS, 0 leaks)
+
+* IMPORTANT HARDWARE OBSERVATION ON conf=0.15 PASS:
+  During the conf=0.15 sequential run, external desktop GPU usage (`other_gpu_sum`)
+  surged from 3.46% (c010) to 29.92% mean (35.33% peak) and OS free RAM dropped
+  to 493.0 MB (vs 1,810.0 MB in c010), increasing GPU mean latency by +33.7%
+  (27.34 -> 36.55 ms) and causing a 534.5 ms postprocess pause under memory reclaim.
+
+--------------------------------------------------------------------------------
+6. SCENARIO & ALGORITHM VALIDATION DETAILS
+--------------------------------------------------------------------------------
+A. ByteTrack B4d Reliability (tracking_metrics.json, track_handoff_audit.jpg):
+- conf=0.10 reduced track fragmentation by -16.6% (186 vs 223) and gap events by
+  -29.0% (375 vs 528) vs conf=0.15 because low-conf cues keep ByteTrack 2nd-stage
+  association fed across brief occlusions.
+- Visual audit of top 10 handoffs across V1..V5 confirmed 8 genuine ID switches
+  (gantry pillar occlusion V1 518->632, V2 15-frame 2W drop 106->118, V3 congested
+  auto 96->185, V4 diagonal lane-shift bike 15->56, V5 pedestrian occlusion 16->80),
+  1 possible switch (V5 21->70), and 1 false handoff of two distinct vehicles
+  (V4 30->53: scooter -> distinct white hatchback behind it).
+- Visual tracking audit also exposed ID box-drift on fast overlapping foreground
+  vehicles in V2 (ID12 jumped HP Gas LCV -> white Ertiga; ID45/ID52 jumped SUV
+  -> nearby WagonR).
+
+B. S4a Classification Stability (classification_stability_*.json, track_gt_audit.json):
+- Across 583 held-out tracks (V1..V6, 72,855 track-frames), S4a cut switches
+  from 2,658 -> 165 (-93.79%, 3.648 -> 0.226 switches per 100 frames) with 9.19f
+  weighted convergence delay.
+- Across 29 visually ground-truthed tracks (6,846 frames), S4a improved exact frame
+  accuracy 41.16% -> 47.31% (+6.15 pp), coarse accuracy 75.47% -> 81.13% (+5.66 pp),
+  and passenger 3W accuracy 54.70% -> 78.95% (+24.25 pp).
+- CRITICAL LIMITATION: 17 of 29 audited tracks still finalized on an incorrect exact
+  label (8/29 wrong in coarse group!) because detector biases dominated cumulative
+  conf^2 mass: V6 Cargo 3W (ID6 -> Truck 100%), V4 Green LCV (ID217 -> 3W), V1
+  Kaali-Peeli taxis (ID235/257 -> 3W), Bus -> LCV/tempo (V1 ID2, V4 ID186/285).
+
+C. D4 Duplicate Suppression (duplicate_suppression_metrics.json, duplicate_suppression_examples.jpg):
+- Suppressed 2,795/88,025 (3.18%) at conf=0.10 across V1..V6, cutting overlap
+  pairs >=0.45 from 5,540 -> 2,263 (-59.15%; cross-class -77.2%: 1,094 -> 249).
+- Visual audit of 18 suppressed pairs confirmed 17 clean redundant nested/duplicate
+  boxes and zero suppression of Two-wheeler riders next to cars; in close-up V6
+  (where detector emits overlapping multi-class halos, 25.53% suppressed), one
+  spurious cross_other low-conf SUV box overlapping Cargo 3W was dropped without
+  removing the adjacent car's primary detections.
+
+D. Sustained 5-Minute GPU Soak Stability (gpu_telemetry.json):
+- Executed 305.034s continuous inference on GPU.0 FP16 (6,167 frames = 2.32 full
+  cycles of V1..V6), ZERO CPU fallbacks (`EXECUTION_DEVICES=['GPU.0']`).
+- Minute-by-minute mean latency improved/stabilized without thermal throttling:
+  M0 30.37 ms -> M1 28.08 ms -> M2 27.78 ms -> M3 27.41 ms -> M4 27.81 ms -> M5 27.76 ms.
+- GPU memory invariant before/after: `usm_device=69,551,232 B`, `usm_shared=0 B`.
+- Tail risk: 29 frames >100 ms, 11 frames >150 ms (max 411.41 ms at t=246.7s) remain
+  on shared Windows desktop GPU when free RAM tightens (~1.17 GB min in soak).
+
+--------------------------------------------------------------------------------
+7. ANSWERS TO PART 16 EVALUATION QUESTIONS (EVIDENCE-BASED)
+--------------------------------------------------------------------------------
+1. Consistent detection across environments?
+   PARTIALLY. Strong localization recall in daytime urban/highway/dense-junction
+   scenes (81.9% class-agnostic IoU>=0.50 recall at conf=0.10; 26.2 pipe FPS),
+   but precision drops on close-up views (V6), empty overhead frames show oversized
+   halos (V7), and Night/Rain remain untested due to missing footage.
+2. Passenger auto-rickshaws reliably detected?
+   YES in elevated urban/junction & arterial views (V3/V5/V2: 3W GT recall 82.8%,
+   precision 91.1%, AP50 0.814 at conf=0.10), though very small distant/parked
+   curb autos are still missed and black-yellow taxis pollute 3W precision.
+3. Cargo three-wheelers correctly distinguished?
+   NO. In V6 close-up Indian street footage, the black Cargo Three-wheeler (ID6)
+   was misclassified as `Truck` across sampled frames (0% `Three-wheeler` recall).
+4. Three-wheeler <-> Hatchback flicker remains?
+   YES in raw detector output (V1: 308 switches, V3: 110, V4: 38 raw switches),
+   though S4a reduced this flicker cleanly in post-processing.
+5. Does S4a improve classification accuracy across videos?
+   YES on frame-level accuracy (+6.15 pp exact 41.16%->47.31%; +5.66 pp coarse
+   75.47%->81.13%; +24.25 pp on passenger 3Ws) while cutting switches -93.8%,
+   but cannot reverse systematic raw-detector bias (17/29 audited tracks wrong final).
+6. Does ByteTrack maintain stable IDs during occlusion?
+   IMPROVED over baseline, yet 186/583 (31.9%) tracks fragmented in V1..V6 (375 gaps),
+   8/10 audited top handoffs were confirmed ID switches under pillar/dense/pedestrian
+   occlusion, and V2 fast close-ups showed overlap ID box drift.
+7. Motorcycles and scooters tracked consistently?
+   DETECTION IS STRONG (93.8% GT recall, 0.912 AP50 at conf=0.10), though rapid
+   lateral motion or brief pedestrian/mirror drops cause ID switches (V2 ID106->118,
+   V4 ID15->56, V5 ID16->80) and walking pedestrians occasionally trigger 2W FPs.
+8. Distant vehicles detected and tracked reliably?
+   CONf=0.10 RECOVERS +12.1 pp MORE distant vehicles (<32x32 px: 71.0% vs 58.9%),
+   yet tiny horizon vehicles (<15 px wide) in V1/V4 remain undetected (~29% FN)
+   and track fragmentation hits distant small tracks hardest.
+9. Does D4 preserve genuinely adjacent vehicles?
+   YES in visual audit (17/18 clean duplicate drops, 0 real 2W-vs-car losses,
+   recall on 314 GT objects unchanged 0.717 -> 0.717 while precision improved +1.1 pp),
+   though multi-class box halos on close-ups (V6) need closer spatial checks.
+10. Does conf=0.10 provide a meaningful recall advantage over conf=0.15?
+    YES DECISIVELY: +6.4 pp overall exact recall, +9.2 pp 3W recall, +6.2 pp 2W
+    recall, +12.1 pp distant recall, -16.6% fewer fragmented tracks, and -29.0%
+    fewer gap events, for <1 pp exact precision cost (0.795 vs 0.804).
+11. Does the optimized stack sustain acceptable GPU throughput?
+    YES IN ISOLATED LOW-CONTENTION MODE (26.18 FPS pipeline at c010; 25.88 FPS over
+    305s soak), assuming sufficient free RAM (>=1.2-2 GB) and low external iGPU load.
+12. Are GPU latency spikes resolved across longer recordings?
+    PARTIALLY: Thermal throttling is absent over 5 min (mean drops 30.37 -> 27.76 ms),
+    and isolated low-contention latency stayed well-behaved (P95 41.16 ms), BUT
+    rare >150 ms OS/memory spikes (11/6,167 = 0.18%, max 411.4 ms) and external iGPU
+    contention (+33.7% slowdown when `other_gpu=29.9%` & `RAM=493 MB`) remain.
+13. Does performance deteriorate in night or dense traffic?
+    - Dense traffic (V3, V5): Localization remains responsive (GPU ~28-38 ms) and
+      passenger auto recall is strong, though overlaps/occlusions raise gap counts
+      and pedestrian FPs increase.
+    - Night / Rain traffic: UNVERIFIED (no night or rain clips exist in workspace).
+14. Sufficiently reliable to justify separate full-pipeline resource evaluation?
+    NOT YET WITHOUT ADDRESSING/DOCUMENTING PHASE 5 FINDINGS: While isolated GPU speed
+    passes, daytime multi-scenario audit revealed severe cargo-3W/taxi/Bus/SUV
+    misclassification, pedestrian->2W FPs (no person class), close-up ID drift,
+    sensitivity to OS iGPU/RAM contention, and untested Night/Rain conditions.
+15. Remaining unresolved problems:
+    - Model-level confusion: Cargo 3W -> Truck, Kaali-Peeli taxi -> 3W, Green LCV
+      -> 3W, Bus <-> LCV <-> Truck, 4W fine subclasses (mAP50=0.533 exact vs 0.793 coarse).
+    - Missing `person` class + walking pedestrians misfiring as `Two-wheeler`.
+    - Close-up scale distortion halos (V6, V7, V2 Santro) & ByteTrack ID drift in V2.
+    - OS shared-iGPU / RAM starvation sensitivity (+33.7% slowdown under load).
+    - Absence of Night & Rain/glare validation footage.
+
+--------------------------------------------------------------------------------
+8. DELIVERABLES & MISSING ARTIFACTS LOG
+--------------------------------------------------------------------------------
+Root: evaluation/uvh26/phase5/run_20261210_210034/
+- reports/       : phase5_report.txt, phase5_recommendation.txt, phase5_environment.json,
+                   phase5_comparison.json, detection_metrics.json,
+                   duplicate_suppression_metrics.json, track_gt_audit.json
+- config/        : phase5_configuration.json
+- datasets/      : source_manifest.json, phase5_dataset_manifest.json,
+                   annotations/manual_gt_annotations.json, annotations/gt_audit_candidates.json,
+                   annotations/track_cls_audit_candidates.json, validation_splits/frames/*
+- detections/    : detections_conf010.json, detections_conf015.json
+- tracking/      : tracking_conf010.json, tracking_conf015.json, tracking_metrics.json
+- classification/: classification_stability_conf010.json, classification_stability_conf015.json
+- benchmarks/    : gpu_benchmark_conf010.json, gpu_benchmark_conf015.json, gpu_telemetry.json
+- visualizations/: annotated_video_conf010.mp4, annotated_video_conf015.mp4,
+                   phase5_comparison_video.mp4
+- diagnostic_images/: phase5_comparison.jpg, contact_sheet.jpg, three_wheeler_examples.jpg,
+                   two_wheeler_examples.jpg, classification_flicker_examples.jpg,
+                   track_fragmentation_examples.jpg, duplicate_suppression_examples.jpg,
+                   distant_vehicle_examples.jpg, dense_traffic_examples.jpg,
+                   manual_gt_verified_grid.jpg, track_cls_audit_part1/2.jpg,
+                   track_handoff_audit.jpg, gt_audit_batch1..5.png, gt_distant_zoom_1/2.png
+- OMITTED (Documented per Part 14): night_traffic_examples.jpg (zero night footage available).
+================================================================================

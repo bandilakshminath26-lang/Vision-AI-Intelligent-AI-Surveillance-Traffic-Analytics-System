@@ -1,0 +1,26 @@
+{
+  "step": "D1_B1_negative_cache",
+  "power": {
+    "battery_status": 2,
+    "charge_pct": 92
+  },
+  "pipeline_py_sha256": "f3536386787c2b7b0c46a811613533eb878ff5c36f55c2ea212b30e263c2cb95",
+  "total_ocr_calls": 31,
+  "ocr_calls_saved_by_cache": 159,
+  "positive_cache_hits": 141,
+  "negative_cache_hits": 18,
+  "det_gpu_calls": 49,
+  "rec_gpu_calls": 49,
+  "cpu_fallbacks": 0,
+  "processing_fps": 3.7,
+  "mean_frame_latency_ms": 253.49,
+  "mean_ocr_ms": 33.91,
+  "track4_ocr_calls": 13,
+  "recognized_tracks": {
+    "1": "KL35F4337",
+    "3": "KL34A465",
+    "5": "KL35",
+    "14": "KL34A465"
+  },
+  "changed_crop_retrigger_ok": true
+}

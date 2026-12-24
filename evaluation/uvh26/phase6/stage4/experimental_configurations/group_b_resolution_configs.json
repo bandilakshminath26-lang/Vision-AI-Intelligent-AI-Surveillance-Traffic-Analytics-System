@@ -1,0 +1,58 @@
+[
+  {
+    "exp_id": "EXP-B0_640x640_BASE",
+    "xml_landscape": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\intel_gpu\\UVH-26-MV-YOLOv11-S_openvino_model\\UVH-26-MV-YOLOv11-S.xml",
+    "hw_landscape": [
+      640,
+      640
+    ],
+    "xml_portrait": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\intel_gpu\\UVH-26-MV-YOLOv11-S_openvino_model\\UVH-26-MV-YOLOv11-S.xml",
+    "hw_portrait": [
+      640,
+      640
+    ],
+    "dual_aspect": false
+  },
+  {
+    "exp_id": "EXP-B1_800x800",
+    "xml_landscape": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_800x800\\UVH-26-MV-YOLOv11-S.xml",
+    "hw_landscape": [
+      800,
+      800
+    ],
+    "xml_portrait": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_800x800\\UVH-26-MV-YOLOv11-S.xml",
+    "hw_portrait": [
+      800,
+      800
+    ],
+    "dual_aspect": false
+  },
+  {
+    "exp_id": "EXP-B2_960x544_LAND",
+    "xml_landscape": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_h544_w960\\UVH-26-MV-YOLOv11-S.xml",
+    "hw_landscape": [
+      544,
+      960
+    ],
+    "xml_portrait": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_h544_w960\\UVH-26-MV-YOLOv11-S.xml",
+    "hw_portrait": [
+      544,
+      960
+    ],
+    "dual_aspect": false
+  },
+  {
+    "exp_id": "EXP-B3_DUAL_ASPECT_960x544_544x960",
+    "xml_landscape": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_h544_w960\\UVH-26-MV-YOLOv11-S.xml",
+    "hw_landscape": [
+      544,
+      960
+    ],
+    "xml_portrait": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_h960_w544\\UVH-26-MV-YOLOv11-S.xml",
+    "hw_portrait": [
+      960,
+      544
+    ],
+    "dual_aspect": true
+  }
+]

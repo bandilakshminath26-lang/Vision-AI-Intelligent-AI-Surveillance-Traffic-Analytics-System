@@ -1,0 +1,157 @@
+{
+  "stage": "Phase 6 - Stage 7 Final Integrity Manifest",
+  "timestamp": "2026-12-24T17:41:49+05:30",
+  "all_integrity_checks_passed": true,
+  "prior_stages_integrity": {
+    "prior_stages_ok": true,
+    "stage0_non_target_mismatches": [],
+    "stage1": {
+      "checked": 60,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage2": {
+      "checked": 65,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage3": {
+      "checked": 103,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage4": {
+      "checked": 59,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage5": {
+      "checked": 8,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage6": {
+      "checked": 10,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "models_and_nontarget_assets_ok": true
+  },
+  "production_and_candidate_files_unchanged": {
+    "backend/server.py": {
+      "sha256": "5E209458A5F642E6799C16166C374D7F1773B61CD5BE0DCA376D816E07C82800",
+      "matches_pre_stage7": true
+    },
+    "src/pipeline.py": {
+      "sha256": "DA55AE32947A9DE31B09D390DEA2031D029E82A06B48F38860F6078F9EB8FBC8",
+      "matches_pre_stage7": true
+    },
+    "src/object_detector.py": {
+      "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "matches_pre_stage7": true
+    },
+    "src/object_tracker.py": {
+      "sha256": "FDAB27D6FF3072A60DA2DF8C1F5D596815C07C471D26775CEB1F16E28D3C502D",
+      "matches_pre_stage7": true
+    },
+    "src/ocr_engine.py": {
+      "sha256": "A2DB96D642EFE5B8D1BD88C5AA12F8AAEFB99877834A07E652CCD6A890C8D443",
+      "matches_pre_stage7": true
+    },
+    "src/accel_backend.py": {
+      "sha256": "EC6205D27E19606C27637633F32ED3BE75F83228F3A094506190D37C67C65436",
+      "matches_pre_stage7": true
+    },
+    "evaluation/uvh26/phase6/_work/stage5/isolated_candidate_pipeline.py": {
+      "sha256": "BFC85C0227C26233DC8673954722865FE4EC4397FFF06194FAD7ADD1646ECDB1",
+      "matches_pre_stage7": true
+    }
+  },
+  "missing_deliverables": [],
+  "stage7_deliverables": {
+    "stage7_preflight.json": {
+      "sha256": "FDFC52BD385EE5E72B2E564956095769352C49D9A2143877F35DCA003C08AD44",
+      "size_bytes": 8385
+    },
+    "stage7_initial_audit.md": {
+      "sha256": "E61032D86C6BFBC571ED89B9D15F63E5C5BB943B85B88550FAA751FB38833390",
+      "size_bytes": 10080
+    },
+    "stage7_environment_readiness.json": {
+      "sha256": "D6731329E1611AC811CB029034D862A00DC7FC484EDA36C1AC5C885D5B02D364",
+      "size_bytes": 4767
+    },
+    "stage7_dataset_protection_report.json": {
+      "sha256": "F9816059BB067D5171852D5BB3FA6F696F0E9AA221D1A0E51DA53C4FE8660181",
+      "size_bytes": 3066
+    },
+    "stage7_experiment_protocol.md": {
+      "sha256": "56456AD0C191D0197999DADC8C2AADC6C26BBD4C5A3A4D91CAA269E6CD3A899B",
+      "size_bytes": 6558
+    },
+    "stage7_training_report.md": {
+      "sha256": "B689AD96C2BFADE8E42FBB1EBC91CC9F1FC4F1F9CE4C1FEEBC9E8683DCE9C417",
+      "size_bytes": 5425
+    },
+    "stage7_detection_comparison.json": {
+      "sha256": "C93611A4C653BAC5D465934F19C55924C10D1DBDBDE55FB9C5D1964C224A1B9A",
+      "size_bytes": 44502
+    },
+    "stage7_per_class_analysis.md": {
+      "sha256": "320718BDA8C9B35AA8AFDE83FA371FB70D0E4DC4C3DEC99557348F4EBF6658AC",
+      "size_bytes": 8371
+    },
+    "stage7_regression_report.json": {
+      "sha256": "3FEEA19C6D2EC56E4D262699DD1529812637CEDBD9BB7CB42B65FE329F18EF6C",
+      "size_bytes": 18588
+    },
+    "stage7_execution_log.md": {
+      "sha256": "40C87E30490F89988803478116B05EF36F0E4A4A47261C1BD0DB0515EFF939A8",
+      "size_bytes": 4797
+    },
+    "stage7_final_summary.md": {
+      "sha256": "3F73896354133DAF237DEBDB00AD733FA2FA38A1080A90D0736F0E3E73F66CEF",
+      "size_bytes": 5239
+    }
+  },
+  "stage7_work_scripts": {
+    "colab_uvh26_group_d_trainer.py": {
+      "sha256": "717565A2E2D31F697AC377833253B9C928D9DD9F9159E8C06BD228357D753D6F",
+      "size_bytes": 9930
+    },
+    "step1_stage7_preflight.py": {
+      "sha256": "6B521BDC8E9A052A11CC1A928B1C6A9E19336F7223ADBB977D4F6BEC9B50020B",
+      "size_bytes": 5822
+    },
+    "step2_env_and_dataset_audit.py": {
+      "sha256": "2FB768FC6577B18D1C1185116FF5A854FAD5010AF73FF1F41B99D86583947E41",
+      "size_bytes": 8135
+    },
+    "step3_stage7_experiments.py": {
+      "sha256": "02764B499EC19E2094FAA03BB6D587E7F9F9166E95DB4C804B4DAE2D1BA75C65",
+      "size_bytes": 32684
+    },
+    "step3b_ref_p34_fallback_and_dump.py": {
+      "sha256": "625878E5665AD02A9607811892B637D3F6F79AEE611341B3EF625D0E51717E04",
+      "size_bytes": 5864
+    },
+    "step4_stage7_regression_and_gates.py": {
+      "sha256": "99F4AED6FF0B661EF77BDA754932D25DBFA6C5F0890A67CA20CC7B09C571F20B",
+      "size_bytes": 10896
+    },
+    "step5_stage7_integrity_manifest.py": {
+      "sha256": "F2F41BBEA97838A264BAC1011B4A3CCA7CEFC76A0BF1E4B8F2593E6495C03377",
+      "size_bytes": 4804
+    },
+    "uvh26_custom_losses.py": {
+      "sha256": "D0B45D71334B53FEAD22330E17B4A6DB4BCBBBE0B3C7B0420C51B58375B15A21",
+      "size_bytes": 11392
+    }
+  }
+}

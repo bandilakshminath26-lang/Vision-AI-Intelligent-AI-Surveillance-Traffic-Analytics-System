@@ -1,0 +1,17 @@
+{
+  "validation_passed": true,
+  "error_count": 0,
+  "errors": [],
+  "warning_count": 0,
+  "warnings": [],
+  "high_overlap_pairs_ge_055": [],
+  "ignore_gt_conflicts_ge_050": [],
+  "canonical_vs_coco_parity": {
+    "image_count_match": true,
+    "vehicle_count_match": true,
+    "ignore_count_match": true,
+    "per_class_count_match": true,
+    "all_bbox_xywh_match": true
+  },
+  "phase5_disjoint_verified": true
+}

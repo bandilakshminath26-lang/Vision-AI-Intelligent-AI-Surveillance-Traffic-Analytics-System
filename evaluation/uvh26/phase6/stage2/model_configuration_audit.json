@@ -1,0 +1,131 @@
+{
+  "audit_timestamp": "2026-12-12T21:29:11+0530",
+  "preflight_note": "Stage 1 integrity manifest verified at evaluation/uvh26/phase6/manifests/stage1_integrity_manifest.json (277 Stage 0 protected files + 60 Stage 1 deliverables intact; revision 1.1.2, protocol v1.1).",
+  "primary_candidate_uvh26": {
+    "model_name": "UVH-26-MV-YOLOv11-S",
+    "architecture": "Ultralytics YOLOv11-S (Detect head, end2end=False, 319 modules, 9,433,210 params)",
+    "pytorch_checkpoint": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt",
+    "pytorch_sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+    "pytorch_bytes": 57142241,
+    "openvino_ir_dir": "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model",
+    "openvino_xml_sha256": "C0DA0C9A4D6F8121F2FF68469D62C5098B1B724ECF96FD2299C1E9DB26C463C9",
+    "openvino_bin_sha256": "1CBD05F8940A4C52EB6F822E48958AC0700B0ED9E780D15070669FE8FA7D932C",
+    "openvino_ir_precision": "FP16 (quantize=16)",
+    "input_tensor": "[1, 3, 640, 640] float32 BGR->RGB /255.0 static LetterBox(auto=False)",
+    "output_tensor": "[1, 18, 8400] float32 (4 box + 14 classes)",
+    "class_count": 14,
+    "class_names": {
+      "0": "Hatchback",
+      "1": "Sedan",
+      "2": "SUV",
+      "3": "MUV",
+      "4": "Bus",
+      "5": "Truck",
+      "6": "Three-wheeler",
+      "7": "Two-wheeler",
+      "8": "LCV",
+      "9": "Mini-bus",
+      "10": "tempo-traveller",
+      "11": "bicycle",
+      "12": "Van",
+      "13": "Others"
+    },
+    "operating_baseline_phase5_g4": {
+      "device": "GPU.0",
+      "conf_threshold": 0.1,
+      "iou_threshold": 0.6,
+      "agnostic_nms": true,
+      "max_det": 1000,
+      "nms_impl": "cv2.dnn.NMSBoxes"
+    },
+    "coordinate_convention": "XYXY original standardized pixels via scale_boxes((640,640), xyxy_lb, orig_hw)"
+  },
+  "reference_baseline_yolo26n": {
+    "model_name": "YOLO26n (Production Balanced ObjectDetector)",
+    "architecture": "Ultralytics YOLO26n (Detect, end2end=False, 2,572,280 params)",
+    "pytorch_checkpoint": "models/object_detection/yolo26n.pt",
+    "pytorch_sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+    "pytorch_bytes": 5544453,
+    "openvino_ir_dir": "models/object_detection/yolo26n_640_openvino_model",
+    "openvino_xml_sha256": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB",
+    "openvino_bin_sha256": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37",
+    "openvino_metadata_sha256": "56731A948716242A257B02BD503AEC28AFA863BD82E840387CAC8A126726E9D2",
+    "openvino_exec_devices": [
+      "GPU.0"
+    ],
+    "openvino_compiled_precision": "<Type: 'float16'>",
+    "input_tensor": "[1, 3, 640, 640] float32 static LetterBox(auto=False)",
+    "output_tensor": "[1, 84, 8400] float32 (4 box + 80 COCO classes)",
+    "class_count": 80,
+    "production_balanced_config_src": {
+      "source_files": [
+        "src/pipeline.py (PROCESSING_MODE_CONFIGS['balanced'])",
+        "src/object_detector.py"
+      ],
+      "obj_imgsz": 640,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.45,
+      "agnostic_nms": false,
+      "max_det": 300,
+      "vehicle_class_ids": {
+        "2": "car",
+        "3": "motorcycle",
+        "5": "bus",
+        "7": "truck"
+      },
+      "all_road_class_ids_with_bicycle_person": {
+        "0": "person",
+        "1": "bicycle",
+        "2": "car",
+        "3": "motorcycle",
+        "5": "bus",
+        "7": "truck"
+      }
+    },
+    "preprocessing_difference_note": "Static OpenVINO yolo26n_640_openvino_model (used when accel_backend=INTEL_GPU) forces 640x640 square LetterBox(auto=False), whereas PyTorch yolo26n.pt via Ultralytics predict() defaults to rectangular LetterBox(auto=True, stride=32, 384x640 on 960x540 frames). Both static 640x640 OpenVINO GPU.0 and PyTorch rect=True / rect=False are measured without forcing artificial uniformity.",
+    "coco_to_stage1_coarse_mapping": {
+      "car (2)": "passenger_vehicle",
+      "motorcycle (3)": "two_wheeler",
+      "bicycle (1)": "two_wheeler (excluded from ObjectDetector.VEHICLE_CLASS_IDS, evaluated separately)",
+      "bus (5)": "heavy_commercial",
+      "truck (7)": "heavy_commercial",
+      "three_wheeler": "UNREPRESENTED_IN_COCO (no auto-rickshaw class in 80 COCO labels)"
+    }
+  },
+  "stage1_frozen_dataset": {
+    "canonical_frames": 44,
+    "coco_images": 44,
+    "countable_vehicles": 1285,
+    "coco_vehicles": 1285,
+    "ignore_regions": 58,
+    "coco_ignores": 58,
+    "non_vehicle_confounders": 97,
+    "phase5_excluded_frames": [
+      "V1_urban_gantry__F0150",
+      "V1_urban_gantry__F0450",
+      "V2_highway_street_60fps__F0180",
+      "V2_highway_street_60fps__F0560",
+      "V3_dense_auto_junction__F0152",
+      "V3_dense_auto_junction__F0456",
+      "V4_portrait_highway__F0190",
+      "V5_portrait_dense_market__F0106",
+      "V6_indian_street_closeup__F0036",
+      "V7_overhead_sparse_road__F0214"
+    ],
+    "phase5_disjoint": true,
+    "absent_classes_0_instances": [
+      "tempo-traveller",
+      "Others"
+    ],
+    "low_support_classes_lt_15": {
+      "Mini-bus": 8,
+      "tempo-traveller": 0,
+      "Others": 0
+    }
+  },
+  "production_app_status": {
+    "uvh26_integrated_in_src": false,
+    "current_src_production_detector": "YOLO26n OpenVINO (80 COCO classes, obj_conf=0.25, iou=0.45, imgsz=640, accel=INTEL_GPU)",
+    "src_detector_wrapper": "src/object_detector.py + src/accel_backend.py"
+  }
+}

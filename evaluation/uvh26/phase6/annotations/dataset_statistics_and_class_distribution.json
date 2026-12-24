@@ -1,0 +1,78 @@
+{
+  "total_annotated_frames": 44,
+  "total_vehicle_instances": 1285,
+  "total_ignore_regions": 58,
+  "total_non_vehicle_confounders": 97,
+  "per_class_counts": {
+    "Hatchback": 242,
+    "Sedan": 53,
+    "SUV": 44,
+    "MUV": 62,
+    "Bus": 30,
+    "Truck": 44,
+    "Three-wheeler": 312,
+    "Two-wheeler": 349,
+    "LCV": 81,
+    "Mini-bus": 8,
+    "tempo-traveller": 0,
+    "bicycle": 29,
+    "Van": 31,
+    "Others": 0
+  },
+  "statistically_underrepresented_classes_lt_15": {
+    "Mini-bus": 8,
+    "tempo-traveller": 0,
+    "Others": 0
+  },
+  "absent_classes_0_instances": [
+    "tempo-traveller",
+    "Others"
+  ],
+  "coarse_group_counts": {
+    "two_wheeler": 378,
+    "heavy_commercial": 163,
+    "passenger_vehicle": 432,
+    "three_wheeler": 312
+  },
+  "per_video_frame_counts": {
+    "V1_urban_gantry": 8,
+    "V2_highway_street_60fps": 8,
+    "V3_dense_auto_junction": 8,
+    "V4_portrait_highway": 6,
+    "V5_portrait_dense_market": 6,
+    "V6_indian_street_closeup": 4,
+    "V7_overhead_sparse_road": 4
+  },
+  "per_video_vehicle_counts": {
+    "V1_urban_gantry": 378,
+    "V2_highway_street_60fps": 89,
+    "V3_dense_auto_junction": 373,
+    "V4_portrait_highway": 213,
+    "V5_portrait_dense_market": 209,
+    "V6_indian_street_closeup": 19,
+    "V7_overhead_sparse_road": 4
+  },
+  "distance_bin_counts": {
+    "mid": 708,
+    "distant": 297,
+    "near": 280
+  },
+  "occlusion_counts": {
+    "partial": 591,
+    "heavy": 79,
+    "none": 615
+  },
+  "truncated_count": 168,
+  "ambiguous_count": 304,
+  "ignore_type_counts": {
+    "unresolvable_tiny_crowd": 42,
+    "unresolvable_dense_overlap": 12,
+    "uncertain_vehicle_like_object": 4
+  },
+  "confounder_type_counts": {
+    "pedestrian": 59,
+    "pedestrian_group": 17,
+    "roadside_fixture": 15,
+    "handcart": 6
+  }
+}

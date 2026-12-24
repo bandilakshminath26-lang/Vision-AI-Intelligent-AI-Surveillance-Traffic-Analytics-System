@@ -1,0 +1,5796 @@
+{
+  "dataset_version": "phase6_detection_gt_v1",
+  "total_ambiguous_annotations": 304,
+  "entries": [
+    {
+      "annotation_id": "V1_F0030_A002",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Dark two-wheeler parked under tree shadow.",
+      "bbox_xyxy": [
+        46.0,
+        296.0,
+        70.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A003",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Mini-bus",
+      "candidate_classes": [
+        "Mini-bus",
+        "Bus"
+      ],
+      "ambiguity_reason": "Compact yellow school bus; shorter wheelbase near Mini-bus/Bus boundary.",
+      "bbox_xyxy": [
+        184.0,
+        236.0,
+        244.0,
+        278.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A004",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Parked brown/yellow-cab lorry behind school bus.",
+      "bbox_xyxy": [
+        226.0,
+        224.0,
+        256.0,
+        260.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A005",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark parked passenger car under tree shadow beside school bus.",
+      "bbox_xyxy": [
+        158.0,
+        256.0,
+        184.0,
+        284.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A007",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark green Ertiga parked beside right shop curb.",
+      "bbox_xyxy": [
+        640.0,
+        265.0,
+        682.0,
+        305.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A008",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Dark SUV parked behind Ertiga.",
+      "bbox_xyxy": [
+        625.0,
+        253.0,
+        660.0,
+        289.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A011",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "White/black-roof Tata Nexon EV SUV.",
+      "bbox_xyxy": [
+        150.0,
+        342.0,
+        226.0,
+        404.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A015",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Distant white car left flyover.",
+      "bbox_xyxy": [
+        355.0,
+        212.0,
+        376.0,
+        232.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A016",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Distant dark car left flyover.",
+      "bbox_xyxy": [
+        369.0,
+        200.0,
+        388.0,
+        218.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A017",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Upper left flyover car.",
+      "bbox_xyxy": [
+        380.0,
+        190.0,
+        398.0,
+        206.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A019",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Truck",
+      "candidate_classes": [
+        "Truck",
+        "LCV"
+      ],
+      "ambiguity_reason": "White canvas-back cargo truck ramp.",
+      "bbox_xyxy": [
+        346.0,
+        268.0,
+        402.0,
+        336.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A020",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark hatchback behind cargo truck.",
+      "bbox_xyxy": [
+        375.0,
+        232.0,
+        398.0,
+        258.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A023",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "White Toyota Urban Cruiser/Brezza SUV foreground.",
+      "bbox_xyxy": [
+        448.0,
+        434.0,
+        558.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0030_A026",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Helmeted rider visible above gantry beam.",
+      "bbox_xyxy": [
+        562.0,
+        330.0,
+        582.0,
+        344.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A028",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Helmeted rider visible above gantry beam.",
+      "bbox_xyxy": [
+        594.0,
+        326.0,
+        615.0,
+        344.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A029",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Van"
+      ],
+      "ambiguity_reason": "Silver WagonR taxi front visible below gantry beam.",
+      "bbox_xyxy": [
+        450.0,
+        378.0,
+        512.0,
+        414.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A030",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Van"
+      ],
+      "ambiguity_reason": "White passenger car visible above gantry beam.",
+      "bbox_xyxy": [
+        490.0,
+        300.0,
+        536.0,
+        344.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A031",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow taxi approaching gantry.",
+      "bbox_xyxy": [
+        444.0,
+        286.0,
+        484.0,
+        332.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0030_A035",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 30,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Blue-tarp truck mid-queue.",
+      "bbox_xyxy": [
+        428.0,
+        224.0,
+        456.0,
+        254.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A002",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Dark two-wheeler parked under tree shadow.",
+      "bbox_xyxy": [
+        46.0,
+        296.0,
+        70.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A003",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Mini-bus",
+      "candidate_classes": [
+        "Mini-bus",
+        "Bus"
+      ],
+      "ambiguity_reason": "Compact yellow school bus; shorter wheelbase near Mini-bus/Bus boundary.",
+      "bbox_xyxy": [
+        184.0,
+        236.0,
+        244.0,
+        278.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A004",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Parked brown/yellow-cab lorry behind school bus.",
+      "bbox_xyxy": [
+        226.0,
+        224.0,
+        256.0,
+        260.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A005",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark parked passenger car under tree shadow beside school bus.",
+      "bbox_xyxy": [
+        158.0,
+        256.0,
+        184.0,
+        284.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A007",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark green Ertiga parked beside right shop curb.",
+      "bbox_xyxy": [
+        640.0,
+        265.0,
+        682.0,
+        305.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A008",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Dark SUV parked behind Ertiga.",
+      "bbox_xyxy": [
+        625.0,
+        253.0,
+        660.0,
+        289.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A009",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Dark sedan occluded by signboard pole.",
+      "bbox_xyxy": [
+        122.0,
+        370.0,
+        206.0,
+        434.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A010",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Bottom-truncated dark car foreground left lane.",
+      "bbox_xyxy": [
+        264.0,
+        480.0,
+        384.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0120_A015",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "White Tata Nexon EV left-mid.",
+      "bbox_xyxy": [
+        294.0,
+        244.0,
+        330.0,
+        284.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A019",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Truck",
+      "candidate_classes": [
+        "Truck",
+        "LCV"
+      ],
+      "ambiguity_reason": "White canvas cargo truck on flyover lane.",
+      "bbox_xyxy": [
+        370.0,
+        214.0,
+        410.0,
+        274.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A022",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Van"
+      ],
+      "ambiguity_reason": "Black-yellow cab/Eeco front below gantry.",
+      "bbox_xyxy": [
+        450.0,
+        368.0,
+        512.0,
+        442.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A023",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "Silver car truncated bottom center.",
+      "bbox_xyxy": [
+        460.0,
+        434.0,
+        554.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0120_A028",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow cab behind gantry left pillar.",
+      "bbox_xyxy": [
+        442.0,
+        288.0,
+        480.0,
+        338.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A035",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Blue tarp truck.",
+      "bbox_xyxy": [
+        428.0,
+        212.0,
+        456.0,
+        240.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0120_A041",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 120,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Van"
+      ],
+      "ambiguity_reason": "Black-yellow Kaali-Peeli taxi beside A042 in right lane.",
+      "bbox_xyxy": [
+        662.0,
+        302.0,
+        708.0,
+        344.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A002",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Dark two-wheeler parked under tree shadow.",
+      "bbox_xyxy": [
+        46.0,
+        296.0,
+        70.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A003",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "Mini-bus",
+      "candidate_classes": [
+        "Mini-bus",
+        "Bus"
+      ],
+      "ambiguity_reason": "Compact yellow school bus; shorter wheelbase near Mini-bus/Bus boundary.",
+      "bbox_xyxy": [
+        184.0,
+        236.0,
+        244.0,
+        278.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A004",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Parked brown/yellow-cab lorry behind school bus.",
+      "bbox_xyxy": [
+        226.0,
+        224.0,
+        256.0,
+        260.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A005",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark parked passenger car under tree shadow beside school bus.",
+      "bbox_xyxy": [
+        158.0,
+        256.0,
+        184.0,
+        284.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A007",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark green Ertiga parked beside right shop curb.",
+      "bbox_xyxy": [
+        640.0,
+        265.0,
+        682.0,
+        305.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A008",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Dark SUV parked behind Ertiga.",
+      "bbox_xyxy": [
+        625.0,
+        253.0,
+        660.0,
+        289.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A010",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Silver Ertiga behind signpost.",
+      "bbox_xyxy": [
+        112.0,
+        372.0,
+        196.0,
+        444.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A012",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Cyclist along left curb.",
+      "bbox_xyxy": [
+        22.0,
+        342.0,
+        44.0,
+        392.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A020",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark grey Ertiga descending flyover ramp.",
+      "bbox_xyxy": [
+        346.0,
+        282.0,
+        384.0,
+        332.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A023",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "Truck",
+      "candidate_classes": [
+        "Truck",
+        "LCV"
+      ],
+      "ambiguity_reason": "White canvas cargo truck far ramp.",
+      "bbox_xyxy": [
+        386.0,
+        210.0,
+        418.0,
+        260.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0195_A025",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Van"
+      ],
+      "ambiguity_reason": "Yellow tourist MPV truncated bottom center.",
+      "bbox_xyxy": [
+        470.0,
+        456.0,
+        564.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0195_A026",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 195,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark taxi peeking below gantry beam.",
+      "bbox_xyxy": [
+        462.0,
+        384.0,
+        518.0,
+        424.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A001",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Bottom-left frame border shows only wheel fender and bumper edge.",
+      "bbox_xyxy": [
+        0.0,
+        492.0,
+        47.0,
+        540.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0240_A002",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Bottom-truncated rear overhead view hides rear trunk overhang length.",
+      "bbox_xyxy": [
+        266.0,
+        478.0,
+        366.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0240_A003",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Van"
+      ],
+      "ambiguity_reason": "Black-and-yellow Kaali-Peeli taxi partially behind street signpost on right.",
+      "bbox_xyxy": [
+        58.0,
+        376.0,
+        148.0,
+        439.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A007",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Dark shadowed cyclist frame near lamppost pole.",
+      "bbox_xyxy": [
+        92.0,
+        317.0,
+        111.0,
+        360.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A011",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Small occluded rider/cyclist behind white passenger car.",
+      "bbox_xyxy": [
+        210.0,
+        273.0,
+        224.0,
+        290.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A013",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Mini-bus",
+      "candidate_classes": [
+        "Mini-bus",
+        "Bus"
+      ],
+      "ambiguity_reason": "Compact yellow school bus; shorter wheelbase near Mini-bus/Bus boundary.",
+      "bbox_xyxy": [
+        168.0,
+        232.0,
+        226.0,
+        275.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A014",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck",
+        "Bus"
+      ],
+      "ambiguity_reason": "Shadowed mid-distance yellow-cab cargo body behind school bus.",
+      "bbox_xyxy": [
+        220.0,
+        224.0,
+        245.0,
+        258.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A015",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Tree-shadowed parked car roof near sidewalk.",
+      "bbox_xyxy": [
+        150.0,
+        256.0,
+        171.0,
+        282.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A017",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Grey upright hatchback/MPV rear profile at medium distance.",
+      "bbox_xyxy": [
+        368.0,
+        257.0,
+        396.0,
+        292.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A021",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small distant white passenger car.",
+      "bbox_xyxy": [
+        375.0,
+        240.0,
+        397.0,
+        262.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A022",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small distant light-colored passenger car.",
+      "bbox_xyxy": [
+        356.0,
+        220.0,
+        376.0,
+        237.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A025",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Boxy grey cargo vehicle under left shadow.",
+      "bbox_xyxy": [
+        276.0,
+        212.0,
+        296.0,
+        241.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A026",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Small light cargo van/car near shadow boundary.",
+      "bbox_xyxy": [
+        305.0,
+        206.0,
+        320.0,
+        224.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A027",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Distant car below 16x16 px.",
+      "bbox_xyxy": [
+        320.0,
+        198.0,
+        335.0,
+        214.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A028",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Distant yellow-cab cargo vehicle.",
+      "bbox_xyxy": [
+        335.0,
+        193.0,
+        349.0,
+        213.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A029",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Truck",
+      "candidate_classes": [
+        "Truck",
+        "Bus"
+      ],
+      "ambiguity_reason": "Distant red/orange heavy commercial silhouette.",
+      "bbox_xyxy": [
+        348.0,
+        190.0,
+        365.0,
+        210.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A030",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Distant car along ramp.",
+      "bbox_xyxy": [
+        378.0,
+        196.0,
+        391.0,
+        208.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A031",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Distant car along ramp.",
+      "bbox_xyxy": [
+        383.0,
+        187.0,
+        395.0,
+        199.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A032",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Distant car upper ramp.",
+      "bbox_xyxy": [
+        387.0,
+        178.0,
+        398.0,
+        190.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A036",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Helmeted rider in cream shirt above gantry beam; wheels hidden.",
+      "bbox_xyxy": [
+        504.0,
+        327.0,
+        524.0,
+        345.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A037",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Helmeted rider in purple shirt above gantry beam; wheels hidden.",
+      "bbox_xyxy": [
+        526.0,
+        316.0,
+        549.0,
+        343.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A039",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Helmeted rider in white shirt above gantry beam; wheels hidden.",
+      "bbox_xyxy": [
+        555.0,
+        325.0,
+        576.0,
+        344.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A042",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Frontal black-yellow Kaali-Peeli cab near center median.",
+      "bbox_xyxy": [
+        432.0,
+        280.0,
+        465.0,
+        318.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A043",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "White compact passenger car front view.",
+      "bbox_xyxy": [
+        464.0,
+        272.0,
+        497.0,
+        309.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A047",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "White car partially hidden between WagonR and taxi.",
+      "bbox_xyxy": [
+        464.0,
+        244.0,
+        483.0,
+        267.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A048",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Blue-tarpaulin cargo pickup truck.",
+      "bbox_xyxy": [
+        422.0,
+        232.0,
+        449.0,
+        255.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A049",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Mid-distant light car behind tarp pickup.",
+      "bbox_xyxy": [
+        450.0,
+        235.0,
+        468.0,
+        252.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A053",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Van"
+      ],
+      "ambiguity_reason": "Distant tan/beige box van or pickup.",
+      "bbox_xyxy": [
+        478.0,
+        210.0,
+        496.0,
+        233.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A054",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Distant blue commercial vehicle.",
+      "bbox_xyxy": [
+        458.0,
+        210.0,
+        475.0,
+        227.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A055",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Distant white car.",
+      "bbox_xyxy": [
+        437.0,
+        215.0,
+        453.0,
+        231.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A056",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Van"
+      ],
+      "ambiguity_reason": "Distant white van/hatch next to median.",
+      "bbox_xyxy": [
+        417.0,
+        214.0,
+        434.0,
+        231.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A057",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Bus"
+      ],
+      "ambiguity_reason": "Distant red/white front commercial vehicle.",
+      "bbox_xyxy": [
+        432.0,
+        198.0,
+        446.0,
+        216.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A058",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Distant dark vehicle on upper center ramp.",
+      "bbox_xyxy": [
+        417.0,
+        198.0,
+        431.0,
+        214.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A059",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "LCV"
+      ],
+      "ambiguity_reason": "Distant orange/red vehicle in oncoming center lanes.",
+      "bbox_xyxy": [
+        497.0,
+        204.0,
+        514.0,
+        220.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A060",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Bus"
+      ],
+      "ambiguity_reason": "Distant cream/yellow commercial vehicle outside IG002.",
+      "bbox_xyxy": [
+        477.0,
+        193.0,
+        493.0,
+        209.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A066",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark utility MUV in dense mid-distance cluster.",
+      "bbox_xyxy": [
+        641.0,
+        265.0,
+        683.0,
+        305.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A067",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Dark SUV overlapping behind Ertiga/Innova-style MUV.",
+      "bbox_xyxy": [
+        626.0,
+        254.0,
+        660.0,
+        289.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A071",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark teal car receding past median.",
+      "bbox_xyxy": [
+        577.0,
+        236.0,
+        600.0,
+        263.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A072",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "White receding passenger car above orange truck.",
+      "bbox_xyxy": [
+        546.0,
+        222.0,
+        576.0,
+        242.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A073",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Shadowed yellow-top small taxi/auto near tree line.",
+      "bbox_xyxy": [
+        570.0,
+        212.0,
+        594.0,
+        230.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A074",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small maroon car on upper-right lane.",
+      "bbox_xyxy": [
+        525.0,
+        212.0,
+        544.0,
+        227.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A075",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark car partially occluded behind white receding car.",
+      "bbox_xyxy": [
+        546.0,
+        214.0,
+        568.0,
+        227.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0240_A076",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Small yellow-black cab/auto peeking left of orange truck bed.",
+      "bbox_xyxy": [
+        524.0,
+        227.0,
+        540.0,
+        242.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A002",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Dark two-wheeler parked under tree shadow.",
+      "bbox_xyxy": [
+        46.0,
+        296.0,
+        70.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A003",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "Mini-bus",
+      "candidate_classes": [
+        "Mini-bus",
+        "Bus"
+      ],
+      "ambiguity_reason": "Compact yellow school bus; shorter wheelbase near Mini-bus/Bus boundary.",
+      "bbox_xyxy": [
+        184.0,
+        236.0,
+        244.0,
+        278.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A004",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Parked brown/yellow-cab lorry behind school bus.",
+      "bbox_xyxy": [
+        226.0,
+        224.0,
+        256.0,
+        260.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A005",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark parked passenger car under tree shadow beside school bus.",
+      "bbox_xyxy": [
+        158.0,
+        256.0,
+        184.0,
+        284.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A007",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark green Ertiga parked beside right shop curb.",
+      "bbox_xyxy": [
+        640.0,
+        265.0,
+        682.0,
+        305.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A008",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Dark SUV parked behind Ertiga.",
+      "bbox_xyxy": [
+        625.0,
+        253.0,
+        660.0,
+        289.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A012",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow cab mid-left lane.",
+      "bbox_xyxy": [
+        198.0,
+        304.0,
+        254.0,
+        360.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A024",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "Truck",
+      "candidate_classes": [
+        "Truck",
+        "LCV"
+      ],
+      "ambiguity_reason": "White canvas cargo truck top of ramp.",
+      "bbox_xyxy": [
+        390.0,
+        200.0,
+        418.0,
+        244.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A033",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow cab.",
+      "bbox_xyxy": [
+        458.0,
+        286.0,
+        498.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0300_A042",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 300,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Dark olive van/auto oncoming.",
+      "bbox_xyxy": [
+        546.0,
+        266.0,
+        578.0,
+        306.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A002",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Dark two-wheeler parked under tree shadow.",
+      "bbox_xyxy": [
+        46.0,
+        296.0,
+        70.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A003",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Mini-bus",
+      "candidate_classes": [
+        "Mini-bus",
+        "Bus"
+      ],
+      "ambiguity_reason": "Compact yellow school bus; shorter wheelbase near Mini-bus/Bus boundary.",
+      "bbox_xyxy": [
+        184.0,
+        236.0,
+        244.0,
+        278.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A004",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Parked brown/yellow-cab lorry behind school bus.",
+      "bbox_xyxy": [
+        226.0,
+        224.0,
+        256.0,
+        260.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A005",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark parked passenger car under tree shadow beside school bus.",
+      "bbox_xyxy": [
+        158.0,
+        256.0,
+        184.0,
+        284.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A007",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark green Ertiga parked beside right shop curb.",
+      "bbox_xyxy": [
+        640.0,
+        265.0,
+        682.0,
+        305.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A008",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Dark SUV parked behind Ertiga.",
+      "bbox_xyxy": [
+        625.0,
+        253.0,
+        660.0,
+        289.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A009",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow taxi bottom-left carriageway.",
+      "bbox_xyxy": [
+        14.0,
+        420.0,
+        106.0,
+        498.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A014",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow cab.",
+      "bbox_xyxy": [
+        268.0,
+        250.0,
+        302.0,
+        288.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A026",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark car visible below gantry beam.",
+      "bbox_xyxy": [
+        460.0,
+        382.0,
+        514.0,
+        424.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A032",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Yellow taxi roof behind gantry.",
+      "bbox_xyxy": [
+        460.0,
+        314.0,
+        502.0,
+        354.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A033",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Yellow taxi.",
+      "bbox_xyxy": [
+        458.0,
+        284.0,
+        496.0,
+        326.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A038",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Van"
+      ],
+      "ambiguity_reason": "Yellow-black taxi oncoming.",
+      "bbox_xyxy": [
+        580.0,
+        268.0,
+        616.0,
+        314.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0360_A039",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 360,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow cab oncoming.",
+      "bbox_xyxy": [
+        608.0,
+        266.0,
+        642.0,
+        306.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A002",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Dark two-wheeler parked under tree shadow.",
+      "bbox_xyxy": [
+        46.0,
+        296.0,
+        70.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A003",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Mini-bus",
+      "candidate_classes": [
+        "Mini-bus",
+        "Bus"
+      ],
+      "ambiguity_reason": "Compact yellow school bus; shorter wheelbase near Mini-bus/Bus boundary.",
+      "bbox_xyxy": [
+        184.0,
+        236.0,
+        244.0,
+        278.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A004",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Parked brown/yellow-cab lorry behind school bus.",
+      "bbox_xyxy": [
+        226.0,
+        224.0,
+        256.0,
+        260.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A005",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark parked passenger car under tree shadow beside school bus.",
+      "bbox_xyxy": [
+        158.0,
+        256.0,
+        184.0,
+        284.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A007",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark green Ertiga parked beside right shop curb.",
+      "bbox_xyxy": [
+        640.0,
+        265.0,
+        682.0,
+        305.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A008",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Dark SUV parked behind Ertiga.",
+      "bbox_xyxy": [
+        625.0,
+        253.0,
+        660.0,
+        289.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A009",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Grey Ertiga/Innova approaching bottom-left.",
+      "bbox_xyxy": [
+        56.0,
+        404.0,
+        146.0,
+        490.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A012",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow cab.",
+      "bbox_xyxy": [
+        134.0,
+        314.0,
+        184.0,
+        366.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A014",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow cab in left lane.",
+      "bbox_xyxy": [
+        264.0,
+        286.0,
+        298.0,
+        322.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A016",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow cab.",
+      "bbox_xyxy": [
+        244.0,
+        232.0,
+        276.0,
+        266.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A025",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Van"
+      ],
+      "ambiguity_reason": "Yellow tourist MPV with roof rack truncated bottom.",
+      "bbox_xyxy": [
+        470.0,
+        456.0,
+        566.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0500_A026",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow taxi behind MPV.",
+      "bbox_xyxy": [
+        480.0,
+        392.0,
+        536.0,
+        466.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A027",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Black-yellow Swift Dzire cab right lane.",
+      "bbox_xyxy": [
+        524.0,
+        386.0,
+        588.0,
+        456.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A028",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "White sedan roof truncated bottom.",
+      "bbox_xyxy": [
+        612.0,
+        486.0,
+        728.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0500_A031",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Dark sedan lower body visible below gantry beam.",
+      "bbox_xyxy": [
+        686.0,
+        384.0,
+        760.0,
+        414.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0500_A046",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Kaali-Peeli taxi visible directly below gantry beam.",
+      "bbox_xyxy": [
+        892.0,
+        388.0,
+        960.0,
+        450.0
+      ],
+      "occlusion": "heavy",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0500_A047",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 500,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Foreground Kaali-Peeli cab bottom-right border.",
+      "bbox_xyxy": [
+        884.0,
+        414.0,
+        960.0,
+        526.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V1_F0600_A002",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Dark two-wheeler parked under tree shadow.",
+      "bbox_xyxy": [
+        46.0,
+        296.0,
+        70.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A003",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "Mini-bus",
+      "candidate_classes": [
+        "Mini-bus",
+        "Bus"
+      ],
+      "ambiguity_reason": "Compact yellow school bus; shorter wheelbase near Mini-bus/Bus boundary.",
+      "bbox_xyxy": [
+        184.0,
+        236.0,
+        244.0,
+        278.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A004",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Parked brown/yellow-cab lorry behind school bus.",
+      "bbox_xyxy": [
+        226.0,
+        224.0,
+        256.0,
+        260.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A005",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark parked passenger car under tree shadow beside school bus.",
+      "bbox_xyxy": [
+        158.0,
+        256.0,
+        184.0,
+        284.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A007",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark green Ertiga parked beside right shop curb.",
+      "bbox_xyxy": [
+        640.0,
+        265.0,
+        682.0,
+        305.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A008",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Dark SUV parked behind Ertiga.",
+      "bbox_xyxy": [
+        625.0,
+        253.0,
+        660.0,
+        289.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A010",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "White SUV bottom-left.",
+      "bbox_xyxy": [
+        164.0,
+        378.0,
+        240.0,
+        442.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A013",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Black-yellow cab.",
+      "bbox_xyxy": [
+        244.0,
+        248.0,
+        276.0,
+        280.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A023",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Van"
+      ],
+      "ambiguity_reason": "White WagonR/MPV bottom center-right.",
+      "bbox_xyxy": [
+        546.0,
+        420.0,
+        646.0,
+        536.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A027",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Blue-tarped cargo pickup behind gantry beam.",
+      "bbox_xyxy": [
+        448.0,
+        322.0,
+        514.0,
+        360.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A038",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Red car roof above gantry beam.",
+      "bbox_xyxy": [
+        660.0,
+        324.0,
+        722.0,
+        354.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V1_F0600_A041",
+      "video_id": "V1_urban_gantry",
+      "frame_index": 600,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark passenger car bottom-right corner behind pylon.",
+      "bbox_xyxy": [
+        886.0,
+        452.0,
+        960.0,
+        540.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V2_F0030_A001",
+      "video_id": "V2_highway_street_60fps",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Bottom-left white car fender truncated at frame border.",
+      "bbox_xyxy": [
+        0.0,
+        364.0,
+        114.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V2_F0030_A002",
+      "video_id": "V2_highway_street_60fps",
+      "frame_index": 30,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Blue Piaggio mini cargo pickup carrying gas cylinders.",
+      "bbox_xyxy": [
+        232.0,
+        200.0,
+        480.0,
+        466.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V2_F0030_A011",
+      "video_id": "V2_highway_street_60fps",
+      "frame_index": 30,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White oncoming passenger car peeking behind yellow pickup.",
+      "bbox_xyxy": [
+        774.0,
+        298.0,
+        804.0,
+        344.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V2_F0290_A001",
+      "video_id": "V2_highway_street_60fps",
+      "frame_index": 290,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Force Trax Cruiser 10-seater utility vehicle truncated left.",
+      "bbox_xyxy": [
+        0.0,
+        50.0,
+        348.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V2_F0355_A002",
+      "video_id": "V2_highway_street_60fps",
+      "frame_index": 355,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "Force Trax Cruiser utility vehicle partially occluded behind WagonR.",
+      "bbox_xyxy": [
+        364.0,
+        194.0,
+        535.0,
+        424.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V2_F0610_A002",
+      "video_id": "V2_highway_street_60fps",
+      "frame_index": 610,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked black motorcycle along left curb fence.",
+      "bbox_xyxy": [
+        268.0,
+        314.0,
+        315.0,
+        365.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V2_F0725_A002",
+      "video_id": "V2_highway_street_60fps",
+      "frame_index": 725,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked black motorcycle along left curb wall.",
+      "bbox_xyxy": [
+        410.0,
+        294.0,
+        444.0,
+        344.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V2_F0725_A007",
+      "video_id": "V2_highway_street_60fps",
+      "frame_index": 725,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small white car peeking beside yellow pickup.",
+      "bbox_xyxy": [
+        718.0,
+        282.0,
+        744.0,
+        314.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0035_A001",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 35,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback",
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "white-and-blue car partially occluded behind tricolor pillar",
+      "bbox_xyxy": [
+        258.0,
+        98.0,
+        286.0,
+        140.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0035_A004",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 35,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark foreground car with panoramic sunroof truncated at bottom",
+      "bbox_xyxy": [
+        148.0,
+        444.0,
+        282.0,
+        540.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V3_F0035_A009",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 35,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "tempo-traveller"
+      ],
+      "ambiguity_reason": "ambulance parked under right-side shed",
+      "bbox_xyxy": [
+        864.0,
+        52.0,
+        958.0,
+        120.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0035_A025",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 35,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "Silver tall-boy Maruti Eeco Van in dense lane.",
+      "bbox_xyxy": [
+        332.0,
+        156.0,
+        394.0,
+        248.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0035_A028",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 35,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark blue car partly occluded in dense queue",
+      "bbox_xyxy": [
+        384.0,
+        154.0,
+        440.0,
+        234.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0035_A053",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 35,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Others"
+      ],
+      "ambiguity_reason": "distant upper-queue vehicle next to red bus",
+      "bbox_xyxy": [
+        426.0,
+        62.0,
+        456.0,
+        96.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0035_A054",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 35,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Others"
+      ],
+      "ambiguity_reason": "distant upper-queue auto near footbridge stairs",
+      "bbox_xyxy": [
+        484.0,
+        62.0,
+        512.0,
+        96.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0195_A007",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 195,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "tempo-traveller"
+      ],
+      "ambiguity_reason": "ambulance parked under right-side shed",
+      "bbox_xyxy": [
+        864.0,
+        52.0,
+        958.0,
+        120.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0195_A017",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 195,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark car roof exiting bottom center-left frame",
+      "bbox_xyxy": [
+        340.0,
+        486.0,
+        420.0,
+        540.0
+      ],
+      "occlusion": "heavy",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V3_F0195_A027",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 195,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "Silver tall-boy Maruti Eeco Van in dense lane.",
+      "bbox_xyxy": [
+        324.0,
+        174.0,
+        388.0,
+        262.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0195_A028",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 195,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark blue car partly occluded in dense queue",
+      "bbox_xyxy": [
+        380.0,
+        152.0,
+        440.0,
+        236.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0260_A015",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 260,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "Silver tall-boy Maruti Eeco Van in dense lane; consistent across V3 Stage 1C frames F0035-F0595.",
+      "bbox_xyxy": [
+        330.0,
+        207.0,
+        384.0,
+        294.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0260_A024",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 260,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "MUV",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark blue passenger car nose between Eeco and autos.",
+      "bbox_xyxy": [
+        377.0,
+        174.0,
+        436.0,
+        246.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0260_A030",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 260,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Others"
+      ],
+      "ambiguity_reason": "Heavily occluded auto-rickshaw squeezed beside red bus and upper column.",
+      "bbox_xyxy": [
+        406.0,
+        102.0,
+        442.0,
+        138.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0260_A048",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 260,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "tempo-traveller"
+      ],
+      "ambiguity_reason": "Parked white ambulance high-roof van in upper-right shaded bay.",
+      "bbox_xyxy": [
+        864.0,
+        54.0,
+        956.0,
+        118.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0260_A052",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 260,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Others"
+      ],
+      "ambiguity_reason": "Parked black-yellow auto behind electric kiosk/booth.",
+      "bbox_xyxy": [
+        606.0,
+        86.0,
+        655.0,
+        122.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0315_A004",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 315,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "tempo-traveller"
+      ],
+      "ambiguity_reason": "ambulance parked under right-side shed",
+      "bbox_xyxy": [
+        864.0,
+        52.0,
+        958.0,
+        120.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0315_A015",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 315,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark car roof exiting bottom center-left frame",
+      "bbox_xyxy": [
+        338.0,
+        486.0,
+        422.0,
+        540.0
+      ],
+      "occlusion": "heavy",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V3_F0315_A020",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 315,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Helmeted rider and pillion passenger on bottom-right truncated motorcycle.",
+      "bbox_xyxy": [
+        896.0,
+        496.0,
+        960.0,
+        540.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V3_F0315_A022",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 315,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "Silver tall-boy Maruti Eeco Van in dense lane.",
+      "bbox_xyxy": [
+        316.0,
+        206.0,
+        388.0,
+        304.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0315_A024",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 315,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark blue car partly occluded in dense queue",
+      "bbox_xyxy": [
+        382.0,
+        152.0,
+        442.0,
+        238.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0370_A003",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 370,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "tempo-traveller"
+      ],
+      "ambiguity_reason": "ambulance parked under right-side shed",
+      "bbox_xyxy": [
+        864.0,
+        52.0,
+        958.0,
+        120.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0370_A018",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 370,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Helmeted rider and pillion passenger on bottom-right truncated motorcycle.",
+      "bbox_xyxy": [
+        896.0,
+        496.0,
+        960.0,
+        540.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V3_F0370_A021",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 370,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "Silver tall-boy Maruti Eeco Van in dense lane.",
+      "bbox_xyxy": [
+        316.0,
+        222.0,
+        390.0,
+        316.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0370_A023",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 370,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark blue car partly occluded in dense queue",
+      "bbox_xyxy": [
+        380.0,
+        174.0,
+        442.0,
+        260.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0370_A038",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 370,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "partially occluded scooterist beside front bus",
+      "bbox_xyxy": [
+        400.0,
+        126.0,
+        426.0,
+        162.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0415_A003",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 415,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "tempo-traveller"
+      ],
+      "ambiguity_reason": "ambulance parked under right-side shed",
+      "bbox_xyxy": [
+        864.0,
+        52.0,
+        958.0,
+        120.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0415_A018",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 415,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Helmeted rider and pillion passenger on bottom-right truncated motorcycle.",
+      "bbox_xyxy": [
+        896.0,
+        496.0,
+        960.0,
+        540.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V3_F0415_A020",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 415,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "Silver tall-boy Maruti Eeco Van in dense lane.",
+      "bbox_xyxy": [
+        306.0,
+        236.0,
+        382.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0415_A022",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 415,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark blue car partly occluded in dense queue",
+      "bbox_xyxy": [
+        376.0,
+        190.0,
+        438.0,
+        278.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0535_A002",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 535,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "tempo-traveller"
+      ],
+      "ambiguity_reason": "ambulance parked under right-side shed",
+      "bbox_xyxy": [
+        864.0,
+        52.0,
+        958.0,
+        120.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0535_A015",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 535,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Helmeted rider and pillion passenger on bottom-right truncated motorcycle.",
+      "bbox_xyxy": [
+        896.0,
+        496.0,
+        960.0,
+        540.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V3_F0535_A017",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 535,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "Silver tall-boy Maruti Eeco Van in dense lane.",
+      "bbox_xyxy": [
+        306.0,
+        246.0,
+        384.0,
+        346.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0535_A019",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 535,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark blue car partly occluded in dense queue",
+      "bbox_xyxy": [
+        374.0,
+        196.0,
+        434.0,
+        286.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0595_A003",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 595,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "tempo-traveller"
+      ],
+      "ambiguity_reason": "ambulance parked under right-side shed",
+      "bbox_xyxy": [
+        864.0,
+        52.0,
+        958.0,
+        120.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0595_A017",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 595,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Helmeted rider and pillion passenger on bottom-right truncated motorcycle.",
+      "bbox_xyxy": [
+        896.0,
+        496.0,
+        960.0,
+        540.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V3_F0595_A019",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 595,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback",
+        "MUV"
+      ],
+      "ambiguity_reason": "Silver tall-boy Maruti Eeco Van in dense lane.",
+      "bbox_xyxy": [
+        304.0,
+        248.0,
+        382.0,
+        348.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V3_F0595_A021",
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 595,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "dark blue car partly occluded in dense queue",
+      "bbox_xyxy": [
+        372.0,
+        202.0,
+        434.0,
+        290.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A004",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Dark compact crossover SUV angled right.",
+      "bbox_xyxy": [
+        354.0,
+        488.0,
+        414.0,
+        548.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A006",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Grey Brezza/SUV rear view in left lane.",
+      "bbox_xyxy": [
+        141.0,
+        456.0,
+        185.0,
+        495.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A014",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Silver passenger car ahead of white WagonR.",
+      "bbox_xyxy": [
+        289.0,
+        376.0,
+        312.0,
+        405.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A016",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Yellow box truck in left-center lane.",
+      "bbox_xyxy": [
+        199.0,
+        386.0,
+        233.0,
+        444.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A019",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark car descending slip ramp.",
+      "bbox_xyxy": [
+        146.0,
+        365.0,
+        167.0,
+        392.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A020",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Dark cyclist on left shoulder.",
+      "bbox_xyxy": [
+        145.0,
+        392.0,
+        158.0,
+        424.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A021",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Mid-distant light car.",
+      "bbox_xyxy": [
+        198.0,
+        362.0,
+        214.0,
+        385.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A023",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Small distant white cargo van.",
+      "bbox_xyxy": [
+        213.0,
+        344.0,
+        229.0,
+        369.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A024",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "LCV"
+      ],
+      "ambiguity_reason": "Small yellow auto-rickshaw.",
+      "bbox_xyxy": [
+        251.0,
+        341.0,
+        266.0,
+        359.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A025",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small white car.",
+      "bbox_xyxy": [
+        246.0,
+        348.0,
+        264.0,
+        366.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A026",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Dark sedan in mid-distance.",
+      "bbox_xyxy": [
+        262.0,
+        352.0,
+        278.0,
+        375.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A027",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small white car behind dark sedan.",
+      "bbox_xyxy": [
+        270.0,
+        343.0,
+        286.0,
+        362.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A029",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car entering from left slip ramp.",
+      "bbox_xyxy": [
+        156.0,
+        337.0,
+        171.0,
+        354.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A033",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "MUV"
+      ],
+      "ambiguity_reason": "White boxy van/MPV on opposite lane.",
+      "bbox_xyxy": [
+        426.0,
+        394.0,
+        456.0,
+        429.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A036",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Silver passenger car oncoming lane.",
+      "bbox_xyxy": [
+        397.0,
+        378.0,
+        424.0,
+        406.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A037",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Light hatchback oncoming lane.",
+      "bbox_xyxy": [
+        408.0,
+        369.0,
+        430.0,
+        394.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A039",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car oncoming lane.",
+      "bbox_xyxy": [
+        459.0,
+        366.0,
+        480.0,
+        389.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A040",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car oncoming lane.",
+      "bbox_xyxy": [
+        492.0,
+        368.0,
+        515.0,
+        392.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A041",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car truncated at right border.",
+      "bbox_xyxy": [
+        513.0,
+        381.0,
+        540.0,
+        404.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V4_F0020_A042",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Dark sedan near median.",
+      "bbox_xyxy": [
+        378.0,
+        356.0,
+        399.0,
+        378.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A044",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car beside blue bus.",
+      "bbox_xyxy": [
+        352.0,
+        366.0,
+        371.0,
+        392.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0020_A045",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 20,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small white car oncoming lane.",
+      "bbox_xyxy": [
+        422.0,
+        348.0,
+        439.0,
+        368.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A001",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Bottom-left truncated silver passenger car.",
+      "bbox_xyxy": [
+        0.0,
+        848.0,
+        134.0,
+        960.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V4_F0110_A005",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car front truncated at right edge.",
+      "bbox_xyxy": [
+        512.0,
+        640.0,
+        540.0,
+        706.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V4_F0110_A015",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "White box LCV truck near center divider.",
+      "bbox_xyxy": [
+        315.0,
+        386.0,
+        355.0,
+        440.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A016",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark car peeking behind container truck.",
+      "bbox_xyxy": [
+        279.0,
+        378.0,
+        304.0,
+        416.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A017",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark grey hatchback/SUV left lane.",
+      "bbox_xyxy": [
+        142.0,
+        353.0,
+        165.0,
+        382.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A018",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Cyclist in left-mid lane.",
+      "bbox_xyxy": [
+        158.0,
+        364.0,
+        171.0,
+        396.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A019",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Yellow box commercial truck.",
+      "bbox_xyxy": [
+        186.0,
+        344.0,
+        211.0,
+        384.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A023",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small white car.",
+      "bbox_xyxy": [
+        257.0,
+        354.0,
+        277.0,
+        381.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A024",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small white car.",
+      "bbox_xyxy": [
+        275.0,
+        350.0,
+        293.0,
+        371.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A025",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Small distant white cargo van.",
+      "bbox_xyxy": [
+        224.0,
+        336.0,
+        244.0,
+        362.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A030",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White passenger car oncoming.",
+      "bbox_xyxy": [
+        378.0,
+        382.0,
+        407.0,
+        416.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A031",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Dark SUV/hatchback oncoming.",
+      "bbox_xyxy": [
+        414.0,
+        362.0,
+        444.0,
+        396.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A032",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White hatchback oncoming.",
+      "bbox_xyxy": [
+        450.0,
+        364.0,
+        478.0,
+        390.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A033",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car oncoming.",
+      "bbox_xyxy": [
+        485.0,
+        370.0,
+        512.0,
+        396.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A034",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car near right border.",
+      "bbox_xyxy": [
+        504.0,
+        374.0,
+        534.0,
+        402.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A035",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Small white car oncoming.",
+      "bbox_xyxy": [
+        410.0,
+        344.0,
+        430.0,
+        364.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0110_A036",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 110,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark hatchback beside blue bus.",
+      "bbox_xyxy": [
+        355.0,
+        374.0,
+        376.0,
+        398.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A004",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "White car nose truncated at right edge.",
+      "bbox_xyxy": [
+        500.0,
+        625.0,
+        540.0,
+        696.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V4_F0150_A005",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "White WagonR/tall car occluded behind red container top.",
+      "bbox_xyxy": [
+        388.0,
+        488.0,
+        446.0,
+        538.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A016",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "White box LCV beside median.",
+      "bbox_xyxy": [
+        298.0,
+        368.0,
+        330.0,
+        415.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A017",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Grey compact SUV.",
+      "bbox_xyxy": [
+        177.0,
+        364.0,
+        200.0,
+        396.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A018",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Cyclist right of parked sidewalk lane.",
+      "bbox_xyxy": [
+        164.0,
+        355.0,
+        176.0,
+        386.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A019",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark car.",
+      "bbox_xyxy": [
+        143.0,
+        344.0,
+        164.0,
+        371.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A022",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark car behind truck.",
+      "bbox_xyxy": [
+        269.0,
+        350.0,
+        290.0,
+        375.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A023",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car.",
+      "bbox_xyxy": [
+        256.0,
+        342.0,
+        275.0,
+        362.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A024",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark hatchback.",
+      "bbox_xyxy": [
+        275.0,
+        342.0,
+        294.0,
+        363.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A026",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "SUV"
+      ],
+      "ambiguity_reason": "White Ertiga MUV oncoming lane.",
+      "bbox_xyxy": [
+        416.0,
+        386.0,
+        452.0,
+        434.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A027",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Dark SUV oncoming.",
+      "bbox_xyxy": [
+        453.0,
+        385.0,
+        490.0,
+        424.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0150_A031",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 150,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "White car near median.",
+      "bbox_xyxy": [
+        340.0,
+        356.0,
+        362.0,
+        382.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0265_A012",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 265,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark car in left lane.",
+      "bbox_xyxy": [
+        142.0,
+        342.0,
+        162.0,
+        370.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0265_A014",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 265,
+      "assigned_class": "Truck",
+      "candidate_classes": [
+        "Truck",
+        "LCV"
+      ],
+      "ambiguity_reason": "Red cargo truck mid-distance.",
+      "bbox_xyxy": [
+        220.0,
+        336.0,
+        248.0,
+        378.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0265_A015",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 265,
+      "assigned_class": "LCV",
+      "candidate_classes": [
+        "LCV",
+        "Truck"
+      ],
+      "ambiguity_reason": "Yellow box vehicle mid-distance.",
+      "bbox_xyxy": [
+        209.0,
+        326.0,
+        229.0,
+        355.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0265_A017",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 265,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White car near divider.",
+      "bbox_xyxy": [
+        300.0,
+        368.0,
+        322.0,
+        396.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0265_A018",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 265,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Dark vehicle rear bumper truncated at bottom-right border.",
+      "bbox_xyxy": [
+        528.0,
+        845.0,
+        540.0,
+        916.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V4_F0265_A020",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 265,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "White taxi/sedan with luggage rack truncated at right edge.",
+      "bbox_xyxy": [
+        484.0,
+        456.0,
+        540.0,
+        522.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V4_F0265_A024",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 265,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Dark SUV oncoming.",
+      "bbox_xyxy": [
+        392.0,
+        376.0,
+        420.0,
+        410.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0265_A025",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 265,
+      "assigned_class": "Van",
+      "candidate_classes": [
+        "Van",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Tall hatchback/van near median.",
+      "bbox_xyxy": [
+        368.0,
+        380.0,
+        396.0,
+        418.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0305_A005",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 305,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Right-truncated dark sedan.",
+      "bbox_xyxy": [
+        478.0,
+        608.0,
+        540.0,
+        702.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V4_F0305_A017",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 305,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Dark car.",
+      "bbox_xyxy": [
+        142.0,
+        342.0,
+        164.0,
+        369.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0305_A019",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 305,
+      "assigned_class": "Truck",
+      "candidate_classes": [
+        "Truck",
+        "LCV"
+      ],
+      "ambiguity_reason": "Dark-orange cargo truck.",
+      "bbox_xyxy": [
+        220.0,
+        326.0,
+        245.0,
+        362.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0305_A023",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 305,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Dark SUV oncoming.",
+      "bbox_xyxy": [
+        432.0,
+        406.0,
+        474.0,
+        450.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0305_A024",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 305,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Van"
+      ],
+      "ambiguity_reason": "Grey WagonR oncoming.",
+      "bbox_xyxy": [
+        414.0,
+        414.0,
+        456.0,
+        462.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0370_A026",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 370,
+      "assigned_class": "Truck",
+      "candidate_classes": [
+        "Truck",
+        "LCV"
+      ],
+      "ambiguity_reason": "Small distant orange box truck.",
+      "bbox_xyxy": [
+        221.0,
+        320.0,
+        240.0,
+        348.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V4_F0370_A028",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 370,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "White Swift/Dzire truncated at right frame edge.",
+      "bbox_xyxy": [
+        486.0,
+        438.0,
+        540.0,
+        484.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V4_F0370_A032",
+      "video_id": "V4_portrait_highway",
+      "frame_index": 370,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Dark car/SUV near median.",
+      "bbox_xyxy": [
+        364.0,
+        380.0,
+        398.0,
+        414.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0015_A002",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 15,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "Three-wheeler"
+      ],
+      "ambiguity_reason": "Left-truncated blue front bumper/fender entering lower-left.",
+      "bbox_xyxy": [
+        0.0,
+        895.0,
+        22.0,
+        955.0
+      ],
+      "occlusion": "heavy",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V5_F0015_A009",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 15,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Parked bicycle leaning beside barrier.",
+      "bbox_xyxy": [
+        412.0,
+        715.0,
+        440.0,
+        788.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0015_A010",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 15,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked black-red motorcycle tail wheel behind banana cart.",
+      "bbox_xyxy": [
+        494.0,
+        838.0,
+        540.0,
+        932.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V5_F0015_A014",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 15,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Suzuki S-Presso blue compact hatchback behind white Creta.",
+      "bbox_xyxy": [
+        440.0,
+        344.0,
+        520.0,
+        442.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0015_A020",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 15,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "White Ertiga MUV receding up market lane.",
+      "bbox_xyxy": [
+        284.0,
+        260.0,
+        384.0,
+        356.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0015_A025",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 15,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked dark scooter beside shop.",
+      "bbox_xyxy": [
+        108.0,
+        362.0,
+        144.0,
+        405.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0015_A030",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 15,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Van"
+      ],
+      "ambiguity_reason": "Distant auto/mini-van crossed by overhead cables.",
+      "bbox_xyxy": [
+        348.0,
+        224.0,
+        402.0,
+        276.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0065_A010",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 65,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Parked bicycle beside barrier.",
+      "bbox_xyxy": [
+        412.0,
+        715.0,
+        440.0,
+        788.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0065_A012",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 65,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked black-red motorcycle tail behind banana cart.",
+      "bbox_xyxy": [
+        494.0,
+        838.0,
+        540.0,
+        932.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V5_F0065_A015",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 65,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Suzuki S-Presso blue compact hatchback behind white Creta.",
+      "bbox_xyxy": [
+        414.0,
+        358.0,
+        500.0,
+        456.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0065_A021",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 65,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "White Ertiga MUV moving up market street.",
+      "bbox_xyxy": [
+        324.0,
+        260.0,
+        412.0,
+        344.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0065_A026",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 65,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked dark scooter beside shop.",
+      "bbox_xyxy": [
+        108.0,
+        362.0,
+        144.0,
+        405.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0065_A031",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 65,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Van"
+      ],
+      "ambiguity_reason": "Auto-rickshaw crossed by cables.",
+      "bbox_xyxy": [
+        362.0,
+        232.0,
+        412.0,
+        282.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0125_A010",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 125,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Parked bicycle beside barrier.",
+      "bbox_xyxy": [
+        412.0,
+        715.0,
+        440.0,
+        788.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0125_A012",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 125,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked black-red motorcycle tail behind banana cart.",
+      "bbox_xyxy": [
+        488.0,
+        845.0,
+        540.0,
+        946.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V5_F0125_A015",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 125,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Suzuki S-Presso blue compact hatchback behind white Creta.",
+      "bbox_xyxy": [
+        386.0,
+        366.0,
+        474.0,
+        464.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0125_A023",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 125,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "White Ertiga MUV mid-lane.",
+      "bbox_xyxy": [
+        344.0,
+        260.0,
+        434.0,
+        338.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0125_A028",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 125,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked dark scooter beside shop.",
+      "bbox_xyxy": [
+        108.0,
+        362.0,
+        144.0,
+        405.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0125_A029",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 125,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Dark scooter/bike behind utility pole.",
+      "bbox_xyxy": [
+        250.0,
+        350.0,
+        278.0,
+        406.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0125_A035",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 125,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Van"
+      ],
+      "ambiguity_reason": "Light-tan E-rickshaw behind blue car.",
+      "bbox_xyxy": [
+        406.0,
+        236.0,
+        452.0,
+        284.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0125_A036",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 125,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Van"
+      ],
+      "ambiguity_reason": "Distant auto/mini-van crossed by cables.",
+      "bbox_xyxy": [
+        348.0,
+        224.0,
+        398.0,
+        274.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0145_A007",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Parked spoked bicycle beside barrier and vendor.",
+      "bbox_xyxy": [
+        412.0,
+        715.0,
+        438.0,
+        788.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0145_A009",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked black-red motorcycle rear wheel/tail behind banana handcart.",
+      "bbox_xyxy": [
+        488.0,
+        855.0,
+        540.0,
+        948.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V5_F0145_A013",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Rider partially visible between Creta bumper and helmeted biker.",
+      "bbox_xyxy": [
+        342.0,
+        488.0,
+        395.0,
+        535.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0145_A017",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV",
+        "LCV"
+      ],
+      "ambiguity_reason": "Cross-frame Stage 1C inspection (V5 F0205 unobstructed rear/side profile) identifies this blue tall-boy vehicle behind the white Creta as a passenger Suzuki S-Presso Hatchback rather than an LCV.",
+      "bbox_xyxy": [
+        375.0,
+        367.0,
+        466.0,
+        462.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0145_A019",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Rider on dark scooter/motorcycle beside utility pole.",
+      "bbox_xyxy": [
+        246.0,
+        354.0,
+        276.0,
+        410.0
+      ],
+      "occlusion": "heavy",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0145_A024",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked dark two-wheeler along left sidewalk beside shop.",
+      "bbox_xyxy": [
+        106.0,
+        362.0,
+        142.0,
+        405.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0145_A025",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Mid-distance elevated rear profile of white passenger MPV behind barrier.",
+      "bbox_xyxy": [
+        352.0,
+        262.0,
+        432.0,
+        338.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0145_A035",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Van"
+      ],
+      "ambiguity_reason": "Light-tan E-rickshaw behind blue cab.",
+      "bbox_xyxy": [
+        406.0,
+        236.0,
+        452.0,
+        284.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0145_A036",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Van"
+      ],
+      "ambiguity_reason": "Cargo-laden distant auto/mini-van crossed by overhead cables.",
+      "bbox_xyxy": [
+        348.0,
+        224.0,
+        396.0,
+        274.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0145_A037",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Left-border truncated rear two-wheeler added during Stage 1C Secondary QA audit.",
+      "bbox_xyxy": [
+        0.0,
+        566.0,
+        20.0,
+        628.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V5_F0165_A010",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 165,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Suzuki S-Presso blue compact hatchback behind white Creta.",
+      "bbox_xyxy": [
+        366.0,
+        372.0,
+        456.0,
+        472.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0165_A012",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 165,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Parked bicycle beside barrier.",
+      "bbox_xyxy": [
+        404.0,
+        712.0,
+        434.0,
+        788.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0165_A014",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 165,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked black-red motorcycle tail behind banana cart.",
+      "bbox_xyxy": [
+        488.0,
+        845.0,
+        540.0,
+        946.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V5_F0165_A024",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 165,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "White Ertiga MUV upper market lane.",
+      "bbox_xyxy": [
+        350.0,
+        260.0,
+        436.0,
+        336.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0165_A029",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 165,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked dark scooter beside shop.",
+      "bbox_xyxy": [
+        108.0,
+        362.0,
+        144.0,
+        405.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0165_A035",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 165,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Van"
+      ],
+      "ambiguity_reason": "Cargo-laden distant auto/van.",
+      "bbox_xyxy": [
+        348.0,
+        224.0,
+        398.0,
+        274.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0205_A010",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 205,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "Suzuki S-Presso blue compact hatchback cleanly visible.",
+      "bbox_xyxy": [
+        354.0,
+        376.0,
+        448.0,
+        486.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0205_A012",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 205,
+      "assigned_class": "bicycle",
+      "candidate_classes": [
+        "bicycle",
+        "Two-wheeler"
+      ],
+      "ambiguity_reason": "Parked bicycle beside barrier.",
+      "bbox_xyxy": [
+        384.0,
+        675.0,
+        428.0,
+        786.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0205_A014",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 205,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked black-red motorcycle tail behind banana cart.",
+      "bbox_xyxy": [
+        486.0,
+        845.0,
+        540.0,
+        946.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V5_F0205_A024",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 205,
+      "assigned_class": "MUV",
+      "candidate_classes": [
+        "MUV",
+        "Hatchback",
+        "SUV"
+      ],
+      "ambiguity_reason": "White Ertiga MUV upper market lane.",
+      "bbox_xyxy": [
+        356.0,
+        262.0,
+        440.0,
+        338.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0205_A029",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 205,
+      "assigned_class": "Two-wheeler",
+      "candidate_classes": [
+        "Two-wheeler",
+        "bicycle"
+      ],
+      "ambiguity_reason": "Parked dark scooter beside shop.",
+      "bbox_xyxy": [
+        108.0,
+        362.0,
+        144.0,
+        405.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V5_F0205_A036",
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 205,
+      "assigned_class": "Three-wheeler",
+      "candidate_classes": [
+        "Three-wheeler",
+        "Van"
+      ],
+      "ambiguity_reason": "Cargo-laden distant auto/van.",
+      "bbox_xyxy": [
+        348.0,
+        224.0,
+        398.0,
+        274.0
+      ],
+      "occlusion": "partial",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V6_F0018_A005",
+      "video_id": "V6_indian_street_closeup",
+      "frame_index": 18,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Right-truncated silver passenger car front bumper entering bottom-right.",
+      "bbox_xyxy": [
+        896.0,
+        292.0,
+        960.0,
+        576.0
+      ],
+      "occlusion": "partial",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V6_F0048_A001",
+      "video_id": "V6_indian_street_closeup",
+      "frame_index": 48,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Top-left truncated white Swift front grille/headlamp.",
+      "bbox_xyxy": [
+        0.0,
+        0.0,
+        52.0,
+        118.0
+      ],
+      "occlusion": "heavy",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V6_F0070_A004",
+      "video_id": "V6_indian_street_closeup",
+      "frame_index": 70,
+      "assigned_class": "SUV",
+      "candidate_classes": [
+        "SUV",
+        "MUV"
+      ],
+      "ambiguity_reason": "Roofline, roof rails and rear window of white SUV/MUV parked behind Ritz.",
+      "bbox_xyxy": [
+        762.0,
+        22.0,
+        960.0,
+        95.0
+      ],
+      "occlusion": "heavy",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V7_F0080_A001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 80,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Overhead view of white Toyota Prius fastback/liftback.",
+      "bbox_xyxy": [
+        267.0,
+        72.0,
+        416.0,
+        332.0
+      ],
+      "occlusion": "none",
+      "truncated": false
+    },
+    {
+      "annotation_id": "V7_F0200_A001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 200,
+      "assigned_class": "Hatchback",
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Top-truncated overhead view of silver Prius fastback/liftback.",
+      "bbox_xyxy": [
+        110.0,
+        0.0,
+        260.0,
+        256.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V7_F0200_A002",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 200,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Bottom-truncated overhead view of red passenger sedan.",
+      "bbox_xyxy": [
+        316.0,
+        220.0,
+        494.0,
+        432.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    },
+    {
+      "annotation_id": "V7_F0335_A001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 335,
+      "assigned_class": "Sedan",
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Bottom-truncated overhead view of white luxury fastback sedan.",
+      "bbox_xyxy": [
+        118.0,
+        102.0,
+        304.0,
+        432.0
+      ],
+      "occlusion": "none",
+      "truncated": true
+    }
+  ]
+}

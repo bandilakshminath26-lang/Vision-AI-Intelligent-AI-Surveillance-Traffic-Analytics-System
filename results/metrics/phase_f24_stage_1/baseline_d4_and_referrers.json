@@ -1,0 +1,124 @@
+{
+  "d4_concurrency_repro": {
+    "concurrent_calls": 40,
+    "actual_det_adapter_gpu_calls": 40,
+    "reported_ocr_det_gpu_calls": 140,
+    "det_counter_drift": 100,
+    "actual_rec_adapter_gpu_calls": 40,
+    "reported_ocr_rec_gpu_calls": 100,
+    "rec_counter_drift": 60,
+    "text_mismatches": 0,
+    "metadata_mismatches": 30,
+    "sample_mismatch_details": [
+      {
+        "idx": 0,
+        "field": "det_input_hw",
+        "got": [
+          146,
+          416
+        ],
+        "expected": [
+          148,
+          188
+        ]
+      },
+      {
+        "idx": 3,
+        "field": "det_input_hw",
+        "got": [
+          146,
+          416
+        ],
+        "expected": [
+          141,
+          320
+        ]
+      },
+      {
+        "idx": 10,
+        "field": "det_input_hw",
+        "got": [
+          146,
+          416
+        ],
+        "expected": [
+          120,
+          416
+        ]
+      },
+      {
+        "idx": 0,
+        "field": "det_input_hw",
+        "got": [
+          146,
+          416
+        ],
+        "expected": [
+          148,
+          188
+        ]
+      },
+      {
+        "idx": 3,
+        "field": "det_input_hw",
+        "got": [
+          146,
+          416
+        ],
+        "expected": [
+          141,
+          320
+        ]
+      }
+    ]
+  },
+  "referrer_probe": {
+    "pipe_referrers_non_frame": [
+      "ImageProcessor",
+      "VideoProcessor"
+    ],
+    "obj_pred_has_model": true,
+    "obj_model_has_pred": true,
+    "obj_callbacks_keys": [
+      "on_pretrain_routine_start",
+      "on_pretrain_routine_end",
+      "on_train_start",
+      "on_train_epoch_start",
+      "on_train_batch_start",
+      "optimizer_step",
+      "on_before_zero_grad",
+      "on_train_batch_end",
+      "on_train_epoch_end",
+      "on_fit_epoch_end",
+      "on_model_save",
+      "on_train_end",
+      "on_params_update",
+      "teardown",
+      "on_val_start",
+      "on_val_batch_start",
+      "on_val_batch_end",
+      "on_val_end",
+      "on_predict_start",
+      "on_predict_batch_start",
+      "on_predict_postprocess_end",
+      "on_predict_batch_end",
+      "on_predict_end",
+      "on_export_start",
+      "on_export_end"
+    ],
+    "when_only_proc_cycle_broken_no_gc": {
+      "pipeline": 0,
+      "ocr": 0,
+      "ov_core": 2,
+      "ov_infer": 2,
+      "yolo_predictors": 2
+    },
+    "when_only_proc_cycle_broken_after_gc": {
+      "pipeline": 0,
+      "ocr": 0,
+      "ov_core": 2,
+      "ov_infer": 2,
+      "yolo_predictors": 2
+    }
+  }
+}

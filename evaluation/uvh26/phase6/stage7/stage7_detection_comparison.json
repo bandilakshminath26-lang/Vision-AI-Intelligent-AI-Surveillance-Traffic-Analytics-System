@@ -1,0 +1,1425 @@
+{
+  "stage": "Phase 6 - Stage 7 Section 4 & 6 Comprehensive Experimental Detection Comparison",
+  "timestamp": "2026-12-23T22:23:29+05:30",
+  "battery_start": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 88,
+    "is_ac_power": true
+  },
+  "battery_end": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 91,
+    "is_ac_power": true
+  },
+  "evaluation_holdout": "phase6_detection_gt_v1 (44 frames, 1285 vehicles, 58 ignore regions, 97 confounders)",
+  "class_support_rules": "Mini-bus (n=8) flagged low_support=true; tempo-traveller (0 GT) and Others (0 GT) excluded from supported mAP denominators as N/A.",
+  "experiments": {
+    "YOLO26n_PROD_025": {
+      "model_xml": "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml",
+      "exec_devices": [
+        "GPU.0"
+      ],
+      "cpu_fallback_count": 0,
+      "latency_ms": {
+        "preprocess_mean": 22.181,
+        "infer_mean": 26.065,
+        "postprocess_mean": 24.017,
+        "e2e_mean": 72.263,
+        "e2e_p95": 150.165,
+        "e2e_fps": 13.838
+      },
+      "memory_mb": {
+        "rss_before": 449.7,
+        "rss_after": 460.09
+      },
+      "metrics": {
+        "pred_count_total": 436,
+        "exact_14_class": {
+          "tp": 100,
+          "fp": 336,
+          "fp_ignored": 0,
+          "fn": 1185,
+          "precision": 0.2294,
+          "recall": 0.0778,
+          "f1": 0.1162,
+          "map50_12supp": 0.0468,
+          "map75_12supp": 0.0095,
+          "map50_95_12supp": 0.0165,
+          "mean_matched_iou": 0.6942,
+          "per_class_ap50": {
+            "Hatchback": 0.0956,
+            "Sedan": 0.0,
+            "SUV": 0.0,
+            "MUV": 0.0,
+            "Bus": 0.3025,
+            "Truck": 0.06,
+            "Three-wheeler": 0.0,
+            "Two-wheeler": 0.1036,
+            "LCV": 0.0,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.0,
+            "Van": 0.0,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 210,
+          "fp": 226,
+          "fn": 1075,
+          "precision": 0.4817,
+          "recall": 0.1634,
+          "f1": 0.244,
+          "map50": 0.1649,
+          "map75": 0.0284,
+          "map50_95": 0.0565,
+          "per_coarse_ap50": {
+            "passenger_vehicle": 0.271,
+            "two_wheeler": 0.099,
+            "three_wheeler": 0.0,
+            "heavy_commercial": 0.2896
+          }
+        },
+        "class_agnostic_geom_recall": 0.2397,
+        "subsets": {
+          "distant_exact_recall": 0.0202,
+          "distant_geom_recall": 0.0303,
+          "near_exact_recall": 0.1643,
+          "near_geom_recall": 0.6464,
+          "heavy_occ_exact_recall": 0.0253,
+          "truncated_exact_recall": 0.1012,
+          "negative_frame_V7_F0140_fps": 0,
+          "small_lt2500_exact_recall": null,
+          "small_lt2500_geom_recall": 0.0653,
+          "mid_exact_recall": null,
+          "mid_geom_recall": 0.1667
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 0,
+          "cross_class_overlap_pairs_iou45": 17,
+          "total_overlap_pairs_iou45": 17,
+          "gts_with_ge2_preds_iou45": 17,
+          "duplicate_fp_count": 17,
+          "confounder_fp_count": 0
+        },
+        "is_coco_model": true,
+        "fp_per_frame": 5.14,
+        "class_agnostic_ap50": 0.3112,
+        "class_agnostic_ap75": 0.0619,
+        "exact_14_class_note": "COCO-80 model does not predict 14 UVH-26 subtypes; scored fairly via coarse_4_group & class_agnostic_geom.",
+        "per_video": {
+          "V1_urban_gantry": {
+            "frames": 8,
+            "gt": 378,
+            "preds": 102,
+            "exact_f1": null,
+            "coarse_precision": 0.5392,
+            "coarse_recall": 0.1455,
+            "coarse_f1": 0.2292,
+            "geom_recall": 0.1561,
+            "fp_per_frame": 5.88
+          },
+          "V2_highway_street_60fps": {
+            "frames": 8,
+            "gt": 89,
+            "preds": 55,
+            "exact_f1": null,
+            "coarse_precision": 0.6727,
+            "coarse_recall": 0.4157,
+            "coarse_f1": 0.5139,
+            "geom_recall": 0.4719,
+            "fp_per_frame": 2.25
+          },
+          "V3_dense_auto_junction": {
+            "frames": 8,
+            "gt": 373,
+            "preds": 146,
+            "exact_f1": null,
+            "coarse_precision": 0.3288,
+            "coarse_recall": 0.1287,
+            "coarse_f1": 0.185,
+            "geom_recall": 0.3324,
+            "fp_per_frame": 12.25
+          },
+          "V4_portrait_highway": {
+            "frames": 6,
+            "gt": 213,
+            "preds": 80,
+            "exact_f1": null,
+            "coarse_precision": 0.55,
+            "coarse_recall": 0.2066,
+            "coarse_f1": 0.3003,
+            "geom_recall": 0.2207,
+            "fp_per_frame": 6.0
+          },
+          "V5_portrait_dense_market": {
+            "frames": 6,
+            "gt": 209,
+            "preds": 33,
+            "exact_f1": null,
+            "coarse_precision": 0.4242,
+            "coarse_recall": 0.067,
+            "coarse_f1": 0.1157,
+            "geom_recall": 0.0861,
+            "fp_per_frame": 3.17
+          },
+          "V6_indian_street_closeup": {
+            "frames": 4,
+            "gt": 19,
+            "preds": 20,
+            "exact_f1": null,
+            "coarse_precision": 0.6,
+            "coarse_recall": 0.6316,
+            "coarse_f1": 0.6154,
+            "geom_recall": 0.9474,
+            "fp_per_frame": 2.0
+          },
+          "V7_overhead_sparse_road": {
+            "frames": 4,
+            "gt": 4,
+            "preds": 0,
+            "exact_f1": null,
+            "coarse_precision": 0.0,
+            "coarse_recall": 0.0,
+            "coarse_f1": 0.0,
+            "geom_recall": 0.0,
+            "fp_per_frame": 0.0
+          }
+        }
+      }
+    },
+    "YOLO26n_LOWCONF_010_BIKE": {
+      "model_xml": "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml",
+      "exec_devices": [
+        "GPU.0"
+      ],
+      "cpu_fallback_count": 0,
+      "latency_ms": {
+        "preprocess_mean": 29.844,
+        "infer_mean": 28.472,
+        "postprocess_mean": 29.816,
+        "e2e_mean": 88.131,
+        "e2e_p95": 188.952,
+        "e2e_fps": 11.347
+      },
+      "memory_mb": {
+        "rss_before": 519.01,
+        "rss_after": 520.77
+      },
+      "metrics": {
+        "pred_count_total": 763,
+        "exact_14_class": {
+          "tp": 137,
+          "fp": 626,
+          "fp_ignored": 0,
+          "fn": 1148,
+          "precision": 0.1796,
+          "recall": 0.1066,
+          "f1": 0.1338,
+          "map50_12supp": 0.0469,
+          "map75_12supp": 0.0095,
+          "map50_95_12supp": 0.0165,
+          "mean_matched_iou": 0.673,
+          "per_class_ap50": {
+            "Hatchback": 0.0956,
+            "Sedan": 0.0,
+            "SUV": 0.0,
+            "MUV": 0.0,
+            "Bus": 0.3025,
+            "Truck": 0.06,
+            "Three-wheeler": 0.0,
+            "Two-wheeler": 0.1036,
+            "LCV": 0.0,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.0008,
+            "Van": 0.0,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 280,
+          "fp": 483,
+          "fn": 1005,
+          "precision": 0.367,
+          "recall": 0.2179,
+          "f1": 0.2734,
+          "map50": 0.1642,
+          "map75": 0.0284,
+          "map50_95": 0.0563,
+          "per_coarse_ap50": {
+            "passenger_vehicle": 0.271,
+            "two_wheeler": 0.0961,
+            "three_wheeler": 0.0,
+            "heavy_commercial": 0.2896
+          }
+        },
+        "class_agnostic_geom_recall": 0.3214,
+        "subsets": {
+          "distant_exact_recall": 0.0438,
+          "distant_geom_recall": 0.0774,
+          "near_exact_recall": 0.1786,
+          "near_geom_recall": 0.7036,
+          "heavy_occ_exact_recall": 0.0506,
+          "truncated_exact_recall": 0.1131,
+          "negative_frame_V7_F0140_fps": 0,
+          "small_lt2500_exact_recall": null,
+          "small_lt2500_geom_recall": 0.1368,
+          "mid_exact_recall": null,
+          "mid_geom_recall": 0.2726
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 0,
+          "cross_class_overlap_pairs_iou45": 63,
+          "total_overlap_pairs_iou45": 63,
+          "gts_with_ge2_preds_iou45": 54,
+          "duplicate_fp_count": 62,
+          "confounder_fp_count": 7
+        },
+        "is_coco_model": true,
+        "fp_per_frame": 10.98,
+        "class_agnostic_ap50": 0.3095,
+        "class_agnostic_ap75": 0.0618,
+        "exact_14_class_note": "COCO-80 model does not predict 14 UVH-26 subtypes; scored fairly via coarse_4_group & class_agnostic_geom.",
+        "per_video": {
+          "V1_urban_gantry": {
+            "frames": 8,
+            "gt": 378,
+            "preds": 206,
+            "exact_f1": null,
+            "coarse_precision": 0.3738,
+            "coarse_recall": 0.2037,
+            "coarse_f1": 0.2637,
+            "geom_recall": 0.2196,
+            "fp_per_frame": 16.12
+          },
+          "V2_highway_street_60fps": {
+            "frames": 8,
+            "gt": 89,
+            "preds": 80,
+            "exact_f1": null,
+            "coarse_precision": 0.5875,
+            "coarse_recall": 0.5281,
+            "coarse_f1": 0.5562,
+            "geom_recall": 0.573,
+            "fp_per_frame": 4.12
+          },
+          "V3_dense_auto_junction": {
+            "frames": 8,
+            "gt": 373,
+            "preds": 222,
+            "exact_f1": null,
+            "coarse_precision": 0.2568,
+            "coarse_recall": 0.1528,
+            "coarse_f1": 0.1916,
+            "geom_recall": 0.4155,
+            "fp_per_frame": 20.62
+          },
+          "V4_portrait_highway": {
+            "frames": 6,
+            "gt": 213,
+            "preds": 136,
+            "exact_f1": null,
+            "coarse_precision": 0.4779,
+            "coarse_recall": 0.3052,
+            "coarse_f1": 0.3725,
+            "geom_recall": 0.3333,
+            "fp_per_frame": 11.83
+          },
+          "V5_portrait_dense_market": {
+            "frames": 6,
+            "gt": 209,
+            "preds": 98,
+            "exact_f1": null,
+            "coarse_precision": 0.2143,
+            "coarse_recall": 0.1005,
+            "coarse_f1": 0.1368,
+            "geom_recall": 0.1627,
+            "fp_per_frame": 12.83
+          },
+          "V6_indian_street_closeup": {
+            "frames": 4,
+            "gt": 19,
+            "preds": 20,
+            "exact_f1": null,
+            "coarse_precision": 0.6,
+            "coarse_recall": 0.6316,
+            "coarse_f1": 0.6154,
+            "geom_recall": 0.9474,
+            "fp_per_frame": 2.0
+          },
+          "V7_overhead_sparse_road": {
+            "frames": 4,
+            "gt": 4,
+            "preds": 1,
+            "exact_f1": null,
+            "coarse_precision": 1.0,
+            "coarse_recall": 0.25,
+            "coarse_f1": 0.4,
+            "geom_recall": 0.25,
+            "fp_per_frame": 0.0
+          }
+        }
+      }
+    },
+    "YOLO26s_PROD_025": {
+      "model_xml": "models/object_detection/yolo26s_640_openvino_model/yolo26s.xml",
+      "exec_devices": [
+        "GPU.0"
+      ],
+      "cpu_fallback_count": 0,
+      "latency_ms": {
+        "preprocess_mean": 20.206,
+        "infer_mean": 30.989,
+        "postprocess_mean": 18.617,
+        "e2e_mean": 69.811,
+        "e2e_p95": 92.79,
+        "e2e_fps": 14.324
+      },
+      "memory_mb": {
+        "rss_before": 556.09,
+        "rss_after": 558.54
+      },
+      "metrics": {
+        "pred_count_total": 712,
+        "exact_14_class": {
+          "tp": 167,
+          "fp": 545,
+          "fp_ignored": 0,
+          "fn": 1118,
+          "precision": 0.2346,
+          "recall": 0.13,
+          "f1": 0.1673,
+          "map50_12supp": 0.0631,
+          "map75_12supp": 0.0138,
+          "map50_95_12supp": 0.0212,
+          "mean_matched_iou": 0.6684,
+          "per_class_ap50": {
+            "Hatchback": 0.1109,
+            "Sedan": 0.0,
+            "SUV": 0.0,
+            "MUV": 0.0,
+            "Bus": 0.3161,
+            "Truck": 0.1956,
+            "Three-wheeler": 0.0,
+            "Two-wheeler": 0.1351,
+            "LCV": 0.0,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.0,
+            "Van": 0.0,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 323,
+          "fp": 389,
+          "fn": 962,
+          "precision": 0.4537,
+          "recall": 0.2514,
+          "f1": 0.3235,
+          "map50": 0.2093,
+          "map75": 0.0341,
+          "map50_95": 0.0699,
+          "per_coarse_ap50": {
+            "passenger_vehicle": 0.3196,
+            "two_wheeler": 0.1294,
+            "three_wheeler": 0.0,
+            "heavy_commercial": 0.3882
+          }
+        },
+        "class_agnostic_geom_recall": 0.3463,
+        "subsets": {
+          "distant_exact_recall": 0.0606,
+          "distant_geom_recall": 0.0943,
+          "near_exact_recall": 0.2321,
+          "near_geom_recall": 0.7321,
+          "heavy_occ_exact_recall": 0.038,
+          "truncated_exact_recall": 0.1429,
+          "negative_frame_V7_F0140_fps": 0,
+          "small_lt2500_exact_recall": null,
+          "small_lt2500_geom_recall": 0.1413,
+          "mid_exact_recall": null,
+          "mid_geom_recall": 0.2994
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 0,
+          "cross_class_overlap_pairs_iou45": 33,
+          "total_overlap_pairs_iou45": 33,
+          "gts_with_ge2_preds_iou45": 32,
+          "duplicate_fp_count": 34,
+          "confounder_fp_count": 1
+        },
+        "is_coco_model": true,
+        "fp_per_frame": 8.84,
+        "class_agnostic_ap50": 0.3506,
+        "class_agnostic_ap75": 0.0645,
+        "exact_14_class_note": "COCO-80 model does not predict 14 UVH-26 subtypes; scored fairly via coarse_4_group & class_agnostic_geom.",
+        "per_video": {
+          "V1_urban_gantry": {
+            "frames": 8,
+            "gt": 378,
+            "preds": 184,
+            "exact_f1": null,
+            "coarse_precision": 0.4511,
+            "coarse_recall": 0.2196,
+            "coarse_f1": 0.2954,
+            "geom_recall": 0.2275,
+            "fp_per_frame": 12.62
+          },
+          "V2_highway_street_60fps": {
+            "frames": 8,
+            "gt": 89,
+            "preds": 70,
+            "exact_f1": null,
+            "coarse_precision": 0.6429,
+            "coarse_recall": 0.5056,
+            "coarse_f1": 0.566,
+            "geom_recall": 0.5281,
+            "fp_per_frame": 3.12
+          },
+          "V3_dense_auto_junction": {
+            "frames": 8,
+            "gt": 373,
+            "preds": 225,
+            "exact_f1": null,
+            "coarse_precision": 0.3156,
+            "coarse_recall": 0.1903,
+            "coarse_f1": 0.2375,
+            "geom_recall": 0.4504,
+            "fp_per_frame": 19.25
+          },
+          "V4_portrait_highway": {
+            "frames": 6,
+            "gt": 213,
+            "preds": 147,
+            "exact_f1": null,
+            "coarse_precision": 0.5374,
+            "coarse_recall": 0.3709,
+            "coarse_f1": 0.4389,
+            "geom_recall": 0.3944,
+            "fp_per_frame": 11.33
+          },
+          "V5_portrait_dense_market": {
+            "frames": 6,
+            "gt": 209,
+            "preds": 63,
+            "exact_f1": null,
+            "coarse_precision": 0.4444,
+            "coarse_recall": 0.134,
+            "coarse_f1": 0.2059,
+            "geom_recall": 0.177,
+            "fp_per_frame": 5.83
+          },
+          "V6_indian_street_closeup": {
+            "frames": 4,
+            "gt": 19,
+            "preds": 19,
+            "exact_f1": null,
+            "coarse_precision": 0.6842,
+            "coarse_recall": 0.6842,
+            "coarse_f1": 0.6842,
+            "geom_recall": 1.0,
+            "fp_per_frame": 1.5
+          },
+          "V7_overhead_sparse_road": {
+            "frames": 4,
+            "gt": 4,
+            "preds": 4,
+            "exact_f1": null,
+            "coarse_precision": 1.0,
+            "coarse_recall": 1.0,
+            "coarse_f1": 1.0,
+            "geom_recall": 1.0,
+            "fp_per_frame": 0.0
+          }
+        }
+      }
+    },
+    "UVH26_BASE_640": {
+      "model_xml": "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.xml",
+      "exec_devices": [
+        "GPU.0"
+      ],
+      "cpu_fallback_count": 0,
+      "latency_ms": {
+        "preprocess_mean": 21.404,
+        "infer_mean": 26.999,
+        "postprocess_mean": 10.67,
+        "e2e_mean": 59.073,
+        "e2e_p95": 71.64,
+        "e2e_fps": 16.928
+      },
+      "metrics": {
+        "pred_count_total": 1251,
+        "exact_14_class": {
+          "tp": 470,
+          "fp": 775,
+          "fp_ignored": 6,
+          "fn": 815,
+          "precision": 0.3775,
+          "recall": 0.3658,
+          "f1": 0.3715,
+          "map50_12supp": 0.1859,
+          "map75_12supp": 0.0346,
+          "map50_95_12supp": 0.064,
+          "mean_matched_iou": 0.6856,
+          "per_class_ap50": {
+            "Hatchback": 0.106,
+            "Sedan": 0.117,
+            "SUV": 0.0591,
+            "MUV": 0.2897,
+            "Bus": 0.2696,
+            "Truck": 0.1237,
+            "Three-wheeler": 0.3623,
+            "Two-wheeler": 0.3649,
+            "LCV": 0.1447,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.354,
+            "Van": 0.0396,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 609,
+          "fp": 636,
+          "fn": 676,
+          "precision": 0.4892,
+          "recall": 0.4739,
+          "f1": 0.4814,
+          "map50": 0.3537,
+          "map75": 0.0508,
+          "map50_95": 0.1104,
+          "per_coarse_ap50": {
+            "passenger_vehicle": 0.3648,
+            "two_wheeler": 0.3685,
+            "three_wheeler": 0.3623,
+            "heavy_commercial": 0.3191
+          }
+        },
+        "class_agnostic_geom_recall": 0.5113,
+        "subsets": {
+          "distant_exact_recall": 0.1684,
+          "distant_geom_recall": 0.2357,
+          "near_exact_recall": 0.575,
+          "near_geom_recall": 0.8286,
+          "heavy_occ_exact_recall": 0.2025,
+          "truncated_exact_recall": 0.4762,
+          "negative_frame_V7_F0140_fps": 0,
+          "small_lt2500_exact_recall": 0.2371,
+          "small_lt2500_geom_recall": 0.3237,
+          "mid_exact_recall": 0.3658,
+          "mid_geom_recall": 0.5014
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 52,
+          "cross_class_overlap_pairs_iou45": 18,
+          "total_overlap_pairs_iou45": 70,
+          "gts_with_ge2_preds_iou45": 30,
+          "duplicate_fp_count": 85,
+          "confounder_fp_count": 26
+        },
+        "is_coco_model": false,
+        "fp_per_frame": 17.61,
+        "class_agnostic_ap50": 0.3866,
+        "class_agnostic_ap75": 0.0498,
+        "per_video": {
+          "V1_urban_gantry": {
+            "frames": 8,
+            "gt": 378,
+            "preds": 353,
+            "exact_f1": 0.2244,
+            "coarse_precision": 0.3343,
+            "coarse_recall": 0.3122,
+            "coarse_f1": 0.3228,
+            "geom_recall": 0.3386,
+            "fp_per_frame": 33.88
+          },
+          "V2_highway_street_60fps": {
+            "frames": 8,
+            "gt": 89,
+            "preds": 69,
+            "exact_f1": 0.5063,
+            "coarse_precision": 0.7101,
+            "coarse_recall": 0.5506,
+            "coarse_f1": 0.6203,
+            "geom_recall": 0.618,
+            "fp_per_frame": 3.62
+          },
+          "V3_dense_auto_junction": {
+            "frames": 8,
+            "gt": 373,
+            "preds": 408,
+            "exact_f1": 0.5109,
+            "coarse_precision": 0.5665,
+            "coarse_recall": 0.6166,
+            "coarse_f1": 0.5905,
+            "geom_recall": 0.6676,
+            "fp_per_frame": 25.88
+          },
+          "V4_portrait_highway": {
+            "frames": 6,
+            "gt": 213,
+            "preds": 228,
+            "exact_f1": 0.3098,
+            "coarse_precision": 0.4735,
+            "coarse_recall": 0.5023,
+            "coarse_f1": 0.4875,
+            "geom_recall": 0.5258,
+            "fp_per_frame": 26.33
+          },
+          "V5_portrait_dense_market": {
+            "frames": 6,
+            "gt": 209,
+            "preds": 153,
+            "exact_f1": 0.4333,
+            "coarse_precision": 0.6026,
+            "coarse_recall": 0.4354,
+            "coarse_f1": 0.5056,
+            "geom_recall": 0.445,
+            "fp_per_frame": 12.17
+          },
+          "V6_indian_street_closeup": {
+            "frames": 4,
+            "gt": 19,
+            "preds": 30,
+            "exact_f1": 0.1224,
+            "coarse_precision": 0.3667,
+            "coarse_recall": 0.5789,
+            "coarse_f1": 0.449,
+            "geom_recall": 0.8947,
+            "fp_per_frame": 6.75
+          },
+          "V7_overhead_sparse_road": {
+            "frames": 4,
+            "gt": 4,
+            "preds": 10,
+            "exact_f1": 0.0,
+            "coarse_precision": 0.3,
+            "coarse_recall": 0.75,
+            "coarse_f1": 0.4286,
+            "geom_recall": 0.75,
+            "fp_per_frame": 2.5
+          }
+        }
+      }
+    },
+    "EXP_S7_COMB1": {
+      "model_xml": "dual_aspect(544x960 + 960x544)",
+      "exec_devices": [
+        "GPU.0"
+      ],
+      "auto_mode_exec_devices": {
+        "landscape": [
+          "GPU.0"
+        ],
+        "portrait": [
+          "GPU.0"
+        ]
+      },
+      "cpu_fallback_count": 0,
+      "latency_ms": {
+        "preprocess_mean": 29.278,
+        "infer_mean": 33.126,
+        "postprocess_mean": 11.424,
+        "e2e_mean": 73.827,
+        "e2e_p95": 92.527,
+        "e2e_fps": 13.545
+      },
+      "metrics": {
+        "pred_count_total": 1342,
+        "exact_14_class": {
+          "tp": 492,
+          "fp": 833,
+          "fp_ignored": 17,
+          "fn": 793,
+          "precision": 0.3713,
+          "recall": 0.3829,
+          "f1": 0.377,
+          "map50_12supp": 0.2114,
+          "map75_12supp": 0.0303,
+          "map50_95_12supp": 0.0725,
+          "mean_matched_iou": 0.6806,
+          "per_class_ap50": {
+            "Hatchback": 0.1043,
+            "Sedan": 0.2257,
+            "SUV": 0.2191,
+            "MUV": 0.3277,
+            "Bus": 0.2437,
+            "Truck": 0.2838,
+            "Three-wheeler": 0.356,
+            "Two-wheeler": 0.3335,
+            "LCV": 0.134,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.3096,
+            "Van": 0.0,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 625,
+          "fp": 700,
+          "fn": 660,
+          "precision": 0.4717,
+          "recall": 0.4864,
+          "f1": 0.4789,
+          "map50": 0.3522,
+          "map75": 0.041,
+          "map50_95": 0.1066,
+          "per_coarse_ap50": {
+            "passenger_vehicle": 0.3624,
+            "two_wheeler": 0.3414,
+            "three_wheeler": 0.356,
+            "heavy_commercial": 0.3491
+          }
+        },
+        "class_agnostic_geom_recall": 0.5097,
+        "subsets": {
+          "distant_exact_recall": 0.1886,
+          "distant_geom_recall": 0.2727,
+          "near_exact_recall": 0.6,
+          "near_geom_recall": 0.8071,
+          "heavy_occ_exact_recall": 0.1392,
+          "truncated_exact_recall": 0.4524,
+          "negative_frame_V7_F0140_fps": 0,
+          "small_lt2500_exact_recall": 0.2629,
+          "small_lt2500_geom_recall": 0.3571,
+          "mid_exact_recall": 0.3785,
+          "mid_geom_recall": 0.4915
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 2,
+          "cross_class_overlap_pairs_iou45": 24,
+          "total_overlap_pairs_iou45": 26,
+          "gts_with_ge2_preds_iou45": 25,
+          "duplicate_fp_count": 40,
+          "confounder_fp_count": 22
+        },
+        "is_coco_model": false,
+        "fp_per_frame": 18.93,
+        "class_agnostic_ap50": 0.3601,
+        "class_agnostic_ap75": 0.0385,
+        "per_video": {
+          "V1_urban_gantry": {
+            "frames": 8,
+            "gt": 378,
+            "preds": 402,
+            "exact_f1": 0.2359,
+            "coarse_precision": 0.3284,
+            "coarse_recall": 0.3492,
+            "coarse_f1": 0.3385,
+            "geom_recall": 0.3651,
+            "fp_per_frame": 38.75
+          },
+          "V2_highway_street_60fps": {
+            "frames": 8,
+            "gt": 89,
+            "preds": 72,
+            "exact_f1": 0.472,
+            "coarse_precision": 0.6389,
+            "coarse_recall": 0.5169,
+            "coarse_f1": 0.5714,
+            "geom_recall": 0.5281,
+            "fp_per_frame": 4.25
+          },
+          "V3_dense_auto_junction": {
+            "frames": 8,
+            "gt": 373,
+            "preds": 422,
+            "exact_f1": 0.5248,
+            "coarse_precision": 0.5655,
+            "coarse_recall": 0.6247,
+            "coarse_f1": 0.5936,
+            "geom_recall": 0.6568,
+            "fp_per_frame": 25.75
+          },
+          "V4_portrait_highway": {
+            "frames": 6,
+            "gt": 213,
+            "preds": 271,
+            "exact_f1": 0.3048,
+            "coarse_precision": 0.4173,
+            "coarse_recall": 0.5211,
+            "coarse_f1": 0.4635,
+            "geom_recall": 0.5399,
+            "fp_per_frame": 32.17
+          },
+          "V5_portrait_dense_market": {
+            "frames": 6,
+            "gt": 209,
+            "preds": 149,
+            "exact_f1": 0.4551,
+            "coarse_precision": 0.619,
+            "coarse_recall": 0.4354,
+            "coarse_f1": 0.5112,
+            "geom_recall": 0.4402,
+            "fp_per_frame": 11.0
+          },
+          "V6_indian_street_closeup": {
+            "frames": 4,
+            "gt": 19,
+            "preds": 20,
+            "exact_f1": 0.1026,
+            "coarse_precision": 0.4,
+            "coarse_recall": 0.4211,
+            "coarse_f1": 0.4103,
+            "geom_recall": 0.7368,
+            "fp_per_frame": 4.5
+          },
+          "V7_overhead_sparse_road": {
+            "frames": 4,
+            "gt": 4,
+            "preds": 6,
+            "exact_f1": 0.0,
+            "coarse_precision": 0.6667,
+            "coarse_recall": 1.0,
+            "coarse_f1": 0.8,
+            "geom_recall": 1.0,
+            "fp_per_frame": 1.5
+          }
+        }
+      }
+    },
+    "EXP_S7_DUAL_PERSON_GUARD": {
+      "description": "EXP_S7_COMB1 + YOLO26n(conf>=0.30 person) pedestrian-veto guard on Two-wheeler/bicycle < 0.65",
+      "pedestrian_boxes_vetoed_at_010": 16,
+      "exec_devices": [
+        "GPU.0"
+      ],
+      "cpu_fallback_count": 0,
+      "latency_ms": {
+        "combined_dual_e2e_mean": 146.09,
+        "combined_dual_e2e_fps": 6.845
+      },
+      "metrics": {
+        "pred_count_total": 1326,
+        "exact_14_class": {
+          "tp": 479,
+          "fp": 830,
+          "fp_ignored": 17,
+          "fn": 806,
+          "precision": 0.3659,
+          "recall": 0.3728,
+          "f1": 0.3693,
+          "map50_12supp": 0.1961,
+          "map75_12supp": 0.0257,
+          "map50_95_12supp": 0.0663,
+          "mean_matched_iou": 0.6804,
+          "per_class_ap50": {
+            "Hatchback": 0.1043,
+            "Sedan": 0.2257,
+            "SUV": 0.2191,
+            "MUV": 0.3277,
+            "Bus": 0.2437,
+            "Truck": 0.2838,
+            "Three-wheeler": 0.356,
+            "Two-wheeler": 0.3183,
+            "LCV": 0.134,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.1413,
+            "Van": 0.0,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 612,
+          "fp": 697,
+          "fn": 673,
+          "precision": 0.4675,
+          "recall": 0.4763,
+          "f1": 0.4719,
+          "map50": 0.3467,
+          "map75": 0.0407,
+          "map50_95": 0.105,
+          "per_coarse_ap50": {
+            "passenger_vehicle": 0.3624,
+            "two_wheeler": 0.3193,
+            "three_wheeler": 0.356,
+            "heavy_commercial": 0.3491
+          }
+        },
+        "class_agnostic_geom_recall": 0.5004,
+        "subsets": {
+          "distant_exact_recall": 0.1886,
+          "distant_geom_recall": 0.2727,
+          "near_exact_recall": 0.5679,
+          "near_geom_recall": 0.7786,
+          "heavy_occ_exact_recall": 0.1139,
+          "truncated_exact_recall": 0.4464,
+          "negative_frame_V7_F0140_fps": 0,
+          "small_lt2500_exact_recall": 0.2614,
+          "small_lt2500_geom_recall": 0.3556,
+          "mid_exact_recall": 0.3729,
+          "mid_geom_recall": 0.4859
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 2,
+          "cross_class_overlap_pairs_iou45": 23,
+          "total_overlap_pairs_iou45": 25,
+          "gts_with_ge2_preds_iou45": 24,
+          "duplicate_fp_count": 36,
+          "confounder_fp_count": 21
+        },
+        "is_coco_model": false,
+        "fp_per_frame": 18.86,
+        "class_agnostic_ap50": 0.3539,
+        "class_agnostic_ap75": 0.0382,
+        "per_video": {
+          "V1_urban_gantry": {
+            "frames": 8,
+            "gt": 378,
+            "preds": 402,
+            "exact_f1": 0.2359,
+            "coarse_precision": 0.3284,
+            "coarse_recall": 0.3492,
+            "coarse_f1": 0.3385,
+            "geom_recall": 0.3651,
+            "fp_per_frame": 38.75
+          },
+          "V2_highway_street_60fps": {
+            "frames": 8,
+            "gt": 89,
+            "preds": 65,
+            "exact_f1": 0.4156,
+            "coarse_precision": 0.6154,
+            "coarse_recall": 0.4494,
+            "coarse_f1": 0.5195,
+            "geom_recall": 0.4719,
+            "fp_per_frame": 4.12
+          },
+          "V3_dense_auto_junction": {
+            "frames": 8,
+            "gt": 373,
+            "preds": 422,
+            "exact_f1": 0.5248,
+            "coarse_precision": 0.5655,
+            "coarse_recall": 0.6247,
+            "coarse_f1": 0.5936,
+            "geom_recall": 0.6568,
+            "fp_per_frame": 25.75
+          },
+          "V4_portrait_highway": {
+            "frames": 6,
+            "gt": 213,
+            "preds": 270,
+            "exact_f1": 0.3054,
+            "coarse_precision": 0.4189,
+            "coarse_recall": 0.5211,
+            "coarse_f1": 0.4644,
+            "geom_recall": 0.5399,
+            "fp_per_frame": 32.0
+          },
+          "V5_portrait_dense_market": {
+            "frames": 6,
+            "gt": 209,
+            "preds": 141,
+            "exact_f1": 0.4253,
+            "coarse_precision": 0.6043,
+            "coarse_recall": 0.4019,
+            "coarse_f1": 0.4828,
+            "geom_recall": 0.4067,
+            "fp_per_frame": 10.83
+          },
+          "V6_indian_street_closeup": {
+            "frames": 4,
+            "gt": 19,
+            "preds": 20,
+            "exact_f1": 0.1026,
+            "coarse_precision": 0.4,
+            "coarse_recall": 0.4211,
+            "coarse_f1": 0.4103,
+            "geom_recall": 0.7368,
+            "fp_per_frame": 4.5
+          },
+          "V7_overhead_sparse_road": {
+            "frames": 4,
+            "gt": 4,
+            "preds": 6,
+            "exact_f1": 0.0,
+            "coarse_precision": 0.6667,
+            "coarse_recall": 1.0,
+            "coarse_f1": 0.8,
+            "geom_recall": 1.0,
+            "fp_per_frame": 1.5
+          }
+        }
+      }
+    },
+    "EXP_S7_COMB2_800": {
+      "model_xml": "evaluation/uvh26/phase6/stage4/experimental_models/ov_fp16_800x800/UVH-26-MV-YOLOv11-S.xml",
+      "exec_devices": [
+        "GPU.0"
+      ],
+      "cpu_fallback_count": 0,
+      "latency_ms": {
+        "preprocess_mean": 30.453,
+        "infer_mean": 38.996,
+        "postprocess_mean": 11.486,
+        "e2e_mean": 80.935,
+        "e2e_p95": 107.695,
+        "e2e_fps": 12.356
+      },
+      "metrics": {
+        "pred_count_total": 1359,
+        "exact_14_class": {
+          "tp": 492,
+          "fp": 852,
+          "fp_ignored": 15,
+          "fn": 793,
+          "precision": 0.3661,
+          "recall": 0.3829,
+          "f1": 0.3743,
+          "map50_12supp": 0.208,
+          "map75_12supp": 0.0377,
+          "map50_95_12supp": 0.0758,
+          "mean_matched_iou": 0.6808,
+          "per_class_ap50": {
+            "Hatchback": 0.1084,
+            "Sedan": 0.1499,
+            "SUV": 0.0938,
+            "MUV": 0.3308,
+            "Bus": 0.2434,
+            "Truck": 0.1187,
+            "Three-wheeler": 0.3502,
+            "Two-wheeler": 0.3684,
+            "LCV": 0.1753,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.3891,
+            "Van": 0.1683,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 619,
+          "fp": 725,
+          "fn": 666,
+          "precision": 0.4606,
+          "recall": 0.4817,
+          "f1": 0.4709,
+          "map50": 0.3489,
+          "map75": 0.04,
+          "map50_95": 0.1042,
+          "per_coarse_ap50": {
+            "passenger_vehicle": 0.3499,
+            "two_wheeler": 0.3765,
+            "three_wheeler": 0.3502,
+            "heavy_commercial": 0.319
+          }
+        },
+        "class_agnostic_geom_recall": 0.5222,
+        "subsets": {
+          "distant_exact_recall": 0.1886,
+          "distant_geom_recall": 0.2761,
+          "near_exact_recall": 0.5786,
+          "near_geom_recall": 0.7857,
+          "heavy_occ_exact_recall": 0.2025,
+          "truncated_exact_recall": 0.4286,
+          "negative_frame_V7_F0140_fps": 0,
+          "small_lt2500_exact_recall": 0.2675,
+          "small_lt2500_geom_recall": 0.3617,
+          "mid_exact_recall": 0.387,
+          "mid_geom_recall": 0.5212
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 8,
+          "cross_class_overlap_pairs_iou45": 21,
+          "total_overlap_pairs_iou45": 29,
+          "gts_with_ge2_preds_iou45": 24,
+          "duplicate_fp_count": 38,
+          "confounder_fp_count": 25
+        },
+        "is_coco_model": false,
+        "fp_per_frame": 19.36,
+        "class_agnostic_ap50": 0.371,
+        "class_agnostic_ap75": 0.0396,
+        "per_video": {
+          "V1_urban_gantry": {
+            "frames": 8,
+            "gt": 378,
+            "preds": 410,
+            "exact_f1": 0.2157,
+            "coarse_precision": 0.2878,
+            "coarse_recall": 0.3122,
+            "coarse_f1": 0.2995,
+            "geom_recall": 0.3439,
+            "fp_per_frame": 40.62
+          },
+          "V2_highway_street_60fps": {
+            "frames": 8,
+            "gt": 89,
+            "preds": 73,
+            "exact_f1": 0.4938,
+            "coarse_precision": 0.6986,
+            "coarse_recall": 0.573,
+            "coarse_f1": 0.6296,
+            "geom_recall": 0.6629,
+            "fp_per_frame": 4.12
+          },
+          "V3_dense_auto_junction": {
+            "frames": 8,
+            "gt": 373,
+            "preds": 441,
+            "exact_f1": 0.5136,
+            "coarse_precision": 0.5473,
+            "coarse_recall": 0.6354,
+            "coarse_f1": 0.5881,
+            "geom_recall": 0.6917,
+            "fp_per_frame": 28.25
+          },
+          "V4_portrait_highway": {
+            "frames": 6,
+            "gt": 213,
+            "preds": 259,
+            "exact_f1": 0.3162,
+            "coarse_precision": 0.4275,
+            "coarse_recall": 0.5117,
+            "coarse_f1": 0.4658,
+            "geom_recall": 0.5352,
+            "fp_per_frame": 30.17
+          },
+          "V5_portrait_dense_market": {
+            "frames": 6,
+            "gt": 209,
+            "preds": 150,
+            "exact_f1": 0.4719,
+            "coarse_precision": 0.6259,
+            "coarse_recall": 0.4402,
+            "coarse_f1": 0.5169,
+            "geom_recall": 0.445,
+            "fp_per_frame": 10.5
+          },
+          "V6_indian_street_closeup": {
+            "frames": 4,
+            "gt": 19,
+            "preds": 20,
+            "exact_f1": 0.1026,
+            "coarse_precision": 0.5,
+            "coarse_recall": 0.5263,
+            "coarse_f1": 0.5128,
+            "geom_recall": 0.7895,
+            "fp_per_frame": 4.5
+          },
+          "V7_overhead_sparse_road": {
+            "frames": 4,
+            "gt": 4,
+            "preds": 6,
+            "exact_f1": 0.0,
+            "coarse_precision": 0.3333,
+            "coarse_recall": 0.5,
+            "coarse_f1": 0.4,
+            "geom_recall": 0.5,
+            "fp_per_frame": 1.5
+          }
+        }
+      }
+    },
+    "EXP_S7_COMB1_E3_TRACKED": {
+      "note": "Tracked causal ByteTrack E3 outputs over 3,035 contiguous frames evaluated strictly on the 44 Stage 1 frames (coasting=False, threshold=0.10).",
+      "contiguous_stream_frames": 3035,
+      "exec_devices": [
+        "GPU.0"
+      ],
+      "cpu_fallback_count": 0,
+      "latency_ms": {
+        "detector_e2e_mean": 69.725,
+        "bytetrack_e3_mean": 10.764,
+        "combined_mean": 80.489,
+        "combined_fps": 12.424
+      },
+      "metrics": {
+        "pred_count_total": 1175,
+        "exact_14_class": {
+          "tp": 479,
+          "fp": 684,
+          "fp_ignored": 12,
+          "fn": 806,
+          "precision": 0.4119,
+          "recall": 0.3728,
+          "f1": 0.3913,
+          "map50_12supp": 0.1944,
+          "map75_12supp": 0.0251,
+          "map50_95_12supp": 0.0641,
+          "mean_matched_iou": 0.6773,
+          "per_class_ap50": {
+            "Hatchback": 0.0889,
+            "Sedan": 0.1369,
+            "SUV": 0.1267,
+            "MUV": 0.3613,
+            "Bus": 0.2639,
+            "Truck": 0.3291,
+            "Three-wheeler": 0.3558,
+            "Two-wheeler": 0.2547,
+            "LCV": 0.1699,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.2252,
+            "Van": 0.0198,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 584,
+          "fp": 579,
+          "fn": 701,
+          "precision": 0.5021,
+          "recall": 0.4545,
+          "f1": 0.4771,
+          "map50": 0.3109,
+          "map75": 0.0348,
+          "map50_95": 0.0926,
+          "per_coarse_ap50": {
+            "passenger_vehicle": 0.2898,
+            "two_wheeler": 0.2583,
+            "three_wheeler": 0.3558,
+            "heavy_commercial": 0.3397
+          }
+        },
+        "class_agnostic_geom_recall": 0.4747,
+        "subsets": {
+          "distant_exact_recall": 0.1953,
+          "distant_geom_recall": 0.2626,
+          "near_exact_recall": 0.5679,
+          "near_geom_recall": 0.7429,
+          "heavy_occ_exact_recall": 0.1013,
+          "truncated_exact_recall": 0.4226,
+          "negative_frame_V7_F0140_fps": 0,
+          "small_lt2500_exact_recall": 0.2675,
+          "small_lt2500_geom_recall": 0.3404,
+          "mid_exact_recall": 0.3701,
+          "mid_geom_recall": 0.4576
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 3,
+          "cross_class_overlap_pairs_iou45": 4,
+          "total_overlap_pairs_iou45": 7,
+          "gts_with_ge2_preds_iou45": 8,
+          "duplicate_fp_count": 17,
+          "confounder_fp_count": 13
+        },
+        "is_coco_model": false,
+        "fp_per_frame": 15.55,
+        "class_agnostic_ap50": 0.3056,
+        "class_agnostic_ap75": 0.031,
+        "per_video": {
+          "V1_urban_gantry": {
+            "frames": 8,
+            "gt": 378,
+            "preds": 343,
+            "exact_f1": 0.2302,
+            "coarse_precision": 0.344,
+            "coarse_recall": 0.3122,
+            "coarse_f1": 0.3273,
+            "geom_recall": 0.3307,
+            "fp_per_frame": 32.5
+          },
+          "V2_highway_street_60fps": {
+            "frames": 8,
+            "gt": 89,
+            "preds": 59,
+            "exact_f1": 0.4459,
+            "coarse_precision": 0.6271,
+            "coarse_recall": 0.4157,
+            "coarse_f1": 0.5,
+            "geom_recall": 0.4831,
+            "fp_per_frame": 3.25
+          },
+          "V3_dense_auto_junction": {
+            "frames": 8,
+            "gt": 373,
+            "preds": 390,
+            "exact_f1": 0.5623,
+            "coarse_precision": 0.622,
+            "coarse_recall": 0.6354,
+            "coarse_f1": 0.6286,
+            "geom_recall": 0.6461,
+            "fp_per_frame": 21.12
+          },
+          "V4_portrait_highway": {
+            "frames": 6,
+            "gt": 213,
+            "preds": 246,
+            "exact_f1": 0.3377,
+            "coarse_precision": 0.4444,
+            "coarse_recall": 0.507,
+            "coarse_f1": 0.4737,
+            "geom_recall": 0.507,
+            "fp_per_frame": 27.67
+          },
+          "V5_portrait_dense_market": {
+            "frames": 6,
+            "gt": 209,
+            "preds": 118,
+            "exact_f1": 0.4404,
+            "coarse_precision": 0.678,
+            "coarse_recall": 0.3828,
+            "coarse_f1": 0.4893,
+            "geom_recall": 0.3876,
+            "fp_per_frame": 7.67
+          },
+          "V6_indian_street_closeup": {
+            "frames": 4,
+            "gt": 19,
+            "preds": 14,
+            "exact_f1": 0.1212,
+            "coarse_precision": 0.2143,
+            "coarse_recall": 0.1579,
+            "coarse_f1": 0.1818,
+            "geom_recall": 0.5789,
+            "fp_per_frame": 3.0
+          },
+          "V7_overhead_sparse_road": {
+            "frames": 4,
+            "gt": 4,
+            "preds": 5,
+            "exact_f1": 0.0,
+            "coarse_precision": 0.2,
+            "coarse_recall": 0.25,
+            "coarse_f1": 0.2222,
+            "geom_recall": 0.25,
+            "fp_per_frame": 1.25
+          }
+        }
+      }
+    }
+  },
+  "fallback_verification": {
+    "strict_gpu_true_rejects_cpu": false,
+    "cpu_fallback_exec_devices": [
+      "CPU"
+    ],
+    "gpu_exec_devices": [
+      "GPU.0"
+    ],
+    "sample_frame": "V1_urban_gantry__F0030",
+    "gpu_det_count": 45,
+    "cpu_det_count": 45,
+    "gpu_e2e_ms": 97.367,
+    "cpu_e2e_ms": 318.059
+  },
+  "exploratory_ref_p34": {
+    "video": "datasets/uploaded_media/videos/1796829077_13269027_3840_2160_30fps.mp4",
+    "frames_evaluated": 60,
+    "unique_confirmed_track_ids": 132,
+    "e2e_det_ms_mean": 37.617,
+    "e2e_det_fps": 26.584,
+    "tracked_class_observations": {
+      "Hatchback": 2080,
+      "Sedan": 1400,
+      "Three-wheeler": 1204,
+      "LCV": 472,
+      "Two-wheeler": 445,
+      "Bus": 246,
+      "SUV": 238,
+      "Van": 60,
+      "Truck": 49,
+      "MUV": 1
+    },
+    "note": "Unannotated external reference clip; exploratory consistency & GPU speed verification only."
+  }
+}

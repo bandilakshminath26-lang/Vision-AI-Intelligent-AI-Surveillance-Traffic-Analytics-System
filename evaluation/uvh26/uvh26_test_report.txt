@@ -1,0 +1,163 @@
+================================================================================
+VISIONGUARD AI — UVH-26 YOLOv11-S ISOLATED COMPATIBILITY & INFERENCE TEST REPORT
+================================================================================
+Timestamp: 2026-12-10
+Mode: Isolated CPU Evaluation Only (No Production Code/Config/Model Changes)
+
+1. CHECKPOINT VERIFICATION
+--------------------------
+Checkpoint Path     : C:\Users\Lakshminath Bandi\OneDrive\Desktop\IMAGE AND VIDEO RECOGNIZATION-PROJ\AI-VISION-SYSTEM\models\uvh26\weights\YOLOv11-S\UVH-26-MV-YOLOv11-S.pt
+Regular File Exists : True (PASS)
+File Size           : 57,142,241 bytes (54.495 MiB / 57.142 MB)
+SHA-256 (Measured)  : 12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150
+SHA-256 (Expected)  : 12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150
+Verification Status : PASS (exact size & checksum match)
+
+2. ISOLATED TEST ENVIRONMENT
+----------------------------
+Virtual Environment : C:\Users\Lakshminath Bandi\OneDrive\Desktop\IMAGE AND VIDEO RECOGNIZATION-PROJ\AI-VISION-SYSTEM\.venv-uvh-test
+Python Version      : 3.11.18
+PyTorch             : 2.15.0+cpu
+TorchVision         : 0.29.2+cpu
+Ultralytics         : 8.4.231
+OpenCV              : 5.1.0 (opencv-python / opencv-python-headless 5.1.0.95)
+Production .venv    : Untouched
+
+3. MODEL LOADING & ARCHITECTURE INSPECTION
+------------------------------------------
+Model Loading Status: PASS (0 errors, 0 warnings)
+Model Loading Time  : 463.38 ms
+Framework Class     : DetectionModel (task='detect', yaml_file='yolo11s.yaml')
+Architecture Summary: YOLO11s — 181 layers, 9,433,210 parameters, 0 gradients, 21.69 GFLOPs (21.7 GFLOPs reported)
+End-to-End Head     : False (standard Detect head requiring external NMS)
+Total Classes       : 14
+
+Complete Class Mapping (from model.names):
+  0  : Hatchback
+  1  : Sedan
+  2  : SUV
+  3  : MUV
+  4  : Bus
+  5  : Truck
+  6  : Three-wheeler
+  7  : Two-wheeler
+  8  : LCV
+  9  : Mini-bus
+  10 : tempo-traveller
+  11 : bicycle
+  12 : Van
+  13 : Others
+
+4. EVALUATION FRAME SELECTION
+-----------------------------
+Source Video        : datasets/uploaded_media/videos/1796829077_13269027_3840_2160_30fps.mp4
+Frame Index         : 6 (3840x2160 -> 960x540 via cv2.INTER_AREA)
+Pre-saved Re-use    : Existing YOLO26n folder held only annotated PNGs + JPEG preview; extracted raw frame 6 identically via cv2.INTER_AREA.
+Verified Shape      : 960 x 540 x 3
+Raw Byte SHA-256    : 12e2f2fa63c23381d98642a67d6321f6c046e1a02c627eb510774aa23a0ae496
+Prefix Match        : PASS (12e2f2fa63c23381 exact match with YOLO26n Frame 6 benchmark)
+
+5. CPU INFERENCE SETTINGS & TIMINGS
+-----------------------------------
+Settings            : imgsz=640, conf=0.10, iou=0.60, max_det=1000, device='cpu', verbose=False
+Model Load Time     : 463.38 ms
+First Inference (Run 1):
+  wall_ms           : 88,355.30 ms (includes lazy DetectionPredictor setup, torchvision import & warmup)
+  preprocess_ms     : 45.72 ms
+  inference_ms      : 1,306.27 ms
+  postprocess_ms    : 584.77 ms
+Subsequent Inferences (Runs 2..5 on CPU):
+  wall_ms           : [4964.76, 1041.22, 1920.86, 758.78] ms | mean = 2,171.41 ms
+  preprocess_ms     : [974.83, 6.91, 7.73, 6.44] ms          | mean = 248.98 ms
+  inference_ms      : [3983.20, 1028.38, 1907.10, 743.78] ms | mean = 1,915.62 ms
+  postprocess_ms    : [4.84, 3.69, 4.51, 6.81] ms            | mean = 4.96 ms
+Note: CPU measurements do NOT represent Intel GPU (OpenVINO iGPU) inference latency.
+
+6. DETECTION RESULTS SUMMARY (conf >= 0.10, iou = 0.60)
+--------------------------------------------------------
+Total Detections    : 122 (81 at conf >= 0.25; 41 in [0.10, 0.25))
+Class-Agnostic IoU>=0.50 Unique Spatial Clusters: 87 (35 overlapping cross-class duplicates >=0.50)
+
+Per-Class Counts (all 122 detections @ conf >= 0.10 | subset @ conf >= 0.25):
+  Hatchback       : 49 | 32
+  Sedan           : 21 | 13
+  Three-wheeler   : 20 | 15
+  LCV             : 10 |  7
+  Two-wheeler     :  8 |  5
+  SUV             :  6 |  4
+  Bus             :  3 |  1
+  MUV             :  3 |  2
+  Truck           :  1 |  1
+  tempo-traveller :  1 |  1
+  Mini-bus        :  0 |  0
+  bicycle         :  0 |  0
+  Van             :  0 |  0
+  Others          :  0 |  0
+
+7. VISUAL INSPECTION & QUESTIONABLE DETECTIONS AUDIT (#0..#121)
+---------------------------------------------------------------
+All 122 detections were visually inspected using 4K-cropped inspection sheets and the annotated 960x540 image:
+
+A. Three-wheelers & Auto-rickshaws (20 detected as 'Three-wheeler'):
+   - Strong true detections: #1 (0.851 foreground auto-rickshaw), #13 (0.754), #17 (0.690), #18 (0.684 blue-canopy goods 3-wheeler cargo tempo), #23 (0.639 mid-ramp), #24 (0.636), #30 (0.579 distant), #31 (0.578 distant), #34 (0.542), #46 (0.442), #48 (0.423), #50 (0.409), #64 (0.325), #68 (0.302 stacked tandem auto), #90 (0.204 behind LCV), #93 (0.197), #100 (0.165 left-side distant), #118 (0.103 distant).
+   - False / Misclassified Three-wheelers:
+     * #40 Three-wheeler (0.505, [803,165,840,201]): Visually a black-and-yellow Kaali-Peeli taxi cab (car), misclassified due to black/yellow paint similarity (also carries #70 Hatchback 0.291 underneath).
+     * #84 Three-wheeler (0.231, [795,153,828,188]): Visually captures the black-and-yellow taxi (#40) + rear of taxi ahead, not a rickshaw.
+     * Auto-rickshaws mislabeled as Hatchback: #32 Hatchback (0.562, [636,279,687,333]), #77 Hatchback (0.260, [562,216,603,260]), and #101 Hatchback (0.159, [582,181,620,224]) visually show black-and-yellow passenger auto-rickshaws.
+
+B. Two-wheelers (8 detected as 'Two-wheeler'):
+   - Genuine hits (5 + 1 partial edge rider): #3 (0.835), #6 (0.811), #10 (0.773 foreground scooter+rider), #87 (0.215, 18x31 px tiny ramp bike), #89 (0.209, 18x33 px tiny ramp bike), and #75 (0.266, frame-edge helmeted rider back/head).
+   - Questionable / Incorrect Two-wheelers:
+     * #78 Two-wheeler (0.260, [365,192,398,226]): Cross-class duplicate on #23 Three-wheeler (IoU=0.922), not a two-wheeler.
+     * #88 Two-wheeler (0.210, [400,198,436,229]): False class label enclosing the rear of compact SUV/Hatchback #56 (IoU=0.708); no motorcycle inside.
+
+C. Buses, Trucks, and LCVs:
+   - Major semantic improvement: Delivery box trucks/vans (#0 LCV 0.875, #9 LCV 0.774, #11 LCV 0.769, #33 LCV 0.561, #69 LCV 0.297) are cleanly identified as LCV instead of COCO 'bus' (#0/#9 in YOLO26n).
+   - Heavy freight: #53 Truck (0.387, red upper-right container truck) correctly found (also duplicated as #91 LCV 0.199, IoU=0.923).
+   - Buses: #14 Bus (0.746, left ramp blue bus) accurate; #107 Bus (0.138) is visually a white medium truck cab/box; #116 Bus (0.115) spans ambiguous distant vehicles in upper congestion.
+   - Ambiguous open-bed pickup: [694,295,780,378] open-bed mini-truck/tempo mislabeled as #47 SUV (0.424) / #66 Hatchback (0.321) / #94 Sedan (0.195).
+
+D. Duplicates, Overlaps, Small Distant Vehicles & False Positives:
+   - Duplicate detections: Because Ultralytics NMS is class-aware (agnostic_nms=False) and iou=0.60, UVH-26 emitted 39 cross-class overlap pairs with IoU >= 0.45 (35 with IoU >= 0.70, often 0.88-0.97 on the same car/van/rickshaw across Hatchback/Sedan/SUV/MUV or LCV/Three-wheeler/Truck) plus 6 same-class pairs in IoU 0.494-0.584 (some like #46/#68 and #48/#90 are distinct stacked behind/in-front vehicles; others like #79/#104 overlap neighbors).
+   - Multi-vehicle merged boxes at low conf (<0.28): Several tight-congestion boxes span two stacked/adjacent vehicles simultaneously (#41 LCV, #73/#83/#119 Hatchback/SUV/Sedan, #93 Three-wheeler, #99 Hatchback, #103/#108 Hatchback, #109/#114 Sedan/Hatchback).
+   - Distant vehicles: Strong recall down to 18x31 px (two-wheelers) and 23x18 px (#117 Hatchback 0.107).
+   - Pure background false positives (empty road/trees/sky/signage): 0 observed across all 122 detections.
+
+8. COMPARISON WITH PREVIOUS YOLO26n EVALUATION (SAME FRAME 6, 960x540)
+-----------------------------------------------------------------------
+Taxonomy Note: YOLO26n uses COCO-80 (generic car/bus/truck/motorcycle/person); UVH-26 uses 14 Indian traffic vehicle classes (and has NO 'person' class). Direct numeric totals reflect both recall AND taxonomy/NMS differences (YOLO26n ran at OpenVINO GPU iou=0.45 vs UVH-26 CPU iou=0.60).
+
+Comparison Summary:
+1. Total Detections:
+   - YOLO26n (conf=0.25, iou=0.45): 20 (19 vehicles + 1 person)
+   - YOLO26n (conf=0.10, iou=0.45): 36 (34 vehicles + 2 persons; includes 3 cross-class bus/truck duplicates)
+   - UVH-26  (conf=0.10, iou=0.60): 122 (81 at conf>=0.25; ~87 unique spatial clusters after class-agnostic IoU>=0.50 deduplication)
+2. Three-wheelers / Auto-rickshaws:
+   - YOLO26n: 0 'Three-wheeler' class exists; detected only 1 passenger auto edge (#R8) as 'car' (0.140) and 1 cargo 3-wheeler (#R11/#R13) as 'truck'/'bus' (0.124/0.119) at conf=0.10; missed foreground/midground passenger autos.
+   - UVH-26 : 20 'Three-wheeler' detections (18 visually valid passenger & cargo three-wheelers incl. #1 @ 0.851 and #18 @ 0.684; 2 taxi misclassifications #40/#84), plus 3 auto-rickshaws mislabeled as Hatchback (#32/#77/#101).
+3. Two-wheelers:
+   - YOLO26n: 0 'motorcycle' boxes at conf=0.25 or 0.10 (detected only riders #12/#R10 as 'person').
+   - UVH-26 : 8 'Two-wheeler' boxes (5 genuine motorcycles/scooters down to 18x31 px, 1 partial edge rider, 2 cross-class mislabels #78/#88).
+4. Buses & Trucks / LCVs:
+   - YOLO26n: Mislabeled mini delivery box vans (#0, #9) as 'bus' and duplicated them as 'truck' at 0.10; missed upper-right heavy red truck (#53).
+   - UVH-26 : Cleanly isolates delivery vans as 'LCV' (#0 @ 0.875, #9 @ 0.774, #11 @ 0.769, #33 @ 0.561) and detects heavy truck #53 (0.387), though cross-class duplicates (e.g. #53+#91) still occur without class-agnostic NMS.
+5. Small & Distant Vehicles:
+   - UVH-26 detects substantially more midground and far-highway cars, LCVs, auto-rickshaws, and two-wheelers down to ~18-30 px (81 of UVH-26's 122 boxes have IoU < 0.45 with any YOLO26n conf=0.10 box).
+6. Duplicate / Overlapping Detections:
+   - Higher in raw UVH-26 output at conf=0.10, iou=0.60, agnostic_nms=False (35 cross-class duplicate pairs >=0.70 IoU vs 3 in YOLO26n conf=0.10) because 4-wheeler sub-classes (Hatchback/Sedan/SUV/MUV) compete on the same vehicle with class-aware NMS.
+7. False Positives:
+   - Both models had 0 pure non-vehicle background FPs on Frame 6; UVH-26's errors are primarily fine-grained sub-class confusion, cross-class duplicates, and multi-vehicle merged boxes in tight queues.
+8. Inference Time:
+   - YOLO26n OpenVINO GPU (GPU.0 FP16, conf=0.10): 17.32 ms inference / 31.97 ms wall (measured previously on Intel iGPU).
+   - UVH-26 YOLOv11-S PyTorch CPU (conf=0.10): 1,306.27 ms first / 1,915.62 ms subsequent mean inference (2,171.41 ms wall; 21.7 GFLOPs YOLOv11-S on CPU — not directly comparable to OpenVINO iGPU speed).
+
+9. OUTPUT FILE PATHS
+--------------------
+- C:\Users\Lakshminath Bandi\OneDrive\Desktop\IMAGE AND VIDEO RECOGNIZATION-PROJ\AI-VISION-SYSTEM\evaluation\uvh26\uvh26_test_result.jpg
+- C:\Users\Lakshminath Bandi\OneDrive\Desktop\IMAGE AND VIDEO RECOGNIZATION-PROJ\AI-VISION-SYSTEM\evaluation\uvh26\uvh26_detections.json
+- C:\Users\Lakshminath Bandi\OneDrive\Desktop\IMAGE AND VIDEO RECOGNIZATION-PROJ\AI-VISION-SYSTEM\evaluation\uvh26\uvh26_test_report.txt
+
+10. PRODUCTION INTEGRITY
+------------------------
+STOPPED after isolated evaluation. No production source files, YOLO26n models, OpenVINO IRs, dependencies (requirements.txt/.venv), ByteTrack/OCR settings, or running server processes were modified.
+================================================================================

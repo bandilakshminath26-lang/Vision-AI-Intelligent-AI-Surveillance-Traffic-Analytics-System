@@ -1,0 +1,148 @@
+{
+  "audit_stage": "completed_before_and_after_verified",
+  "all_production_hashes_match": true,
+  "phase5_recorded_uvh26_pt_sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+  "production_and_checkpoints": {
+    "requirements.txt": {
+      "exists": true,
+      "size_bytes": 800,
+      "last_modified": "2026-12-05T17:57:44",
+      "expected_sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+      "actual_sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+      "match": true
+    },
+    "src/pipeline.py": {
+      "exists": true,
+      "size_bytes": 42694,
+      "last_modified": "2026-12-08T22:59:14",
+      "expected_sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "actual_sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "match": true
+    },
+    "src/object_detector.py": {
+      "exists": true,
+      "size_bytes": 10173,
+      "last_modified": "2026-12-05T19:22:26",
+      "expected_sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "actual_sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "match": true
+    },
+    "src/object_tracker.py": {
+      "exists": true,
+      "size_bytes": 21279,
+      "last_modified": "2026-12-08T23:01:18",
+      "expected_sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "actual_sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "match": true
+    },
+    "backend/server.py": {
+      "exists": true,
+      "size_bytes": 65971,
+      "last_modified": "2026-12-08T21:54:09",
+      "expected_sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "actual_sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "match": true
+    },
+    "models/object_detection/yolo26n.pt": {
+      "exists": true,
+      "size_bytes": 5544453,
+      "last_modified": "2026-12-05T11:41:38",
+      "expected_sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "actual_sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "match": true
+    },
+    "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+      "exists": true,
+      "size_bytes": 57142241,
+      "last_modified": "2026-12-10T17:48:30",
+      "expected_sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+      "actual_sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+      "match": true
+    }
+  },
+  "openvino_exported_files_sha256": {
+    "metadata.yaml": "B62E5466CDA253E2FAAC14B7F27CCF7063487326DEED7B65E88055B9879D5C33",
+    "UVH-26-MV-YOLOv11-S.bin": "1CBD05F8940A4C52EB6F822E48958AC0700B0ED9E780D15070669FE8FA7D932C",
+    "UVH-26-MV-YOLOv11-S.xml": "C0DA0C9A4D6F8121F2FF68469D62C5098B1B724ECF96FD2299C1E9DB26C463C9"
+  },
+  "phase3_expected_files_exist": {
+    "phase3_report.txt": true,
+    "phase3_recommendation.txt": true,
+    "multiframe_detections_conf010.json": true,
+    "multiframe_detections_conf015.json": true,
+    "tracking_conf010.json": true,
+    "tracking_conf015.json": true,
+    "gpu_sustained_benchmark.json": true,
+    "phase3_comparison.jpg": true,
+    "tracking_visualization_conf010.mp4": true,
+    "tracking_visualization_conf015.mp4": true
+  },
+  "phase3_total_files": 17,
+  "phase4_expected_files_exist": {
+    "phase4_report.txt": true,
+    "phase4_recommendation.txt": true,
+    "phase4_comparison.json": true,
+    "classification_stability.json": true,
+    "duplicate_suppression.json": true,
+    "tracking_optimization.json": true,
+    "gpu_latency_analysis.json": true,
+    "phase4_comparison_baseline_vs_optimized.mp4": true,
+    "phase4_optimized_conf010.mp4": true,
+    "exp1_classification_stabilization.jpg": true,
+    "exp2_duplicate_suppression.jpg": true,
+    "exp3_tracking_optimization.jpg": true,
+    "exp4_gpu_latency_analysis.jpg": true
+  },
+  "phase4_total_files": 15,
+  "phase5_total_files": 3099,
+  "phase5_non_frame_files_count": 64,
+  "phase5_extracted_bmp_count": 3035,
+  "complete_inventory_path": "evaluation\\uvh26\\phase5_audit\\audit_20261211_173221\\_work\\complete_file_inventory.json",
+  "end_of_audit_production_match": true,
+  "production_before_after_verification": {
+    "requirements.txt": {
+      "expected_sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+      "before_audit_sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+      "after_audit_sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+      "match": true
+    },
+    "src/pipeline.py": {
+      "expected_sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "before_audit_sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "after_audit_sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "match": true
+    },
+    "src/object_detector.py": {
+      "expected_sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "before_audit_sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "after_audit_sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "match": true
+    },
+    "src/object_tracker.py": {
+      "expected_sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "before_audit_sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "after_audit_sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "match": true
+    },
+    "backend/server.py": {
+      "expected_sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "before_audit_sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "after_audit_sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "match": true
+    },
+    "models/object_detection/yolo26n.pt": {
+      "expected_sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "before_audit_sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "after_audit_sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "match": true
+    },
+    "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+      "expected_sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+      "before_audit_sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+      "after_audit_sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+      "match": true
+    }
+  },
+  "immutable_p3_p4_p5_files_rechecked": 96,
+  "immutable_p3_p4_p5_mismatches": []
+}

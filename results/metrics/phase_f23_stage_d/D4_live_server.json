@@ -1,0 +1,208 @@
+{
+  "health_initial": {
+    "ok": true,
+    "hardware": {
+      "cuda_available": false,
+      "device_name": "Intel GPU (Intel(R) UHD Graphics (iGPU))",
+      "requested_backend": "INTEL_GPU",
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)",
+      "intel_gpu_available": true,
+      "intel_gpu_name": "Intel(R) UHD Graphics (iGPU)",
+      "openvino_version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+      "fallback_used": false,
+      "fallback_reason": null
+    },
+    "ocr_telemetry": {
+      "total_plate_detections": 5,
+      "total_ocr_attempts": 5,
+      "unique_plates_processed": 5,
+      "confirmed_reads": 4,
+      "uncertain_reads": 1,
+      "rejected_unreadable": 0,
+      "ocr_success_rate": 0.8,
+      "avg_ocr_ms": 46.0,
+      "p95_ocr_ms": 46.0,
+      "cached_ocr_hits": 0,
+      "ocr_retries": 1,
+      "confirmed_vehicle_associations": 4,
+      "ocr_backend": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)"
+    },
+    "settings": {
+      "processing_mode": "balanced",
+      "object_model": "auto",
+      "accel_backend": "INTEL_GPU",
+      "tracker_type": "bytetrack",
+      "obj_conf": 0.25,
+      "plate_conf": 0.25,
+      "ocr_min_conf": 0.45,
+      "ocr_interval": 6
+    },
+    "plate_weights_exists": true
+  },
+  "health_after_requests": {
+    "ok": true,
+    "hardware": {
+      "cuda_available": false,
+      "device_name": "Intel GPU (Intel(R) UHD Graphics (iGPU))",
+      "requested_backend": "INTEL_GPU",
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)",
+      "intel_gpu_available": true,
+      "intel_gpu_name": "Intel(R) UHD Graphics (iGPU)",
+      "openvino_version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+      "fallback_used": false,
+      "fallback_reason": null
+    },
+    "ocr_telemetry": {
+      "total_plate_detections": 32,
+      "total_ocr_attempts": 8,
+      "unique_plates_processed": 1,
+      "confirmed_reads": 17,
+      "uncertain_reads": 0,
+      "rejected_unreadable": 15,
+      "ocr_success_rate": 0.5312,
+      "avg_ocr_ms": 21.8,
+      "p95_ocr_ms": 23.7,
+      "cached_ocr_hits": 24,
+      "ocr_retries": 6,
+      "confirmed_vehicle_associations": 1,
+      "ocr_backend": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)"
+    },
+    "settings": {
+      "processing_mode": "balanced",
+      "object_model": "auto",
+      "accel_backend": "INTEL_GPU",
+      "tracker_type": "bytetrack",
+      "obj_conf": 0.25,
+      "plate_conf": 0.25,
+      "ocr_min_conf": 0.45,
+      "ocr_interval": 6
+    },
+    "plate_weights_exists": true
+  },
+  "frontend_status": 200,
+  "frontend_has_title": true,
+  "state_keys": [
+    "alerts",
+    "analytics_history",
+    "analyzed_frames",
+    "annotated_frame_b64",
+    "dropped_frames",
+    "fps",
+    "frame_fps",
+    "frame_idx",
+    "hardware",
+    "image_height",
+    "image_width",
+    "latency_ms",
+    "ocr_telemetry",
+    "output_video_url",
+    "plate_records",
+    "processing_mode",
+    "received_frames",
+    "recent_detections",
+    "settings",
+    "skipped_frames",
+    "source_label",
+    "source_mode",
+    "source_previews",
+    "source_status",
+    "stage_timings_ms",
+    "stats",
+    "stats_breakdown",
+    "timestamp",
+    "total_frames"
+  ],
+  "image_infer": {
+    "status_code": 200,
+    "http_ms": 696.37,
+    "response_keys": [
+      "ok",
+      "state"
+    ],
+    "state_keys": [
+      "alerts",
+      "analytics_history",
+      "analyzed_frames",
+      "annotated_frame_b64",
+      "dropped_frames",
+      "fps",
+      "frame_fps",
+      "frame_idx",
+      "hardware",
+      "image_height",
+      "image_width",
+      "latency_ms",
+      "ocr_telemetry",
+      "output_video_url",
+      "plate_records",
+      "processing_mode",
+      "received_frames",
+      "recent_detections",
+      "settings",
+      "skipped_frames",
+      "source_label",
+      "source_mode",
+      "source_previews",
+      "source_status",
+      "stage_timings_ms",
+      "stats",
+      "stats_breakdown",
+      "timestamp",
+      "total_frames"
+    ],
+    "plates": [
+      "TN18D1866"
+    ],
+    "number_plates_count": 1
+  },
+  "aux_endpoints": {
+    "benchmarks_status": 200,
+    "reports_count": 30,
+    "recordings_count": 8,
+    "csv_status": 200
+  },
+  "ws_video": {
+    "upload_status": 200,
+    "total_frames_uploaded": 75,
+    "frames_streamed": 15,
+    "analyzed_frames": 15,
+    "skipped_frames": 0,
+    "output_video_url": "/api/recordings/visionguard_20261208_192244.mp4",
+    "output_video_bytes": 997302,
+    "unique_tracks_at_15": 5,
+    "plate_records_at_15": [
+      "KL34A465"
+    ],
+    "done_keys": [
+      "analyzed_frames",
+      "output_video_url",
+      "processed_frames",
+      "skipped_frames",
+      "state",
+      "type"
+    ]
+  },
+  "ws_live_camera": {
+    "camera_frames_processed": 3,
+    "sample_cam_msg_keys": [
+      "state",
+      "type"
+    ],
+    "source_mode": "camera",
+    "analyzed_frames": [
+      1,
+      2,
+      3
+    ],
+    "plates": [
+      "TN18D1866"
+    ],
+    "reset_type": "reset_ok"
+  }
+}

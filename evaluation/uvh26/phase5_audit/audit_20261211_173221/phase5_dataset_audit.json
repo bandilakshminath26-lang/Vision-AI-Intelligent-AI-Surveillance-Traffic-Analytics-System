@@ -1,0 +1,502 @@
+{
+  "total_video_files_in_datasets": 13,
+  "unique_video_sha256_hashes": 8,
+  "sha256_to_paths_map": {
+    "BB0DAFBA7C4B99E73BC3154998FCAD4ABE637059915D6AD89B19220DC19F6312": [
+      "datasets\\uploaded_media\\videos\\1796475786_13654799_1920_1080_30fps.mp4",
+      "datasets\\uploaded_media\\videos\\1796564971_13654799_1920_1080_30fps.mp4",
+      "datasets\\uploaded_media\\videos\\1796823284_13654799_1920_1080_30fps.mp4"
+    ],
+    "211207F2E3D1AA6DC0219259F2B720D230CF60D000CAB0BB3B6ACDF60B1C61B7": [
+      "datasets\\uploaded_media\\videos\\1796823420_14571103_3840_2160_60fps.mp4"
+    ],
+    "5C458DD5BA0715DF36CE69B046CE90F8CFBA9D958AE135EC3DA1C888F4F05F71": [
+      "datasets\\uploaded_media\\videos\\1796823548_15035729_2160_3840_30fps.mp4",
+      "datasets\\uploaded_media\\videos\\1796823640_15035729_2160_3840_30fps.mp4"
+    ],
+    "DDEA6F5567EA8D0AC705748B175C536BDC775B4D32410F84D3C0A71A0749F14D": [
+      "datasets\\uploaded_media\\videos\\1796828350_14386292_2160_3840_30fps.mp4"
+    ],
+    "6C739296AE47B9A260E190E3CACEAB782F7F2EBF3DD7ECAA9E3F6E59F259C618": [
+      "datasets\\uploaded_media\\videos\\1796828468_13275503_3840_2160_30fps.mp4",
+      "datasets\\uploaded_media\\videos\\1796913707_13275503_3840_2160_30fps.mp4"
+    ],
+    "9D87C61E8334C7205CDDEFE4C280BE2D74B70592C7586E6588B0C725B795B6A7": [
+      "datasets\\uploaded_media\\videos\\1796828791_13269027_3840_2160_30fps.mp4",
+      "datasets\\uploaded_media\\videos\\1796829077_13269027_3840_2160_30fps.mp4"
+    ],
+    "5E3383DFBD3C25B501CB8A5E78C7B7D46A85DAA8C3270F1327C8F4525D040ADC": [
+      "datasets\\sample_videos\\multi_vehicle_indian_street_gt.mp4"
+    ],
+    "D31E0EBF194CC16E50EEA784E7C3B0B1BB7976A4FB9B3FEC26CB92A6704CCA34": [
+      "datasets\\sample_videos\\real_traffic_sample.mp4"
+    ]
+  },
+  "phase3_4_reference_excluded_from_heldout": true,
+  "recalculated_totals": {
+    "heldout_indian_v1_v6_count": 6,
+    "heldout_indian_v1_v6_frames": 2658,
+    "heldout_indian_v1_v6_duration_s": 78.6,
+    "heldout_all_v1_v7_count": 7,
+    "heldout_all_v1_v7_frames": 3035,
+    "heldout_all_v1_v7_duration_s": 108.76,
+    "manifest_reported_v1_v6_duration_s": 78.6,
+    "manifest_reported_v1_v7_duration_s": 108.76
+  },
+  "preprocessing_parity_claim_assessment": {
+    "what_conf010_and_conf015_actually_checked": "run_phase5_gpu_passes.py hashed BGR frame 0 against manifest sample_frame_sha256['0'] and recorded input_parity_sha256 ONLY at if idx == 0 (7 frames out of 3,035 total, 0.23% of frames).",
+    "why_full_parity_holds_by_inspection_and_disk_check": "Both sequential runs read the exact immutable BMP directory and executed identical deterministic LetterBox(640,640) + cv2.cvtColor(BGR2RGB) + float32 1/255.0 normalization; independent re-decoding confirms bit-identical BMPs and NCHW tensors.",
+    "important_scope_limitation": "PREPROC_PARITY_EQ: True strictly proves input tensor equality before model inference \u2014 NOT identical NMS output, score ties, or GPU timing."
+  },
+  "video_checks": [
+    {
+      "video_id": "REF_P34_highway",
+      "split": "phase3_4_reference_baseline",
+      "sha256_match_manifest": true,
+      "dataset_aliases_with_same_sha": [
+        "datasets\\uploaded_media\\videos\\1796828791_13269027_3840_2160_30fps.mp4",
+        "datasets\\uploaded_media\\videos\\1796829077_13269027_3840_2160_30fps.mp4"
+      ],
+      "orig_wh_fps": [
+        3840,
+        2160,
+        30.0
+      ],
+      "manifest_wh_fps_match": true,
+      "header_fc": 299,
+      "independent_decoded_fc": 299,
+      "manifest_decoded_fc": 299,
+      "fc_match": true,
+      "extracted_bmp_count": 0,
+      "bmp_count_matches_decoded": null,
+      "bmp_filenames_contiguous": null,
+      "recalculated_duration_s": 9.97,
+      "manifest_duration_s": 9.97,
+      "aspect_ratio_preserved": true,
+      "sample_redecode_vs_bmp_identical": null,
+      "sample_frame_checks": {},
+      "frame0_nchw_f32_sha256_recalc": null,
+      "matches_conf010_parity_f0": null,
+      "matches_conf015_parity_f0": null
+    },
+    {
+      "video_id": "V1_urban_gantry",
+      "split": "phase5_heldout_validation",
+      "sha256_match_manifest": true,
+      "dataset_aliases_with_same_sha": [
+        "datasets\\uploaded_media\\videos\\1796475786_13654799_1920_1080_30fps.mp4",
+        "datasets\\uploaded_media\\videos\\1796564971_13654799_1920_1080_30fps.mp4",
+        "datasets\\uploaded_media\\videos\\1796823284_13654799_1920_1080_30fps.mp4"
+      ],
+      "orig_wh_fps": [
+        1920,
+        1080,
+        30.0
+      ],
+      "manifest_wh_fps_match": true,
+      "header_fc": 625,
+      "independent_decoded_fc": 625,
+      "manifest_decoded_fc": 625,
+      "fc_match": true,
+      "extracted_bmp_count": 625,
+      "bmp_count_matches_decoded": true,
+      "bmp_filenames_contiguous": true,
+      "recalculated_duration_s": 20.83,
+      "manifest_duration_s": 20.83,
+      "aspect_ratio_preserved": true,
+      "sample_redecode_vs_bmp_identical": true,
+      "sample_frame_checks": {
+        "0": {
+          "redecoded_sha256": "96c6f83285a8fa87382b69aa6cbb0983a32d67de0a964da2e4ea969f6b42ae5c",
+          "disk_bmp_sha256": "96c6f83285a8fa87382b69aa6cbb0983a32d67de0a964da2e4ea969f6b42ae5c",
+          "bit_identical": true
+        },
+        "10": {
+          "redecoded_sha256": "045e6eb3f5755d7233ffdf1e2d895e8c2964b210519f0c2ae05d7f76617aed6c",
+          "disk_bmp_sha256": "045e6eb3f5755d7233ffdf1e2d895e8c2964b210519f0c2ae05d7f76617aed6c",
+          "bit_identical": true
+        },
+        "50": {
+          "redecoded_sha256": "aab774cccca48f622a0e7bee41b303ac44c8d7e23f5b648528b89a261dab5dc1",
+          "disk_bmp_sha256": "aab774cccca48f622a0e7bee41b303ac44c8d7e23f5b648528b89a261dab5dc1",
+          "bit_identical": true
+        },
+        "100": {
+          "redecoded_sha256": "17dc9370a23fbb35d06698da8416548778510682f0e55e242e9f973911f91f84",
+          "disk_bmp_sha256": "17dc9370a23fbb35d06698da8416548778510682f0e55e242e9f973911f91f84",
+          "bit_identical": true
+        },
+        "312": {
+          "redecoded_sha256": "dd1efc4644c255b2d9716f2ab1371cf027cead2e55d255a477265c360ef6e9a0",
+          "disk_bmp_sha256": "dd1efc4644c255b2d9716f2ab1371cf027cead2e55d255a477265c360ef6e9a0",
+          "bit_identical": true
+        },
+        "623": {
+          "redecoded_sha256": "6d174a8aebdfc41010086935fcce269f8675d1e71adf113d97de9de80bfc4a14",
+          "disk_bmp_sha256": "6d174a8aebdfc41010086935fcce269f8675d1e71adf113d97de9de80bfc4a14",
+          "bit_identical": true
+        }
+      },
+      "frame0_nchw_f32_sha256_recalc": "b29e978a849cc9757e31c6cda6dc677b9713235041304df7da538c7e36d37b3c",
+      "matches_conf010_parity_f0": true,
+      "matches_conf015_parity_f0": true
+    },
+    {
+      "video_id": "V2_highway_street_60fps",
+      "split": "phase5_heldout_validation",
+      "sha256_match_manifest": true,
+      "dataset_aliases_with_same_sha": [
+        "datasets\\uploaded_media\\videos\\1796823420_14571103_3840_2160_60fps.mp4"
+      ],
+      "orig_wh_fps": [
+        3840,
+        2160,
+        60.0
+      ],
+      "manifest_wh_fps_match": true,
+      "header_fc": 750,
+      "independent_decoded_fc": 750,
+      "manifest_decoded_fc": 750,
+      "fc_match": true,
+      "extracted_bmp_count": 750,
+      "bmp_count_matches_decoded": true,
+      "bmp_filenames_contiguous": true,
+      "recalculated_duration_s": 12.5,
+      "manifest_duration_s": 12.5,
+      "aspect_ratio_preserved": true,
+      "sample_redecode_vs_bmp_identical": true,
+      "sample_frame_checks": {
+        "0": {
+          "redecoded_sha256": "4301bac6999569161ad9927799740abfa03689eeaccffc60aa8d65120ae66544",
+          "disk_bmp_sha256": "4301bac6999569161ad9927799740abfa03689eeaccffc60aa8d65120ae66544",
+          "bit_identical": true
+        },
+        "10": {
+          "redecoded_sha256": "9b1f35497e0822aad65969ee7a56a90b8c4a583401be48e1ea92451976c98c07",
+          "disk_bmp_sha256": "9b1f35497e0822aad65969ee7a56a90b8c4a583401be48e1ea92451976c98c07",
+          "bit_identical": true
+        },
+        "50": {
+          "redecoded_sha256": "f69b0f1c52b52c6a15e9cbffca78508ef0f0d602e081817f73495a09572e2f33",
+          "disk_bmp_sha256": "f69b0f1c52b52c6a15e9cbffca78508ef0f0d602e081817f73495a09572e2f33",
+          "bit_identical": true
+        },
+        "100": {
+          "redecoded_sha256": "3008c1a4719de548d3f2d154df1f3a4b2df42f1d001a4e1c7c93cfaf0b0d07ba",
+          "disk_bmp_sha256": "3008c1a4719de548d3f2d154df1f3a4b2df42f1d001a4e1c7c93cfaf0b0d07ba",
+          "bit_identical": true
+        },
+        "375": {
+          "redecoded_sha256": "45722638e980d3e363f6f4bb54054e14823c64f1d9d1869e1b91787b7dff2a16",
+          "disk_bmp_sha256": "45722638e980d3e363f6f4bb54054e14823c64f1d9d1869e1b91787b7dff2a16",
+          "bit_identical": true
+        },
+        "748": {
+          "redecoded_sha256": "a7afe51134d0f8610e70e3cc41211323a1e7f1e561d4dea255303c884c0a9598",
+          "disk_bmp_sha256": "a7afe51134d0f8610e70e3cc41211323a1e7f1e561d4dea255303c884c0a9598",
+          "bit_identical": true
+        }
+      },
+      "frame0_nchw_f32_sha256_recalc": "538355ba79c1900ef6a5f6ed171f478f359ca3040e1ae1270e3a89db576ef761",
+      "matches_conf010_parity_f0": true,
+      "matches_conf015_parity_f0": true
+    },
+    {
+      "video_id": "V3_dense_auto_junction",
+      "split": "phase5_heldout_validation",
+      "sha256_match_manifest": true,
+      "dataset_aliases_with_same_sha": [
+        "datasets\\uploaded_media\\videos\\1796828468_13275503_3840_2160_30fps.mp4",
+        "datasets\\uploaded_media\\videos\\1796913707_13275503_3840_2160_30fps.mp4"
+      ],
+      "orig_wh_fps": [
+        3840,
+        2160,
+        30.0
+      ],
+      "manifest_wh_fps_match": true,
+      "header_fc": 610,
+      "independent_decoded_fc": 610,
+      "manifest_decoded_fc": 610,
+      "fc_match": true,
+      "extracted_bmp_count": 610,
+      "bmp_count_matches_decoded": true,
+      "bmp_filenames_contiguous": true,
+      "recalculated_duration_s": 20.33,
+      "manifest_duration_s": 20.33,
+      "aspect_ratio_preserved": true,
+      "sample_redecode_vs_bmp_identical": true,
+      "sample_frame_checks": {
+        "0": {
+          "redecoded_sha256": "d9aff376e661d4dc3a81cb83a76fe5c623c792e33cf886d8982bf87097a7ea44",
+          "disk_bmp_sha256": "d9aff376e661d4dc3a81cb83a76fe5c623c792e33cf886d8982bf87097a7ea44",
+          "bit_identical": true
+        },
+        "10": {
+          "redecoded_sha256": "4da0653655fb9d2c78b5aae76de40ba03de6c2113519dbe9d4c07a066229150b",
+          "disk_bmp_sha256": "4da0653655fb9d2c78b5aae76de40ba03de6c2113519dbe9d4c07a066229150b",
+          "bit_identical": true
+        },
+        "50": {
+          "redecoded_sha256": "a7d4b3f694d9ab4b7c78864e1f2effacfe2b01daba74a79057aba074fd24ae4b",
+          "disk_bmp_sha256": "a7d4b3f694d9ab4b7c78864e1f2effacfe2b01daba74a79057aba074fd24ae4b",
+          "bit_identical": true
+        },
+        "100": {
+          "redecoded_sha256": "4e8fc86ddc9a538541f986c66fbf7dfc81a4712a4c2149fd8493d7d23d6ae35b",
+          "disk_bmp_sha256": "4e8fc86ddc9a538541f986c66fbf7dfc81a4712a4c2149fd8493d7d23d6ae35b",
+          "bit_identical": true
+        },
+        "305": {
+          "redecoded_sha256": "be9cdfd6206a1c78001a8ef556d57fe88c675a0fce31815bb4fc66b44fe04c93",
+          "disk_bmp_sha256": "be9cdfd6206a1c78001a8ef556d57fe88c675a0fce31815bb4fc66b44fe04c93",
+          "bit_identical": true
+        },
+        "608": {
+          "redecoded_sha256": "b3e6459084594ffde0128fe611556a0b1b6f1832e2b7912a9cc00b336d064452",
+          "disk_bmp_sha256": "b3e6459084594ffde0128fe611556a0b1b6f1832e2b7912a9cc00b336d064452",
+          "bit_identical": true
+        }
+      },
+      "frame0_nchw_f32_sha256_recalc": "0decdd0b03e579676bc6ff9980ea3f8146fb455b334018657c3154c96f79755b",
+      "matches_conf010_parity_f0": true,
+      "matches_conf015_parity_f0": true
+    },
+    {
+      "video_id": "V4_portrait_highway",
+      "split": "phase5_heldout_validation",
+      "sha256_match_manifest": true,
+      "dataset_aliases_with_same_sha": [
+        "datasets\\uploaded_media\\videos\\1796823548_15035729_2160_3840_30fps.mp4",
+        "datasets\\uploaded_media\\videos\\1796823640_15035729_2160_3840_30fps.mp4"
+      ],
+      "orig_wh_fps": [
+        2160,
+        3840,
+        30.0
+      ],
+      "manifest_wh_fps_match": true,
+      "header_fc": 383,
+      "independent_decoded_fc": 383,
+      "manifest_decoded_fc": 383,
+      "fc_match": true,
+      "extracted_bmp_count": 383,
+      "bmp_count_matches_decoded": true,
+      "bmp_filenames_contiguous": true,
+      "recalculated_duration_s": 12.77,
+      "manifest_duration_s": 12.77,
+      "aspect_ratio_preserved": true,
+      "sample_redecode_vs_bmp_identical": true,
+      "sample_frame_checks": {
+        "0": {
+          "redecoded_sha256": "cc7390d3ae913591fa3a129eb97bc071873a72596780e230b73836acee245477",
+          "disk_bmp_sha256": "cc7390d3ae913591fa3a129eb97bc071873a72596780e230b73836acee245477",
+          "bit_identical": true
+        },
+        "10": {
+          "redecoded_sha256": "7a77c380f8352fe4abd61e8fb3b3bf957ecb98c0060bc3159b0637f2ad2cb71b",
+          "disk_bmp_sha256": "7a77c380f8352fe4abd61e8fb3b3bf957ecb98c0060bc3159b0637f2ad2cb71b",
+          "bit_identical": true
+        },
+        "50": {
+          "redecoded_sha256": "e6635306ee9ea5f029dfbe325dfad556cb67971d32c89082b06a6c63bf509d4e",
+          "disk_bmp_sha256": "e6635306ee9ea5f029dfbe325dfad556cb67971d32c89082b06a6c63bf509d4e",
+          "bit_identical": true
+        },
+        "100": {
+          "redecoded_sha256": "3dc7b5ae6a564c9c0a415e9cc96d3e5fecf65dbab1237908607f93abb2d424f4",
+          "disk_bmp_sha256": "3dc7b5ae6a564c9c0a415e9cc96d3e5fecf65dbab1237908607f93abb2d424f4",
+          "bit_identical": true
+        },
+        "191": {
+          "redecoded_sha256": "9878687405657d49de1b761fcbf21f5833654104c2c4165905f047b38d1d2082",
+          "disk_bmp_sha256": "9878687405657d49de1b761fcbf21f5833654104c2c4165905f047b38d1d2082",
+          "bit_identical": true
+        },
+        "381": {
+          "redecoded_sha256": "bf8daa309d5149a2bed478af315f807e0954199f76ecce62569e3628ceb1a8cd",
+          "disk_bmp_sha256": "bf8daa309d5149a2bed478af315f807e0954199f76ecce62569e3628ceb1a8cd",
+          "bit_identical": true
+        }
+      },
+      "frame0_nchw_f32_sha256_recalc": "9a42a8240c355bcbf5c51798acd9288872068954ddf200cbfe0326e1db3399a9",
+      "matches_conf010_parity_f0": true,
+      "matches_conf015_parity_f0": true
+    },
+    {
+      "video_id": "V5_portrait_dense_market",
+      "split": "phase5_heldout_validation",
+      "sha256_match_manifest": true,
+      "dataset_aliases_with_same_sha": [
+        "datasets\\uploaded_media\\videos\\1796828350_14386292_2160_3840_30fps.mp4"
+      ],
+      "orig_wh_fps": [
+        2160,
+        3840,
+        30.0
+      ],
+      "manifest_wh_fps_match": true,
+      "header_fc": 215,
+      "independent_decoded_fc": 215,
+      "manifest_decoded_fc": 215,
+      "fc_match": true,
+      "extracted_bmp_count": 215,
+      "bmp_count_matches_decoded": true,
+      "bmp_filenames_contiguous": true,
+      "recalculated_duration_s": 7.17,
+      "manifest_duration_s": 7.17,
+      "aspect_ratio_preserved": true,
+      "sample_redecode_vs_bmp_identical": true,
+      "sample_frame_checks": {
+        "0": {
+          "redecoded_sha256": "391cec300d1e34f7b6c9b1156027de2a717d676176f2397980daf72c26d73f97",
+          "disk_bmp_sha256": "391cec300d1e34f7b6c9b1156027de2a717d676176f2397980daf72c26d73f97",
+          "bit_identical": true
+        },
+        "10": {
+          "redecoded_sha256": "398577e2086b4738864d169717754e2add304dbf400002ffd6ec06f5fbe4799a",
+          "disk_bmp_sha256": "398577e2086b4738864d169717754e2add304dbf400002ffd6ec06f5fbe4799a",
+          "bit_identical": true
+        },
+        "50": {
+          "redecoded_sha256": "0f2cac319c7a448c362777fb33dce3663afaf1a240597d27736557941c9926b3",
+          "disk_bmp_sha256": "0f2cac319c7a448c362777fb33dce3663afaf1a240597d27736557941c9926b3",
+          "bit_identical": true
+        },
+        "100": {
+          "redecoded_sha256": "e3503acfcef7c168094cb64241fdf20314e15e69faf7f39322b55ea398bdf264",
+          "disk_bmp_sha256": "e3503acfcef7c168094cb64241fdf20314e15e69faf7f39322b55ea398bdf264",
+          "bit_identical": true
+        },
+        "107": {
+          "redecoded_sha256": "e1ec054fb1ae18ff2c0bbef7a55d3bb9cb3e4d38d8afd6ebcc253d2bdc96865b",
+          "disk_bmp_sha256": "e1ec054fb1ae18ff2c0bbef7a55d3bb9cb3e4d38d8afd6ebcc253d2bdc96865b",
+          "bit_identical": true
+        },
+        "213": {
+          "redecoded_sha256": "6245d4de4cf301d32e1f10d884e4621e1831b89d0a91a540b59c2c03a9df08dd",
+          "disk_bmp_sha256": "6245d4de4cf301d32e1f10d884e4621e1831b89d0a91a540b59c2c03a9df08dd",
+          "bit_identical": true
+        }
+      },
+      "frame0_nchw_f32_sha256_recalc": "772dc16ebb4f4efe9357689a7bc5f321367cc5158b3938630911859958de36a3",
+      "matches_conf010_parity_f0": true,
+      "matches_conf015_parity_f0": true
+    },
+    {
+      "video_id": "V6_indian_street_closeup",
+      "split": "phase5_heldout_validation",
+      "sha256_match_manifest": true,
+      "dataset_aliases_with_same_sha": [
+        "datasets\\sample_videos\\multi_vehicle_indian_street_gt.mp4"
+      ],
+      "orig_wh_fps": [
+        960,
+        576,
+        15.0
+      ],
+      "manifest_wh_fps_match": true,
+      "header_fc": 75,
+      "independent_decoded_fc": 75,
+      "manifest_decoded_fc": 75,
+      "fc_match": true,
+      "extracted_bmp_count": 75,
+      "bmp_count_matches_decoded": true,
+      "bmp_filenames_contiguous": true,
+      "recalculated_duration_s": 5.0,
+      "manifest_duration_s": 5.0,
+      "aspect_ratio_preserved": true,
+      "sample_redecode_vs_bmp_identical": true,
+      "sample_frame_checks": {
+        "0": {
+          "redecoded_sha256": "251b608f004c7b7383a0e7bf3c00c45645566124ffd5dabcd1c68528b280c5bd",
+          "disk_bmp_sha256": "251b608f004c7b7383a0e7bf3c00c45645566124ffd5dabcd1c68528b280c5bd",
+          "bit_identical": true
+        },
+        "10": {
+          "redecoded_sha256": "324680e2df57aa5e325ca4faae87b225e9154ebb77abf505c3f7f59a70e88943",
+          "disk_bmp_sha256": "324680e2df57aa5e325ca4faae87b225e9154ebb77abf505c3f7f59a70e88943",
+          "bit_identical": true
+        },
+        "37": {
+          "redecoded_sha256": "f55a7442d17e07f4af0362ad6d967c5265602626b63b8cdba8d1da3118a20cf3",
+          "disk_bmp_sha256": "f55a7442d17e07f4af0362ad6d967c5265602626b63b8cdba8d1da3118a20cf3",
+          "bit_identical": true
+        },
+        "50": {
+          "redecoded_sha256": "07004d39aa94c8b3ad0fadc4f6df9788ff9aa6efb832a46671bd5d824d27f8be",
+          "disk_bmp_sha256": "07004d39aa94c8b3ad0fadc4f6df9788ff9aa6efb832a46671bd5d824d27f8be",
+          "bit_identical": true
+        },
+        "73": {
+          "redecoded_sha256": "80376bd077dcc8aeb5dbc3afa10271904f46636abd1be52a1869ffcb8a756994",
+          "disk_bmp_sha256": "80376bd077dcc8aeb5dbc3afa10271904f46636abd1be52a1869ffcb8a756994",
+          "bit_identical": true
+        }
+      },
+      "frame0_nchw_f32_sha256_recalc": "aaec732f02fb5874131fa7e71d53d73096b2725fa4884f30404653b0b88d96e5",
+      "matches_conf010_parity_f0": true,
+      "matches_conf015_parity_f0": true
+    },
+    {
+      "video_id": "V7_overhead_sparse_road",
+      "split": "phase5_heldout_validation_control",
+      "sha256_match_manifest": true,
+      "dataset_aliases_with_same_sha": [
+        "datasets\\sample_videos\\real_traffic_sample.mp4"
+      ],
+      "orig_wh_fps": [
+        768,
+        432,
+        12.5
+      ],
+      "manifest_wh_fps_match": true,
+      "header_fc": 377,
+      "independent_decoded_fc": 377,
+      "manifest_decoded_fc": 377,
+      "fc_match": true,
+      "extracted_bmp_count": 377,
+      "bmp_count_matches_decoded": true,
+      "bmp_filenames_contiguous": true,
+      "recalculated_duration_s": 30.16,
+      "manifest_duration_s": 30.16,
+      "aspect_ratio_preserved": true,
+      "sample_redecode_vs_bmp_identical": true,
+      "sample_frame_checks": {
+        "0": {
+          "redecoded_sha256": "27715086210fa1bc96172e2c025e74093185c90b9a9c1942210f456c63b26fa3",
+          "disk_bmp_sha256": "27715086210fa1bc96172e2c025e74093185c90b9a9c1942210f456c63b26fa3",
+          "bit_identical": true
+        },
+        "10": {
+          "redecoded_sha256": "3b871261e38f500939f5373d94e2ef3743b7f414b0e891bdb12cf3c973d953de",
+          "disk_bmp_sha256": "3b871261e38f500939f5373d94e2ef3743b7f414b0e891bdb12cf3c973d953de",
+          "bit_identical": true
+        },
+        "50": {
+          "redecoded_sha256": "5c81481d81bf0490719c3ac87a36414d5eb4e3a798712e26546da3d73127af13",
+          "disk_bmp_sha256": "5c81481d81bf0490719c3ac87a36414d5eb4e3a798712e26546da3d73127af13",
+          "bit_identical": true
+        },
+        "100": {
+          "redecoded_sha256": "fb559fda82d361d2161613db1e3922592665433b5b919799d4d7314d3919d19e",
+          "disk_bmp_sha256": "fb559fda82d361d2161613db1e3922592665433b5b919799d4d7314d3919d19e",
+          "bit_identical": true
+        },
+        "188": {
+          "redecoded_sha256": "78a6b0c15c01399292f05d3270b703b1503aab80e330f4e173026f1e9f0c92c6",
+          "disk_bmp_sha256": "78a6b0c15c01399292f05d3270b703b1503aab80e330f4e173026f1e9f0c92c6",
+          "bit_identical": true
+        },
+        "375": {
+          "redecoded_sha256": "11810cdb6e76cc26dcfbc0de6252434c2790037db290d6134b289bad54722be8",
+          "disk_bmp_sha256": "11810cdb6e76cc26dcfbc0de6252434c2790037db290d6134b289bad54722be8",
+          "bit_identical": true
+        }
+      },
+      "frame0_nchw_f32_sha256_recalc": "c1679c0abae3e24cd94696899fec1f0e0ddbf18f0230c885c3643f0d49ad0dde",
+      "matches_conf010_parity_f0": true,
+      "matches_conf015_parity_f0": true
+    }
+  ]
+}

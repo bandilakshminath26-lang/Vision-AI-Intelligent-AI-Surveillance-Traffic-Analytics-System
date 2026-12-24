@@ -1,0 +1,234 @@
+{
+  "lifecycle_cycles": [
+    {
+      "cycle": 1,
+      "before_init": {
+        "live": {
+          "ai_vision_pipeline": 0,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 832.17,
+          "uss_mb": 712.7
+        }
+      },
+      "after_init_and_infer": {
+        "live": {
+          "ai_vision_pipeline": 1,
+          "number_plate_ocr": 1,
+          "ov_ocr_adapters": 2,
+          "ov_core": 3,
+          "ov_infer_request": 7,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 1141.45,
+          "uss_mb": 1009.01
+        }
+      },
+      "after_close": {
+        "live": {
+          "ai_vision_pipeline": 1,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 892.45,
+          "uss_mb": 772.79
+        }
+      },
+      "after_del_pre_gc": {
+        "live": {
+          "ai_vision_pipeline": 0,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 893.2,
+          "uss_mb": 772.79
+        }
+      },
+      "after_gc_collect": {
+        "live": {
+          "ai_vision_pipeline": 0,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 893.19,
+          "uss_mb": 772.79
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "before_init": {
+        "live": {
+          "ai_vision_pipeline": 0,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 893.19,
+          "uss_mb": 772.79
+        }
+      },
+      "after_init_and_infer": {
+        "live": {
+          "ai_vision_pipeline": 1,
+          "number_plate_ocr": 1,
+          "ov_ocr_adapters": 2,
+          "ov_core": 3,
+          "ov_infer_request": 7,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 1140.83,
+          "uss_mb": 1008.89
+        }
+      },
+      "after_close": {
+        "live": {
+          "ai_vision_pipeline": 1,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 902.68,
+          "uss_mb": 783.03
+        }
+      },
+      "after_del_pre_gc": {
+        "live": {
+          "ai_vision_pipeline": 0,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 831.55,
+          "uss_mb": 711.16
+        }
+      },
+      "after_gc_collect": {
+        "live": {
+          "ai_vision_pipeline": 0,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 831.55,
+          "uss_mb": 711.16
+        }
+      }
+    },
+    {
+      "cycle": 3,
+      "before_init": {
+        "live": {
+          "ai_vision_pipeline": 0,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 831.55,
+          "uss_mb": 711.16
+        }
+      },
+      "after_init_and_infer": {
+        "live": {
+          "ai_vision_pipeline": 1,
+          "number_plate_ocr": 1,
+          "ov_ocr_adapters": 2,
+          "ov_core": 3,
+          "ov_infer_request": 7,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 1170.44,
+          "uss_mb": 1037.98
+        }
+      },
+      "after_close": {
+        "live": {
+          "ai_vision_pipeline": 1,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 921.16,
+          "uss_mb": 801.49
+        }
+      },
+      "after_del_pre_gc": {
+        "live": {
+          "ai_vision_pipeline": 0,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 921.93,
+          "uss_mb": 801.49
+        }
+      },
+      "after_gc_collect": {
+        "live": {
+          "ai_vision_pipeline": 0,
+          "number_plate_ocr": 0,
+          "ov_ocr_adapters": 0,
+          "ov_core": 0,
+          "ov_infer_request": 0,
+          "ort_sessions": 0
+        },
+        "mem": {
+          "ws_mb": 901.8,
+          "uss_mb": 781.36
+        }
+      }
+    }
+  ],
+  "d4_concurrency_fixed": {
+    "concurrent_calls": 40,
+    "actual_det_adapter_gpu_calls": 40,
+    "reported_ocr_det_gpu_calls": 40,
+    "det_counter_drift": 0,
+    "actual_rec_adapter_gpu_calls": 40,
+    "reported_ocr_rec_gpu_calls": 40,
+    "rec_counter_drift": 0,
+    "text_mismatches": 0,
+    "metadata_mismatches": 0
+  }
+}

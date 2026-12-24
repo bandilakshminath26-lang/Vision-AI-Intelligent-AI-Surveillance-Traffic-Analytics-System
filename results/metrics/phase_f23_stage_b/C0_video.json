@@ -1,0 +1,149 @@
+{
+  "exp_id": "C0_video",
+  "power": {
+    "battery_status": 2,
+    "charge_pct": 22
+  },
+  "mem": {
+    "baseline": {
+      "ws_mb": 265.91,
+      "peak_ws_mb": 265.91,
+      "priv_mb": 235.36,
+      "uss_mb": 209.21
+    },
+    "end": {
+      "ws_mb": 1038.21,
+      "peak_ws_mb": 1197.46,
+      "priv_mb": 1022.69,
+      "uss_mb": 908.4
+    }
+  },
+  "processing_fps": 7.46,
+  "mean_frame_latency_ms": 125.3,
+  "mean_obj_det_ms": 44.34,
+  "mean_plate_det_ms": 62.89,
+  "mean_ocr_ms": 18.06,
+  "total_elapsed_sec": 10.06,
+  "ocr_attempts": 184,
+  "actual_ocr_executions": 49,
+  "cache_hits_reported_by_video_proc": 141,
+  "cache_hits_actual_skipped": 141,
+  "positive_cache_hits": 141,
+  "negative_cache_hits": 27,
+  "retry_count": 36,
+  "per_track": {
+    "1": {
+      "vehicle_class": "car",
+      "best_text": "KL35F4337",
+      "best_status": "Confirmed",
+      "best_confidence": 0.985,
+      "ocr_calls": 2,
+      "tracker_cache_hits": 50,
+      "pipeline_pos_cache_hits": 50,
+      "pipeline_neg_cache_hits_seen": 0,
+      "locked": true
+    },
+    "2": {
+      "vehicle_class": "truck",
+      "best_text": "",
+      "best_status": "Unreadable",
+      "best_confidence": 0.0,
+      "ocr_calls": 1,
+      "tracker_cache_hits": 0,
+      "pipeline_pos_cache_hits": 0,
+      "pipeline_neg_cache_hits_seen": 0,
+      "locked": false
+    },
+    "3": {
+      "vehicle_class": "truck",
+      "best_text": "KL34A465",
+      "best_status": "Confirmed",
+      "best_confidence": 0.9726,
+      "ocr_calls": 2,
+      "tracker_cache_hits": 82,
+      "pipeline_pos_cache_hits": 82,
+      "pipeline_neg_cache_hits_seen": 0,
+      "locked": true
+    },
+    "4": {
+      "vehicle_class": "car",
+      "best_text": "",
+      "best_status": "Unreadable",
+      "best_confidence": 0.0,
+      "ocr_calls": 31,
+      "tracker_cache_hits": 27,
+      "pipeline_pos_cache_hits": 0,
+      "pipeline_neg_cache_hits_seen": 27,
+      "locked": false
+    },
+    "5": {
+      "vehicle_class": "car",
+      "best_text": "KL35",
+      "best_status": "Uncertain",
+      "best_confidence": 0.991,
+      "ocr_calls": 6,
+      "tracker_cache_hits": 7,
+      "pipeline_pos_cache_hits": 7,
+      "pipeline_neg_cache_hits_seen": 0,
+      "locked": false
+    },
+    "8": {
+      "vehicle_class": "car",
+      "best_text": "",
+      "best_status": "Unreadable",
+      "best_confidence": 0.0,
+      "ocr_calls": 0,
+      "tracker_cache_hits": 0,
+      "pipeline_pos_cache_hits": 0,
+      "pipeline_neg_cache_hits_seen": 0,
+      "locked": false
+    },
+    "9": {
+      "vehicle_class": "car",
+      "best_text": "",
+      "best_status": "Unreadable",
+      "best_confidence": 0.0,
+      "ocr_calls": 0,
+      "tracker_cache_hits": 0,
+      "pipeline_pos_cache_hits": 0,
+      "pipeline_neg_cache_hits_seen": 0,
+      "locked": false
+    },
+    "13": {
+      "vehicle_class": "car",
+      "best_text": "",
+      "best_status": "Unreadable",
+      "best_confidence": 0.0,
+      "ocr_calls": 0,
+      "tracker_cache_hits": 0,
+      "pipeline_pos_cache_hits": 0,
+      "pipeline_neg_cache_hits_seen": 0,
+      "locked": false
+    },
+    "14": {
+      "vehicle_class": "car",
+      "best_text": "KL34A465",
+      "best_status": "Confirmed",
+      "best_confidence": 0.9905,
+      "ocr_calls": 1,
+      "tracker_cache_hits": 2,
+      "pipeline_pos_cache_hits": 2,
+      "pipeline_neg_cache_hits_seen": 0,
+      "locked": false
+    }
+  },
+  "recognized_tracks": {
+    "1": "KL35F4337",
+    "3": "KL34A465",
+    "5": "KL35",
+    "14": "KL34A465"
+  },
+  "gpu_integrity": {
+    "det_gpu_calls": 85,
+    "det_cpu_fallback_calls": 0,
+    "rec_gpu_calls": 85,
+    "rec_cpu_fallback_calls": 0,
+    "det_gpu_coverage_pct": 100.0,
+    "rec_gpu_coverage_pct": 100.0
+  }
+}

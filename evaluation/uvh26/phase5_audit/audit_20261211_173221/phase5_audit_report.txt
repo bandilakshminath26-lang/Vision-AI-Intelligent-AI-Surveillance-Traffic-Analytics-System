@@ -1,0 +1,130 @@
+================================================================================
+VISIONGUARD AI — PHASE 5 INDEPENDENT FORENSIC AUDIT REPORT
+================================================================================
+Audit Directory   : evaluation/uvh26/phase5_audit/audit_20261211_173221/
+Target Inspected  : evaluation/uvh26/phase5/run_20261210_210034/ (+ Phase 3 & 4)
+Audit Mode        : 100% Read-Only Verification & Independent Recalculation
+Production Impact : ZERO modifications to production files, weights, servers,
+                    environments, or original Phase 3 / Phase 4 / Phase 5 artifacts.
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE AUDIT VERDICT & CLAIM COUNTS
+--------------------------------------------------------------------------------
+Claims Audited              : 30
+- VERIFIED                  : 16
+- VERIFIED_WITH_LIMITATIONS : 7
+- DISCREPANCY_FOUND         : 4
+- NOT_VERIFIABLE            : 2
+- UNSUPPORTED_CLAIM         : 1
+
+Key Conclusion:
+Phase 5 numerical telemetry, D4/ByteTrack/S4a processing counts, production
+checksums, dataset separation, and the final "B. NEEDS MORE OPTIMIZATION"
+recommendation are REPRODUCIBLE and MATHEMATICALLY SOUND. Four minor-to-medium
+reporting/provenance discrepancies and three high-importance methodological
+boundaries were identified and quantified below without altering Phase 5 files.
+
+--------------------------------------------------------------------------------
+2. PRODUCTION, CHECKPOINT & IMMUTABLE ARTIFACT INTEGRITY
+--------------------------------------------------------------------------------
+Complete inventory hashed across Phase 3, Phase 4, Phase 5, and source videos:
+3,144 total files verified (Phase 3: 17, Phase 4: 15, Phase 5 non-frame: 64, Phase 5 extracted BMP: 3035).
+All 7 trusted production & model SHA-256 hashes match BEFORE and AFTER audit:
+- requirements.txt        : ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602 (MATCH)
+- src/pipeline.py         : 92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9 (MATCH)
+- src/object_detector.py  : FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93 (MATCH)
+- src/object_tracker.py   : 645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652 (MATCH)
+- backend/server.py       : 06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2 (MATCH)
+- yolo26n.pt              : 9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF (MATCH)
+- UVH-26-MV-YOLOv11-S.pt  : 12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150 (MATCH)
+All 96 non-frame Phase 3/4/5 files confirmed unchanged during audit (0 mismatches).
+
+--------------------------------------------------------------------------------
+3. DATASET, VIDEO & PREPROCESSING PARITY AUDIT (phase5_dataset_audit.json)
+--------------------------------------------------------------------------------
+- Independent scan of datasets/ found 13 MP4 files collapsing to 8 unique SHA-256 hashes:
+  1 Phase 3/4 reference (1796829077 / alias 1796828791) cleanly excluded + 7 unique
+  held-out videos (V1..V6 Indian traffic: 2,658f / 78.60s; V7 control: 377f / 30.16s;
+  Combined: 3,035f / 108.76s). Zero duplicate segments entered held-out totals.
+- Sequential re-decoding of all 7 held-out MP4s matched manifest counts identically
+  (625, 750, 610, 383, 215, 75, 377 frames), aspect ratios preserved across landscape
+  960x540, portrait 540x960, and native 960x576 / 768x432, and all probed BMP frames
+  matched freshly decoded + cv2.INTER_AREA resized tensors bit-for-bit.
+- DISCREPANCY F-06: run_phase5_gpu_passes.py hashed `input_parity_sha256` ONLY at `idx==0`
+  (7 / 3,035 frames = 0.23%). `PREPROC_PARITY_EQ: True` only verifies those 7 F0 inputs
+  and strictly never proves identical NMS tie-breaking or detector outputs. Full input
+  equality holds via shared immutable BMPs & identical deterministic LetterBox/float32 math.
+- Scenario Gap Verified: 0 Night clips, 0 Rain/Glare clips, V1..V6 lengths 5.0-20.83s (<30s).
+
+--------------------------------------------------------------------------------
+4. DETECTION METRICS & mAP RECALCULATION (phase5_metrics_recalculated.json)
+--------------------------------------------------------------------------------
+- Independently recalculated TP/FP/FN, Precision, Recall, F1, AP50 across all 10 GT frames
+  (314 GT objects):
+  * c010+D4 Exact : TP=225, FP=58, FN=89 | P=0.7951, R=0.7166, F1=0.7538, mAP50=0.5332 (COCO-101=0.5345)
+  * c015+D4 Exact : TP=205, FP=50, FN=109| P=0.8039, R=0.6529, F1=0.7206, mAP50=0.5120 (COCO-101=0.5137)
+  * c010+D4 Coarse: TP=249, FP=34, FN=65 | P=0.8799, R=0.7930, F1=0.8342, mAP50=0.7929 (COCO-101=0.7883)
+  * c015+D4 Coarse: TP=229, FP=26, FN=85 | P=0.8980, R=0.7293, F1=0.8049, mAP50=0.7398 (COCO-101=0.7373)
+  Zero non-GT classes (Mini-bus, Others) appeared in predictions on those 10 frames.
+- HIGH LIMITATION F-01: 253/314 GT boxes (80.57%) reuse detector-predicted geometry (`IoU=1.0`),
+  explaining why reported exact `mAP50-95` equals `mAP50` (0.5332) — `mAP50-95` is UNSUPPORTED
+  as an independent tightness metric. Moreover, 10/3,035 frames (0.33%) gives small rare-class
+  denominators (bicycle=1, tempo-traveller=1, Van=4, SUV=5).
+- DISCREPANCY F-04: Dist Rec was coded at IoU>=0.45 (`any`) inside the report's `IoU=0.50`
+  section without disclosure, though recalculating at strict IoU>=0.50 produces identical results
+  (0.7103 / 0.6542 at c010; 0.5888 / 0.5514 at c015).
+
+--------------------------------------------------------------------------------
+5. CLASSIFICATION, TRACKING & DUPLICATE SUPPRESSION AUDIT
+--------------------------------------------------------------------------------
+- S4a Classification (F-09): Replaying S4a (`min_obs=3`, `conf^2`, `1.15x`) across all 144,351
+  track-frames yields 0 mismatches (`2,658->165` `-93.79%` c010; `2,571->166` `-93.54%` c015).
+  Reconciliation of the 29-track audit (6,846f): `47.31%` (exact frame-weighted accuracy) vs
+  `17/29 wrong final` (12/29 = `41.38%` unweighted final track count) vs `78.95%` (5-track
+  passenger 3W subset excluding Cargo 3W #28) measure legitimately different denominators;
+  excluding 4 Kaali-Peeli taxis and 2 overlap-drift tracks still yields `40.29%->46.28%` frame acc.
+- ByteTrack B4d/B4e: BYTETracker (`reset_id()` per video) parameters match Phase 4 exactly.
+  All counts match (`583/515/15/186/375` c010 vs `578/498/18/223/528` c015 V1..V6).
+  IDF1/HOTA/MOTA remain NOT VERIFIABLE without clip-wide manual identity annotations;
+  8/10 ID-switch confirmation reflects a targeted top-handoff risk sample.
+- Duplicate Suppression D4: All V1..V6 counts verified identically.
+  DISCREPANCY F-05: Missing `V1..V7` `conf=0.15` total (`--` in report) independently computed
+  as `80,335 -> 78,566` (`1,769` suppressed, `-2.20%`; overlaps `3,600 -> 1,546`). Spatial
+  rules account for >99.7% of drops; non-harmful behavior is verified on the 10 GT frames and
+  17/18 audit examples, while generalizing to all 2,846 drops (esp. V6 25.53%) is unverified.
+
+--------------------------------------------------------------------------------
+6. GPU BENCHMARK, SOAK, TYPEPERF & LEVEL-ZERO AUDIT (phase5_gpu_audit.json)
+--------------------------------------------------------------------------------
+- Recalculation from per-frame JSON arrays matches all metrics (`c010` P95 differs by 0.001 ms
+  due to 3dp rounding: 40.281 vs 40.282 ms). CPU fallback count confirmed 0 (`['GPU.0']`).
+- Typeperf PDH CSV Bug F-07: Initial blank PDH row 0 was coerced to 0.0 (`-0.01 to -0.17 pp`
+  on external GPU means; clean values: c010 `3.48%`, c015 `30.09%`, soak `2.53%`).
+- Contention Proof F-02: Every single clip (including empty V7 `+20.04%`) slowed down by +17% to
+  +50% in `c015` when external GPU averaged `30.09%` and free RAM dropped to `493 MB` (`mean 1,085 MB`).
+  Comparing `c015` (36.554 ms) vs `c010` (27.342 ms) or `soak` (28.188 ms) as controlled threshold
+  timings is invalid; Phase 5 report properly flagged this caveat.
+- Soak Analysis: 305.034s continuous inference (6,167f, 25.875 pipe FPS, M0 `30.37 ms` -> M5 `27.76 ms`)
+  confirms steady GPU memory (`69,551,232 B` `usm_device`) and no throttling signature over 5 min,
+  though die temperature (°C) itself is not exposed by WMI, and 11/6,167 (`0.18%`) spikes >150 ms
+  (max `411.41 ms`) occurred.
+- Exit Code 1 Investigation F-08: `task-5425`/`task-5446` exited code 1 during Level-Zero DLL teardown
+  AFTER flushing complete valid JSON outputs (`task-5446.log` confirms `SAVED conf015` prior to crash;
+  explicit `del req, cm, core; gc.collect()` in `task-5506` exited `0`). Harmless teardown fault.
+
+--------------------------------------------------------------------------------
+7. SCIENTIFIC VALIDITY ANSWERS (PART 12)
+--------------------------------------------------------------------------------
+1. Extended validation? PARTIALLY / VERIFIED WITH LIMITATIONS (6 diverse daytime clips vs 1 Phase 3/4 clip; missing Night/Rain).
+2. Held-out dataset independent? VERIFIED (0 overlap with REF_P34, deduplicated aliases).
+3. Ground-truth sample adequate? VERIFIED WITH LIMITATIONS (314 objects across 10 frames shows directional signals cleanly, too small/biased in box reuse for definitive 14-class benchmark).
+4. Exact-class mAP50 valid? VERIFIED WITH LIMITATIONS (standard AP computation on 12 present classes; sensitive to n=1..5 rare classes; mAP50-95 invalid).
+5. Classification improvements real/exact? VERIFIED (0 mismatches across 144,351 observations; denominator reconciliation documented).
+6. Tracking improvement adequately established? VERIFIED WITH LIMITATIONS (lower fragmentation in conf=0.10 verified; IDF1/HOTA/MOTA unavailable).
+7. D4 suppression reliable? VERIFIED WITH LIMITATIONS (clean on GT frames & 17/18 audit pairs; unverified across all 2,846 drops in close-up V6).
+8. G4 real-time performance supported? VERIFIED (27.34 ms / 26.18 pipe FPS under low-contention AC power).
+9. 5-minute soak sufficient? VERIFIED WITH LIMITATIONS (6,167f stable GPU latency & zero leak verified; die °C sensor absent & 0.18% >150 ms tail spikes remain).
+10. Hardware contention explanation supported? VERIFIED (30.09% external GPU + 493 MB RAM across all 7 clips in typeperf CSV).
+11. Night/Rain gaps acknowledged? VERIFIED (explicitly documented & no synthetic artifacts generated).
+12. Final recommendation `B. NEEDS MORE OPTIMIZATION` justified? VERIFIED (strong empirical support).
+================================================================================

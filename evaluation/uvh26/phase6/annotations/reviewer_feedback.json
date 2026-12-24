@@ -1,0 +1,43 @@
+{
+  "review_protocol": "Stage 1B Pilot QA + Stage 1C Secondary Visual Audit",
+  "independent_human_reviewer": "NOT AVAILABLE",
+  "reviewer_type": "secondary_agent_qa_audit",
+  "pilot_qa_summary": {
+    "reviewer": "Secondary Visual Annotation QA Reviewer (subagent db0582fc-e566-4b29-a66f-e57f52a033d5)",
+    "status": "PASSED_AFTER_V1_1_FIXES",
+    "findings_resolved": [
+      "V1 right-side cluster X/Y coordinate shifts calibrated (A060-A072)",
+      "V1 gantry beam extrapolation removed (A036/A037 trimmed) and overhead sign overlap resolved (A059)",
+      "Removed 5 pilot false positives (V1_A038, shifted V1_A071, V3_A006/A007/A032)",
+      "V5 vertical Y-offsets and IG002 IoA overlap corrected; missed motorcycles & ambiguity flags added",
+      "Enforced touches_border -> truncated=True across all frames"
+    ]
+  },
+  "stage1c_qa_summary": {
+    "pass1_reviewer": "Secondary Visual Annotation QA Reviewer (subagent db0582fc-e566-4b29-a66f-e57f52a033d5)",
+    "pass1_status": "NEEDS_FIXES",
+    "pass1_audited_overlays": 17,
+    "pass2_reviewer": "Secondary Visual QA Verifier Post-Fix (subagent 0c12b71c-4140-436e-beef-109a971eac55)",
+    "pass2_status": "NEEDS_FIXES",
+    "pass2_audited_overlays": 14,
+    "pass2_verified_pass_items": [
+      "Normalized confounder_type pedestrian_cluster -> pedestrian_group per annotation_guidelines v1.1 Section 7.2",
+      "Removed static roadside utility cabinet [612, 88, 656, 122] from V3 Three-wheeler GT and reclassified as roadside_fixture",
+      "Converted bottom-right helmeted rider + pillion [896, 496, 960, 540] from pedestrian_cluster to truncated Two-wheeler across V3 F0315-F0595",
+      "Corrected V3 F0370-F0595 Bus/MUV vertical drift and standardized silver Maruti Eeco Van labeling across all 8 V3 frames",
+      "Removed V1 F0120_A039 empty-road Two-wheeler FP, relabeled F0120_A043 Kaali-Peeli Hatchback, fixed V1 A006 container truck rear tires (y2=432), and removed V1 F0500_A045 beam/truck FP",
+      "Fixed V2 F0420_A012 top float and V2 F0725_A011 pillion head clip",
+      "Trimmed V5 F0205_A022 E-rickshaw right extent, trimmed left signboard bike [0, 418, 36, 468], and recovered V5_F0145_A037"
+    ],
+    "pass3_post_fix_verification": {
+      "status": "PASS_AFTER_FINAL_VISUAL_REMEDIATION",
+      "method": "Direct visual overlay inspection on updated PNGs + full automated validation suite (validate_and_export_stage1.py)",
+      "findings_resolved": [
+        "Removed V1_F0300_A020 ghost false positive [282, 496, 384, 540] on empty asphalt below SUV A021",
+        "Repositioned V1_F0600_A036 LCV down onto [606, 276, 654, 334] and separately boxed dark Hatchback behind it [606, 248, 640, 282]",
+        "Extended V5_F0165_A001 bicycle box down to [118, 748, 176, 954] to capture full front wheel and remove top whitespace",
+        "Added missed V1_F0120 Two-wheeler [642, 314, 666, 344] in front-left of BEST bus and separated V1_F0500 left-lane taxi [264, 286, 298, 322] from white Hatchback [276, 304, 314, 340]"
+      ]
+    }
+  }
+}

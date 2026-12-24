@@ -1,0 +1,136 @@
+{
+  "stage": "Phase 6 - Stage 6 Post-Fix Verification & Bug Audit",
+  "timestamp": "2026-12-23T21:58:57+05:30",
+  "summary": {
+    "total_bugs_audited": 11,
+    "code_and_perf_defects_fixed_and_verified": 9,
+    "accuracy_defects_investigated_no_weight_swap": 1,
+    "training_blockers_verified_no_retraining": 1
+  },
+  "bugs": [
+    {
+      "id": "BUG-2.1",
+      "title": "Concurrent same-filename image upload race",
+      "files": [
+        "backend/server.py"
+      ],
+      "root_cause": "/api/infer/image saved concurrent uploads to shared path up_dir/filename before calling load_image_bgr().",
+      "fix_applied": "Added in-memory _decode_uploaded_image_bgr(raw_bytes, filename) using io.BytesIO + ImageOps.exif_transpose (preserving EXIF orientation), optional pillow_heif/pi_heif + cv2 fallback + strict HTTP 400 on malformed images.",
+      "verification_test": "tests/test_stage6_fixes.py::test_task_2_1_concurrent_same_filename_uploads_and_formats + tests/test_intel_gpu_backend.py",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "BUG-2.2",
+      "title": "Camera reset & reconnect state leaks, backward frame_idx, negative elapsed & multi-camera isolation",
+      "files": [
+        "backend/server.py",
+        "src/object_tracker.py"
+      ],
+      "root_cause": "reset_camera left _plate_by_track, _seen_classes_by_track, plate_records, alerts intact; reconnect starting at frame_idx>0 skipped tracker reset; backward frame_idx produced negative elapsed.",
+      "fix_applied": "Added VisionGuardRuntime.reset_camera(camera_id), isolated per-camera state & tracker caches (_camera_states, _camera_track_caches), fresh reconnect reset even at frame_idx>0, backward frame_idx safe reset/clamp, non-negative elapsed clamping.",
+      "verification_test": "tests/test_stage6_fixes.py::test_task_2_2_camera_reset_reconnect_backward_and_multicamera_isolation",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "BUG-2.3",
+      "title": "Frame-averaged OCR latency under-reporting",
+      "files": [
+        "src/pipeline.py",
+        "backend/server.py"
+      ],
+      "root_cause": "server.py appended one frame-averaged res.ocr_ms / ocr_calls_made sample per frame, under-reporting per-call P95 and diluting multi-plate frames.",
+      "fix_applied": "Recorded individual non-skipped recognize() latencies in FrameResult.ocr_call_latencies_ms; server computes avg_ocr_ms, median_ocr_ms, p95_ocr_ms over per-call samples while preserving avg_frame_ocr_ms separately.",
+      "verification_test": "tests/test_stage6_fixes.py::test_task_2_3_and_2_4_per_call_latency_and_ocr_success_rate",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "BUG-2.4",
+      "title": "OCR success rate conflated cached re-emissions with live recognition attempts",
+      "files": [
+        "src/pipeline.py",
+        "backend/server.py"
+      ],
+      "root_cause": "ocr_success_rate previously divided confirmed_reads / total_plate_detections, inflating success rate across repeated cached frames.",
+      "fix_applied": "Added FrameResult.ocr_successful_calls / ocr_failed_calls evaluated before temporal carryover; separated total_ocr_attempts, successful_ocr_attempts, failed_ocr_attempts, skipped_ocr_attempts, cached_ocr_hits; ocr_success_rate = successful_ocr_attempts / total_ocr_attempts.",
+      "verification_test": "tests/test_stage6_fixes.py::test_task_2_3_and_2_4_per_call_latency_and_ocr_success_rate + tests/test_ocr_phase_e.py",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "BUG-2.5",
+      "title": "/api/health discarded ocr_execution_stats",
+      "files": [
+        "backend/server.py"
+      ],
+      "root_cause": "VisionGuardRuntime._sync_hardware_state dropped info['ocr_execution_stats'] from pipeline.get_system_info().",
+      "fix_applied": "Synchronized ocr_execution_stats onto hardware state and exposed top-level & nested ocr_execution_stats in GET /api/health.",
+      "verification_test": "tests/test_stage6_fixes.py::test_task_2_5_health_exposes_ocr_execution_stats",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "BUG-3.1",
+      "title": "Warmup bucket counter pollution and CRNN batch vs slice mismatch",
+      "files": [
+        "src/ocr_engine.py"
+      ],
+      "root_cause": "warmup() bumped adapter bucket_call_counts without engine counters; CRNN bumped bucket_call_counts per slice inside the batch loop while gpu_bucket_calls counted batches.",
+      "fix_applied": "Added warmup isolation mode on _OpenVINOOCRSessAdapter separating warmup_det_bucket_counts/warmup_rec_bucket_counts from runtime counters, and separated batch-level rec_bucket_counts from slice-level rec_slice_bucket_counts / rec_slice_calls.",
+      "verification_test": "tests/test_stage6_fixes.py::test_task_3_1_warmup_isolation_and_crnn_batch_vs_slice + tests/test_f2_4_1_session_lifecycle.py",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "BUG-3.2",
+      "title": "strict_gpu=True checked runtime string 'ov_gpu' instead of GPU target",
+      "files": [
+        "src/ocr_engine.py"
+      ],
+      "root_cause": "Checks at init/fallback/runtime tested rt == 'ov_gpu', missing strict_gpu=True with ocr_runtime='auto'.",
+      "fix_applied": "Enforced target == 'GPU' / active GPU / strict_gpu guards across OpenVINO probe, missing models, init compile catch, and runtime _recognize_impl catch.",
+      "verification_test": "tests/test_stage6_fixes.py::test_task_3_2_strict_gpu_checks_target_and_no_silent_cpu_fallback + tests/test_f2_1_gpu_execution_integrity.py",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "BUG-3.3",
+      "title": "Unbounded stationary-track OCR retries on unchanged plates",
+      "files": [
+        "src/object_tracker.py"
+      ],
+      "root_cause": "Stationary unreadable or unconfirmed unchanged tracks kept triggering re-OCR indefinitely on every interval.",
+      "fix_applied": "Added stationary_unchanged_retries and max_stationary_retries=3 cap on TrackPlateState / ObjectTracker, resetting cleanly to 0 whenever crop scale/sharpness improves or visual content changes.",
+      "verification_test": "tests/test_stage6_fixes.py::test_task_3_3_stationary_retry_limit_and_reset_on_change + tests/test_f2_4_2_cache_correctness.py",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "PERF-4.1_4.2",
+      "title": "Vectorize D4Fix suppression & optimize isolated ByteTrack E3 pipeline",
+      "files": [
+        "evaluation/uvh26/phase6/_work/stage5/isolated_candidate_pipeline.py"
+      ],
+      "root_cause": "Python O(N^2) loops in apply_d4fix_suppression, eager dict allocation before filtering, per-frame torch<->numpy Boxes creation, un-cached STrack tlwh/xyxy getters, and per-observation Counter.most_common() sorting.",
+      "fix_applied": "Vectorized NxN NumPy D4Fix + vectorized sliver filter + vectorized Top-2 argsort before dict build, plus _FastTrackBoxes, _FastKalmanFilterXYAH, _FastSTrack caching, and incremental cls_top voting.",
+      "verification_test": "step4_verify_and_finalize_perf.py (0.0 px parity across 44 Stage 1 & 299 REF_P34 frames; +74.62% E2E FPS gain)",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "DET-5",
+      "title": "Production YOLO26n & pretrained UVH-26 detection error analysis",
+      "files": [
+        "evaluation/uvh26/phase6/stage6/stage6_detection_error_analysis.md"
+      ],
+      "root_cause": "COCO taxonomy lacks 3-wheelers & suppresses bicycles; UVH-26 lacks explicit person class, loses <1024px^2 cues under 640 letterbox, and swaps Van/Mini-bus/SUV subtypes without V8+ training.",
+      "fix_applied": "Complete evidence synthesis documented; NO production YOLO26n weight swap performed per Stage 6 scope.",
+      "verification_test": "Stage 2/3/4 metrics cross-verified",
+      "status": "DIAGNOSED_NO_WEIGHT_SWAP"
+    },
+    {
+      "id": "TRAIN-6",
+      "title": "Retraining environment, Ultralytics gaps & CPU math unit readiness",
+      "files": [
+        "evaluation/uvh26/phase6/stage6/stage6_training_readiness.json"
+      ],
+      "root_cause": "No V8+ dataset on disk, torch.cuda.is_available()=False, no PyYAML in .venv-uvh-test, no YOLOv11-L teacher, custom trainer required for NWD/Seesaw/Distill.",
+      "fix_applied": "Verified all environment constraints and executed CPU-compatible NWD/Hierarchical/Repeat-Factor math checks with zero full retraining or global package installs.",
+      "verification_test": "step5_training_readiness.py (all_cpu_math_checks_passed=True)",
+      "status": "READINESS_VERIFIED_BLOCKED_NO_DATA_CUDA"
+    }
+  ]
+}

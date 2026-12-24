@@ -1,0 +1,260 @@
+================================================================================
+VISIONGUARD AI — PHASE 3: UVH-26 MULTI-FRAME DETECTION, TRACKING STABILITY
+& SUSTAINED INTEL UHD GPU BENCHMARK REPORT
+================================================================================
+Timestamp        : 2026-12-10
+Mode             : Strictly Isolated Evaluation Only (Zero Production Changes)
+Evaluation Root  : AI-VISION-SYSTEM/evaluation/uvh26/phase3/
+Checkpoint       : models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt
+Checkpoint SHA256: 12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150
+OpenVINO FP16 IR : evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/
+Isolated Env     : AI-VISION-SYSTEM/.venv-uvh-test (Python 3.11.18, ov 2026.5.1,
+                   torch 2.15.0+cpu, ultralytics 8.4.231, lap 0.5.14)
+
+--------------------------------------------------------------------------------
+1. PART 1 & PART 2 — VERIFICATION & MULTI-FRAME VIDEO SEGMENT
+--------------------------------------------------------------------------------
+Part 1 Preflight:
+- Original UVH-26 checkpoint SHA-256 verified identically before and after runs.
+- Exported OpenVINO FP16 IR (.xml/.bin) and Phase 2 outputs preserved untouched.
+- evaluation/uvh26/phase3/ created fresh (did not exist previously).
+- Installed lap==0.5.14 inside isolated .venv-uvh-test ONLY (production .venv
+  and requirements.txt untouched).
+
+Part 2 Video Segment Details:
+- Source Video           : datasets/uploaded_media/videos/1796829077_13269027_3840_2160_30fps.mp4
+- Original Dimensions    : 3840x2160
+- Original FPS           : 30.0
+- Video Total Frames     : 299 (indices 0..298, ~9.97 s total duration)
+- Requested Segment      : Up to 300 consecutive frames beginning at Frame 6
+- Actual Segment Range   : Frames 6..298 inclusive (293 consecutive frames, ~9.77 s)
+- Resizing Method        : cv2.INTER_AREA -> 960x540 (identical to Phase 1/2)
+- Frame 6 Raw SHA-256    : 12e2f2fa63c23381d98642a67d6321f6c046e1a02c627eb510774aa23a0ae496
+                           (VERIFIED EXACT MATCH with Phase 1/2)
+- Extraction/Resize Time : 63.822 s (sequential 4K decode + resize + BMP cache
+                           in _phase3_work/frames_bmp/ to prevent repeated 4K
+                           decode overhead from distorting GPU benchmark timings)
+
+--------------------------------------------------------------------------------
+2. PART 3 & PART 6 — SUSTAINED INTEL UHD GPU.0 BENCHMARK (293 FRAMES)
+--------------------------------------------------------------------------------
+Runtime Configuration (Identical across both experiments except conf):
+- Model          : evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model (FP16 IR)
+- Device Target  : GPU.0 (device="xpu:0")
+- Input Shape    : Static [1, 3, 640, 640] letterbox (imgsz=640)
+- NMS Settings   : iou=0.60, agnostic_nms=True, max_det=1000 (Phase 2 Test C winner)
+- Isolated Cache : evaluation/uvh26/phase3/cache/ (13742604160960623684.blob,
+                   25,760,678 B / ~24.57 MiB; production OpenVINO cache untouched)
+
+Power & Hardware State During Sustained Runs:
+- Power State    : AC POWER CONNECTED BEFORE PART 3/6 RUNS (Win32_Battery:
+                   BatteryStatus=2, charging 49% -> 50% in Exp A, 50% -> 51% in Exp B)
+- GPU Hardware   : Intel(R) UHD Graphics (iGPU), Driver 32.0.101.7076,
+                   AdapterRAM=2,147,479,552 B, 64 EUs, arch=v12.3.0
+- Execution Integrity:
+  * Exp A & Exp B confirmed EXECUTION_DEVICES=['GPU.0'], INFERENCE_PRECISION_HINT="<Type: 'float16'>"
+  * 0 CPU fallbacks across all 293 frames x 2 runs (586 inferences)
+  * Frame 6 detection count matched Phase 2 GPU.0 exactly (108 @ 0.10, 97 @ 0.15)
+
+Startup, Cache, Latency & Memory Results:
+
+Metric                           | Exp A (conf=0.10, Cold) | Exp B (conf=0.15, Cached)
+---------------------------------+-------------------------+--------------------------
+LOADED_FROM_CACHE                | False                   | True
+Model Init (s)                   | 0.0039 s                | 0.0034 s
+First Inference Wall (ms)        | 13,567.63 ms            | 8,645.10 ms
+First Inference Speed (pre/inf/p)| 11.29 / 114.26 / 8.42   | 10.07 / 80.76 / 4.86 ms
+Warmup Iterations / Total Time   | 5 runs / 372.69 ms      | 5 runs / 359.90 ms
+Mean Preprocess (ms)             | 8.910 (med 6.728)       | 10.477 (med 8.436)
+Mean GPU Inference (ms)          | 63.674 (std 76.601)     | 48.222 (std 52.768)
+Median GPU Inference (ms)        | 51.402                  | 41.377
+P95 GPU Inference (ms)           | 88.620                  | 69.009
+Min / Max GPU Inference (ms)     | 22.928 / 569.755        | 25.552 / 558.736
+Spikes > 150 ms (count)          | 8 frames                | 3 frames
+Mean Postprocess (ms)            | 4.736 (med 2.907)       | 5.494 (med 3.150)
+Mean Predict Wall (ms)           | 78.301 (med 65.110)     | 65.248 (med 56.105)
+Total Predict Wall Time (293f)   | 22.9423 s               | 19.1178 s
+Effective FPS (Predict Wall)     | 12.771 FPS              | 15.326 FPS
+Effective FPS (Inference Only)   | 15.705 FPS              | 20.737 FPS
+Total Loop w/ BMP Read (293f)    | 31.884 s (9.190 FPS)    | 22.352 s (13.109 FPS)
+Memory Before / After 1st (RSS)  | 228.70 / 551.63 MB      | 228.04 / 506.92 MB
+Memory After 293 Frames (RSS)    | 577.16 MB               | 532.77 MB
+Peak Working Set (MB)            | 582.30 MB               | 537.18 MB
+
+Sustained Latency Observations:
+- Isolated model caching cut first-inference startup from 13.57 s to 8.65 s and
+  reduced working set RSS by ~45 MB (577.16 -> 532.77 MB).
+- Warm median inference ran at 41.38 ms (conf=0.15) to 51.40 ms (conf=0.10), but
+  periodic 310-570 ms GPU latency spikes occurred (8 frames in Exp A: frames 13,
+  172, 250, 262, 269, 282, 288, 298; 3 frames in Exp B: frames 50, 146, 181),
+  lifting P95 inference latency to 69.01 ms (0.15) and 88.62 ms (0.10).
+
+--------------------------------------------------------------------------------
+3. PART 4 & PART 5 — DETECTION AGGREGATES, TEMPORAL STABILITY & BYTETRACK
+--------------------------------------------------------------------------------
+Isolated ByteTrack Configuration (exact copy of production bytetrack.yaml):
+- tracker_type      = "bytetrack"
+- track_high_thresh = 0.25
+- track_low_thresh  = 0.10 (scores > 0.10 enter Stage-2 association)
+- new_track_thresh  = 0.25
+- track_buffer      = 30
+- match_thresh      = 0.80
+- fuse_score        = True
+
+A. Per-Frame Detection Aggregates Across 293 Frames [Automated]:
+- conf=0.10 : Total = 32,932 | Mean = 112.396 | Min = 100 | Max = 131 | Std = 5.354
+  Per-class : Hatchback=13,184 | Three-wheeler=6,264 | Two-wheeler=3,821 |
+              Sedan=3,669 | LCV=2,493 | SUV=1,491 | Bus=1,401 | MUV=363 |
+              Truck=231 | tempo-traveller=14 | Van=1
+- conf=0.15 : Total = 29,245 | Mean = 99.812  | Min = 88  | Max = 118 | Std = 5.274
+  Per-class : Hatchback=11,335 | Three-wheeler=5,810 | Two-wheeler=3,228 |
+              Sedan=3,524 | LCV=2,347 | SUV=1,302 | Bus=1,156 | MUV=311 |
+              Truck=229 | tempo-traveller=2 | Van=1
+
+B. Isolated ByteTrack Results [Automated]:
+Metric                               | conf=0.10            | conf=0.15
+-------------------------------------+----------------------+----------------------
+Unique Track IDs                     | 214                  | 224
+Track Duration Mean / Median / P95   | 123.25 / 89.0 / 293  | 113.00 / 78.0 / 293
+Min / Max Track Duration             | 1 / 293 frames       | 1 / 293 frames
+Short Tracks (< 3 frames)            | 13 (6.07%)           | 18 (8.04%)
+Medium Tracks (3-9 frames)           | 24 (11.21%)          | 28 (12.50%)
+Stable Tracks (>= 10 frames)         | 177 (82.71%)         | 178 (79.46%)
+Very Stable Tracks (>= 100 frames)   | 100 (46.73%)         | 97 (43.30%)
+Fragmented Tracks (>=1 gap)          | 48 (22.43%)          | 68 (30.36%)
+Total Lost & Reactivated Gap Events  | 79 (523 gap frames)  | 130 (1,042 gap frames)
+Potential Handoff Candidates (Unverif| 12                   | 15
+Tracks w/ Classification Flicker     | 98 (45.79%)          | 96 (42.86%)
+Total Class Switch Events            | 992                  | 918
+Three-wheeler Involved Tracks        | 49                   | 49
+Two-wheeler Involved Tracks          | 44                   | 45
+Raw Cross-Class Dups (IoU >= 0.45)   | 414 pairs / 223 f    | 212 pairs / 155 f
+Raw Same-Class Dups (IoU >= 0.45)    | 1,107 pairs / 285 f  | 595 pairs / 252 f
+
+C. Key Temporal & Tracking Analysis Findings:
+1. Why conf=0.10 Had FEWER Fragmented Tracks Than conf=0.15:
+   - Production ByteTrack splits detections at track_high_thresh=0.25 and routes
+     (0.10, 0.25) detections into Stage-2 association, while only starting NEW
+     tracks at >= 0.25 (new_track_thresh=0.25).
+   - At conf=0.10 vs conf=0.15, 0 stable (>=10f) tracks existed purely in
+     conf=0.10 (<25% frame overlap with conf=0.15 tracks), meaning conf=0.10 did
+     not spawn long spurious ghost tracks.
+   - Instead, the 378 extra raw Three-wheeler + 539 extra raw Two-wheeler
+     detections in [0.10, 0.15) kept ALREADY-CONFIRMED tracks alive during low-
+     confidence frames, cutting fragmented tracks by 29.4% (68 -> 48), gap
+     events by 39.2% (130 -> 79), and missing gap frames by 49.8% (1,042 -> 523).
+2. Major Defect — Severe Classification Flicker (Nearly Half of All Tracks):
+   - 98/214 tracks (45.79%) at conf=0.10 and 96/224 tracks (42.86%) at conf=0.15
+     changed predicted class label mid-track (992 and 918 switches).
+   - Top switch pairs (0.10 | 0.15):
+     * Hatchback <-> Sedan: 174 + 164 = 338 (0.10) | 169 + 162 = 331 (0.15)
+     * Hatchback <-> Three-wheeler: 144 + 143 = 287 (0.10) | 127 + 125 = 252 (0.15)
+     * Hatchback <-> SUV: 67 + 63 = 130 (0.10) | 61 + 58 = 119 (0.15)
+     * Bus <-> LCV: 19 + 16 = 35 | MUV <-> Hatchback / LCV <-> Truck
+3. Persistent Duplicate Detections Across Multiple Frames:
+   - Even with Test C (iou=0.60, agnostic_nms=True), sub-0.60 overlaps persisted
+     frequently across frames: 414 cross-class + 1,107 same-class overlap pairs
+     at conf=0.10 (cut roughly in half to 212 cross + 595 same at conf=0.15).
+     Top pairs included SAME: Hatchback (451 @ 0.10 / 190 @ 0.15), SAME:
+     Three-wheeler (192 / 105, largely valid tandem stacked autos), SAME:
+     Two-wheeler (153 / 93, e.g. IoU ~0.55 sub-boxes), CROSS: Hatchback vs
+     Three-wheeler (85 / 34), Hatchback vs Two-wheeler (68 / 39).
+
+--------------------------------------------------------------------------------
+4. PART 7 — VISUAL INSPECTION & CONFIRMED EVIDENCE AUDIT
+--------------------------------------------------------------------------------
+All 7 rendered JPG diagnostic sheets and representative frames were visually
+inspected before finalizing conclusions:
+
+1. Three-Wheeler Tracking Stability (three_wheeler_tracking_example.jpg):
+   - CONFIRMED STABLE on foreground/midground passenger & cargo autos: Track ID #15
+     (passenger auto) and ID #19 (blue-canopy cargo 3-wheeler) tracked continuously
+     293/293 frames across Frames 6, 80, 160, 240, 298 (ID #15 had 0 switches).
+   - Occluded/distant Three-wheelers still suffered confidence dips below 0.15.
+
+2. Two-Wheeler Tracking Stability (two_wheeler_tracking_example.jpg):
+   - CONFIRMED STABLE on clear riders: Track ID #46 (293/293 frames, 0 gaps,
+     0 switches, mean conf 0.754) and ID #8 (288/288 frames until exiting bottom
+     edge after Frame 293, 0 gaps, 0 switches, mean conf 0.782) stayed rock-solid.
+
+3. Confirmed Same-Vehicle Classification Flicker (classification_flicker_example.jpg):
+   - CONFIRMED ON EXACT SAME PHYSICAL VEHICLES:
+     * Track ID #34 (293/293 frames, 26 switches): Visually a real black-and-yellow
+       passenger auto-rickshaw in center lane. Flips single frames cleanly between
+       Hatchback and Three-wheeler (e.g. F27 Hatchback 0.352 -> F28 Three-wheeler
+       0.364 -> F29 Hatchback 0.398; F56 Hatchback 0.303 -> F57 Three-wheeler 0.312).
+     * Track ID #335 (202 frames, 16 switches): Visually a close foreground
+       black-and-yellow auto-rickshaw entering the bottom lane. Flips on consecutive
+       frames (F108 Three-wheeler 0.593 -> F109 Hatchback 0.535 -> F112 Three-wheeler
+       0.651 -> F114 Hatchback 0.444 -> F160 Three-wheeler 0.597).
+   - Also confirmed Kaali-Peeli taxi Track ID #70 switched 52 times (@ 0.10) across
+     Three-wheeler (164), Hatchback (101), and SUV (27).
+
+4. Confirmed Track Fragmentation & Visual ID Switch (track_fragmentation_example.jpg):
+   - Confirmed Fragmentation Prevented by conf=0.10: Track ID #80 (midground
+     passenger Three-wheeler) held unbroken across 230 frames (0 gaps) at conf=0.10
+     (e.g. Frame 165 @ conf=0.168 / tracked), whereas conf=0.15 dropped it across
+     Frames 161-173 (13 missing frames, 3 total gaps across 206 observed frames).
+   - Confirmed Real ID Switch (Unverified 12/15 -> 1 visually verified):
+     Track ID #133 (red-backpack motorcyclist) tracked up to Frame 262 (0.332),
+     disappeared for 10 frames (Frames 263-272 while moving slowly up-lane near
+     an adjacent rider), and re-initialized under a NEW ID #722 (conf=0.10) /
+     ID #739 (conf=0.15) at Frame 273 (IoU 0.689, center offset 3.7 px). Other
+     11/14 handoff candidates remain unverified visually and are reported as
+     candidates only.
+
+5. Missed Distant Vehicles & Low-Confidence Tradeoff (missed_distant_vehicles_example.jpg):
+   - Visually inspected 4 extra distant detections present in conf=0.10 and missed
+     in conf=0.15:
+     * 2 GENUINE vehicles recovered: Frame 6 distant Three-wheeler [530,136] @ 0.113
+       and Frame 8 left-edge motorcyclist [135,217] @ 0.118.
+     * 2 NOISY / FALSE POSITIVES introduced: Frame 6 clipped white car headlight
+       behind pole mislabeled Two-wheeler [676,126] @ 0.118, and Frame 8 circular
+       "Go Slow" sign misclassified as Two-wheeler [479,167] @ 0.102.
+
+--------------------------------------------------------------------------------
+5. PART 8 — CONFIGURATION COMPARISON TABLE (293 FRAMES, GPU.0 FP16, AC POWER)
+--------------------------------------------------------------------------------
+Metric                        | conf=0.10                  | conf=0.15                  | Evidence Tag
+------------------------------+----------------------------+----------------------------+-------------
+Total detections (293f)       | 32,932                     | 29,245                     | Automated
+Average detections/frame      | 112.40 (min 100, max 131)  | 99.81 (min 88, max 118)    | Automated
+Three-wheeler detections      | 6,264 (21.38/f; 49 tracks) | 5,810 (19.83/f; 49 tracks) | Auto + Visual*
+Two-wheeler detections        | 3,821 (13.04/f; 44 tracks) | 3,228 (11.02/f; 45 tracks) | Auto + Visual**
+Stable tracks (>=10 frames)   | 177 (100 >= 100f)          | 178 (97 >= 100f)           | Automated
+Short tracks (<3 frames)      | 13 (6.07%)                 | 18 (8.04%)                 | Automated
+Track fragmentation           | 48 tracks / 79 gaps        | 68 tracks / 130 gaps       | Auto + Visual (#80, #133->#722)
+Classification flicker        | 98 tracks / 992 switches   | 96 tracks / 918 switches   | Auto + Visual (#34, #335)
+Mean GPU latency (infer)      | 63.67 ms (med 51.40 ms)    | 48.22 ms (med 41.38 ms)    | Automated (AC)
+P95 GPU latency (infer)       | 88.62 ms (max 569.76 ms)   | 69.01 ms (max 558.74 ms)   | Automated (AC)
+End-to-end FPS (predict wall) | 12.77 FPS (15.71 inf-only) | 15.33 FPS (20.74 inf-only) | Automated (AC, excl 4K decode)
+
+*  Includes Kaali-Peeli taxi confusion (#70) and 3W<->Hatchback flicker (#34, #335).
+** Conf=0.10 extras included genuine riders plus false-positive "Go Slow" sign @ 0.102.
+
+--------------------------------------------------------------------------------
+6. PART 9 & PART 10 — GENERATED OUTPUTS & PRODUCTION INTEGRITY VERIFICATION
+--------------------------------------------------------------------------------
+Deliverables Created in AI-VISION-SYSTEM/evaluation/uvh26/phase3/:
+1. phase3_report.txt
+2. phase3_recommendation.txt
+3. multiframe_detections_conf010.json
+4. multiframe_detections_conf015.json
+5. tracking_conf010.json
+6. tracking_conf015.json
+7. gpu_sustained_benchmark.json
+8. phase3_comparison.jpg
+9. tracking_visualization_conf010.mp4
+10. tracking_visualization_conf015.mp4
+11. contact_sheet_frames.jpg
+12. three_wheeler_tracking_example.jpg
+13. two_wheeler_tracking_example.jpg
+14. classification_flicker_example.jpg
+15. track_fragmentation_example.jpg
+16. missed_distant_vehicles_example.jpg
+(Plus isolated OpenVINO blob cache inside evaluation/uvh26/phase3/cache/.)
+
+Production Safety Status: ZERO modifications to src/, backend/, frontend/,
+requirements.txt, YOLO26n weights, UVH-26 weights, production ByteTrack YAML,
+OCR/LPR, OpenVINO production cache, or running application state.
+================================================================================

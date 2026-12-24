@@ -1,0 +1,77 @@
+[
+  {
+    "id": "EXP-E0_BASE_BYTETRACK",
+    "seq_key": "frames_agn",
+    "bytetrack": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 30,
+      "match_thresh": 0.8,
+      "fuse_score": true
+    },
+    "smooth": "none",
+    "dup_prune": false,
+    "coast": false
+  },
+  {
+    "id": "EXP-E1_CONF_AWARE_D4FIX",
+    "seq_key": "frames_d4",
+    "bytetrack": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": true
+    },
+    "smooth": "none",
+    "dup_prune": false,
+    "coast": false
+  },
+  {
+    "id": "EXP-E2_CONF2_AREA_TOP2_SMOOTH",
+    "seq_key": "frames_d4",
+    "bytetrack": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": true
+    },
+    "smooth": "conf2_area_top2",
+    "dup_prune": false,
+    "coast": false
+  },
+  {
+    "id": "EXP-E3_DUP_ORPHAN_SUPPRESS",
+    "seq_key": "frames_d4",
+    "bytetrack": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": true
+    },
+    "smooth": "conf2_area_top2",
+    "dup_prune": true,
+    "coast": false
+  },
+  {
+    "id": "EXP-E4_SHORT_TERM_COAST_3F",
+    "seq_key": "frames_d4",
+    "bytetrack": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 45,
+      "match_thresh": 0.85,
+      "fuse_score": true
+    },
+    "smooth": "conf2_area_top2",
+    "dup_prune": true,
+    "coast": true
+  }
+]

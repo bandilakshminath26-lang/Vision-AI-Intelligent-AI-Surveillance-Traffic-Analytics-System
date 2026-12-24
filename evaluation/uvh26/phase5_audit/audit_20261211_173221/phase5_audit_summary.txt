@@ -1,0 +1,21 @@
+================================================================================
+VISIONGUARD AI — PHASE 5 FORENSIC AUDIT EXECUTIVE SUMMARY
+================================================================================
+Audit Outcome     : REPRODUCIBLE WITH DOCUMENTED LIMITATIONS & MINOR DISCREPANCIES
+Recommendation Ver: Phase 5 Decision 'B. NEEDS MORE OPTIMIZATION' REMAINS JUSTIFIED
+Production/Ph3-5  : 100% UNCHANGED (All 7 trusted hashes & 96 artifacts verified)
+
+Claim Audit Breakdown (30 Claims):
+- VERIFIED                  : 16
+- VERIFIED_WITH_LIMITATIONS : 7
+- DISCREPANCY_FOUND         : 4 (3 medium, 1 low: IoU>=0.45 unlabeled header, missing c015 V1-V7 D4 total 78,566, Frame-0 parity scope, static config)
+- NOT_VERIFIABLE            : 2 (Night/Rain coverage, IDF1/HOTA/MOTA, unannotated D4 drops)
+- UNSUPPORTED_CLAIM         : 1 (mAP50-95 localization tightness due to 80.57% reused detector boxes)
+
+Most Important Audit Findings (Severity Order):
+1. [HIGH] GT mAP50-95 (0.5332 == mAP50) is inflated by 80.57% detector box reuse; 10-frame (0.33%) sample leaves rare classes at n=1..5 GT.
+2. [HIGH] conf=0.15 GPU benchmark (36.554 ms) suffered 30.09% external desktop GPU & 493 MB min RAM contention (slowing all 7 clips +17-50%), invalidating direct threshold speed comparison against conf=0.10 (27.342 ms).
+3. [HIGH] Night (Scenario D), Rain (Scenario E), >=30s Indian clips, and full-clip tracking IDs (IDF1/HOTA/MOTA) remain absent/unverifiable.
+4. [MED ] Missing V1-V7 conf=0.15 After-D4 count recalculated as 78,566 (from 80,335); Distant Recall used IoU>=0.45 inside IoU=0.50 table (identical numerically at 0.50).
+5. [LOW ] Level-Zero exit code 1 in c010/c015 occurred strictly post-save during DLL teardown; all Phase 5 outputs are 100% intact.
+================================================================================

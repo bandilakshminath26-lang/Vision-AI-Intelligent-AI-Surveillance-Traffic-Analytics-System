@@ -1,0 +1,127 @@
+================================================================================
+VISIONGUARD AI — PHASE 3 UVH-26 FINAL DECISION & RECOMMENDATION
+================================================================================
+Date           : 2026-12-10
+Status         : Phase 3 Isolated Multi-Frame Evaluation Complete — STOP
+Recommendation : NEEDS MORE OPTIMIZATION
+(Research recommendation only — NOT authorization to modify production.)
+
+--------------------------------------------------------------------------------
+PART 11 — ANSWERS TO DECISION QUESTIONS
+--------------------------------------------------------------------------------
+1. Does UVH-26 consistently detect vehicles across consecutive frames?
+   YES — Generally consistent on foreground and midground vehicles (100-131
+   detections/frame at conf=0.10, mean 112.40, std 5.35; 88-118 at conf=0.15,
+   mean 99.81, std 5.27), yielding ~177-178 stable tracks (>=10 frames) and
+   ~97-100 full/long-duration tracks (>=100 frames) over 293 consecutive frames.
+
+2. Are auto-rickshaws consistently detected?
+   PARTIALLY — Unobstructed foreground and cargo three-wheelers track cleanly
+   for all 293/293 frames (e.g. ID #15 and ID #19), with 5,810-6,264 Three-
+   wheeler detections across 49 involved track IDs. However, occluded/small
+   auto-rickshaws frequently suffer confidence drops into [0.10, 0.25) and
+   black-and-yellow auto-rickshaws regularly swap labels with Hatchback (#34,
+   #335), while Kaali-Peeli taxis (#40/#70) are still often predicted as
+   Three-wheeler.
+
+3. Does Three-wheeler/Hatchback classification flicker?
+   YES, SEVERELY — Nearly half of all tracks exhibit mid-track class switching
+   across consecutive frames: 98/214 tracks (45.79%, 992 switch events) at
+   conf=0.10, and 96/224 tracks (42.86%, 918 switch events) at conf=0.15.
+   Visual inspection verified direct single-frame Three-wheeler <-> Hatchback
+   flip-flopping on the exact same physical auto-rickshaws (ID #34: 26 switches;
+   ID #335: 16 switches; ID #70: 52 switches). Similarly heavy flicker occurs
+   between Hatchback <-> Sedan (331-338 switches) and Hatchback <-> SUV.
+
+4. Does ByteTrack maintain stable IDs?
+   MODERATELY WELL AT conf=0.10, BUT DEGRADED AT conf=0.15 — With production
+   bytetrack.yaml parameters (track_high_thresh=0.25, track_low_thresh=0.10,
+   new_track_thresh=0.25, track_buffer=30, match_thresh=0.80):
+   - Mean track duration reached 123.25 frames (median 89.0) at conf=0.10 vs
+     113.00 frames (median 78.0) at conf=0.15.
+   - Foreground/midground tracks like #15, #19, #46 held 293/293 frames with 0
+     gaps; #8 held 288/288 frames cleanly until exiting frame.
+   - However, 48 tracks (22.4%) still suffered 79 lost-and-reactivated gaps at
+     conf=0.10, worsening to 68 tracks (30.4%, 130 gaps) at conf=0.15, and at
+     least 1 visual ID switch (#133 -> #722/#739 over 10 frames) was confirmed
+     among 12-15 geometric handoff candidates.
+
+5. Are distant vehicles tracked reliably?
+   NO — Not reliably across the full 10-second span. Distant 14-35 px vehicles
+   frequently sit near the 0.10-0.25 confidence floor and suffer repeated missed
+   frames (triggering track gaps when conf dips below 0.15 or 0.10) or remain
+   stuck below new_track_thresh=0.25 (unconfirmed/untracked by ByteTrack).
+
+6. Does conf=0.10 provide a meaningful recall advantage over conf=0.15?
+   YES FOR BYTETRACK CONTINUITY, MIXED FOR RAW DETECTIONS —
+   - Tracking continuity benefit is clear and large: feeding ByteTrack's
+     Stage-2 association (track_low_thresh=0.10) with [0.10, 0.15) detections
+     cut fragmented tracks by 29.4% (68 -> 48), gap events by 39.2% (130 -> 79),
+     and missing frames inside gaps by 49.8% (1,042 -> 523) WITHOUT creating a
+     single long-lived low-conf-only ghost track (0 unique >=10f tracks added).
+   - Raw detection tradeoff: conf=0.10 recovers genuine distant Three-wheelers
+     (+378 raw boxes) and Two-wheelers (+539 raw boxes), but also introduces
+     noise/false positives like the "Go Slow" sign misclassified as Two-wheeler
+     at 0.102 and doubles persistent sub-0.60 duplicate pairs (414->212 cross,
+     1,107->595 same across 293 frames).
+
+7. Does Intel UHD sustain acceptable throughput?
+   YES FOR DETECTION STAGE ALONE (ON AC POWER) — OpenVINO FP16 on GPU.0
+   achieved 15.33 FPS effective predict-wall (48.22 ms mean inference,
+   20.74 FPS raw infer) at conf=0.15, and 12.77 FPS predict-wall (63.67 ms
+   mean inference, 15.71 FPS raw infer) at conf=0.10 across 293 consecutive
+   frames with 0 CPU fallbacks and ~533-577 MB process RSS. Model blob caching
+   cut startup first-inference from 13.57 s to 8.65 s. Note: concurrent Plate-Det
+   and PP-OCRv4 workloads on GPU.0 are not yet co-benchmarked.
+
+8. Is GPU latency stable across the full segment?
+   MOSTLY STABLE WITH PERIODIC TAIL SPIKES — Warm median latency is tight
+   (41.38 ms @ 0.15; 51.40 ms @ 0.10), with P95 at 69.01 ms (0.15) and
+   88.62 ms (0.10). However, sporadic 310-570 ms inference spikes occurred
+   (3 frames @ 0.15: max 558.74 ms; 8 frames @ 0.10: max 569.76 ms), likely
+   from iGPU driver/memory/OS scheduling stalls under sustained ~100-box loads.
+
+9. Does the isolated evaluation justify a future dual-detector integration
+   experiment?
+   YES EVENTUALLY — AFTER SPECIFIC TRACKER & POSTPROCESSING OPTIMIZATIONS.
+   Because UVH-26 cleanly recovers Indian auto-rickshaws, two-wheelers, and
+   LCVs missed by COCO YOLO26n while lacking a 'person' class and remaining ~2x
+   heavier than YOLO26n, a future opt-in or dual-detector preset is worthwhile
+   ONLY after resolving temporal class flicker and duplicate/FPS hygiene.
+
+10. What problems remain unresolved?
+   - Temporal class flicker on 42.9-45.8% of tracked vehicles (notably
+     Three-wheeler <-> Hatchback and Hatchback <-> Sedan).
+   - High-rate sub-0.60 cross/same-class duplicates (up to 1,521 pairs / 293f
+     at conf=0.10), especially Two-wheeler sub-boxes around IoU ~0.55.
+   - Kaali-Peeli taxi -> Three-wheeler misclassifications (#40/#70).
+   - Missing 'person' category (14 vehicle-only classes).
+   - Periodic ~560 ms GPU.0 inference spikes & ~8.65 s cached Level-Zero init.
+   - Unknown concurrent iGPU contention alongside Plate-Det + DBNet + CRNN OCR.
+
+--------------------------------------------------------------------------------
+FINAL VERDICT: NEEDS MORE OPTIMIZATION
+--------------------------------------------------------------------------------
+Rationale:
+Hardware speed on Intel UHD GPU.0 FP16 (12.8-15.3 FPS sustained on AC power)
+is sufficient for detection, and Test C NMS + ByteTrack @ conf=0.10 preserves
+strong track durations. However, 42.9-45.8% track class flicker and persistent
+sub-0.60 duplicates would immediately corrupt VisionGuard vehicle-class
+counts, track labels, and LPR/UI telemetry if integrated as-is.
+
+Concrete Next Steps Before Any Controlled Integration Experiment (Isolated Only):
+1. Add temporal class-smoothing / confidence-weighted class voting per
+   track_id (eliminating frame-by-frame Three-wheeler <-> Hatchback flicker and
+   evaluating coarse vehicle superclass mapping vs 14-class display).
+2. Add lightweight class-agnostic IoS / containment or tighter two-wheeler
+   suppression (removing same-class Two-wheeler sub-boxes ~0.55 IoU while still
+   protecting tandem Three-wheelers).
+3. Keep raw detector threshold near 0.10 ONLY for ByteTrack Stage-2 matching
+   while filtering unassociated/raw display detections >= 0.20 (combining
+   0.10's low fragmentation with fewer false positives like the "Go Slow" sign).
+4. Benchmark isolated full-pipeline GPU.0 contention (UVH-26 + Plate-Det +
+   PP-OCRv4 running sequentially/concurrently on GPU.0) to check shared memory
+   and end-to-end video FPS before requesting integration approval.
+
+DO NOT integrate into production until explicitly approved.
+================================================================================

@@ -1,0 +1,145 @@
+{
+  "stage": "Phase 6 - Stage 4 Preflight Protection Audit",
+  "timestamp": "2026-12-22T20:41:07+0530",
+  "power_state": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 29,
+    "is_ac_power": true
+  },
+  "hardware_and_software": {
+    "cpu_device": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "gpu_device": "Intel(R) UHD Graphics (iGPU)",
+    "openvino_available_devices": [
+      "CPU",
+      "GPU"
+    ],
+    "torch_version": "2.15.0+cpu",
+    "torch_cuda_available": false,
+    "ultralytics_version": "8.4.231",
+    "openvino_version": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+    "opencv_version": "5.1.0",
+    "numpy_version": "2.4.6",
+    "python_version": "3.11.18"
+  },
+  "integrity": {
+    "stage0": {
+      "checked": 277,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage1": {
+      "checked": 60,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage2": {
+      "checked": 65,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage3": {
+      "checked": 103,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "production_assets": {
+      "requirements.txt": {
+        "exists": true,
+        "sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+        "matches_stage0_baseline": true
+      },
+      "src/pipeline.py": {
+        "exists": true,
+        "sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+        "matches_stage0_baseline": true
+      },
+      "src/object_detector.py": {
+        "exists": true,
+        "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+        "matches_stage0_baseline": true
+      },
+      "src/object_tracker.py": {
+        "exists": true,
+        "sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+        "matches_stage0_baseline": true
+      },
+      "src/ocr_engine.py": {
+        "exists": true,
+        "sha256": "B5845B280C660D8975769B71FFA08E15E1D422E8332155C8B32B82DEB65034B5",
+        "matches_stage0_baseline": true
+      },
+      "src/image_processor.py": {
+        "exists": true,
+        "sha256": "5FB3D29067ADDEF884A94F38AE0D5688D33930A7F76385E137824E341D60EDF4",
+        "matches_stage0_baseline": true
+      },
+      "src/video_processor.py": {
+        "exists": true,
+        "sha256": "8AE28B44B3E672C4FD5989F1B6CE3FDDFD0F2688CB7E0CFE42D1E5217ED51498",
+        "matches_stage0_baseline": true
+      },
+      "backend/server.py": {
+        "exists": true,
+        "sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+        "matches_stage0_baseline": true
+      },
+      "models/object_detection/yolo26n.pt": {
+        "exists": true,
+        "sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+        "matches_stage0_baseline": true
+      },
+      "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml": {
+        "exists": true,
+        "sha256": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB",
+        "matches_stage0_baseline": true
+      },
+      "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin": {
+        "exists": true,
+        "sha256": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37",
+        "matches_stage0_baseline": true
+      },
+      "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+        "exists": true,
+        "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+        "matches_stage0_baseline": true
+      },
+      "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.xml": {
+        "exists": true,
+        "sha256": "C0DA0C9A4D6F8121F2FF68469D62C5098B1B724ECF96FD2299C1E9DB26C463C9",
+        "matches_stage0_baseline": true
+      },
+      "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.bin": {
+        "exists": true,
+        "sha256": "1CBD05F8940A4C52EB6F822E48958AC0700B0ED9E780D15070669FE8FA7D932C",
+        "matches_stage0_baseline": true
+      }
+    },
+    "git_modified_tracked_files": [
+      "backend/server.py",
+      "frontend/src/App.jsx",
+      "frontend/src/components/LiveView.jsx",
+      "frontend/src/components/SecondaryViews.jsx",
+      "src/image_processor.py",
+      "src/object_tracker.py",
+      "src/ocr_engine.py",
+      "src/pipeline.py",
+      "src/video_processor.py",
+      "tests/test_intel_gpu_backend.py"
+    ],
+    "git_identical_to_stage0": true
+  },
+  "dataset_availability_disclosure": {
+    "stage1_frozen_holdout": "44 frames, 1,285 vehicles (IMMUTABLE)",
+    "v8_plus_collected_videos_present": false,
+    "available_non_stage1_sequences": {
+      "REF_P34_highway": "299 frames (no independent manual box GT)",
+      "V1_to_V7_contiguous_frames": "3,035 total frames in phase5/validation_splits/frames/ (44 Stage 1 frames embedded)"
+    },
+    "scientific_split_policy": "Because V8+ clips are absent, threshold/calibration sweeps use 7-Fold Leave-One-Video-Out Cross-Validation (LOVO-CV) across V1..V7 and are explicitly tagged exploratory; Group D V8+ model fine-tuning is marked UNAVAILABLE without fabricating training metrics."
+  }
+}

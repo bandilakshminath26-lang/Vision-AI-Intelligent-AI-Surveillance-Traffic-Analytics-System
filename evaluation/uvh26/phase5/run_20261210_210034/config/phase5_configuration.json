@@ -1,0 +1,57 @@
+{
+  "phase5_candidate_name": "Phase4_Winning_Stack_G4_D4_B4d_S4a",
+  "detector": {
+    "model_name": "UVH-26-MV-YOLOv11-S",
+    "format": "OpenVINO IR FP16",
+    "xml_path": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\intel_gpu\\UVH-26-MV-YOLOv11-S_openvino_model\\UVH-26-MV-YOLOv11-S.xml",
+    "device": "GPU.0",
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "compile_config": {
+      "PERFORMANCE_HINT": "LATENCY",
+      "GPU_HOST_TASK_PRIORITY": "HIGH",
+      "GPU_QUEUE_PRIORITY": "HIGH"
+    },
+    "nms": {
+      "iou": 0.6,
+      "agnostic_nms": true,
+      "max_det": 1000,
+      "backend": "cv2.dnn.NMSBoxes"
+    },
+    "conf_experiments": [
+      0.1,
+      0.15
+    ]
+  },
+  "duplicate_suppression": {
+    "rule": "D4_GeoPlusTemporal",
+    "same_nested_ios": 0.8,
+    "same_nested_iou": 0.44,
+    "same_nested_max_ar": 0.8,
+    "same_nested_conf_gap": 0.04,
+    "cross_group_iou": 0.48,
+    "cross_other_iou": 0.54,
+    "temporal_orphan_conf_lt": 0.22,
+    "temporal_overlap_iou": 0.45,
+    "temporal_match_iou": 0.35
+  },
+  "bytetrack_B4d": {
+    "track_high_thresh": 0.25,
+    "track_low_thresh": 0.1,
+    "new_track_thresh": 0.25,
+    "track_buffer": 45,
+    "match_thresh": 0.85,
+    "fuse_score": true
+  },
+  "classification_stabilization": {
+    "strategy": "S4a_MinObs3_ConfVote",
+    "min_obs": 3,
+    "score_weight": "conf_squared_cumulative",
+    "switch_hysteresis": 1.15
+  },
+  "config_sha256": "E209B0D48AA750669CD82943FBD8D83490F8AD28AD86C5D8D9ACC12E1D67FB43"
+}

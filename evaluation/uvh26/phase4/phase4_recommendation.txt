@@ -1,0 +1,107 @@
+================================================================================
+VISIONGUARD AI — PHASE 4 FINAL RECOMMENDATION
+================================================================================
+Date              : 2026-12-10
+Status            : Phase 4 Complete — Strictly Isolated Evaluation Only
+Production Impact : ZERO production files, weights, configs, or servers touched.
+
+--------------------------------------------------------------------------------
+FINAL DECISION: READY FOR EXTENDED VALIDATION
+--------------------------------------------------------------------------------
+Based on the reproducible evidence across Phase 4 Experiments 1–5 (293
+consecutive frames [6..298], 960x540 cv2.INTER_AREA, UVH-26-MV-YOLOv11-S FP16
+on Intel UHD GPU.0), the Phase 4 isolated optimization stack resolves the
+critical blockers observed in Phase 3 without sacrificing genuine vehicle
+detections or altering model weights:
+
+1. Not "NOT SUITABLE FOR CURRENT HARDWARE":
+   Once OpenVINO cache isolation (CACHE_DIR), thread-contention avoidance
+   (replacing OpenMP-contended PyTorch NMS with pure OpenCV cv2.dnn.NMSBoxes),
+   and low desktop iGPU contention headroom are maintained (Pass G4, conf=0.15),
+   UVH-26-MV-YOLOv11-S FP16 runs on Intel UHD GPU.0 at:
+   - Mean GPU inference  : 26.95 ms (median 25.15 ms, P95 37.24 ms, max 60.21 ms)
+   - End-to-end wall FPS : 25.92 FPS across 293 frames (up +69% vs Phase 3 15.33 FPS)
+   - Warm cached startup : 740.3 ms (down -95.3% vs 15,913 ms uncached G1)
+   - Latency spikes >150ms: 0 / 293 frames (vs 3 spikes 543-559 ms in Phase 3 Exp B)
+   - GPU memory footprint: constant 69,551,232 B usm_device, 0 B usm_shared, 0 leaks.
+
+2. Measurable Quality & Tracking Improvements (Without Suppressing Real Vehicles):
+   Under the recommended isolated configuration at conf=0.10 (plus Test C NMS:
+   imgsz=640, iou=0.60, agnostic_nms=True, max_det=1000):
+   - Duplicate Suppression (D4_GeoPlusTemporal):
+     * Suppresses 757 / 32,932 detections (-2.30%) across 293 frames
+     * Cuts IoU >= 0.45 overlapping pairs 1,521 -> 678 (-55.42%)
+     * Preserves stacked tandem auto-rickshaws (#62/#49) and Two-wheeler
+       riders foregrounded in front of Hatchbacks (#45/#8) where D1/D2 failed.
+   - Tracking Optimization (B4d = D4 + B3a: high=0.25, low=0.10, new=0.25,
+     track_buffer=45, match_thresh=0.85, fuse_score=True):
+     * Unique track IDs       : 214 -> 185 (-13.6%)
+     * Short tracks (<3f)     : 13 -> 1 (-92.3%)
+     * Mean track duration    : 123.25 -> 142.51 frames (+15.6%)
+     * Fragmented tracks/gaps : 48 (79 gaps) -> 40 (70 gaps)
+     * Handoff candidates     : 11 -> 5 (-54.5% under Phase 4 uniform criteria;
+                                12 in Phase 3 summary JSON)
+     * Verified #133 -> #722 split over F263-272 occlusion bridged cleanly as ID #10
+       (with earlier #10/#120 mid-clip trajectory convergence noted transparently).
+   - Classification Stabilization (S4a_MinObs3_ConfVote: min_obs=3, conf^2 voting,
+     1.15x hysteresis — strictly rejecting unweighted majority voting S1a):
+     * Class switches         : 992 -> 69 (-93.15% on B4d tracks; 992 -> 65 / -93.5%
+                                on Phase 3 baseline tracks)
+     * Convergence delay      : 55.43 f (Raw) -> 11.05 f (S4a on B0 tracks)
+     * 22-track visual GT acc : 64.98% -> 65.81% at conf=0.10 (3W: 74.19% -> 77.91%);
+                                67.67% -> 69.05% at conf=0.15 (3W: 73.57% -> 75.96%)
+
+--------------------------------------------------------------------------------
+RECOMMENDED ISOLATED CANDIDATE CONFIGURATION (FOR EXTENDED VALIDATION)
+--------------------------------------------------------------------------------
+- Detector        : UVH-26-MV-YOLOv11-S OpenVINO FP16 on Intel GPU.0 (static 640x640)
+- Inference       : Direct OpenVINO InferRequest + dedicated CACHE_DIR +
+                    compile_cfg={"PERFORMANCE_HINT": "LATENCY",
+                    "GPU_HOST_TASK_PRIORITY": "HIGH",
+                    "GPU_QUEUE_PRIORITY": "HIGH"} + preallocated float32
+                    (1, 3, 640, 640) host buffer + pure OpenCV cv2.dnn.NMSBoxes
+                    (avoids ~59 ms PyTorch OpenMP contention seen in G2/G3).
+- Pre-NMS conf    : 0.10 (preferred for distant recall & ByteTrack 2nd stage)
+                    [conf=0.15 remains strong fallback with fewer cross-overlaps]
+- Base NMS        : iou=0.60, agnostic_nms=True, max_det=1000 (Phase 2 Test C)
+- Post-NMS Filter : D4_GeoPlusTemporal (protects tandem autos & nested 2W riders)
+- ByteTrack       : track_high_thresh=0.25, track_low_thresh=0.10,
+                    new_track_thresh=0.25, track_buffer=45, match_thresh=0.85,
+                    fuse_score=True (B3a/B4d)
+- Class Filter    : S4a_MinObs3_ConfVote (min_obs=3 gate, cumulative conf^2 vote,
+                    1.15x switch hysteresis)
+
+--------------------------------------------------------------------------------
+WHY NOT IMMEDIATE PRODUCTION INTEGRATION (REMAINING LIMITATIONS TO VALIDATE)
+--------------------------------------------------------------------------------
+Phase 4 tested one 293-frame daytime 4K clip in standalone detector+tracker mode.
+Before considering any future production integration, Extended Validation MUST
+verify the following:
+1. Model-Level Class Biases (Beyond Post-Processing):
+   - 7 of 22 visually audited tracks at conf=0.10 (6/22 at conf=0.15) still
+     converged to an incorrect stabilized class (#5, #16, #34, #68, #85, #107,
+     #209) because raw detector conf^2 summed higher on the wrong class (e.g.
+     distant angled auto-rickshaws #34/#68 emitted more Hatchback confidence).
+   - Mumbai black-and-yellow Kaali-Peeli taxis (#15, #70) are systematically
+     misclassified by UVH-26 as Three-wheeler due to color/shape prior.
+2. Class Taxonomy Gap (Missing Pedestrian Class):
+   - UVH-26 detects 14 vehicle classes only and has NO 'person' class. If
+     VisionGuard requires pedestrian/rider alerts alongside vehicle subclasses,
+     a dual-detector or fallback design must be benchmarked in extended tests.
+3. Full-Pipeline Concurrent GPU Co-Residency:
+   - Phase 4 measured UVH-26 alone on GPU.0 (~26.95 ms mean). Extended
+     validation must benchmark simultaneous execution with VisionGuard's plate
+     detector + PP-OCRv4 + server FastAPI loop on the 2.147 GB shared Intel UHD
+     memory budget, ensuring adequate free system RAM (>2 GB) and low desktop
+     iGPU contention (<5-10%) to prevent OS scheduler preemption spikes.
+4. Diverse Scenario Coverage:
+   - Validate across night/low-light, rain/glare, motion-blur, and close-up
+     oblique ANPR scenes.
+
+--------------------------------------------------------------------------------
+NEXT ACTION
+--------------------------------------------------------------------------------
+STOP here per Phase 4 protocol. Do NOT integrate UVH-26 into VisionGuard
+production source files, dependencies, models, or ByteTrack configs.
+Await explicit user approval before designing or running Extended Validation.
+================================================================================

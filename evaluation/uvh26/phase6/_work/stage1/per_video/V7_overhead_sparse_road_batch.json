@@ -1,0 +1,249 @@
+{
+  "frames": {
+    "V7_overhead_sparse_road__F0080": {
+      "frame_key": "V7_overhead_sparse_road__F0080",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 80,
+      "image_width": 768,
+      "image_height": 432,
+      "selection_reason": "Overhead active single vehicle: full white Prius-style liftback hatchback traversing frame cleanly.",
+      "scene_attributes": {
+        "time_of_day": "daytime",
+        "density": "sparse",
+        "viewpoint": "overhead_nadir"
+      },
+      "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V7_overhead_sparse_road/frame_0080.bmp",
+      "source_bmp_sha256": "9E8F2E6F893B7A9A757492C7B241CB947E0A8D6F7688511DCD55FE4D3DE8973B"
+    },
+    "V7_overhead_sparse_road__F0140": {
+      "frame_key": "V7_overhead_sparse_road__F0140",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 140,
+      "image_width": 768,
+      "image_height": 432,
+      "selection_reason": "Overhead sparse/empty road interval: tests zero false-positive resistance on empty asphalt between cars.",
+      "scene_attributes": {
+        "time_of_day": "daytime",
+        "density": "empty_road",
+        "viewpoint": "overhead_nadir"
+      },
+      "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V7_overhead_sparse_road/frame_0140.bmp",
+      "source_bmp_sha256": "37273033BBB222E357542192D4CF1DCF369E9F00B43276CB655C110F2DEB6D17"
+    },
+    "V7_overhead_sparse_road__F0200": {
+      "frame_key": "V7_overhead_sparse_road__F0200",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 200,
+      "image_width": 768,
+      "image_height": 432,
+      "selection_reason": "Overhead two-vehicle passing interval: full silver hatchback left and entering red sedan truncated bottom.",
+      "scene_attributes": {
+        "time_of_day": "daytime",
+        "density": "sparse",
+        "viewpoint": "overhead_nadir"
+      },
+      "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V7_overhead_sparse_road/frame_0200.bmp",
+      "source_bmp_sha256": "6C3BE332393DF7C1B333EEB7EA52DA50F955708ABE7B8EB3EAEAC3533D1FF5DE"
+    },
+    "V7_overhead_sparse_road__F0335": {
+      "frame_key": "V7_overhead_sparse_road__F0335",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 335,
+      "image_width": 768,
+      "image_height": 432,
+      "selection_reason": "Overhead late single vehicle: white luxury liftback/sedan with sunroof passing lower center.",
+      "scene_attributes": {
+        "time_of_day": "daytime",
+        "density": "sparse",
+        "viewpoint": "overhead_nadir"
+      },
+      "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V7_overhead_sparse_road/frame_0335.bmp",
+      "source_bmp_sha256": "590B96D2F8E516314D9A662C8132B542E6E067CFAB9E80E98B08CDE9739C650D"
+    }
+  },
+  "annotations": [
+    {
+      "annotation_id": "V7_F0080_A001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 80,
+      "image_width": 768,
+      "image_height": 432,
+      "bbox_xyxy": [
+        267.0,
+        72.0,
+        416.0,
+        332.0
+      ],
+      "bbox_area": 38740.0,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "coarse_group": "passenger_vehicle",
+      "distance_bin": "near",
+      "occlusion": "none",
+      "truncated": false,
+      "ambiguous": true,
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Overhead view of white Toyota Prius fastback/liftback.",
+      "annotation_source": "independent_manual_from_scratch",
+      "annotator": "senior_cv_engineer_primary",
+      "annotated_at": "2026-12-11T19:00:00+05:30",
+      "annotation_version": "1.1"
+    },
+    {
+      "annotation_id": "V7_F0200_A001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 200,
+      "image_width": 768,
+      "image_height": 432,
+      "bbox_xyxy": [
+        110.0,
+        0.0,
+        260.0,
+        256.0
+      ],
+      "bbox_area": 38400.0,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "coarse_group": "passenger_vehicle",
+      "distance_bin": "near",
+      "occlusion": "none",
+      "truncated": true,
+      "ambiguous": true,
+      "candidate_classes": [
+        "Hatchback",
+        "Sedan"
+      ],
+      "ambiguity_reason": "Top-truncated overhead view of silver Prius fastback/liftback.",
+      "annotation_source": "independent_manual_from_scratch",
+      "annotator": "senior_cv_engineer_primary",
+      "annotated_at": "2026-12-11T19:00:00+05:30",
+      "annotation_version": "1.1"
+    },
+    {
+      "annotation_id": "V7_F0200_A002",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 200,
+      "image_width": 768,
+      "image_height": 432,
+      "bbox_xyxy": [
+        316.0,
+        220.0,
+        494.0,
+        432.0
+      ],
+      "bbox_area": 37736.0,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "coarse_group": "passenger_vehicle",
+      "distance_bin": "near",
+      "occlusion": "none",
+      "truncated": true,
+      "ambiguous": true,
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Bottom-truncated overhead view of red passenger sedan.",
+      "annotation_source": "independent_manual_from_scratch",
+      "annotator": "senior_cv_engineer_primary",
+      "annotated_at": "2026-12-11T19:00:00+05:30",
+      "annotation_version": "1.1"
+    },
+    {
+      "annotation_id": "V7_F0335_A001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 335,
+      "image_width": 768,
+      "image_height": 432,
+      "bbox_xyxy": [
+        118.0,
+        102.0,
+        304.0,
+        432.0
+      ],
+      "bbox_area": 61380.0,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "coarse_group": "passenger_vehicle",
+      "distance_bin": "near",
+      "occlusion": "none",
+      "truncated": true,
+      "ambiguous": true,
+      "candidate_classes": [
+        "Sedan",
+        "Hatchback"
+      ],
+      "ambiguity_reason": "Bottom-truncated overhead view of white luxury fastback sedan.",
+      "annotation_source": "independent_manual_from_scratch",
+      "annotator": "senior_cv_engineer_primary",
+      "annotated_at": "2026-12-11T19:00:00+05:30",
+      "annotation_version": "1.1"
+    }
+  ],
+  "ignore_regions": [
+    {
+      "ignore_id": "V7_F0080_IG001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 80,
+      "bbox_xyxy": [
+        520.0,
+        0.0,
+        582.0,
+        10.0
+      ],
+      "ignore_type": "uncertain_vehicle_like_object",
+      "notes": "Parked dark wheel/bumper sliver (<10 px height) at top border.",
+      "annotator": "senior_cv_engineer_primary",
+      "annotated_at": "2026-12-11T19:00:00+05:30"
+    },
+    {
+      "ignore_id": "V7_F0140_IG001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 140,
+      "bbox_xyxy": [
+        520.0,
+        0.0,
+        582.0,
+        10.0
+      ],
+      "ignore_type": "uncertain_vehicle_like_object",
+      "notes": "Parked dark wheel/bumper sliver (<10 px height) at top border.",
+      "annotator": "senior_cv_engineer_primary",
+      "annotated_at": "2026-12-11T19:00:00+05:30"
+    },
+    {
+      "ignore_id": "V7_F0200_IG001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 200,
+      "bbox_xyxy": [
+        520.0,
+        0.0,
+        582.0,
+        10.0
+      ],
+      "ignore_type": "uncertain_vehicle_like_object",
+      "notes": "Parked dark wheel/bumper sliver (<10 px height) at top border.",
+      "annotator": "senior_cv_engineer_primary",
+      "annotated_at": "2026-12-11T19:00:00+05:30"
+    },
+    {
+      "ignore_id": "V7_F0335_IG001",
+      "video_id": "V7_overhead_sparse_road",
+      "frame_index": 335,
+      "bbox_xyxy": [
+        520.0,
+        0.0,
+        582.0,
+        10.0
+      ],
+      "ignore_type": "uncertain_vehicle_like_object",
+      "notes": "Parked dark wheel/bumper sliver (<10 px height) at top border.",
+      "annotator": "senior_cv_engineer_primary",
+      "annotated_at": "2026-12-11T19:00:00+05:30"
+    }
+  ],
+  "non_vehicle_confounders": []
+}

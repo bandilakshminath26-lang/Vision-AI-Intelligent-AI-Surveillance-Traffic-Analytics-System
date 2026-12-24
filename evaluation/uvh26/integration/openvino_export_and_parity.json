@@ -1,0 +1,287 @@
+{
+  "timestamp": "2026-12-24T21:00:33+05:30",
+  "source_checkpoint": {
+    "huggingface_repo": "https://huggingface.co/iisc-aim/UVH-26",
+    "checkpoint_rel": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt",
+    "size_bytes": 57142241,
+    "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+    "matches_expected_hf_sha256": true,
+    "load_ms": 355.85,
+    "architecture": "YOLOv11-S",
+    "nc": 14,
+    "names": {
+      "0": "Hatchback",
+      "1": "Sedan",
+      "2": "SUV",
+      "3": "MUV",
+      "4": "Bus",
+      "5": "Truck",
+      "6": "Three-wheeler",
+      "7": "Two-wheeler",
+      "8": "LCV",
+      "9": "Mini-bus",
+      "10": "tempo-traveller",
+      "11": "bicycle",
+      "12": "Van",
+      "13": "Others"
+    }
+  },
+  "exports": {
+    "onnx_path": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.onnx",
+    "onnx_size_bytes": 37948644,
+    "onnx_sha256": "661E6393869532B355F4D2D84A1A34C8FC9DACB80944908ECB5F0FC0D3504430",
+    "onnx_export_ms": 10679.58,
+    "openvino_dir": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S_640_openvino_model",
+    "xml_size_bytes": 413510,
+    "xml_sha256": "2F7D9C2ECB5B9E32CA7A02D58A496A0F244D39F4D6F7C39176B8884F063C8AFB",
+    "bin_size_bytes": 18887184,
+    "bin_sha256": "3C28707E55510BD43783EE05AF78B7EA0CD956500B2C679B21BC0803C681AFCE",
+    "openvino_fp16_convert_ms": 3655.65
+  },
+  "openvino_runtime": {
+    "available_devices": [
+      "CPU",
+      "GPU"
+    ],
+    "cpu_exec_devices": [
+      "CPU"
+    ],
+    "gpu_exec_devices": [
+      "GPU.0"
+    ],
+    "gpu_precision_hint": "<Type: 'float16'>"
+  },
+  "raw_tensor_parity_frame0": {
+    "pt_vs_onnx_fp32": {
+      "max_abs_diff": 0.001022,
+      "mean_abs_diff": 7e-06,
+      "cosine_similarity": 1.0
+    },
+    "pt_vs_ov_fp16_cpu": {
+      "max_abs_diff": 1.861801,
+      "mean_abs_diff": 0.006283,
+      "cosine_similarity": 0.99999998
+    },
+    "pt_vs_ov_fp16_gpu": {
+      "max_abs_diff": 23.699814,
+      "mean_abs_diff": 0.088147,
+      "cosine_similarity": 0.99999454
+    },
+    "ov_cpu_vs_ov_gpu": {
+      "max_abs_diff": 23.826324,
+      "mean_abs_diff": 0.089305,
+      "cosine_similarity": 0.99999437
+    }
+  },
+  "e2e_5frame_parity": {
+    "aggregate_pt_vs_ov_cpu": {
+      "ref_count": 101,
+      "matched_05": 100,
+      "matched_09": 95,
+      "same_cls": 98
+    },
+    "aggregate_pt_vs_ov_gpu": {
+      "ref_count": 101,
+      "matched_05": 100,
+      "matched_09": 95,
+      "same_cls": 99
+    },
+    "per_image": [
+      {
+        "image": "dc_auto_image_000021_bMXgvtud5K.jpg",
+        "pt_cpu_ms": 262.15,
+        "ov_cpu_ms": 206.4,
+        "pt_vs_ov_cpu": {
+          "ref_count": 6,
+          "cand_count": 7,
+          "matched_iou_05": 6,
+          "matched_iou_09": 5,
+          "matched_iou_099": 2,
+          "same_class_matches": 6,
+          "mean_matched_iou": 0.928104,
+          "mean_conf_abs_diff": 0.056211,
+          "max_conf_abs_diff": 0.109441
+        },
+        "ov_gpu_ms": 75.86,
+        "pt_vs_ov_gpu": {
+          "ref_count": 6,
+          "cand_count": 7,
+          "matched_iou_05": 6,
+          "matched_iou_09": 5,
+          "matched_iou_099": 2,
+          "same_class_matches": 6,
+          "mean_matched_iou": 0.927346,
+          "mean_conf_abs_diff": 0.050917,
+          "max_conf_abs_diff": 0.107112
+        },
+        "ov_cpu_vs_ov_gpu": {
+          "ref_count": 7,
+          "cand_count": 7,
+          "matched_iou_05": 7,
+          "matched_iou_09": 7,
+          "matched_iou_099": 7,
+          "same_class_matches": 7,
+          "mean_matched_iou": 0.996307,
+          "mean_conf_abs_diff": 0.005601,
+          "max_conf_abs_diff": 0.016107
+        }
+      },
+      {
+        "image": "frame_0030.bmp",
+        "pt_cpu_ms": 349.06,
+        "ov_cpu_ms": 133.28,
+        "pt_vs_ov_cpu": {
+          "ref_count": 28,
+          "cand_count": 33,
+          "matched_iou_05": 28,
+          "matched_iou_09": 26,
+          "matched_iou_099": 4,
+          "same_class_matches": 28,
+          "mean_matched_iou": 0.962185,
+          "mean_conf_abs_diff": 0.056814,
+          "max_conf_abs_diff": 0.256123
+        },
+        "ov_gpu_ms": 69.71,
+        "pt_vs_ov_gpu": {
+          "ref_count": 28,
+          "cand_count": 32,
+          "matched_iou_05": 28,
+          "matched_iou_09": 26,
+          "matched_iou_099": 3,
+          "same_class_matches": 28,
+          "mean_matched_iou": 0.964962,
+          "mean_conf_abs_diff": 0.056359,
+          "max_conf_abs_diff": 0.251964
+        },
+        "ov_cpu_vs_ov_gpu": {
+          "ref_count": 33,
+          "cand_count": 32,
+          "matched_iou_05": 32,
+          "matched_iou_09": 31,
+          "matched_iou_099": 12,
+          "same_class_matches": 32,
+          "mean_matched_iou": 0.983503,
+          "mean_conf_abs_diff": 0.004279,
+          "max_conf_abs_diff": 0.013838
+        }
+      },
+      {
+        "image": "frame_0030.bmp",
+        "pt_cpu_ms": 299.37,
+        "ov_cpu_ms": 156.4,
+        "pt_vs_ov_cpu": {
+          "ref_count": 8,
+          "cand_count": 9,
+          "matched_iou_05": 8,
+          "matched_iou_09": 8,
+          "matched_iou_099": 1,
+          "same_class_matches": 8,
+          "mean_matched_iou": 0.978852,
+          "mean_conf_abs_diff": 0.02283,
+          "max_conf_abs_diff": 0.081104
+        },
+        "ov_gpu_ms": 76.35,
+        "pt_vs_ov_gpu": {
+          "ref_count": 8,
+          "cand_count": 9,
+          "matched_iou_05": 8,
+          "matched_iou_09": 8,
+          "matched_iou_099": 1,
+          "same_class_matches": 8,
+          "mean_matched_iou": 0.977382,
+          "mean_conf_abs_diff": 0.023406,
+          "max_conf_abs_diff": 0.084179
+        },
+        "ov_cpu_vs_ov_gpu": {
+          "ref_count": 9,
+          "cand_count": 9,
+          "matched_iou_05": 9,
+          "matched_iou_09": 9,
+          "matched_iou_099": 5,
+          "same_class_matches": 9,
+          "mean_matched_iou": 0.990319,
+          "mean_conf_abs_diff": 0.002824,
+          "max_conf_abs_diff": 0.008778
+        }
+      },
+      {
+        "image": "frame_0035.bmp",
+        "pt_cpu_ms": 219.19,
+        "ov_cpu_ms": 208.12,
+        "pt_vs_ov_cpu": {
+          "ref_count": 45,
+          "cand_count": 49,
+          "matched_iou_05": 44,
+          "matched_iou_09": 43,
+          "matched_iou_099": 12,
+          "same_class_matches": 44,
+          "mean_matched_iou": 0.976759,
+          "mean_conf_abs_diff": 0.036199,
+          "max_conf_abs_diff": 0.414225
+        },
+        "ov_gpu_ms": 78.7,
+        "pt_vs_ov_gpu": {
+          "ref_count": 45,
+          "cand_count": 49,
+          "matched_iou_05": 44,
+          "matched_iou_09": 43,
+          "matched_iou_099": 5,
+          "same_class_matches": 44,
+          "mean_matched_iou": 0.973122,
+          "mean_conf_abs_diff": 0.037666,
+          "max_conf_abs_diff": 0.41491
+        },
+        "ov_cpu_vs_ov_gpu": {
+          "ref_count": 49,
+          "cand_count": 49,
+          "matched_iou_05": 49,
+          "matched_iou_09": 49,
+          "matched_iou_099": 28,
+          "same_class_matches": 49,
+          "mean_matched_iou": 0.988587,
+          "mean_conf_abs_diff": 0.003076,
+          "max_conf_abs_diff": 0.012189
+        }
+      },
+      {
+        "image": "frame_0015.bmp",
+        "pt_cpu_ms": 226.88,
+        "ov_cpu_ms": 263.69,
+        "pt_vs_ov_cpu": {
+          "ref_count": 14,
+          "cand_count": 18,
+          "matched_iou_05": 14,
+          "matched_iou_09": 13,
+          "matched_iou_099": 6,
+          "same_class_matches": 12,
+          "mean_matched_iou": 0.971899,
+          "mean_conf_abs_diff": 0.029715,
+          "max_conf_abs_diff": 0.079106
+        },
+        "ov_gpu_ms": 84.22,
+        "pt_vs_ov_gpu": {
+          "ref_count": 14,
+          "cand_count": 18,
+          "matched_iou_05": 14,
+          "matched_iou_09": 13,
+          "matched_iou_099": 5,
+          "same_class_matches": 13,
+          "mean_matched_iou": 0.976505,
+          "mean_conf_abs_diff": 0.028859,
+          "max_conf_abs_diff": 0.071978
+        },
+        "ov_cpu_vs_ov_gpu": {
+          "ref_count": 18,
+          "cand_count": 18,
+          "matched_iou_05": 18,
+          "matched_iou_09": 18,
+          "matched_iou_099": 12,
+          "same_class_matches": 17,
+          "mean_matched_iou": 0.984055,
+          "mean_conf_abs_diff": 0.006464,
+          "max_conf_abs_diff": 0.018289
+        }
+      }
+    ]
+  }
+}

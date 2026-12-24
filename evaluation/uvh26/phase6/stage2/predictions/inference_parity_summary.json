@@ -1,0 +1,15 @@
+{
+  "frames_processed": 44,
+  "execution_devices_ov": [
+    "GPU.0"
+  ],
+  "ov_precision_hint": "<Type: 'float16'>",
+  "max_det_cap_hits": 0,
+  "ov_fp16_conf010_iou060_total": 1265,
+  "pt_fp32_cv2nms_total": 1259,
+  "pt_fp32_ultralytics_nms_total": 1259,
+  "tensor_parity_vs_ov_fp16_gpu": {
+    "max_abs_diff_across_all_frames": 100.482056,
+    "mean_abs_diff_across_all_frames": 0.08279
+  }
+}

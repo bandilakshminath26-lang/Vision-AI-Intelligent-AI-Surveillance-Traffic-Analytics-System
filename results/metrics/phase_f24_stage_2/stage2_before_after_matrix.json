@@ -1,0 +1,151 @@
+{
+  "power": {
+    "battery_status": 2,
+    "charge_pct": 62,
+    "ac_online": true
+  },
+  "git_head": "3964069bcb96d63f574a52c819a2b636dda11f28",
+  "integrity": {
+    "file_sha256": {
+      "src/pipeline.py": "92a2890b65ab5bc8e898669658ac040021d0c27e9434839acbdfb40214feaed9",
+      "src/object_tracker.py": "645510b568b82034c23a8416e5554adef25c789bd16a76ed9850d0d421f3b652",
+      "src/ocr_engine.py": "b5845b280c660d8975769b71ffa08e15e1d422e8332155c8b32b82deb65034b5",
+      "src/video_processor.py": "8ae28b44b3e672c4fd5989f1b6ce3fddfd0f2688cb7e0cfe42d1e5217ed51498",
+      "src/image_processor.py": "5fb3d29067addef884a94f38ae0d5688d33930a7f76385e137824e341d60edf4",
+      "src/accel_backend.py": "ec6205d27e19606c27637633f32ed3be75f83228f3a094506190d37c67c65436",
+      "backend/server.py": "06335b56e2140220aba5d0c676c1d3b228c21901bd516c11ad9de5e28994b9e2"
+    },
+    "model_sha256": {
+      "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+      "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+      "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    }
+  },
+  "before_repro": {
+    "c1_mae_blind_spot": {
+      "mae_8x16_KL35H5834_vs_KL35H5888": 1.148,
+      "mae_8x16_KL35H5834_vs_KL35H5839": 0.812,
+      "uncertain_at_interval_subtle_b_triggered_ocr": false,
+      "uncertain_at_interval_subtle_c_triggered_ocr": false,
+      "mae_occluded_vs_MH12DE1433": 65.469,
+      "sharp_occluded_vs_readable": [
+        11271.0,
+        4286.88
+      ],
+      "unreadable_dramatic_change_in_cooldown_triggered_ocr": false,
+      "uncertain_dramatic_change_in_cooldown_triggered_ocr": false,
+      "uncertain_width_2_3x_expansion_same_height_triggered_ocr": false,
+      "mae_identical_plate_plus20_brightness": 20.0
+    },
+    "c2_sharp0_and_skipped": {
+      "flat_sharp": 0.0,
+      "crisp_sharp": 4783.71,
+      "track_best_crop_sharpness_after_flat": 0.0,
+      "should_run_ocr_after_flat_sharp0_at_f2": false,
+      "tiny_skip_frame0": {
+        "validation_reason": "skipped_too_small",
+        "execution_backend": "skipped",
+        "frame_ocr_calls_made": 1,
+        "track_ocr_calls_after_tiny_skip": 1
+      },
+      "valid_crop_frame1_after_tiny_skip": {
+        "frame_ocr_calls_made": 0,
+        "frame_ocr_cache_hits": 1,
+        "plate_text": "",
+        "validation_reason": "track_negative_cache_reuse",
+        "execution_backend": "cached"
+      }
+    },
+    "c3_c4_realtime_vs_balanced": {
+      "locked_track_comparison": {
+        "balanced": {
+          "frame_ocr_calls_made": 0,
+          "frame_ocr_cache_hits": 1,
+          "frame_roi_vehicles_inspected": 1,
+          "frame_roi_vehicles_skipped": 0,
+          "tracker_total_ocr_cache_hits": 1,
+          "plate_detection_mode": "full_frame",
+          "ocr_validation_reason": "track_cache_reuse",
+          "ocr_execution_backend": "unknown",
+          "ocr_execution_device": "",
+          "ocr_status": "OK",
+          "ocr_recognition_status": "Confirmed",
+          "track_last_plate_det_frame_after": 3
+        },
+        "realtime": {
+          "frame_ocr_calls_made": 0,
+          "frame_ocr_cache_hits": 2,
+          "frame_roi_vehicles_inspected": 0,
+          "frame_roi_vehicles_skipped": 1,
+          "tracker_total_ocr_cache_hits": 1,
+          "plate_detection_mode": "track_roi_cache",
+          "ocr_validation_reason": "track_roi_cache",
+          "ocr_execution_backend": "unknown",
+          "ocr_execution_device": "",
+          "ocr_status": "OK",
+          "ocr_recognition_status": "Confirmed",
+          "track_last_plate_det_frame_after": 3
+        }
+      },
+      "uncertain_cached_confidence": 0.85,
+      "uncertain_cached_status": "Uncertain",
+      "unattempted_track_ocr_calls0_interval300_at_f0": false
+    }
+  },
+  "after_stage2": {
+    "c1_uncertain_at_interval_2char_swap": true,
+    "c1_uncertain_at_interval_1char_swap": true,
+    "c1_unreadable_dramatic_change_in_cooldown": true,
+    "c1_uncertain_dramatic_change_in_cooldown": true,
+    "c1_uncertain_width_expansion_same_height": true,
+    "c2_sharp0_measured_retry_at_f2": true,
+    "c2_c4_skipped_tiny_protection": {
+      "tiny_skip_frame0": {
+        "validation_reason": "skipped_too_small",
+        "execution_backend": "skipped",
+        "frame_ocr_calls_made": 0,
+        "frame_ocr_eligibility_skips": 1,
+        "track_ocr_calls_after_tiny_skip": 0,
+        "track_sharpness_after_tiny_skip": 0.0
+      },
+      "valid_crop_frame1_after_tiny_skip": {
+        "frame_ocr_calls_made": 1,
+        "frame_ocr_cache_hits": 0,
+        "plate_text": "KL35F4337",
+        "validation_reason": "valid_standard_indian",
+        "execution_backend": "openvino_gpu"
+      }
+    },
+    "c3_realtime_vs_balanced_locked": {
+      "balanced": {
+        "frame_ocr_calls_made": 0,
+        "frame_ocr_cache_hits": 1,
+        "frame_roi_vehicles_inspected": 1,
+        "frame_roi_vehicles_skipped": 0,
+        "frame_roi_cache_skips": 0,
+        "tracker_total_ocr_cache_hits": 1,
+        "plate_detection_mode": "full_frame",
+        "ocr_validation_reason": "track_cache_reuse",
+        "ocr_execution_backend": "cached",
+        "ocr_execution_device": "Track Positive Cache",
+        "ocr_status": "OK",
+        "ocr_recognition_status": "Confirmed"
+      },
+      "realtime": {
+        "frame_ocr_calls_made": 0,
+        "frame_ocr_cache_hits": 0,
+        "frame_roi_vehicles_inspected": 0,
+        "frame_roi_vehicles_skipped": 1,
+        "frame_roi_cache_skips": 1,
+        "tracker_total_ocr_cache_hits": 0,
+        "plate_detection_mode": "track_roi_skip",
+        "ocr_validation_reason": "track_roi_skip",
+        "ocr_execution_backend": "skipped",
+        "ocr_execution_device": "Skipped (Locked Track ROI)",
+        "ocr_status": "OK",
+        "ocr_recognition_status": "Confirmed"
+      }
+    },
+    "c4_unattempted_ocr_calls0_interval300_at_f0": true
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "stage": "Phase 6 - Stage 7 Controlled Integration Gates, Rollback Check & Production Regression Report",
+  "timestamp": "2026-12-24T17:40:30+05:30",
+  "power_state_note": {
+    "gpu_benchmark_power_state": {
+      "BatteryStatus": 2,
+      "power_source": "AC",
+      "EstimatedChargeRemaining": 88,
+      "is_ac_power": true
+    },
+    "regression_suite_power_state": {
+      "BatteryStatus": 1,
+      "power_source": "Battery/Other(1)",
+      "EstimatedChargeRemaining": 76,
+      "is_ac_power": false
+    },
+    "benchmark_metrics_on_ac_power": true
+  },
+  "acceptance_gates_evaluation": {
+    "decision": "NOT_APPROVED_FOR_PRODUCTION_INTEGRATION",
+    "gates_passed": 1,
+    "gates_total": 9,
+    "gates": {
+      "gate_1_independent_v8_plus_training": {
+        "requirement": ">= 29 unseen V8+ training & validation clips collected & trained",
+        "measured": {
+          "v8_plus_clips_found": 0,
+          "real_uvh26_retrained": false
+        },
+        "passed": false
+      },
+      "gate_2_exact_14class_map50": {
+        "requirement": "Exact 12-supported-class mAP@50 >= 0.45",
+        "measured": {
+          "best_observed": 0.2114,
+          "best_model": "EXP_S7_COMB1"
+        },
+        "passed": false
+      },
+      "gate_3_coarse_4group_f1": {
+        "requirement": "Coarse 4-group F1 >= 0.65",
+        "measured": {
+          "best_observed": 0.4814,
+          "comb1": 0.4789
+        },
+        "passed": false
+      },
+      "gate_4_exact_map75_localization": {
+        "requirement": "Exact 12-supported-class mAP@75 >= 0.15",
+        "measured": {
+          "best_observed": 0.0377,
+          "comb2_800": 0.0377,
+          "comb1": 0.0303
+        },
+        "passed": false
+      },
+      "gate_5_distant_recall": {
+        "requirement": "Distant vehicle recall >= 0.45",
+        "measured": {
+          "best_geom_recall": 0.2761,
+          "best_exact_recall": 0.1953
+        },
+        "passed": false
+      },
+      "gate_6_bicycle_and_three_wheeler_accuracy": {
+        "requirement": "bicycle AP50 >= 0.50 & Three-wheeler confusion resolved",
+        "measured": {
+          "best_bicycle_ap50": 0.3891,
+          "three_wheeler_ap50_comb1": 0.356
+        },
+        "passed": false
+      },
+      "gate_7_confounder_fp_budget": {
+        "requirement": "Confounder FP/frame <= 0.15 (<= 6.6 per 44 frames)",
+        "measured": {
+          "min_uvh_confounder_fp_per_frame": 0.2955,
+          "e3_confounder_fps": 13,
+          "comb1_confounder_fps": 22
+        },
+        "passed": false
+      },
+      "gate_8_domain_v6_v7_and_night_rain": {
+        "requirement": "V6 close-up & V7 overhead exact accuracy acceptable + night/rain validated",
+        "measured": {
+          "best_v6_exact_f1": 0.1224,
+          "best_v7_exact_f1": 0.0,
+          "night_rain_clips_tested": 0
+        },
+        "passed": false
+      },
+      "gate_9_hardware_fps_and_prod_regressions": {
+        "requirement": "Sustained GPU.0 FPS >= 12.0, CPU fallbacks = 0, all 10 production regression suites PASS",
+        "measured": {
+          "comb1_e2e_fps": 13.545,
+          "e3_combined_fps": 12.424,
+          "cpu_fallbacks": 0,
+          "prod_suites_passed": 10,
+          "prod_suites_total": 10
+        },
+        "passed": true
+      }
+    }
+  },
+  "fallback_clarification": {
+    "strict_gpu_behavior": "ExperimentalUVH26Pipeline(strict_gpu=True) enforces GPU execution for device='GPU' or 'AUTO'; both 'GPU' and 'AUTO' resolved strictly to ['GPU.0']. Explicit device='CPU' with strict_gpu=False cleanly executes on ['CPU'] with parity (45 vs 45 detections on V1_urban_gantry__F0030)."
+  },
+  "rollback_and_production_weight_protection": {
+    "production_detector_modified": false,
+    "active_production_default": "YOLO26n OpenVINO FP16 (models/object_detection/yolo26n_640_openvino_model/yolo26n.xml)",
+    "rollback_backups_verified": true,
+    "pre_stage7_snapshot_verification": {
+      "backend/server.py": {
+        "matches_pre_stage7": true,
+        "backup_exists": true,
+        "sha256": "5E209458A5F642E6799C16166C374D7F1773B61CD5BE0DCA376D816E07C82800"
+      },
+      "src/pipeline.py": {
+        "matches_pre_stage7": true,
+        "backup_exists": true,
+        "sha256": "DA55AE32947A9DE31B09D390DEA2031D029E82A06B48F38860F6078F9EB8FBC8"
+      },
+      "src/object_detector.py": {
+        "matches_pre_stage7": true,
+        "backup_exists": true,
+        "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93"
+      },
+      "src/object_tracker.py": {
+        "matches_pre_stage7": true,
+        "backup_exists": true,
+        "sha256": "FDAB27D6FF3072A60DA2DF8C1F5D596815C07C471D26775CEB1F16E28D3C502D"
+      },
+      "src/ocr_engine.py": {
+        "matches_pre_stage7": true,
+        "backup_exists": true,
+        "sha256": "A2DB96D642EFE5B8D1BD88C5AA12F8AAEFB99877834A07E652CCD6A890C8D443"
+      },
+      "src/accel_backend.py": {
+        "matches_pre_stage7": true,
+        "backup_exists": true,
+        "sha256": "EC6205D27E19606C27637633F32ED3BE75F83228F3A094506190D37C67C65436"
+      },
+      "evaluation/uvh26/phase6/_work/stage5/isolated_candidate_pipeline.py": {
+        "matches_pre_stage7": true,
+        "backup_exists": true,
+        "sha256": "BFC85C0227C26233DC8673954722865FE4EC4397FFF06194FAD7ADD1646ECDB1"
+      }
+    },
+    "model_weights_sha256": {
+      "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB",
+      "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37",
+      "models/object_detection/yolo26n.pt": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150"
+    }
+  },
+  "production_regression_suite": {
+    "python_executable": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+    "passed": 10,
+    "total": 10,
+    "all_passed": true,
+    "results": [
+      {
+        "test_file": "tests/test_stage6_fixes.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 196.9,
+        "output_tail": [
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "[PASS] test_task_2_3_and_2_4_per_call_latency_and_ocr_success_rate",
+          "[PASS] test_task_2_5_health_exposes_ocr_execution_stats",
+          "[PASS] test_task_3_1_warmup_isolation_and_crnn_batch_vs_slice",
+          "[PASS] test_task_3_2_strict_gpu_checks_target_and_no_silent_cpu_fallback",
+          "[PASS] test_task_3_3_stationary_retry_limit_and_reset_on_change",
+          "ALL STAGE 6 FIX TESTS PASSED!"
+        ]
+      },
+      {
+        "test_file": "tests/test_visionguard_api.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 67.49,
+        "output_tail": [
+          "[PASS] GET /api/state real bootstrap: objs=6, plates=5",
+          "[PASS] POST /api/infer/image verified (.jpg, .png, .webp -> TN18D1866 + thumbnails; rejected .txt)",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "[PASS] WS /ws/stream video ByteTrack streamed 4 frames & wrote readable MP4",
+          "[PASS] WS /ws/stream live camera frame processed & reset cleanly",
+          "[PASS] GET /api/{benchmarks,reports,recordings,export/csv}, HITL API & POST /api/settings verified",
+          "ALL VISIONGUARD FASTAPI + WEBSOCKET END-TO-END TESTS PASSED!"
+        ]
+      },
+      {
+        "test_file": "tests/test_intel_gpu_backend.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 111.27,
+        "output_tail": [
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "[PASS] test_frontend_dist_and_api_intel_gpu_default_e2e",
+          "ALL INTEL GPU BACKEND & REGRESSION TESTS PASSED!"
+        ]
+      },
+      {
+        "test_file": "tests/test_ocr_phase_e.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 42.05,
+        "output_tail": [
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "[PASS] test_ocr_telemetry_and_streaming_api",
+          "ALL PHASE E OCR TESTS PASSED!"
+        ]
+      },
+      {
+        "test_file": "tests/test_f2_1_gpu_execution_integrity.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 49.25,
+        "output_tail": [
+          "[PASS] test_invalid_crops_and_cpu_telemetry",
+          "[PASS] test_strict_intel_gpu_and_auto_cpu_modes",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "[PASS] test_gpu_all_buckets_crop_variants_and_off_bucket_telemetry",
+          "ALL PHASE F2.1 GPU EXECUTION INTEGRITY TESTS PASSED!"
+        ]
+      },
+      {
+        "test_file": "tests/test_f2_1_2_e5b_integration.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 25.47,
+        "output_tail": [
+          "[PASS] test_production_e5b_defaults_and_independent_params",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "E5B_INTEGRATION_SUMMARY: {'lowlight': {'exact': 20, 'raw_exact': 19, 'cer': 0.1688}, 'clean': {'exact': 23, 'raw_exact': 22, 'cer': 0.039}, 'motion_blur': {'exact': 20, 'raw_exact': 18, 'cer': 0.1688}} STATS: {'requested_ocr_runtime': 'ov_gpu', 'strict_gpu': True, 'ocr_running_on_gpu': True, 'cls_enabled': False, 'cls_loaded': False, 'det_limit_side_len': 416, 'upscale_max_width': 284, 'max_plate_height': 200, 'preserve_aspect': True, 'execution_device_label': 'OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)', 'last_execution_backend': 'openvino_gpu', 'last_execution_device': 'OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)', 'warmup_calls': 3, 'det_warmup_bucket_counts': {'1x3x192x352': 1, '1x3x352x352': 1, '1x3x416x416': 1}, 'rec_warmup_bucket_counts': {'1x3x48x480': 3}, 'warmup_rec_slice_bucket_counts': {'1x3x48x480': 3}, 'det_gpu_calls': 88, 'det_cpu_calls': 0, 'det_cpu_fallback_calls': 0, 'det_gpu_coverage_pct': 100.0, 'det_static_buckets': [[1, 3, 192, 352], [1, 3, 352, 352], [1, 3, 416, 416]], 'det_bucket_counts': {'1x3x192x352': 40, '1x3x416x416': 42, '1x3x352x352': 6}, 'rec_gpu_calls': 90, 'rec_batch_calls': 90, 'rec_slice_calls': 120, 'rec_cpu_calls': 0, 'rec_cpu_fallback_calls': 0, 'rec_gpu_coverage_pct': 100.0, 'rec_static_buckets': [[1, 3, 48, 320], [1, 3, 48, 480]], 'rec_bucket_counts': {'1x3x48x320': 83, '1x3x48x480': 7}, 'rec_slice_bucket_counts': {'1x3x48x320': 113, '1x3x48x480': 7}, 'ort_cpu_calls': 0, 'failed_calls': 0, 'rejected_shapes_count': 0, 'rejected_shapes': [], 'fallback_used': False, 'fallback_count': 0, 'fallback_reason': None}",
+          "[PASS] test_gpu_e5b_buckets_aspect_strict_rejection_and_datasets",
+          "ALL PHASE F2.1.2 E5B INTEGRATION TESTS PASSED!"
+        ]
+      },
+      {
+        "test_file": "tests/test_f2_2_ocr_memory_hygiene.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 32.21,
+        "output_tail": [
+          "[PASS] test_ctc_character_dictionary_exact_parity",
+          "[PASS] test_zero_ort_sessions_under_openvino_paths",
+          "[PASS] test_explicit_ort_cpu_and_runtime_fallback_integrity",
+          "[PASS] test_clean_dataset_parity_zero_ort",
+          "ALL PHASE F2.2 OCR MEMORY HYGIENE TESTS PASSED!",
+          "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_2_ocr_memory_hygiene.py:34: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead",
+          "  return sum(1 for obj in gc.get_objects() if isinstance(obj, ort.InferenceSession))"
+        ]
+      },
+      {
+        "test_file": "tests/test_f2_4_1_session_lifecycle.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 105.79,
+        "output_tail": [
+          "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:49: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead",
+          "  \"ov_ocr_adapters\": sum(1 for o in objs if isinstance(o, _OpenVINOOCRSessAdapter)),",
+          "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:50: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead",
+          "  \"ov_core\": sum(1 for o in objs if isinstance(o, ov.Core)),",
+          "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:51: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead",
+          "  \"ov_infer_request\": sum(1 for o in objs if isinstance(o, ov.InferRequest)),",
+          "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:52: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead",
+          "  \"ort_sessions\": sum(1 for o in objs if isinstance(o, ort.InferenceSession)),"
+        ]
+      },
+      {
+        "test_file": "tests/test_f2_4_2_cache_correctness.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 44.06,
+        "output_tail": [
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...",
+          "Using OpenVINO LATENCY mode for batch=1 inference on GPU.0...",
+          "[PASS] test_c3_realtime_roi_skip_and_cache_metadata",
+          "[PASS] test_c4_cache_and_retry_state_consistency"
+        ]
+      },
+      {
+        "test_file": "tests/test_system.py",
+        "passed": true,
+        "returncode": 0,
+        "duration_sec": 8.83,
+        "output_tail": [
+          "[PASS] test_levenshtein_and_cer",
+          "[PASS] test_geometry_vehicle_plate_association",
+          "[PASS] test_track_plate_cache_and_majority_vote",
+          "[PASS] test_colab_notebook_structure",
+          "[PASS] test_exif_transpose_image_loader",
+          "[PASS] test_extension_validators",
+          "ALL 6 UNIT & NOTEBOOK TESTS PASSED!"
+        ]
+      }
+    ]
+  }
+}

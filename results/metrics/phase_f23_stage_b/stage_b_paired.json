@@ -1,0 +1,204 @@
+{
+  "power": {
+    "battery_status": 2,
+    "charge_pct": 38
+  },
+  "ocr_paired": {
+    "b3_det_norm_75crops": {
+      "orig_ms": {
+        "median_ms": 296.69,
+        "mean_ms": 320.49,
+        "min_ms": 252.29
+      },
+      "f32_math_ms": {
+        "median_ms": 131.11,
+        "mean_ms": 144.05,
+        "min_ms": 112.66
+      },
+      "f32_lut_ms": {
+        "median_ms": 86.77,
+        "mean_ms": 106.23,
+        "min_ms": 77.99
+      }
+    },
+    "b4_blur_luma_75crops": {
+      "cv64_ms": {
+        "median_ms": 654.86,
+        "mean_ms": 661.77,
+        "min_ms": 457.72
+      },
+      "cv32_ms": {
+        "median_ms": 263.36,
+        "mean_ms": 284.84,
+        "min_ms": 226.12
+      }
+    },
+    "b2_e2e_75crops": {
+      "orig_75_ms": {
+        "median_ms": 4950.03,
+        "mean_ms": 4958.7,
+        "min_ms": 4613.93
+      },
+      "lazy_pow_75_ms": {
+        "median_ms": 4621.55,
+        "mean_ms": 4612.55,
+        "min_ms": 4494.29
+      },
+      "lazy_lut_75_ms": {
+        "median_ms": 4663.96,
+        "mean_ms": 4624.4,
+        "min_ms": 4223.17
+      }
+    },
+    "b6_det_and_rec_tensor_paths": {
+      "det_tensors_count": 88,
+      "rec_tensors_count": 90,
+      "orig_det_ms": {
+        "median_ms": 1074.87,
+        "mean_ms": 975.73,
+        "min_ms": 631.55
+      },
+      "persist_det_ms": {
+        "median_ms": 978.68,
+        "mean_ms": 923.46,
+        "min_ms": 580.07
+      },
+      "direct_det_ms": {
+        "median_ms": 854.61,
+        "mean_ms": 814.0,
+        "min_ms": 532.25
+      },
+      "orig_rec_ms": {
+        "median_ms": 1040.75,
+        "mean_ms": 941.75,
+        "min_ms": 672.03
+      },
+      "persist_rec_ms": {
+        "median_ms": 1001.86,
+        "mean_ms": 940.46,
+        "min_ms": 670.43
+      },
+      "direct_rec_ms": {
+        "median_ms": 1062.91,
+        "mean_ms": 1037.96,
+        "min_ms": 546.63
+      }
+    }
+  },
+  "video_paired": [
+    {
+      "tag": "C0_r1",
+      "fps": 5.2,
+      "frame_ms": 181.39,
+      "obj_det_ms": 64.6,
+      "plate_det_ms": 84.95,
+      "ocr_ms": 31.8,
+      "actual_ocr_executions": 49,
+      "pos_hits": 141,
+      "neg_hits": 27,
+      "retry_count": 36,
+      "tracks": {
+        "1": "KL35F4337",
+        "3": "KL34A465",
+        "5": "KL35",
+        "14": "KL34A465"
+      }
+    },
+    {
+      "tag": "B1_r1",
+      "fps": 4.95,
+      "frame_ms": 189.14,
+      "obj_det_ms": 67.97,
+      "plate_det_ms": 102.9,
+      "ocr_ms": 18.21,
+      "actual_ocr_executions": 31,
+      "pos_hits": 141,
+      "neg_hits": 18,
+      "retry_count": 18,
+      "tracks": {
+        "1": "KL35F4337",
+        "3": "KL34A465",
+        "5": "KL35",
+        "14": "KL34A465"
+      }
+    },
+    {
+      "tag": "C0_r2",
+      "fps": 5.23,
+      "frame_ms": 179.28,
+      "obj_det_ms": 65.21,
+      "plate_det_ms": 84.52,
+      "ocr_ms": 29.53,
+      "actual_ocr_executions": 49,
+      "pos_hits": 141,
+      "neg_hits": 27,
+      "retry_count": 36,
+      "tracks": {
+        "1": "KL35F4337",
+        "3": "KL34A465",
+        "5": "KL35",
+        "14": "KL34A465"
+      }
+    },
+    {
+      "tag": "B1_r2",
+      "fps": 5.79,
+      "frame_ms": 162.58,
+      "obj_det_ms": 60.6,
+      "plate_det_ms": 84.72,
+      "ocr_ms": 17.05,
+      "actual_ocr_executions": 31,
+      "pos_hits": 141,
+      "neg_hits": 18,
+      "retry_count": 18,
+      "tracks": {
+        "1": "KL35F4337",
+        "3": "KL34A465",
+        "5": "KL35",
+        "14": "KL34A465"
+      }
+    }
+  ],
+  "init_paired": {
+    "orig_trials": [
+      {
+        "init_ms": 2935.29,
+        "warmup_ms": 123.31,
+        "peak_ws_mb": 606.19,
+        "priv_mb": 591.26
+      },
+      {
+        "init_ms": 3305.4,
+        "warmup_ms": 140.78,
+        "peak_ws_mb": 605.54,
+        "priv_mb": 590.87
+      },
+      {
+        "init_ms": 2648.01,
+        "warmup_ms": 131.6,
+        "peak_ws_mb": 605.86,
+        "priv_mb": 590.98
+      }
+    ],
+    "b5_trials": [
+      {
+        "init_ms": 2837.5,
+        "warmup_ms": 134.82,
+        "peak_ws_mb": 607.52,
+        "priv_mb": 593.06
+      },
+      {
+        "init_ms": 2971.98,
+        "warmup_ms": 126.26,
+        "peak_ws_mb": 605.08,
+        "priv_mb": 590.53
+      },
+      {
+        "init_ms": 2414.48,
+        "warmup_ms": 161.09,
+        "peak_ws_mb": 605.12,
+        "priv_mb": 590.49
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "stage": "Phase 6 - Stage 7 Section 2 & 5 Dataset & Holdout Protection Audit",
+  "timestamp": "2026-12-23T22:09:13+05:30",
+  "frozen_stage1_holdout": {
+    "path": "evaluation/uvh26/phase6/annotations/phase6_detection_gt_v1.json",
+    "version": "phase6_detection_gt_v1",
+    "frames": 44,
+    "countable_vehicles": 1285,
+    "stage1_manifest_ok": true,
+    "disjoint_from_phase5": true,
+    "strictly_prohibited_for_training": true
+  },
+  "v8_plus_availability": {
+    "v8_plus_clips_found": 0,
+    "status": "ZERO_V8_PLUS_CLIPS_AVAILABLE",
+    "fabricated_results": false
+  },
+  "quarantined_repository_videos": {
+    "total_mp4_files_on_disk": 13,
+    "unique_sha256_videos": 8,
+    "quarantined_sha256_blocklist": [
+      "5E3383DFBD3C25B501CB8A5E78C7B7D46A85DAA8C3270F1327C8F4525D040ADC",
+      "D31E0EBF194CC16E50EEA784E7C3B0B1BB7976A4FB9B3FEC26CB92A6704CCA34",
+      "BB0DAFBA7C4B99E73BC3154998FCAD4ABE637059915D6AD89B19220DC19F6312",
+      "211207F2E3D1AA6DC0219259F2B720D230CF60D000CAB0BB3B6ACDF60B1C61B7",
+      "5C458DD5BA0715DF36CE69B046CE90F8CFBA9D958AE135EC3DA1C888F4F05F71",
+      "DDEA6F5567EA8D0AC705748B175C536BDC775B4D32410F84D3C0A71A0749F14D",
+      "6C739296AE47B9A260E190E3CACEAB782F7F2EBF3DD7ECAA9E3F6E59F259C618",
+      "9D87C61E8334C7205CDDEFE4C280BE2D74B70592C7586E6588B0C725B795B6A7"
+    ],
+    "v1_to_v7_frozen_from_training": true,
+    "ref_p34_highway_exploratory_only": {
+      "sha256": "9D87C61E8334C7205CDDEFE4C280BE2D74B70592C7586E6588B0C725B795B6A7",
+      "files": [
+        "datasets/uploaded_media/videos/1796828791_13269027_3840_2160_30fps.mp4",
+        "datasets/uploaded_media/videos/1796829077_13269027_3840_2160_30fps.mp4"
+      ],
+      "frames": 299,
+      "single_scene_limitation": "Daytime 4K highway scene only, zero GT bounding boxes, zero night/rain/portrait/market diversity; strictly exploratory stream benchmarking only."
+    }
+  },
+  "coco_cutout_pool_status": {
+    "dir": "datasets/coco/coco2017_val_stratified",
+    "images": 400,
+    "indian_vehicle_taxonomy_present": false,
+    "permitted_use": "Person cutout harvesting & synthetic dataloader dry-run plumbing ONLY (zero V1-V7 leakage)."
+  },
+  "required_v8_plus_collection_spec": {
+    "minimum_new_unseen_clips": 29,
+    "minimum_annotated_frames": 480,
+    "mandatory_split_policy": "Split strictly by location_cluster_id / video_id after SHA-256 + pHash dedup; zero random frame split.",
+    "reference_protocol": "evaluation/uvh26/phase6/stage5/dataset_split_strategy.md",
+    "minimum_targets_per_condition": {
+      "tempo_traveller": ">= 60 instances across >= 6 unseen clips",
+      "Mini_bus": ">= 60 instances across >= 6 unseen clips",
+      "Van_SUV_Sedan": ">= 120 instances each across >= 8 unseen clips",
+      "person_hard_negatives": ">= 250 instances",
+      "night_low_light": ">= 40 frames across >= 6 unseen clips",
+      "rain_glare_weather": ">= 30 frames across >= 5 unseen clips",
+      "steep_overhead_and_closeup": ">= 30 frames (>= 150 vehicles)"
+    }
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "audited_tracks_count": 29,
+  "total_audited_frames": 6846,
+  "frame_accuracy_before_s4a_exact_pct": 41.16,
+  "frame_accuracy_after_s4a_exact_pct": 47.31,
+  "frame_accuracy_before_s4a_coarse_pct": 75.47,
+  "frame_accuracy_after_s4a_coarse_pct": 81.13,
+  "final_track_exact_accuracy_before_pct": 41.38,
+  "final_track_exact_accuracy_after_s4a_pct": 41.38,
+  "final_track_coarse_accuracy_after_s4a_pct": 72.41,
+  "correct_stabilized_labels": 12,
+  "incorrect_stabilized_labels": 17,
+  "passenger_3w_subset_5tracks_frame_acc_raw_pct": 54.7,
+  "passenger_3w_subset_5tracks_frame_acc_s4a_pct": 78.95,
+  "per_video_summary": {
+    "V1_urban_gantry": {
+      "tracks": 7,
+      "frames": 1364,
+      "raw_ok": 717,
+      "s4a_ok": 811,
+      "final_ok": 4,
+      "raw_pct": 52.57,
+      "s4a_pct": 59.46
+    },
+    "V2_highway_street_60fps": {
+      "tracks": 5,
+      "frames": 1129,
+      "raw_ok": 249,
+      "s4a_ok": 377,
+      "final_ok": 1,
+      "raw_pct": 22.05,
+      "s4a_pct": 33.39
+    },
+    "V3_dense_auto_junction": {
+      "tracks": 7,
+      "frames": 2799,
+      "raw_ok": 1372,
+      "s4a_ok": 1446,
+      "final_ok": 4,
+      "raw_pct": 49.02,
+      "s4a_pct": 51.66
+    },
+    "V4_portrait_highway": {
+      "tracks": 4,
+      "frames": 784,
+      "raw_ok": 219,
+      "s4a_ok": 262,
+      "final_ok": 1,
+      "raw_pct": 27.93,
+      "s4a_pct": 33.42
+    },
+    "V5_portrait_dense_market": {
+      "tracks": 3,
+      "frames": 622,
+      "raw_ok": 248,
+      "s4a_ok": 343,
+      "final_ok": 2,
+      "raw_pct": 39.87,
+      "s4a_pct": 55.14
+    },
+    "V6_indian_street_closeup": {
+      "tracks": 3,
+      "frames": 148,
+      "raw_ok": 13,
+      "s4a_ok": 0,
+      "final_ok": 0,
+      "raw_pct": 8.78,
+      "s4a_pct": 0.0
+    }
+  },
+  "incorrect_stabilized_details": [
+    {
+      "audit_idx": 1,
+      "video": "V1_urban_gantry",
+      "track_id": 257,
+      "gt": "Hatchback",
+      "s4a_final": "Three-wheeler",
+      "raw_dom": "Three-wheeler",
+      "tag": "kaali_peeli_taxi",
+      "note": "Kaali-Peeli taxi; S4a drifted/locked onto Three-wheeler after F405"
+    },
+    {
+      "audit_idx": 4,
+      "video": "V1_urban_gantry",
+      "track_id": 2,
+      "gt": "LCV",
+      "s4a_final": "Bus",
+      "raw_dom": "LCV",
+      "tag": "heavy_boundary",
+      "note": "White closed-container LCV/Truck; S4a settled on Bus (wrong heavy class)"
+    },
+    {
+      "audit_idx": 6,
+      "video": "V1_urban_gantry",
+      "track_id": 235,
+      "gt": "Hatchback",
+      "s4a_final": "Three-wheeler",
+      "raw_dom": "Three-wheeler",
+      "tag": "kaali_peeli_taxi",
+      "note": "Kaali-Peeli taxi; detector predicted Three-wheeler consistently"
+    },
+    {
+      "audit_idx": 7,
+      "video": "V2_highway_street_60fps",
+      "track_id": 12,
+      "gt": "MUV",
+      "s4a_final": "Hatchback",
+      "raw_dom": "Hatchback",
+      "tag": "track_drift_overlap",
+      "note": "Track jumped from blue HP Gas LCV at F0 onto white Ertiga MUV at F208-522 (S4a=Hatchback)"
+    },
+    {
+      "audit_idx": 9,
+      "video": "V2_highway_street_60fps",
+      "track_id": 45,
+      "gt": "SUV",
+      "s4a_final": "Truck",
+      "raw_dom": "Truck",
+      "tag": "heavy_overlap",
+      "note": "White Bolero/Scorpio SUV initially, overlapped WagonR later (S4a=Truck)"
+    },
+    {
+      "audit_idx": 10,
+      "video": "V2_highway_street_60fps",
+      "track_id": 5,
+      "gt": "LCV",
+      "s4a_final": "Truck",
+      "raw_dom": "Truck",
+      "tag": "heavy_boundary",
+      "note": "Blue HP Gas LCV pickup; predicted Truck (heavy commercial confusion)"
+    },
+    {
+      "audit_idx": 11,
+      "video": "V2_highway_street_60fps",
+      "track_id": 52,
+      "gt": "SUV",
+      "s4a_final": "Truck",
+      "raw_dom": "Truck",
+      "tag": "track_drift_overlap",
+      "note": "White Bolero/SUV initially, drifted to WagonR at edge (S4a=Truck)"
+    },
+    {
+      "audit_idx": 12,
+      "video": "V3_dense_auto_junction",
+      "track_id": 48,
+      "gt": "MUV",
+      "s4a_final": "Sedan",
+      "raw_dom": "Sedan",
+      "tag": "4w_boundary",
+      "note": "White crossover/SUV/MUV side view; raw SUV/MUV, S4a locked early Sedan"
+    },
+    {
+      "audit_idx": 14,
+      "video": "V3_dense_auto_junction",
+      "track_id": 49,
+      "gt": "Van",
+      "s4a_final": "tempo-traveller",
+      "raw_dom": "tempo-traveller",
+      "tag": "4w_boundary",
+      "note": "White Eeco/minivan; raw switched MUV->tempo-traveller, S4a settled tempo-traveller"
+    },
+    {
+      "audit_idx": 15,
+      "video": "V3_dense_auto_junction",
+      "track_id": 168,
+      "gt": "Three-wheeler",
+      "s4a_final": "Two-wheeler",
+      "raw_dom": "Two-wheeler",
+      "tag": "low_conf_miss",
+      "note": "Black-yellow Auto-rickshaw emerging lower-left; S4a drifted to Two-wheeler"
+    },
+    {
+      "audit_idx": 19,
+      "video": "V4_portrait_highway",
+      "track_id": 186,
+      "gt": "Bus",
+      "s4a_final": "LCV",
+      "raw_dom": "LCV",
+      "tag": "heavy_boundary",
+      "note": "White/orange front City Bus; detector predicted tempo-traveller/LCV"
+    },
+    {
+      "audit_idx": 20,
+      "video": "V4_portrait_highway",
+      "track_id": 217,
+      "gt": "LCV",
+      "s4a_final": "Three-wheeler",
+      "raw_dom": "Three-wheeler",
+      "tag": "lcv_as_3w",
+      "note": "Green tarpaulin LCV pickup; detector misclassified as Three-wheeler"
+    },
+    {
+      "audit_idx": 22,
+      "video": "V4_portrait_highway",
+      "track_id": 285,
+      "gt": "Bus",
+      "s4a_final": "LCV",
+      "raw_dom": "LCV",
+      "tag": "heavy_boundary",
+      "note": "Blue Bus rear view; detector predicted LCV/Truck"
+    },
+    {
+      "audit_idx": 25,
+      "video": "V5_portrait_dense_market",
+      "track_id": 7,
+      "gt": "SUV",
+      "s4a_final": "Sedan",
+      "raw_dom": "Sedan",
+      "tag": "4w_boundary",
+      "note": "White large SUV (Creta/Innova-style); predicted Sedan/Hatchback"
+    },
+    {
+      "audit_idx": 26,
+      "video": "V6_indian_street_closeup",
+      "track_id": 11,
+      "gt": "MUV",
+      "s4a_final": "SUV",
+      "raw_dom": "SUV",
+      "tag": "4w_boundary",
+      "note": "White Maruti Ertiga MUV; predicted SUV"
+    },
+    {
+      "audit_idx": 27,
+      "video": "V6_indian_street_closeup",
+      "track_id": 9,
+      "gt": "Hatchback",
+      "s4a_final": "SUV",
+      "raw_dom": "SUV",
+      "tag": "4w_boundary",
+      "note": "Silver Hatchback front-right corner; predicted Sedan/SUV"
+    },
+    {
+      "audit_idx": 28,
+      "video": "V6_indian_street_closeup",
+      "track_id": 6,
+      "gt": "Three-wheeler",
+      "s4a_final": "Truck",
+      "raw_dom": "Truck",
+      "tag": "cargo_3w",
+      "note": "Black Cargo Three-wheeler (KL.34 A.465); predicted Truck across all sampled frames"
+    }
+  ],
+  "handoff_visual_audit_10": {
+    "counts": {
+      "confirmed_id_switch": 8,
+      "different_physical_vehicles": 1,
+      "possible_id_switch": 1
+    },
+    "items": [
+      {
+        "video": "V1_urban_gantry",
+        "ended_id": 518,
+        "started_id": 632,
+        "gap": 11,
+        "iou": 0.433,
+        "verdict": "confirmed_id_switch",
+        "cause": "Occlusion behind yellow gantry pillar"
+      },
+      {
+        "video": "V1_urban_gantry",
+        "ended_id": 611,
+        "started_id": 650,
+        "gap": 7,
+        "iou": 0.409,
+        "verdict": "confirmed_id_switch",
+        "cause": "Brief mid-lane detection drop"
+      },
+      {
+        "video": "V2_highway_street_60fps",
+        "ended_id": 106,
+        "started_id": 118,
+        "gap": 15,
+        "iou": 0.732,
+        "verdict": "confirmed_id_switch",
+        "cause": "15-frame detector drop on slow foreground scooter"
+      },
+      {
+        "video": "V2_highway_street_60fps",
+        "ended_id": 9,
+        "started_id": 11,
+        "gap": 12,
+        "iou": 0.288,
+        "verdict": "confirmed_id_switch",
+        "cause": "Moving scooter in white shawl dropped across 12 frames"
+      },
+      {
+        "video": "V3_dense_auto_junction",
+        "ended_id": 96,
+        "started_id": 185,
+        "gap": 10,
+        "iou": 0.749,
+        "verdict": "confirmed_id_switch",
+        "cause": "Auto-rickshaw in dense upper junction dropped 10 frames"
+      },
+      {
+        "video": "V3_dense_auto_junction",
+        "ended_id": 186,
+        "started_id": 188,
+        "gap": 2,
+        "iou": 0.68,
+        "verdict": "confirmed_id_switch",
+        "cause": "Left frame-edge entry detection drop (gap=2)"
+      },
+      {
+        "video": "V4_portrait_highway",
+        "ended_id": 30,
+        "started_id": 53,
+        "gap": 6,
+        "iou": 0.154,
+        "verdict": "different_physical_vehicles",
+        "cause": "ID30 is a scooter, ID53 is a distinct white hatchback behind it"
+      },
+      {
+        "video": "V4_portrait_highway",
+        "ended_id": 15,
+        "started_id": 56,
+        "gap": 4,
+        "iou": 0.0,
+        "verdict": "confirmed_id_switch",
+        "cause": "Lateral motorcycle lane shift over 4-frame miss"
+      },
+      {
+        "video": "V5_portrait_dense_market",
+        "ended_id": 16,
+        "started_id": 80,
+        "gap": 2,
+        "iou": 0.549,
+        "verdict": "confirmed_id_switch",
+        "cause": "Curbside motorcycle briefly dropped beside pedestrians"
+      },
+      {
+        "video": "V5_portrait_dense_market",
+        "ended_id": 21,
+        "started_id": 70,
+        "gap": 10,
+        "iou": 0.144,
+        "verdict": "possible_id_switch",
+        "cause": "Rider partially occluded by white SUV mirror"
+      }
+    ]
+  }
+}

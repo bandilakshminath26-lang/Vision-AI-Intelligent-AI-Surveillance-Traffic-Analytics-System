@@ -1,0 +1,107 @@
+================================================================================
+VISIONGUARD AI — PHASE 2 UVH-26 EXPERIMENTAL RECOMMENDATIONS
+================================================================================
+Date   : 2026-12-10
+Status : Evaluation Complete — STOP (No Production Integration Performed)
+
+1. ARE NMS IMPROVEMENTS WORTHWHILE?
+-----------------------------------
+YES — Switching from class-aware NMS (`agnostic_nms=False`) to class-agnostic
+NMS at IoU = 0.60 (`Test C`: `iou=0.60, agnostic_nms=True`) is strongly
+worthwhile and essential if UVH-26 is ever evaluated further.
+
+Evidence:
+- Raw detections drop cleanly from 122 -> 92 (exact subset, 0 extra/shifted
+  boxes) by suppressing 30 redundant cross-class duplicate labels on the same
+  vehicle across UVH-26's fine-grained subtypes (Hatchback/Sedan/SUV/MUV,
+  Three-wheeler vs Sedan/Hatchback/LCV, Truck vs LCV).
+- Cross-class overlap pairs at IoU >= 0.45 drop from 39 -> 2.
+- Both false Two-wheeler boxes from Baseline (#78 on a Three-wheeler, #88 on
+  a Hatchback) are eliminated while preserving all 6 genuine Two-wheelers.
+- Crucially, unlike stricter thresholds (`Test A` iou=0.45 suppressed 4 genuine
+  overlapping vehicles #68, #79, #90, #110; `Test B` iou=0.55 suppressed
+  Three-wheeler #90), `Test C` (`iou=0.60, agnostic_nms=True`) suppressed ZERO
+  genuine nearby/tandem vehicles.
+
+Limitation: NMS alone cannot fix raw model class-ordering mistakes where the
+wrong class has higher score than the right class (e.g., black-and-yellow
+Kaali-Peeli taxi #40 @ 0.505 Three-wheeler > Hatchback 0.291, or three
+auto-rickshaws mislabeled as Hatchback #32, #77, #101).
+
+2. RECOMMENDED EXPERIMENTAL CONFIDENCE THRESHOLD
+------------------------------------------------
+Recommended experimental default : conf = 0.15 (with Test C NMS)
+Secondary high-recall option     : conf = 0.10 (when tracking filters noise)
+Not recommended                  : conf = 0.20 or 0.25
+
+Evidence:
+- conf = 0.25 loses 13 genuine road vehicles vs conf=0.15 without removing a
+  single pure-background false positive: Two-wheelers drop by 33% (6 -> 4,
+  losing #70 @ 0.215 and #71 @ 0.209), and Three-wheelers lose tandem/distant
+  autos (#73 @ 0.197, #77 @ 0.165, #72 @ 0.204, #68 @ 0.231).
+- conf = 0.20 preserves Two-wheelers (6/6) and cleans 1 overlap duplicate
+  (#75 Hatchback on #65 Sedan), but drops foreground/midground tandem
+  Three-wheeler #73 (0.197, 69x60 px) and 5 other genuine vehicles.
+- conf = 0.15 cuts low-confidence clutter from 92 -> 80 detections, removing
+  merged/problematic boxes (#80 car+bike merge, #83 multi-car bridge, #87
+  misgrouped distant Bus) while keeping all 6 Two-wheelers and all foreground/
+  midground Three-wheelers (losing only 1 faint distant Three-wheeler #89 @
+  0.103 and 7 small/edge cars/trucks vs conf=0.10). Zero empty-background FPs
+  occurred at either 0.15 or 0.10.
+- Note for OpenVINO fixed [1,3,640,640] inference: conf=0.15 produces 97 boxes
+  (vs 80 on PyTorch 384x640) due to 640x640 letterbox geometry boosting distant
+  scores; conf=0.15 remains preferable over 0.10 (108 boxes) on 640x640 IR as
+  well to limit marginal overpass/tail false positives (#90 2W, #92 Bus).
+
+3. IS INTEL UHD GPU INFERENCE PRACTICAL?
+----------------------------------------
+YES — Technically practical on the existing Intel(R) UHD Graphics (GPU.0, 64
+EUs, FP16), with two important caveats:
+
+Measured GPU.0 Performance (OpenVINO 2026.5.1 FP16 IR, [1,3,640,640], conf=0.15):
+- Execution: 100% GPU.0 (`EXECUTION_DEVICES=['GPU.0']`, precision `'float16'`),
+  0 CPU fallback, stable on 7.45 GB USM shared iGPU memory (+271 MB RSS).
+- Inference Latency: 32.38 ms mean (30.94 ms median, 39.22 ms P95, std 4.54 ms).
+- Wall-Clock Latency: 61.88 ms mean -> 16.16 FPS end-to-end (~18.98 FPS @ 0.10),
+  representing an 18.2x raw inference speedup / 10.0x wall speedup over
+  OpenVINO CPU (588.50 ms inference / 619.79 ms wall, 1.61 FPS).
+- Parity: 95/96 matching detections between OpenVINO CPU and GPU.0 FP16
+  (mean confidence delta 0.00402).
+
+Practical Caveats vs Production YOLO26n:
+1) UVH-26 YOLOv11-S on GPU.0 takes ~1.83x longer raw inference than production
+   YOLO26n FP16 GPU.0 (31.76 ms vs 17.32 ms at conf=0.10; 52.69 ms vs 31.97 ms
+   wall) because YOLOv11-S is ~21.4 GFLOPs (~2x heavier than nano). Because
+   VisionGuard processes full frames with tracking + LPR/OCR sequentially (~1.6 FPS
+   previously observed in full end-to-end UI), extra ~20-30 ms per detector
+   frame is moderate on GPU, whereas PyTorch/OpenVINO CPU (~0.46-1.6 FPS) is
+   completely impractical.
+2) Uncached OpenVINO GPU.0 cold model compilation took 33.50 seconds. Any future
+   GPU pipeline test must enable OpenVINO `CACHE_DIR` (as production VisionGuard
+   does) to avoid multi-second startup stalls.
+3) All GPU.0 and CPU tests ran under BatteryStatus=1 (battery power); AC-powered
+   benchmarking should confirm sustained thermal headroom alongside Plate-Det +
+   DBNet + CRNN OCR running concurrently on GPU.0.
+
+4. IS FURTHER TESTING JUSTIFIED?
+--------------------------------
+YES — Limited, isolated multi-frame testing is justified BEFORE making any
+production integration decision:
+
+Recommended Next Isolated Experiments (if approved):
+1) AC-powered 75-frame multi-frame stability & GPU concurrency test: Run exported
+   UVH-26 OpenVINO FP16 (`GPU.0`, `Test C`, `conf=0.15`, with `CACHE_DIR` and
+   same `384x640` vs `640x640` comparison) fed into a read-only copy of
+   ByteTrack to measure real track continuity, low-confidence track flicker,
+   and shared iGPU contention alongside Plate-Det + PP-OCRv4 on GPU.0.
+2) Address architectural gaps before integration:
+   - Missing 'person' class in UVH-26 (14 vehicle classes only).
+   - High-IoU duplicate #77 Two-wheeler (IoU 0.547 < 0.60) and residual
+     Kaali-Peeli taxi vs Three-wheeler label ambiguity (#40).
+   - Determine whether production integration would offer UVH-26 as a dedicated
+     Indian-traffic detector preset rather than blindly replacing general COCO
+     YOLO26n (which also detects non-vehicle COCO objects if needed).
+
+Do NOT integrate UVH-26 into src/ or backend/ without explicit approval after
+multi-frame AC-powered verification.
+================================================================================

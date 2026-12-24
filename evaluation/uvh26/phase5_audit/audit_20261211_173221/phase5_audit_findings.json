@@ -1,0 +1,95 @@
+{
+  "total_findings": 9,
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "HIGH",
+      "category": "VERIFIED_WITH_LIMITATIONS",
+      "title": "GT Detection mAP50-95 Circularity & Small 10-Frame Stratified Sample (0.33% of Held-Out Frames)",
+      "original_claim": "Phase 5 measured manual GT across 10 frames / 314 objects reporting Exact P=0.795, R=0.717, F1=0.754, mAP50=0.533, mAP50-95=0.533 (noting ~75% box reuse).",
+      "independently_verified_result": "TP/FP/FN, P/R/F1, and AP50 match to 4 decimals (mAP50_allpt=0.5332 vs COCO-101pt=0.5345; 0 non-GT-class predictions on the 10 frames). However, 253 of 314 GT boxes (80.57% = 224 tp_verified + 29 tp_class_fixed) reuse exact conf=0.10 predicted geometry (IoU=1.000), making mAP50-95 equal to mAP50 (0.5332) rather than an independent sub-pixel localization test. Furthermore, 10/3,035 frames (0.33%) leave 4 classes with <=5 GT instances (bicycle=1, tempo-traveller=1, Van=4, SUV=5) and omit 2 absent classes (Mini-bus, Others) from the 12-class macro mAP average.",
+      "evidence_location": "datasets/annotations/manual_gt_annotations.json; reports/detection_metrics.json; scripts/build_and_eval_manual_gt.py",
+      "recommended_resolution": "Explicitly treat 10-frame GT P/R/F1/AP50 as an illustrative stratified audit; discontinue citing mAP50-95 for detector-seeded GT; expand independent human bounding-box annotation on rare/commercial classes if Phase 6 targets statistical sign-off."
+    },
+    {
+      "id": "F-02",
+      "severity": "HIGH",
+      "category": "VERIFIED_WITH_LIMITATIONS",
+      "title": "conf=0.15 GPU Benchmark Run Compromised by Host RAM Starvation (493 MB) & External Desktop iGPU Contention (30.09%)",
+      "original_claim": "GPU infer mean degraded +33.7% in conf=0.15 (36.554 ms vs 27.342 ms in conf=0.10), attributed in footnote * to external desktop GPU (29.92%) & 493 MB free RAM.",
+      "independently_verified_result": "Confirmed directly from raw per-second PDH CSV logs (excluding blank warmup row 0): during c015, mean other_gpu_sum_pct jumped 8.6x (3.48% -> 30.09%, peak 35.33%) and mean free RAM dropped from 2,147.6 MB (min 1,810 MB) to 1,085.2 MB (min 493 MB). Crucially, per-video mean latency degraded uniformly across ALL 7 videos (+17.12% to +50.34%, including +20.04% on empty-road V7), proving the difference reflects host contention rather than conf=0.15 inference cost.",
+      "evidence_location": "logs/typeperf_conf010.csv; logs/typeperf_conf015.csv; benchmarks/gpu_benchmark_conf010.json; benchmarks/gpu_benchmark_conf015.json",
+      "recommended_resolution": "Do not treat conf=0.15 GPU timings as a controlled speed comparison against conf=0.10; retain only conf=0.10 (27.342 ms) and 305s soak (28.188 ms) for low-contention G4 speed reference."
+    },
+    {
+      "id": "F-03",
+      "severity": "HIGH",
+      "category": "NOT_VERIFIABLE",
+      "title": "Scenario D (Night), Scenario E (Rain), Multi-Frame Tracking ID Metrics (IDF1/HOTA/MOTA), & Hardware Die Temperature Cannot Be Verified",
+      "original_claim": "Phase 5 documented Night & Rain clips unavailable and reported proxy ByteTrack fragmentation + 8/10 confirmed visual ID switches.",
+      "independently_verified_result": "Confirmed 0 Night clips, 0 Rain/glare clips, and clip durations 5.00-20.83s across V1..V6 (below 30-60s target). Multi-frame identity GT across full clips is absent, so IDF1/HOTA/MOTA cannot be calculated, and 8/10 handoff verification is a targeted audit of highest-IoU failure candidates rather than random sampling across 583 tracks. Thermal throttling absence (30.37->27.76 ms) is inferred from clock/latency stability because WMI thermal sensor temperature (\u00b0C) is not exposed on this OS.",
+      "evidence_location": "datasets/phase5_dataset_manifest.json; tracking/tracking_metrics.json; benchmarks/gpu_telemetry.json",
+      "recommended_resolution": "Keep Night/Rain and IDF1/HOTA/MOTA explicitly listed as unverified data gaps before any full-pipeline sign-off."
+    },
+    {
+      "id": "F-04",
+      "severity": "MEDIUM",
+      "category": "DISCREPANCY_FOUND",
+      "title": "Distant Vehicle Recall Threshold Omission (IoU >= 0.45 Computed While Section Header States IoU = 0.50)",
+      "original_claim": "phase5_report.txt lines 90-96 report Dist Rec (0.710/0.654 at c010; 0.589/0.551 at c015) inside the 'IoU=0.50 Measured Ground-Truth Results' table.",
+      "independently_verified_result": "scripts/build_and_eval_manual_gt.py line 292 evaluated distant recall at IoU>=0.45 without 1-to-1 exclusion (`any(...)`), NOT IoU>=0.50. However, independent recalculation at strict IoU>=0.50 yields identical figures (0.7103 / 0.6542 and 0.5888 / 0.5514), so the numeric impact is zero.",
+      "evidence_location": "reports/phase5_report.txt#L90-L96; scripts/build_and_eval_manual_gt.py#L290-L300",
+      "recommended_resolution": "Clarify threshold parity (identical under IoU>=0.45 and IoU>=0.50) in audit addendum without altering Phase 5 report."
+    },
+    {
+      "id": "F-05",
+      "severity": "MEDIUM",
+      "category": "DISCREPANCY_FOUND",
+      "title": "Omitted conf=0.15 All-Video (V1..V7) After-D4 Total in Comparative Table (`\"--\"`)",
+      "original_claim": "phase5_report.txt line 114 and phase5_comparison.json omitted the conf=0.15 V1..V7 D4-filtered total (`78,341 / --`).",
+      "independently_verified_result": "Independently re-running D4 across all 7 held-out videos at conf=0.15 gives 80,335 -> 78,566 detections (1,769 suppressed, -2.20%; overlap pairs 3,600 -> 1,546, -57.06%).",
+      "evidence_location": "reports/phase5_report.txt#L114; reports/duplicate_suppression_metrics.json",
+      "recommended_resolution": "Document the independently calculated 78,566 figure cleanly in the audit report."
+    },
+    {
+      "id": "F-06",
+      "severity": "MEDIUM",
+      "category": "DISCREPANCY_FOUND",
+      "title": "PREPROC_PARITY_EQ Checked Only Frame 0 Per Video (7/3,035 Frames) & Configuration File Not Loaded Dynamically",
+      "original_claim": "phase5_report.txt line 68 claims PREPROC_PARITY_EQ: True across V1..V7; config/phase5_configuration.json records locked stack parameters.",
+      "independently_verified_result": "run_phase5_gpu_passes.py hashed only `if idx == 0:` (7/3,035 frames = 0.23%) in input_parity_sha256, proving Frame-0 input parity only (and never implying NMS/output parity). Nevertheless, independent sequential video re-decoding verified bit-identical BMPs and deterministic preprocessing across scripts. Additionally, 9/10 Phase 5 scripts hardcode hyperparameters rather than parsing phase5_configuration.json dynamically, though all hardcoded values (G4, D4, B4d, S4a) match phase5_configuration.json & Phase 4 exactly. (Minor code note: run_phase5_gpu_soak.py line 198 omits descending argsort before `[:1000]`, harmless since counts < ~60 and soak outputs aren't saved.)",
+      "evidence_location": "scripts/run_phase5_gpu_passes.py#L319-L333; scripts/run_phase5_gpu_soak.py#L198",
+      "recommended_resolution": "Refactor future Phase 6 harness to hash all frames dynamically and load config JSON at runtime."
+    },
+    {
+      "id": "F-07",
+      "severity": "LOW",
+      "category": "DISCREPANCY_FOUND",
+      "title": "Minor Telemetry Precision/Parsing & Highlight Video Slice Undisclosed Details",
+      "original_claim": "c010 p95=40.282 ms, typeperf other_gpu means, and 3 visualization MP4s built in original frame order.",
+      "independently_verified_result": "1) Recomputing c010 P95 from 3dp-rounded detections_conf010.json yields 40.281 ms vs 40.282 ms from unrounded float64 runtime arrays (0.001 ms rounding delta). 2) TypeperfMonitor coerced row-0 blank PDH rate strings (`\" \"`) to 0.0 (1 row per CSV), depressing means by 0.01-0.17 pp (c010 other_gpu 3.46%->3.48%, c015 29.92%->30.09%, soak 2.52%->2.53%). 3) All 3 visualization MP4s (`annotated_video_conf010.mp4`, `conf015.mp4`, `phase5_comparison_video.mp4`) are valid and decodable but contain 815 contiguous highlight frames @ 20.0 fps (26.9% of 3,035 frames) rather than full 3,035-frame streams at native clip FPS.",
+      "evidence_location": "logs/typeperf_*.csv; benchmarks/gpu_benchmark_conf010.json; scripts/build_phase5_visuals_and_comparison.py#L64-L74",
+      "recommended_resolution": "Skip blank PDH warmup rows and document highlight MP4 frame ranges in future runs."
+    },
+    {
+      "id": "F-08",
+      "severity": "LOW",
+      "category": "VERIFIED",
+      "title": "Level-Zero Process Exit Code 1 During conf=0.10 and conf=0.15 Runs Classified Harmless Post-Save Teardown Crash",
+      "original_claim": "Runs conf=0.10 (task-5425) and conf=0.15 (task-5446) exited with code 1 after writing outputs; soak (task-5506) exited with code 0.",
+      "independently_verified_result": "Verified from task-5446.log (`SAVED conf015...` printed cleanly before teardown exit code 1) and full JSON validation across all 3,035 frames + complete benchmark JSONs in both passes. Explicit `del req, cm, core; gc.collect()` added to run_phase5_gpu_soak.py eliminated the OpenVINO Intel GPU Level-Zero interpreter-teardown fault (`exit code 0`). All measured Phase 5 JSON data is completely intact and uncorrupted.",
+      "evidence_location": "tasks/task-5446.log; tasks/task-5506.log; detections/detections_conf010.json; detections/detections_conf015.json",
+      "recommended_resolution": "Preserve explicit resource deletion order (`del req, cm, model, core`) before interpreter exit in all future OpenVINO GPU scripts."
+    },
+    {
+      "id": "F-09",
+      "severity": "MEDIUM",
+      "category": "VERIFIED",
+      "title": "Full Mathematical Reconciliation of Audited 29-Track Accuracy (47.31%), 17/29 Wrong Final Labels (41.38%), and 78.95% Passenger 3W",
+      "original_claim": "Across 29 audited tracks (6,846 frames), S4a improved frame accuracy 41.16%->47.31% (coarse 75.47%->81.13%) and 5-track passenger 3W 54.70%->78.95%, while 17/29 tracks ended with incorrect exact labels.",
+      "independently_verified_result": "Zero code discrepancy \u2014 S4a replay matches 144,351 observations with 0 mismatches. These three stats intentionally measure different populations/weightings: (a) 47.31% is frame-weighted across all 6,846 frames (long clean tracks contribute heavier weight, plus wrong-final tracks still earned correct early frames before switching/drifting), (b) 17/29 wrong (12/29 = 41.38% correct) is unweighted final-label accuracy per track, and (c) 78.95% measures the 5-track passenger auto-rickshaw subset (#8, #13, #15, #18, #24), excluding Cargo 3W (#28, 0%). Excluding 4 Kaali-Peeli taxis and 2 overlap-drift tracks still yields 40.29%->46.28% frame accuracy and 43.48% (10/23) final accuracy.",
+      "evidence_location": "reports/track_gt_audit.json; classification/classification_stability_conf010.json",
+      "recommended_resolution": "Keep these denominator distinctions explicitly stated alongside S4a accuracy summaries."
+    }
+  ]
+}

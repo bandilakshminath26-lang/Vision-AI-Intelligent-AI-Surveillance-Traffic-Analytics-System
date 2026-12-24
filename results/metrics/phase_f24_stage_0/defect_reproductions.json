@@ -1,0 +1,77 @@
+{
+  "cache_edge_cases": {
+    "unreadable_flat_crop_changed_at_f1_triggered_ocr": false,
+    "unreadable_flat_crop_sharp0_blocks_improved_at_f2": false,
+    "uncertain_changed_crop_high_mae_at_f2_triggered_ocr": false,
+    "uncertain_unchanged_crop_at_2x_interval_skipped": true,
+    "backward_frame_idx_without_reset_suppressed_ocr": true
+  },
+  "tracker_memory_bounds": {
+    "non_vehicle_track_history_len": 1105,
+    "track_plate_cache_len": 505,
+    "total_tracks_seen_len": 1105
+  },
+  "realtime_roi_skip_accounting": {
+    "frame_ocr_cache_hits": 1,
+    "frame_roi_vehicles_skipped": 1,
+    "tracker_summary_total_ocr_cache_hits": 0,
+    "plate_validation_reason": "track_roi_cache",
+    "plate_execution_backend": "unknown"
+  },
+  "api_telemetry": {
+    "health_after_bootstrap": {
+      "total_plate_detections": 5,
+      "total_ocr_attempts": 5,
+      "unique_plates_processed": 5,
+      "confirmed_reads": 4,
+      "uncertain_reads": 1,
+      "rejected_unreadable": 0,
+      "ocr_success_rate": 0.8,
+      "avg_ocr_ms": 77.2,
+      "p95_ocr_ms": 77.2,
+      "cached_ocr_hits": 0,
+      "ocr_retries": 1,
+      "confirmed_vehicle_associations": 4,
+      "ocr_backend": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)"
+    },
+    "telemetry_after_15_video_frames": {
+      "total_plate_detections": 32,
+      "total_ocr_attempts": 8,
+      "unique_plates_processed": 1,
+      "confirmed_reads": 17,
+      "uncertain_reads": 0,
+      "rejected_unreadable": 15,
+      "ocr_success_rate": 0.5312,
+      "avg_ocr_ms": 46.0,
+      "p95_ocr_ms": 48.4,
+      "cached_ocr_hits": 24,
+      "ocr_retries": 6,
+      "confirmed_vehicle_associations": 1,
+      "ocr_backend": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)"
+    },
+    "observed_recognize_calls_during_15_video_frames": 9,
+    "observed_gpu_recognize_calls_during_15_video_frames": 9,
+    "observed_skipped_recognize_calls_during_15_video_frames": 0,
+    "observed_true_recognize_all_avg_ms": 46.61,
+    "observed_true_recognize_all_p95_ms": 54.47,
+    "observed_true_recognize_gpu_only_avg_ms": 46.61,
+    "observed_true_recognize_gpu_only_p95_ms": 54.47,
+    "after_reset_camera_plate_records_remaining": 1,
+    "after_reset_camera_telemetry": {
+      "total_plate_detections": 0,
+      "total_ocr_attempts": 0,
+      "unique_plates_processed": 0,
+      "confirmed_reads": 0,
+      "uncertain_reads": 0,
+      "rejected_unreadable": 0,
+      "ocr_success_rate": null,
+      "avg_ocr_ms": null,
+      "p95_ocr_ms": null,
+      "cached_ocr_hits": 0,
+      "ocr_retries": 0,
+      "confirmed_vehicle_associations": 0,
+      "ocr_backend": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)"
+    },
+    "camera_start_frame5_plate_detections": 1
+  }
+}

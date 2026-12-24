@@ -1,0 +1,192 @@
+{
+  "total_claims_audited": 30,
+  "status_counts": {
+    "VERIFIED": 16,
+    "DISCREPANCY_FOUND": 4,
+    "VERIFIED_WITH_LIMITATIONS": 7,
+    "UNSUPPORTED_CLAIM": 1,
+    "NOT_VERIFIABLE": 2
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "All 7 trusted production & model SHA-256 hashes remain untouched",
+      "status": "VERIFIED",
+      "evidence": "phase5_integrity_audit.json (7/7 exact match before & after)"
+    },
+    {
+      "id": "C02",
+      "claim": "Phase 3 (16 files) and Phase 4 (14 files) original artifacts remain unmodified",
+      "status": "VERIFIED",
+      "evidence": "phase5_integrity_audit.json (0 mismatches)"
+    },
+    {
+      "id": "C03",
+      "claim": "Held-out dataset consists of 7 unique videos (6 Indian + 1 control), 3,035 frames, 108.76s, zero Phase 3/4 leakage",
+      "status": "VERIFIED",
+      "evidence": "phase5_dataset_audit.json (independent SHA-256 & VideoCapture decode)"
+    },
+    {
+      "id": "C04",
+      "claim": "V1..V6 cover 2,658 frames (78.60s); frame counts, FPS, resolutions & portrait/landscape aspect ratios preserved",
+      "status": "VERIFIED",
+      "evidence": "phase5_dataset_audit.json (all bit-identical on checked frames)"
+    },
+    {
+      "id": "C05",
+      "claim": "Scenario D (Night) & Scenario E (Rain) unavailable; clips <30s (except V7)",
+      "status": "VERIFIED",
+      "evidence": "phase5_dataset_manifest.json + frame luma inspection"
+    },
+    {
+      "id": "C06",
+      "claim": "PREPROC_PARITY_EQ: True proves runtime parity across all 3,035 frames of conf010 & conf015",
+      "status": "DISCREPANCY_FOUND",
+      "evidence": "Runtime hash logged only at idx==0 (7 frames); full input parity holds via immutable BMPs + identical deterministic transforms, NOT detector output parity"
+    },
+    {
+      "id": "C07",
+      "claim": "10-frame manual GT (314 objects): exact P/R/F1/mAP50 (0.795/0.717/0.754/0.533 at c010; 0.804/0.653/0.721/0.512 at c015)",
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "evidence": "Math verified to 4 decimals (including 101-pt AP 0.5345/0.5137); limited by 0.33% frame sample & small n<=5 rare classes"
+    },
+    {
+      "id": "C08",
+      "claim": "Coarse P/R/F1/mAP50 (0.880/0.793/0.834/0.793 at c010; 0.898/0.729/0.805/0.740 at c015)",
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "evidence": "Exact math verified; limited by 10-frame sample size"
+    },
+    {
+      "id": "C09",
+      "claim": "Detection mAP50-95 reflects independent bounding-box localization tightness",
+      "status": "UNSUPPORTED_CLAIM",
+      "evidence": "80.57% (253/314) of GT boxes reuse detector coords (IoU=1.000), inflating mAP50-95 (0.5332 == mAP50); note Phase 5 report properly flagged this caveat"
+    },
+    {
+      "id": "C10",
+      "claim": "Distant vehicle recall (0.710/0.654 c010 vs 0.589/0.551 c015) measured under reported IoU=0.50 header",
+      "status": "DISCREPANCY_FOUND",
+      "evidence": "Code used IoU>=0.45 inside IoU=0.50 table header, though independent strict IoU>=0.50 recalculation gives identical values"
+    },
+    {
+      "id": "C11",
+      "claim": "conf=0.10 achieves +6.4 pp overall exact recall and +12.1 pp distant vehicle recall over conf=0.15",
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "evidence": "Verified exact (0.7166 vs 0.6529; 0.7103 vs 0.5888) on the 10 annotated frames"
+    },
+    {
+      "id": "C12",
+      "claim": "V6 close-up Cargo Three-wheeler misclassified 100% as Truck",
+      "status": "VERIFIED",
+      "evidence": "V6 F36 GT + visual inspection of V6 track ID6 (Truck in F24, F49, F74)"
+    },
+    {
+      "id": "C13",
+      "claim": "Walking pedestrians trigger False-Positive Two-wheeler detections (V1, V4, V5)",
+      "status": "VERIFIED",
+      "evidence": "Confirmed visually on V1 F150/F450, V4 F190, V5 F106"
+    },
+    {
+      "id": "C14",
+      "claim": "ByteTrack B4d configuration matches Phase 4 & resets IDs cleanly per clip",
+      "status": "VERIFIED",
+      "evidence": "phase5_configuration.json == B4d; BYTETracker.reset_id() verified"
+    },
+    {
+      "id": "C15",
+      "claim": "Tracking automated counts c010 (583 IDs, 515 >=10f, 15 <3f, 186 frag, 375 gaps) vs c015 (578, 498, 18, 223, 528)",
+      "status": "VERIFIED",
+      "evidence": "100% exact match in independent recalculation from tracking_*.json"
+    },
+    {
+      "id": "C16",
+      "claim": "8/10 top geometric handoffs confirmed ID switches; ID box-drift observed in V2 close-up tracks",
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "evidence": "Confirmed visually on 10 handoffs & V2 ID12/45/52; targeted high-risk subset, cannot generalize switch rate to all 583 tracks"
+    },
+    {
+      "id": "C17",
+      "claim": "Standard multi-object tracking accuracy (IDF1, HOTA, MOTA)",
+      "status": "NOT_VERIFIABLE",
+      "evidence": "Not claimed in Phase 5; multi-frame ground-truth ID annotations across full clips do not exist"
+    },
+    {
+      "id": "C18",
+      "claim": "S4a exact Phase 4 logic reduced switches 2,658->165 (-93.79% c010) and 2,571->166 (-93.54% c015)",
+      "status": "VERIFIED",
+      "evidence": "0 mismatches across 144,351 replayed track-frames"
+    },
+    {
+      "id": "C19",
+      "claim": "29-track visual GT audit: 41.16%->47.31% exact frame acc, 75.47%->81.13% coarse, 54.70%->78.95% pax-3W, 17/29 wrong final",
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "evidence": "Verified arithmetically & reconciled across frame-weighted vs per-track vs 5-track denominators"
+    },
+    {
+      "id": "C20",
+      "claim": "D4 reduced V1..V6 detections 88,025->85,230 (-3.18%, overlaps 5,540->2,263) at c010 and 80,065->78,341 at c015",
+      "status": "VERIFIED",
+      "evidence": "100% exact match in independent D4 execution"
+    },
+    {
+      "id": "C21",
+      "claim": "D4 After-D4 V1..V7 total for conf=0.15",
+      "status": "DISCREPANCY_FOUND",
+      "evidence": "Reported as '--' (omitted) in phase5_report.txt line 114; recalculated independently as 78,566 (from 80,335)"
+    },
+    {
+      "id": "C22",
+      "claim": "D4 never suppresses distinct adjacent vehicles across all 3,035 frames",
+      "status": "NOT_VERIFIABLE",
+      "evidence": "Verified on 10 GT frames (0 recall loss) and 17/18 illustrative audit pairs, but unverified across all 2,846 suppressed boxes (esp. V6 25.5%)"
+    },
+    {
+      "id": "C23",
+      "claim": "GPU.0 FP16 used for all passes with 0 CPU fallbacks and constant 69.55 MB GPU device memory",
+      "status": "VERIFIED",
+      "evidence": "EXECUTION_DEVICES=['GPU.0'], GPU_MEMORY_STATISTICS usm_device=69,551,232 invariant before/after"
+    },
+    {
+      "id": "C24",
+      "claim": "c010 GPU benchmark (27.342 mean, 24.899 med, 40.282 p95, 237.69 max, 26.182 pipe FPS, 14.970 wall FPS)",
+      "status": "VERIFIED",
+      "evidence": "Matches raw frames (0.001 ms rounding delta on rounded JSON P95: 40.281 vs 40.282)"
+    },
+    {
+      "id": "C25",
+      "claim": "conf=0.15 (36.554 ms) vs conf=0.10 (27.342 ms) slowdown (+33.7%) caused by host RAM/iGPU contention rather than conf threshold",
+      "status": "VERIFIED",
+      "evidence": "30.09% external GPU & 493 MB min RAM across all 7 clips in clean typeperf CSV"
+    },
+    {
+      "id": "C26",
+      "claim": "5-minute soak (305.034s, 6,167f): 28.188 ms mean, 25.444 med, 41.156 P95, 25.875 pipe FPS, 11 spikes >150 ms",
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "evidence": "Latency numbers verified; thermal stability inferred from steady 2400 MHz clock & flat latency since die temperature (\u00b0C) sensor is unavailable"
+    },
+    {
+      "id": "C27",
+      "claim": "Level-Zero exit code 1 in c010/c015 did not corrupt outputs",
+      "status": "VERIFIED",
+      "evidence": "All JSON outputs complete & parseable; task-5446.log confirms completion pre-teardown; soak exit 0 after del req, cm, core"
+    },
+    {
+      "id": "C28",
+      "claim": "Scripts dynamically load config/phase5_configuration.json",
+      "status": "DISCREPANCY_FOUND",
+      "evidence": "9/10 Phase 5 scripts hardcode config parameters instead of reading config JSON (though values match 100%)"
+    },
+    {
+      "id": "C29",
+      "claim": "Annotated highlight videos cover representative frames accurately without distortion",
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "evidence": "Valid decodable MP4s matching D4+B4d+S4a outputs, but represent 815-frame 20fps highlight slices rather than full 3,035-frame streams"
+    },
+    {
+      "id": "C30",
+      "claim": "Final Recommendation B (NEEDS MORE OPTIMIZATION) with Night/Rain data gap caveat",
+      "status": "VERIFIED",
+      "evidence": "Fully supported by multi-scenario daytime accuracy/tracking/contention evidence"
+    }
+  ]
+}

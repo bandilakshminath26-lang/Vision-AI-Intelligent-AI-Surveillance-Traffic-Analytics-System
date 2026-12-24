@@ -1,0 +1,301 @@
+{
+  "total_experiments_registered": 31,
+  "experiments": [
+    {
+      "experiment_id": "EXP-A1-0_BASE_AGNOSTIC",
+      "group": "A1_NMS_Variant",
+      "outcome": "BASELINE",
+      "exact_f1": 0.3695,
+      "exact_precision": 0.3733,
+      "exact_recall": 0.3658,
+      "map50": 0.1865,
+      "dup_fp": 100
+    },
+    {
+      "experiment_id": "EXP-A1-1_CLASS_AWARE",
+      "group": "A1_NMS_Variant",
+      "outcome": "REJECT_RAW_KEEP_D4FIX",
+      "exact_f1": 0.3682,
+      "exact_precision": 0.3476,
+      "exact_recall": 0.3914,
+      "map50": 0.22,
+      "dup_fp": 290
+    },
+    {
+      "experiment_id": "EXP-A1-2_HIER_COARSEREL",
+      "group": "A1_NMS_Variant",
+      "outcome": "KEEP_REFERENCE",
+      "exact_f1": 0.3707,
+      "exact_precision": 0.3757,
+      "exact_recall": 0.3658,
+      "map50": 0.1875,
+      "dup_fp": 92
+    },
+    {
+      "experiment_id": "EXP-A1-3_TOP2_PROB_RETENTION",
+      "group": "A1_NMS_Variant",
+      "outcome": "KEEP_METADATA_ONLY",
+      "exact_f1": 0.378,
+      "exact_precision": 0.3472,
+      "exact_recall": 0.4148,
+      "map50": 0.2329,
+      "dup_fp": 378
+    },
+    {
+      "experiment_id": "EXP-A1-4_CTRL_INTRA_D4FIX",
+      "group": "A1_NMS_Variant",
+      "outcome": "KEEP_PRIMARY",
+      "exact_f1": 0.3761,
+      "exact_precision": 0.3879,
+      "exact_recall": 0.365,
+      "map50": 0.1872,
+      "dup_fp": 48
+    },
+    {
+      "experiment_id": "EXP-A2_GRID81_BEST_INSAMPLE_C025_I040",
+      "group": "A2_Confidence_Calibration",
+      "outcome": "EXPLORATORY_OVERFIT_RISK",
+      "exact_f1": 0.3818,
+      "exact_precision": 0.4417,
+      "exact_recall": 0.3362,
+      "note": "In-sample on 44 frames"
+    },
+    {
+      "experiment_id": "EXP-A2_LOVO_OOF_GLOBAL",
+      "group": "A2_Confidence_Calibration",
+      "outcome": "NEUTRAL_REJECT",
+      "exact_f1": 0.3685,
+      "exact_precision": 0.4089,
+      "exact_recall": 0.3354,
+      "map50": 0.1865
+    },
+    {
+      "experiment_id": "EXP-A2_LOVO_OOF_CLASS_D4",
+      "group": "A2_Confidence_Calibration",
+      "outcome": "CONDITIONAL_PRECISION_TILT",
+      "exact_f1": 0.3775,
+      "exact_precision": 0.4291,
+      "exact_recall": 0.337,
+      "map50": 0.1781
+    },
+    {
+      "experiment_id": "EXP-A2_SUB010_SMALL_BOX_RECOVERY",
+      "group": "A2_Confidence_Calibration",
+      "outcome": "REJECT_TOO_MANY_FPS",
+      "exact_f1": 0.3592,
+      "distant_exact_recall": 0.1785,
+      "fp": 885
+    },
+    {
+      "experiment_id": "EXP-A3-1_SLIVER_BORDER_FILTER",
+      "group": "A3_Localization",
+      "outcome": "KEEP_PRIMARY",
+      "exact_f1": 0.3696,
+      "map75": 0.0342,
+      "unit_tests_passed": true
+    },
+    {
+      "experiment_id": "EXP-A3-2_WBF_ANCHOR_BLENDING",
+      "group": "A3_Localization",
+      "outcome": "NEUTRAL_OPTIONAL",
+      "exact_f1": 0.3703,
+      "map75": 0.0363,
+      "unit_tests_passed": true
+    },
+    {
+      "experiment_id": "EXP-B0_640x640_BASE",
+      "group": "B_Resolution",
+      "outcome": "BASELINE",
+      "exact_f1": 0.3715,
+      "map50": 0.187,
+      "distant_exact_recall": 0.1684,
+      "gpu_infer_fps": 31.385,
+      "gpu_e2e_fps": 17.291,
+      "cpu_e2e_fps": 5.482,
+      "auto_e2e_fps": 16.268
+    },
+    {
+      "experiment_id": "EXP-B1_800x800",
+      "group": "B_Resolution",
+      "outcome": "KEEP_ALT_HIGHRES",
+      "exact_f1": 0.3701,
+      "map50": 0.2139,
+      "distant_exact_recall": 0.1886,
+      "gpu_infer_fps": 25.088,
+      "gpu_e2e_fps": 13.29,
+      "cpu_e2e_fps": 4.716,
+      "auto_e2e_fps": 11.915
+    },
+    {
+      "experiment_id": "EXP-B2_960x544_LAND",
+      "group": "B_Resolution",
+      "outcome": "SUPERSEDED_BY_B3",
+      "exact_f1": 0.3695,
+      "map50": 0.1998,
+      "distant_exact_recall": 0.1717,
+      "gpu_infer_fps": 29.27,
+      "gpu_e2e_fps": 15.608,
+      "cpu_e2e_fps": 4.319,
+      "auto_e2e_fps": 15.931
+    },
+    {
+      "experiment_id": "EXP-B3_DUAL_ASPECT_960x544_544x960",
+      "group": "B_Resolution",
+      "outcome": "KEEP_PRIMARY",
+      "exact_f1": 0.3718,
+      "map50": 0.2121,
+      "distant_exact_recall": 0.1886,
+      "gpu_infer_fps": 27.408,
+      "gpu_e2e_fps": 14.241,
+      "cpu_e2e_fps": 4.778,
+      "auto_e2e_fps": 14.637
+    },
+    {
+      "experiment_id": "EXP-C0_GLOBAL_640",
+      "group": "C_Tiling",
+      "outcome": "BASELINE",
+      "exact_f1": 0.3791,
+      "map50": 0.1849,
+      "distant_exact_recall": 0.1684,
+      "gpu_e2e_fps": 18.295,
+      "passes": 1
+    },
+    {
+      "experiment_id": "EXP-C1_HORIZON_2PASS",
+      "group": "C_Tiling",
+      "outcome": "REJECT_PRECISION_DROP",
+      "exact_f1": 0.3589,
+      "map50": 0.186,
+      "distant_exact_recall": 0.1919,
+      "gpu_e2e_fps": 9.349,
+      "passes": 2
+    },
+    {
+      "experiment_id": "EXP-C2_HALF_OVERLAP_2PASS",
+      "group": "C_Tiling",
+      "outcome": "CONDITIONAL_OFFLINE_ONLY",
+      "exact_f1": 0.364,
+      "map50": 0.2169,
+      "distant_exact_recall": 0.1785,
+      "gpu_e2e_fps": 9.455,
+      "passes": 2
+    },
+    {
+      "experiment_id": "EXP-C3_FULL_SAHI_5PASS",
+      "group": "C_Tiling",
+      "outcome": "REJECT_TOO_SLOW_CEILING_ONLY",
+      "exact_f1": 0.3672,
+      "map50": 0.238,
+      "distant_exact_recall": 0.1953,
+      "gpu_e2e_fps": 3.626,
+      "passes": 5
+    },
+    {
+      "experiment_id": "EXP-D1_HARDNEG_PERSON_BALANCED",
+      "group": "D_Training",
+      "outcome": "NOT_EXECUTED_DATA_UNAVAILABLE",
+      "config": "training_research_and_configurations/exp_d1_hardneg_person_balanced.yaml"
+    },
+    {
+      "experiment_id": "EXP-D2_HIERARCHICAL_NWD_DISTILL",
+      "group": "D_Training",
+      "outcome": "NOT_EXECUTED_DATA_UNAVAILABLE",
+      "config": "training_research_and_configurations/exp_d2_hierarchical_nwd_distill.yaml"
+    },
+    {
+      "experiment_id": "EXP-E0_BASE_BYTETRACK",
+      "group": "E_Temporal_ByteTrack",
+      "outcome": "BASELINE",
+      "tracked_f1_s1": 0.3753,
+      "switches_per_100": 3.703,
+      "track_overlap_pairs": 1734,
+      "tracks_emitted": 899
+    },
+    {
+      "experiment_id": "EXP-E1_CONF_AWARE_D4FIX",
+      "group": "E_Temporal_ByteTrack",
+      "outcome": "KEEP_STEPPING_STONE",
+      "tracked_f1_s1": 0.3754,
+      "switches_per_100": 3.794,
+      "track_overlap_pairs": 375,
+      "tracks_emitted": 767
+    },
+    {
+      "experiment_id": "EXP-E2_CONF2_AREA_TOP2_SMOOTH",
+      "group": "E_Temporal_ByteTrack",
+      "outcome": "KEEP_STEPPING_STONE",
+      "tracked_f1_s1": 0.3875,
+      "switches_per_100": 0.322,
+      "track_overlap_pairs": 375,
+      "tracks_emitted": 767
+    },
+    {
+      "experiment_id": "EXP-E3_DUP_ORPHAN_SUPPRESS",
+      "group": "E_Temporal_ByteTrack",
+      "outcome": "KEEP_PRIMARY",
+      "tracked_f1_s1": 0.3877,
+      "switches_per_100": 0.314,
+      "track_overlap_pairs": 278,
+      "tracks_emitted": 750
+    },
+    {
+      "experiment_id": "EXP-E4_SHORT_TERM_COAST_3F",
+      "group": "E_Temporal_ByteTrack",
+      "outcome": "REJECT_NEUTRAL_COAST_HURTS_FP",
+      "tracked_f1_s1": 0.3877,
+      "switches_per_100": 0.314,
+      "track_overlap_pairs": 278,
+      "tracks_emitted": 750
+    },
+    {
+      "experiment_id": "EXP-COMB1_DUAL_ASPECT_D4FIX_SLIVER",
+      "group": "Combined_Pipeline",
+      "outcome": "WINNING_CANDIDATE",
+      "exact_f1": 0.377,
+      "exact_precision": 0.3713,
+      "exact_recall": 0.3829,
+      "map50": 0.2114,
+      "distant_exact_recall": 0.1886
+    },
+    {
+      "experiment_id": "EXP-COMB2_800x800_D4FIX_SLIVER",
+      "group": "Combined_Pipeline",
+      "outcome": "COMPARISON",
+      "exact_f1": 0.3743,
+      "exact_precision": 0.3661,
+      "exact_recall": 0.3829,
+      "map50": 0.208,
+      "distant_exact_recall": 0.1886
+    },
+    {
+      "experiment_id": "EXP-COMB3_DUAL_ASPECT_TOP2_D4FIX",
+      "group": "Combined_Pipeline",
+      "outcome": "COMPARISON",
+      "exact_f1": 0.3769,
+      "exact_precision": 0.371,
+      "exact_recall": 0.3829,
+      "map50": 0.2116,
+      "distant_exact_recall": 0.1886
+    },
+    {
+      "experiment_id": "EXP-COMB4_C2_TILING_D4FIX",
+      "group": "Combined_Pipeline",
+      "outcome": "COMPARISON",
+      "exact_f1": 0.3668,
+      "exact_precision": 0.3488,
+      "exact_recall": 0.3868,
+      "map50": 0.2137,
+      "distant_exact_recall": 0.1785
+    },
+    {
+      "experiment_id": "EXP-COMB_TEMPORAL_B3_E3",
+      "group": "Combined_Pipeline",
+      "outcome": "WINNING_CANDIDATE",
+      "exact_f1": 0.3915,
+      "exact_precision": 0.4122,
+      "exact_recall": 0.3728,
+      "map50": 0.1943,
+      "distant_exact_recall": 0.1953
+    }
+  ]
+}

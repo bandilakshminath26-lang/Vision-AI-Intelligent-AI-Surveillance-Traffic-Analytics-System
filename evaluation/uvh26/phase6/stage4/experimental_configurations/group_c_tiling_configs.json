@@ -1,0 +1,18 @@
+[
+  {
+    "id": "EXP-C0_GLOBAL_640",
+    "mode": "C0_GLOBAL"
+  },
+  {
+    "id": "EXP-C1_HORIZON_2PASS",
+    "mode": "C1_HORIZON_2PASS"
+  },
+  {
+    "id": "EXP-C2_HALF_OVERLAP_2PASS",
+    "mode": "C2_HALF_OVERLAP_2PASS"
+  },
+  {
+    "id": "EXP-C3_FULL_SAHI_5PASS",
+    "mode": "C3_FULL_SAHI_5PASS"
+  }
+]

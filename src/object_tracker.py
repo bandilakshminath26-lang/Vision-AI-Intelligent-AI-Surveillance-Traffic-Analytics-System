@@ -9,9 +9,11 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
+import cv2
 import numpy as np
 
 from .object_detector import DetectedObject, ObjectDetector
+from .ocr_engine import is_valid_indian_plate
 from .plate_detector import DetectedPlate
 
 
@@ -19,6 +21,48 @@ TRACKER_CONFIGS = {
     "bytetrack": "bytetrack.yaml",
     "botsort": "botsort.yaml",
 }
+
+
+def compute_crop_signature(crop_bgr: Optional[np.ndarray]) -> Tuple[Optional[np.ndarray], int, float]:
+    """Compute a tiny (8x16) uint8 signature, crop height, and Laplacian sharpness score."""
+    if crop_bgr is None or crop_bgr.size == 0:
+        return None, 0, 0.0
+    h = int(crop_bgr.shape[0])
+    gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY) if crop_bgr.ndim == 3 else crop_bgr
+    sig = cv2.resize(gray, (16, 8), interpolation=cv2.INTER_AREA)
+    sharp = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+    return sig, h, sharp
+
+
+def _compute_norm_patch(gray: np.ndarray) -> np.ndarray:
+    """Compute a zero-mean contrast-normalized (16x64) grayscale patch for shift-tolerant crop matching."""
+    small = cv2.resize(gray, (64, 16), interpolation=cv2.INTER_AREA).astype(np.float32)
+    return (small - float(small.mean())) / max(18.0, float(small.std()))
+
+
+def _compare_norm_patches(a: np.ndarray, b: np.ndarray) -> Tuple[float, float, float, float, float]:
+    """Compare two normalized (16x64) patches over small +/-1 cell jitter alignments.
+
+    Returns (aligned_mae, aligned_top36, max_slot, med_slot, ratio_slot).
+    """
+    core_a = a[1:15, 1:63]
+    best_mae = 1e9
+    best_d: Optional[np.ndarray] = None
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            d = np.abs(core_a - b[1 + dy : 15 + dy, 1 + dx : 63 + dx])
+            m = float(np.mean(d))
+            if m < best_mae:
+                best_mae = m
+                best_d = d
+    assert best_d is not None
+    flat = best_d.ravel()
+    top36 = float(np.mean(np.partition(flat, -36)[-36:]))
+    slot_means = [float(np.mean(best_d[:, i * 6 : (i + 1) * 6])) for i in range(10)]
+    max_slot = max(slot_means)
+    med_slot = float(np.median(slot_means))
+    ratio_slot = max_slot / max(med_slot, 0.02)
+    return best_mae, top36, max_slot, med_slot, ratio_slot
 
 
 @dataclass
@@ -37,6 +81,16 @@ class TrackPlateState:
     ocr_calls: int = 0
     locked: bool = False
     best_status: str = "Unreadable"
+    last_seen_frame: int = 0
+    best_crop_height: int = 0
+    best_crop_width: int = 0
+    best_crop_sharpness: float = 0.0
+    has_crop_measurement: bool = False
+    last_crop_sig: Optional[np.ndarray] = None
+    last_crop_norm: Optional[np.ndarray] = None
+    cache_hits: int = 0
+    stationary_unchanged_retries: int = 0
+    _pending_stationary_retry: bool = field(default=False, repr=False, compare=False)
 
     def update(
         self,
@@ -46,10 +100,41 @@ class TrackPlateState:
         plate_bbox: Optional[Tuple[float, float, float, float]],
         recognition_status: Optional[str] = None,
         vehicle_bbox: Optional[Tuple[float, float, float, float]] = None,
+        crop_bgr: Optional[np.ndarray] = None,
     ) -> None:
+        had_prior_call = self.ocr_calls > 0
         self.last_ocr_frame = frame_idx
         self.last_plate_det_frame = frame_idx
+        self.last_seen_frame = frame_idx
         self.ocr_calls += 1
+        crop_replaced_visually = False
+        crop_improved = False
+        if crop_bgr is not None and crop_bgr.size > 0:
+            sig, ch, sharp = compute_crop_signature(crop_bgr)
+            cw = int(crop_bgr.shape[1])
+            gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY) if crop_bgr.ndim == 3 else crop_bgr
+            new_norm = _compute_norm_patch(gray)
+            if self.best_crop_height > 0:
+                w_imp = self.best_crop_width > 0 and ch >= self.best_crop_height * 0.90 and cw >= self.best_crop_width * 1.25
+                s_imp = (
+                    (self.best_crop_sharpness > 0.0 and sharp >= self.best_crop_sharpness * 1.25)
+                    or (self.has_crop_measurement and self.best_crop_sharpness <= 1.0 and sharp >= 12.0)
+                )
+                crop_improved = bool(ch >= self.best_crop_height * 1.15 or w_imp or s_imp)
+            if self.last_crop_norm is not None and not self.locked and self.best_status != "Confirmed":
+                a_mae, top36, _, _, _ = _compare_norm_patches(self.last_crop_norm, new_norm)
+                crop_replaced_visually = (a_mae >= 0.45) or (top36 >= 1.65)
+            self.last_crop_sig = sig
+            self.last_crop_norm = new_norm
+            self.best_crop_height = max(self.best_crop_height, ch)
+            self.best_crop_width = max(self.best_crop_width, cw)
+            self.best_crop_sharpness = max(self.best_crop_sharpness, sharp)
+            self.has_crop_measurement = True
+        if crop_improved or crop_replaced_visually:
+            self.stationary_unchanged_retries = 0
+        elif had_prior_call and self._pending_stationary_retry:
+            self.stationary_unchanged_retries += 1
+        self._pending_stationary_retry = False
         if plate_bbox is not None:
             self.last_plate_bbox = plate_bbox
         if vehicle_bbox is not None:
@@ -57,8 +142,23 @@ class TrackPlateState:
         if text:
             resolved_status = recognition_status
             if resolved_status is None:
-                is_valid_ind = bool(re.match(r"^[A-Z]{2}[0-9]{1,2}[A-Z]{0,3}[0-9]{1,4}$", text))
+                is_valid_ind = is_valid_indian_plate(text)
                 resolved_status = "Confirmed" if (is_valid_ind and len(text) >= 7 and confidence >= 0.70) else "Uncertain"
+
+            # Clear stale prior Uncertain votes only when a genuinely different visual crop yields a Confirmed distinct plate
+            if (
+                crop_replaced_visually
+                and self.best_status != "Confirmed"
+                and not self.locked
+                and self.best_text
+                and resolved_status == "Confirmed"
+                and len(text) >= 7
+                and text != self.best_text
+            ):
+                prior_prefix = self.best_text[:4] if len(self.best_text) >= 4 else self.best_text
+                if not text.startswith(prior_prefix):
+                    self.plate_votes.clear()
+                    self.best_confidence = 0.0
 
             # Confidence-weighted vote prevents noisy single-frame blurs from overriding clear reads
             self.plate_votes[text] += max(0.1, float(confidence))
@@ -101,13 +201,102 @@ class TrackPlateState:
             cvy1 + ((py2 - lvy1) / lvh) * cvh,
         )
 
-    def should_run_ocr(self, frame_idx: int, ocr_interval: int = 8) -> bool:
-        """Avoid redundant OCR on every frame while refining uncertain reads periodically."""
-        if not self.best_text:
-            return (frame_idx - self.last_ocr_frame) >= max(1, ocr_interval // 2)
+    def should_run_ocr(
+        self,
+        frame_idx: int,
+        ocr_interval: int = 8,
+        crop_bgr: Optional[np.ndarray] = None,
+        max_stationary_retries: int = 3,
+    ) -> bool:
+        """Avoid redundant OCR on locked or visually unchanged crops while retrying improved crops."""
+        self.last_seen_frame = frame_idx
         if self.locked:
+            self.cache_hits += 1
             return False
-        return (frame_idx - self.last_ocr_frame) >= ocr_interval
+        if self.last_ocr_frame >= 0 and frame_idx < self.last_ocr_frame:
+            # Backward frame index indicates a stream jump/restart without explicit reset
+            self.last_ocr_frame = -100
+            self.last_plate_det_frame = -100
+            self.stationary_unchanged_retries = 0
+            self._pending_stationary_retry = False
+            return True
+        if self.ocr_calls == 0 and not self.best_text:
+            self._pending_stationary_retry = False
+            return True
+        elapsed = max(0, frame_idx - self.last_ocr_frame)
+
+        sig = None
+        improved = False
+        visual_change = False
+        patch_diff: Optional[Tuple[float, float, float, float, float]] = None
+        if crop_bgr is not None and crop_bgr.size > 0 and self.last_crop_sig is not None:
+            sig, ch, sharp = compute_crop_signature(crop_bgr)
+            cw = int(crop_bgr.shape[1])
+            if sig is not None:
+                width_improved = (
+                    self.best_crop_width > 0
+                    and self.best_crop_height > 0
+                    and ch >= self.best_crop_height * 0.90
+                    and cw >= self.best_crop_width * 1.25
+                )
+                sharp_improved = (
+                    (self.best_crop_sharpness > 0.0 and sharp >= self.best_crop_sharpness * 1.25)
+                    or (self.has_crop_measurement and self.best_crop_sharpness <= 1.0 and sharp >= 12.0)
+                )
+                improved = (
+                    (self.best_crop_height > 0 and ch >= self.best_crop_height * 1.15)
+                    or width_improved
+                    or sharp_improved
+                )
+            if self.last_crop_norm is not None:
+                gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY) if crop_bgr.ndim == 3 else crop_bgr
+                patch_diff = _compare_norm_patches(self.last_crop_norm, _compute_norm_patch(gray))
+                aligned_mae, top36, max_slot, med_slot, ratio_slot = patch_diff
+                local_swap = (
+                    med_slot <= 0.05
+                    and max_slot >= 0.20
+                    and (max_slot - med_slot) >= 0.16
+                    and ratio_slot >= 6.0
+                )
+                visual_change = (aligned_mae >= 0.45) or (top36 >= 1.65) or local_swap
+
+        # Allow early retry on unconfirmed/uncertain plates when crop quality or visual content materially changes
+        if self.best_status != "Confirmed" and (improved or visual_change):
+            self.stationary_unchanged_retries = 0
+            self._pending_stationary_retry = False
+            if elapsed >= 2:
+                return True
+
+        if not self.best_text:
+            if elapsed >= max(1, ocr_interval // 2):
+                if max_stationary_retries >= 0 and self.stationary_unchanged_retries >= max_stationary_retries:
+                    self.cache_hits += 1
+                    return False
+                self._pending_stationary_retry = True
+                return True
+            self.cache_hits += 1
+            return False
+        if elapsed < ocr_interval:
+            self.cache_hits += 1
+            return False
+        # Skip duplicate/unchanged crop on repeated Uncertain track until quality or local strokes change or 2x interval elapses
+        if sig is not None and self.ocr_calls >= 2 and self.last_crop_sig is not None and elapsed < (2 * ocr_interval):
+            if patch_diff is not None:
+                aligned_mae, _, max_slot, med_slot, ratio_slot = patch_diff
+                local_char_change = max_slot >= 0.18 and (max_slot - med_slot) >= 0.12 and ratio_slot >= 3.0
+                if aligned_mae <= 0.18 and not local_char_change and not improved:
+                    self.cache_hits += 1
+                    return False
+            else:
+                mae = float(np.mean(np.abs(sig.astype(np.float32) - self.last_crop_sig.astype(np.float32))))
+                if mae <= 5.0 and not improved:
+                    self.cache_hits += 1
+                    return False
+        if max_stationary_retries >= 0 and self.stationary_unchanged_retries >= max_stationary_retries:
+            self.cache_hits += 1
+            return False
+        self._pending_stationary_retry = True
+        return True
 
 
 @dataclass
@@ -174,6 +363,10 @@ def associate_plate_to_vehicle(
         vx1, vy1, vx2, vy2 = veh.bbox_xyxy
         vw = max(1.0, vx2 - vx1)
         vh = max(1.0, vy2 - vy1)
+        v_area = vw * vh
+        # A number plate cannot span >45% of a vehicle's bounding box; guards degenerate tiny boxes
+        if p_area > 0.45 * v_area:
+            continue
         inter = compute_intersection_area(plate_bbox, veh.bbox_xyxy)
         containment = inter / p_area
         if containment < min_containment:
@@ -185,9 +378,11 @@ def associate_plate_to_vehicle(
             continue
 
         # Prefer plates centered horizontally and in lower bumper region (rel_y ~ 0.65..0.9)
+        # Small area ratio bonus favors tighter foreground vehicle over huge background overlap
         rel_x_dist = abs(pcx - 0.5 * (vx1 + vx2)) / (0.5 * vw)
         lower_score = max(0.0, 1.0 - abs(rel_y - 0.72)) * max(0.0, 1.0 - 0.5 * rel_x_dist)
-        combined_score = containment + 0.35 * lower_score
+        tightness_bonus = min(0.05, 0.25 * (p_area / max(1.0, v_area)))
+        combined_score = containment + 0.35 * lower_score + tightness_bonus
 
         if combined_score > best_score:
             best_score = combined_score
@@ -209,6 +404,7 @@ class ObjectTracker:
         self,
         tracker_type: str = "bytetrack",
         ocr_interval: int = 8,
+        max_stationary_retries: int = 3,
     ) -> None:
         key = tracker_type.lower().strip()
         if key not in TRACKER_CONFIGS:
@@ -216,6 +412,7 @@ class ObjectTracker:
         self.tracker_type = key
         self.tracker_cfg = TRACKER_CONFIGS[key]
         self.ocr_interval = int(ocr_interval)
+        self.max_stationary_retries = int(max_stationary_retries)
         self.track_plate_cache: Dict[int, TrackPlateState] = {}
         self.track_history: Dict[int, List[Tuple[int, str, Tuple[float, float, float, float]]]] = {}
         self.total_tracks_seen: set[int] = set()
@@ -249,26 +446,59 @@ class ObjectTracker:
         for det in detections:
             if det.track_id is not None:
                 self.total_tracks_seen.add(det.track_id)
-                self.track_history.setdefault(det.track_id, []).append(
-                    (frame_idx, det.class_name, det.bbox_xyxy)
-                )
-                if det.is_vehicle and det.track_id not in self.track_plate_cache:
-                    self.track_plate_cache[det.track_id] = TrackPlateState(
-                        track_id=det.track_id,
-                        vehicle_class=det.class_name,
-                    )
+                hist = self.track_history.setdefault(det.track_id, [])
+                hist.append((frame_idx, det.class_name, det.bbox_xyxy))
+                if len(hist) > 120:
+                    del hist[:-60]
+                if det.is_vehicle:
+                    if det.track_id not in self.track_plate_cache:
+                        self.track_plate_cache[det.track_id] = TrackPlateState(
+                            track_id=det.track_id,
+                            vehicle_class=det.class_name,
+                            last_seen_frame=frame_idx,
+                        )
+                    else:
+                        self.track_plate_cache[det.track_id].last_seen_frame = frame_idx
+        if len(self.track_plate_cache) > 500:
+            # Bound cache memory on long continuous streams without touching active tracks
+            stale = sorted(
+                (st.last_seen_frame, tid)
+                for tid, st in self.track_plate_cache.items()
+                if (frame_idx - st.last_seen_frame) > 1500
+            )
+            for _, tid in stale[: len(self.track_plate_cache) - 400]:
+                self.track_plate_cache.pop(tid, None)
+                self.track_history.pop(tid, None)
+        if len(self.track_history) > 1000:
+            stale_hist = [
+                tid
+                for tid, hlist in self.track_history.items()
+                if hlist and (frame_idx - hlist[-1][0]) > 1500 and tid not in self.track_plate_cache
+            ]
+            for tid in stale_hist[: max(0, len(self.track_history) - 800)]:
+                self.track_history.pop(tid, None)
         return detections
 
     def get_track_state(self, track_id: int) -> Optional[TrackPlateState]:
         return self.track_plate_cache.get(track_id)
 
-    def should_run_ocr(self, track_id: Optional[int], frame_idx: int) -> bool:
+    def should_run_ocr(
+        self,
+        track_id: Optional[int],
+        frame_idx: int,
+        crop_bgr: Optional[np.ndarray] = None,
+    ) -> bool:
         if track_id is None:
             return True
         state = self.track_plate_cache.get(track_id)
         if state is None:
             return True
-        return state.should_run_ocr(frame_idx, ocr_interval=self.ocr_interval)
+        return state.should_run_ocr(
+            frame_idx,
+            ocr_interval=self.ocr_interval,
+            crop_bgr=crop_bgr,
+            max_stationary_retries=self.max_stationary_retries,
+        )
 
     def record_ocr_result(
         self,
@@ -280,6 +510,7 @@ class ObjectTracker:
         plate_bbox: Optional[Tuple[float, float, float, float]],
         recognition_status: Optional[str] = None,
         vehicle_bbox: Optional[Tuple[float, float, float, float]] = None,
+        crop_bgr: Optional[np.ndarray] = None,
     ) -> Optional[TrackPlateState]:
         if track_id is None:
             return None
@@ -287,6 +518,7 @@ class ObjectTracker:
             self.track_plate_cache[track_id] = TrackPlateState(
                 track_id=track_id,
                 vehicle_class=vehicle_class,
+                last_seen_frame=frame_idx,
             )
         state = self.track_plate_cache[track_id]
         state.update(
@@ -296,6 +528,7 @@ class ObjectTracker:
             plate_bbox=plate_bbox,
             recognition_status=recognition_status,
             vehicle_bbox=vehicle_bbox,
+            crop_bgr=crop_bgr,
         )
         return state
 
@@ -303,8 +536,10 @@ class ObjectTracker:
         """Summarize tracking activity and cached plate associations."""
         recognized_plates = {}
         total_ocr_calls = 0
+        total_cache_hits = 0
         for tid, st in self.track_plate_cache.items():
             total_ocr_calls += st.ocr_calls
+            total_cache_hits += st.cache_hits
             if st.best_text:
                 recognized_plates[tid] = {
                     "vehicle_class": st.vehicle_class,
@@ -312,6 +547,7 @@ class ObjectTracker:
                     "confidence": round(st.best_confidence, 4),
                     "recognition_status": st.best_status,
                     "ocr_calls": st.ocr_calls,
+                    "cache_hits": st.cache_hits,
                     "locked": st.locked,
                 }
         return {
@@ -319,5 +555,6 @@ class ObjectTracker:
             "unique_track_ids": len(self.total_tracks_seen),
             "tracked_vehicles": len(self.track_plate_cache),
             "total_ocr_calls_on_tracks": total_ocr_calls,
+            "total_ocr_cache_hits": total_cache_hits,
             "recognized_vehicle_plates": recognized_plates,
         }

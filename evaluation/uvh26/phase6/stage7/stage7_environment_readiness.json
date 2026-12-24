@@ -1,0 +1,95 @@
+{
+  "stage": "Phase 6 - Stage 7 Section 3 Training Environment & Workflow Readiness",
+  "timestamp": "2026-12-23T22:09:13+05:30",
+  "local_hardware": {
+    "cuda_available": false,
+    "torch_version": "2.15.0+cpu",
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 2.77,
+    "disk_free_gb": 118.61,
+    "openvino_version": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+    "openvino_devices": [
+      "CPU",
+      "GPU"
+    ],
+    "local_training_feasible_for_80_epochs": false,
+    "local_training_reason": "torch 2.15.0+cpu with cuda=False (~3.13 s/frame CPU forward pass); full 80-epoch YOLOv11-S + YOLOv11-L training requires >= 12-16 GB CUDA GPU (Colab L4/A100/V100 or local CUDA workstation)."
+  },
+  "isolated_venvs_audit": {
+    "experimental_venv_uvh_test": {
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\.venv-uvh-test\\Scripts\\python.exe",
+      "torch": "2.15.0+cpu",
+      "cuda": false,
+      "ultralytics": "8.4.231",
+      "pyyaml_installed": false,
+      "ultralytics_internal_yaml_works": true,
+      "global_installs_performed": false
+    },
+    "production_venv_note": "Production .venv (torch 2.15.0+cpu, ultralytics 8.4.226, openvino 2026.5.0, PyYAML=True) remains unmodified."
+  },
+  "weights_and_framework_prerequisites": {
+    "existing_pt_checkpoints": [
+      "models/number_plate/best.pt",
+      "models/number_plate/experiments/exp1_yolo11n_416_sgd/weights/best.pt",
+      "models/number_plate/experiments/exp1_yolo11n_416_sgd/weights/last.pt",
+      "models/number_plate/experiments/exp2_yolo11n_640_adamw/weights/best.pt",
+      "models/number_plate/experiments/exp2_yolo11n_640_adamw/weights/last.pt",
+      "models/number_plate/experiments/exp3_yolov8n_416_adamw/weights/best.pt",
+      "models/number_plate/experiments/exp3_yolov8n_416_adamw/weights/last.pt",
+      "models/number_plate/experiments/exp4_yolo11s_416_adamw/weights/best.pt",
+      "models/number_plate/experiments/exp4_yolo11s_416_adamw/weights/last.pt",
+      "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best.pt",
+      "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/last.pt",
+      "models/number_plate/experiments/exp6_yolo26s_416_sgd/weights/best.pt",
+      "models/number_plate/experiments/exp6_yolo26s_416_sgd/weights/last.pt",
+      "models/object_detection/imagenet_vehicle23_mobilenetv3.pt",
+      "models/object_detection/rtdetr-l.pt",
+      "models/object_detection/yolo11m.pt",
+      "models/object_detection/yolo11n.pt",
+      "models/object_detection/yolo11s.pt",
+      "models/object_detection/yolo26m.pt",
+      "models/object_detection/yolo26n.pt",
+      "models/object_detection/yolo26s.pt",
+      "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt"
+    ],
+    "uvh26_yolov11s_pt_present": true,
+    "yolo11l_teacher_checkpoint_present": false,
+    "ultralytics_native_d1_hyperparams_ok": true,
+    "ultralytics_native_nwd_loss": false,
+    "ultralytics_native_seesaw_loss": false,
+    "ultralytics_native_distillation": false,
+    "v8_plus_training_dataset_present": false
+  },
+  "remediation_delivered_in_stage7": {
+    "custom_loss_and_distill_module": "evaluation/uvh26/phase6/_work/stage7/uvh26_custom_losses.py",
+    "isolated_colab_training_script": "evaluation/uvh26/phase6/_work/stage7/colab_uvh26_group_d_trainer.py",
+    "existing_colab_notebook_status": "Inspected AI_Vision_System_Colab.ipynb (43 cells: covers COCO & ANPR plate training on Colab CUDA GPU; UVH-26 15-class/NWD/Hierarchical trainer remediated as dedicated isolated script without breaking production notebook tests).",
+    "coco_2step_dry_run_status": {
+      "dry_run_status": "PASSED_PLUMBING_SMOKE_CHECK_ONLY",
+      "is_real_v8_plus_training": false,
+      "duration_sec": 21.13,
+      "coco_images_used": [
+        "000000000139.jpg",
+        "000000000632.jpg",
+        "000000005992.jpg",
+        "000000007278.jpg",
+        "000000007795.jpg",
+        "000000009590.jpg"
+      ],
+      "v1_v7_holdout_leakage_blocked": true,
+      "criterion_class": "_UVH26GroupDCriterion",
+      "bbox_loss_class": "_NWDAwareBboxLoss",
+      "hierarchical_seesaw_loss_val": 455.0084,
+      "distillation_cwd_kl_loss_val": 238.0644,
+      "repeat_factor_check": {
+        "Hatchback": 1.0,
+        "Sedan": 1.0,
+        "Mini-bus": 1.3761,
+        "tempo-traveller": 0.0
+      },
+      "smoke_ckpt_saved_in_scratch": "C:\\Users\\Lakshminath Bandi\\.gemini\\antigravity\\brain\\80455e3f-7621-4209-be2d-e0f4ab050887\\scratch\\stage7_dryrun_plumbing\\runs\\nwd_15cls_smoke\\weights\\last.pt",
+      "smoke_ckpt_size_bytes": 5457434
+    }
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "stage": "Phase 6 - Stage 1 (Independent Ground-Truth Dataset Preparation)",
+  "generated_at": "2026-12-11T20:42:00+05:30",
+  "baseline_manifest_verified": "evaluation/uvh26/phase6/manifests/stage0_integrity_manifest.json",
+  "protected_baseline_verification": {
+    "total_baseline_files_checked": 277,
+    "verified_unchanged_count": 277,
+    "mismatch_count": 0,
+    "missing_count": 0,
+    "mismatches": [],
+    "missing_files": [],
+    "all_protected_baselines_intact": true
+  },
+  "git_working_tree_check": {
+    "modified_tracked_files": [
+      "backend/server.py",
+      "frontend/src/App.jsx",
+      "frontend/src/components/LiveView.jsx",
+      "frontend/src/components/SecondaryViews.jsx",
+      "src/image_processor.py",
+      "src/object_tracker.py",
+      "src/ocr_engine.py",
+      "src/pipeline.py",
+      "src/video_processor.py",
+      "tests/test_intel_gpu_backend.py"
+    ],
+    "identical_to_stage0_tracked_modifications": true
+  },
+  "stage1_deliverables_count": 60,
+  "stage1_deliverables": [
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_ambiguity_log.json",
+      "size_bytes": 140942,
+      "sha256": "82263F0ACB0F0A70F0C8AB1851C0DEEE171F481446F66D9CDA7F219754D88432"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_guidelines.md",
+      "size_bytes": 12688,
+      "sha256": "9207AE88F4610EA7AC7B99AF2877583FE9326BE5E243F0F10D4A5F5FD59BE99A"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_quality_report.md",
+      "size_bytes": 9410,
+      "sha256": "6CE962EE81BF7FB32A30C0719E77955A7BC8733EF42FAABBBA06DEB37041B9D0"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_validation_report.json",
+      "size_bytes": 430,
+      "sha256": "B8F805DFDF043E258800B9E65CC733F4339136413A935A082E8F82FD2988C256"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V1_urban_gantry__F0030_overlay.png",
+      "size_bytes": 1014983,
+      "sha256": "7B7B6788D0A0815797015A9EDDBEDF38E9A5595910BB8999AD2CFF697970068C"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V1_urban_gantry__F0120_overlay.png",
+      "size_bytes": 1005535,
+      "sha256": "C12063CE7584D52EBA5679003F09CF9EE4F308648E1EDA60C24724F5B092491C"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V1_urban_gantry__F0195_overlay.png",
+      "size_bytes": 1008274,
+      "sha256": "1028F7564892679948DB68686EB0EA3C7883B4BF38156C1E7A38A38858BFE548"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V1_urban_gantry__F0240_overlay.png",
+      "size_bytes": 1013347,
+      "sha256": "270E5C6C31398E04DC64CF12A4C4AF998A34CBADAE0F58A76573AF9847080A5C"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V1_urban_gantry__F0300_overlay.png",
+      "size_bytes": 1010582,
+      "sha256": "6A0A1C30054E8635B85BDC61AFE31E97575CA925F21ED669633ED113073AC3A8"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V1_urban_gantry__F0360_overlay.png",
+      "size_bytes": 1006779,
+      "sha256": "C11835C276BD1315DF2CB0C1E77B74BE0FECFC0E302957CE3AAF345754D63B83"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V1_urban_gantry__F0500_overlay.png",
+      "size_bytes": 994212,
+      "sha256": "B3D1BEADAD55CB0C022EAC74E78E0679A9AEF463876D548E21F66501B623777A"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V1_urban_gantry__F0600_overlay.png",
+      "size_bytes": 993617,
+      "sha256": "FE4D3AB2EA0E48938A5417BE93BCFC0011990925E2B1E4369C785074F2630A6C"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V2_highway_street_60fps__F0030_overlay.png",
+      "size_bytes": 923156,
+      "sha256": "09B138BD37592F53ECF761B97DCDE2AE6BDDFD7559BBF17DF8477CA526780BEC"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V2_highway_street_60fps__F0095_overlay.png",
+      "size_bytes": 845753,
+      "sha256": "2DA77C2A3472B0DCB7F019DAA85F44681C5A0337B34BD9CA4657B7B9238A1A54"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V2_highway_street_60fps__F0145_overlay.png",
+      "size_bytes": 971154,
+      "sha256": "8C974AA8366993DD5265AF4945108F17427C7A8AFB04F6438E0E02E5491A66B6"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V2_highway_street_60fps__F0290_overlay.png",
+      "size_bytes": 915018,
+      "sha256": "CC6B7DF4C8209D30D0A44D7323A95753C59D7601D5C715C0E1576BA2E51A15CD"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V2_highway_street_60fps__F0355_overlay.png",
+      "size_bytes": 870812,
+      "sha256": "1EBA6862633293314AB70E0B22F99CBFA52C0A27AE649D6896DC20ACA9A70C26"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V2_highway_street_60fps__F0420_overlay.png",
+      "size_bytes": 940410,
+      "sha256": "B07F74776DA9717C3B342DB3D3455E96F67BEA2A7A2C27D2B04BAC110E743B26"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V2_highway_street_60fps__F0610_overlay.png",
+      "size_bytes": 967892,
+      "sha256": "21B19F803BBCAC8467A32A4E8B1D954CF9933C0101AA913F71A9616B6E3A5B8D"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V2_highway_street_60fps__F0725_overlay.png",
+      "size_bytes": 940847,
+      "sha256": "34CE07C9D6FD2969B9C8DE36CF48913785214C155E4369FEB33F4A15B4DB3ED1"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V3_dense_auto_junction__F0035_overlay.png",
+      "size_bytes": 949090,
+      "sha256": "2C7BCB2990C6E18BCC025528B620E3422C193C7CDD7A9F3A36D4F0D43690311E"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V3_dense_auto_junction__F0195_overlay.png",
+      "size_bytes": 949264,
+      "sha256": "2924F416FA8437BA7059775BDEC3BA9D65C65260AA356B82B2DCE7048FD8EE98"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V3_dense_auto_junction__F0260_overlay.png",
+      "size_bytes": 939706,
+      "sha256": "CC8936B72A1EDD58D3D00B9798F3DBE0C1C45B86390FD372FB333533F488EEA8"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V3_dense_auto_junction__F0315_overlay.png",
+      "size_bytes": 946883,
+      "sha256": "83407F393AE10E3691635FDF3F0AE34A0B7FD7E7DC4F2504D5E42B81C8BE6FA2"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V3_dense_auto_junction__F0370_overlay.png",
+      "size_bytes": 940326,
+      "sha256": "C24FF139004D38C3B2AD276FE5D7233D16D93932E7C1034B04B44C68667BE1C8"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V3_dense_auto_junction__F0415_overlay.png",
+      "size_bytes": 925633,
+      "sha256": "85CF695BEF3C464E7876CF3EACFB682C9EBB33CB3F999F4A05B3BBCF0B4F9290"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V3_dense_auto_junction__F0535_overlay.png",
+      "size_bytes": 923371,
+      "sha256": "17EC1DD358B87454DFC2DB31006099DF48BD8986B3CB9ED40D6309724B701AFE"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V3_dense_auto_junction__F0595_overlay.png",
+      "size_bytes": 926719,
+      "sha256": "1266649743512C5F69CF9187444BE0C4FC0215CB4B3F12895F289B4A17EDA7E2"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V4_portrait_highway__F0020_overlay.png",
+      "size_bytes": 716326,
+      "sha256": "D9FA4FA9581CE2C097D4F72C551FBF3AEBA6D6DBB3BF5CAF6AEF885468F8421F"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V4_portrait_highway__F0110_overlay.png",
+      "size_bytes": 718341,
+      "sha256": "531465F0937F81C8063F88A822E698280159261DD0F0C02DABAA6D8A0963BCFD"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V4_portrait_highway__F0150_overlay.png",
+      "size_bytes": 718254,
+      "sha256": "98FB9FE9ECE477A03A3C60909F026B64D7221F78876296A37183F111669DA9D2"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V4_portrait_highway__F0265_overlay.png",
+      "size_bytes": 723403,
+      "sha256": "8194722389829A6DCFED7EB3CC0D128C16DCF57E9CFF761C9AAE57D9C2701480"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V4_portrait_highway__F0305_overlay.png",
+      "size_bytes": 696799,
+      "sha256": "49D65A8E0C61BEF8A8A1CBE9BBD0BD4B5DB5F1D865AB87E502A4142A4DBF9D28"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V4_portrait_highway__F0370_overlay.png",
+      "size_bytes": 716969,
+      "sha256": "F7DA1EF93062711FD51AE62BC999C4E7CA33A4854BF3F8D41D0C9547F6A48D14"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V5_portrait_dense_market__F0015_overlay.png",
+      "size_bytes": 1186074,
+      "sha256": "7C26A4139E53D86B310EE4D27C870F60D7172ED237DD9A9EB07E591B23606EE6"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V5_portrait_dense_market__F0065_overlay.png",
+      "size_bytes": 1179235,
+      "sha256": "2084C4FCE831F5A0F120FF97A4BA0F52C4B7B68569BAE2984F99E84488823632"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V5_portrait_dense_market__F0125_overlay.png",
+      "size_bytes": 1198495,
+      "sha256": "80B4479DED7AED7BE911D65B7E0EC002969FB4D36BD30C61765EF627A0C881D4"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V5_portrait_dense_market__F0145_overlay.png",
+      "size_bytes": 1206900,
+      "sha256": "9AB6BF3C689DEA6F52D8A43B121E56CD1D13460C33F2E463BCDE204DC8972B64"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V5_portrait_dense_market__F0165_overlay.png",
+      "size_bytes": 1206065,
+      "sha256": "6E1821462543590AEA972A0903E05A4F6429A33094D543F70174C9CE247C503B"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V5_portrait_dense_market__F0205_overlay.png",
+      "size_bytes": 1216788,
+      "sha256": "9A34D2F406D1E439B39A5438B9F9B69C9E370624B09E192BAA884DDC8F0822EB"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V6_indian_street_closeup__F0005_overlay.png",
+      "size_bytes": 545565,
+      "sha256": "5AB8C3CC7824D8F90A0E4CAB5964175E61B8235D057614556A8AF51EEADEE3DD"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V6_indian_street_closeup__F0018_overlay.png",
+      "size_bytes": 557113,
+      "sha256": "E5D34053EE7BDA2CDE8E9806083012FEAEFC39FF9BD019AEEDD9CE778151B027"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V6_indian_street_closeup__F0048_overlay.png",
+      "size_bytes": 560718,
+      "sha256": "2CB542E1839244DD18F0C30A6C13D5204E0626396BE99CAF6258EE46C48DAC7F"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V6_indian_street_closeup__F0070_overlay.png",
+      "size_bytes": 622094,
+      "sha256": "4DBC6482455EC477E301B60C4B70A085A1EAD599FC87C99BFA6FD771F649DA6D"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V7_overhead_sparse_road__F0080_overlay.png",
+      "size_bytes": 164875,
+      "sha256": "EFC69EFD9B1BFF95C60BE74BB6102F107D3E7F05A45B75EEDE61742F62632115"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V7_overhead_sparse_road__F0140_overlay.png",
+      "size_bytes": 261079,
+      "sha256": "76D3598A0671D3E9921E2085D23B4D747840C54A2AF5D696F3F36B2D3FD4F740"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V7_overhead_sparse_road__F0200_overlay.png",
+      "size_bytes": 296674,
+      "sha256": "D03A554B7F24096B101D948AADA4F08FDDEAB5E7F0CCD804A317E341ADBEBCA8"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/annotation_visual_overlays/V7_overhead_sparse_road__F0335_overlay.png",
+      "size_bytes": 155903,
+      "sha256": "0146756C37342DE8C08331DE213FE83DFD8857448C92D73E35B91B1713D2F45B"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/dataset_statistics_and_class_distribution.json",
+      "size_bytes": 1864,
+      "sha256": "F03AD4BB01F21326EDA17E4A63B39D4F8F8F02C7AE162FAA44E6B4BD6930AAF2"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/phase6_detection_gt_v1.json",
+      "size_bytes": 1138914,
+      "sha256": "8E1180D0BE33B1D0143401D3329F75CAED4C118C2F737ED4FBC424139F56ABD6"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/phase6_detection_gt_v1_coco.json",
+      "size_bytes": 654978,
+      "sha256": "C803CC534DF7CD2CA95095C3592410363FC6403C75534AE39D7718D50DF2EF04"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/phase6_frame_manifest.json",
+      "size_bytes": 36086,
+      "sha256": "2DAF71C88D2FE5D46DE21CFF28C7C72541F9B118400B1A7255905502583B6A0D"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/pilot/pilot_ambiguity_log.json",
+      "size_bytes": 20869,
+      "sha256": "CCAD78A5BD9414D51261BD14966FAE60BD1623331F925935FF3262D3787F0F55"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/pilot/pilot_annotation_report.md",
+      "size_bytes": 7161,
+      "sha256": "B1ECB95917BCADB10BD4A408562C9533D1B463106310E5E6F8751A9E39F190DA"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/pilot/pilot_annotations.json",
+      "size_bytes": 144579,
+      "sha256": "2846184005F97BBFFA57CE45B2E663FBA12064E2C5A744456E874B243668EFB8"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/pilot/pilot_frame_manifest.json",
+      "size_bytes": 1971,
+      "sha256": "3FC6196C2DEF355A36C16017E73D6A255ED4E69A61F6335C2608CD562C2FE9A6"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/pilot/pilot_visual_overlays/V1_urban_gantry__F0240_overlay.png",
+      "size_bytes": 1013742,
+      "sha256": "D63CC7D423C88EA9756B507F33B1201441EF8BF7B4FFC9D1023254EBF75B78DC"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/pilot/pilot_visual_overlays/V3_dense_auto_junction__F0260_overlay.png",
+      "size_bytes": 940186,
+      "sha256": "77FB0FFD0B6A05E606F1DF22735C31A91C6F460B0BE7E27B2E5A9D5FC79D66A1"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/pilot/pilot_visual_overlays/V5_portrait_dense_market__F0145_overlay.png",
+      "size_bytes": 1206495,
+      "sha256": "D3B0C6A46CDF2E6ABD24C514C8D0C379736B4474AB764584504F4CD094F04764"
+    },
+    {
+      "rel_path": "evaluation/uvh26/phase6/annotations/reviewer_feedback.json",
+      "size_bytes": 3069,
+      "sha256": "0AC4A56064320866488152B16171DA2CEF058569B504E0F1D87A4C9070682D3C"
+    }
+  ]
+}

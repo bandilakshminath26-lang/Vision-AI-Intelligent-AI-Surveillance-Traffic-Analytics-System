@@ -330,8 +330,9 @@ def test_frontend_dist_and_api_intel_gpu_default_e2e():
 
     assert client.get("/api/export/csv").status_code == 200
 
-    # Verify OCR exact-match & corpus CER parity cleanly preserved (21/25 = 84%, CER = 4.76%)
+    # Verify OCR exact-match & corpus CER cleanly improved / preserved (>= 23/25 = 92%, CER <= 0.0476)
     pipe_ocr = AIVisionPipeline(processing_mode="balanced", accel_backend="INTEL_GPU")
+    pipe_ocr.warmup()
     gt_rows = json.loads(DC_OCR_GT.read_text(encoding="utf-8"))
     exact = 0
     total_edits = 0
@@ -344,7 +345,9 @@ def test_frontend_dist_and_api_intel_gpu_default_e2e():
             exact += 1
         total_edits += levenshtein_distance(gt_txt, pred_txt)
         total_chars += len(gt_txt)
-    assert exact == 21 and round(total_edits / max(1, total_chars), 4) == 0.0476
+    assert exact >= 23 and round(total_edits / max(1, total_chars), 4) <= 0.0476, (
+        f"Unexpected OCR regression: exact={exact}/25, cer={total_edits/max(1,total_chars):.4f}"
+    )
 
 
 if __name__ == "__main__":

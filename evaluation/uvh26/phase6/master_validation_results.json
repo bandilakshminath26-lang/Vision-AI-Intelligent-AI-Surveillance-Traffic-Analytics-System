@@ -1,0 +1,152 @@
+{
+  "stage": "Master Verification - Sections 9 & 10 Application Handling & Reproducibility",
+  "timestamp": "2026-12-24T18:07:32+05:30",
+  "duration_sec": 133.38,
+  "battery_state_during_run": {
+    "BatteryStatus": 1,
+    "power_source": "Battery/Other(1)",
+    "EstimatedChargeRemaining": 48,
+    "is_ac_power": false
+  },
+  "sec9_application_verification": {
+    "openvino_probe": {
+      "openvino_installed": true,
+      "openvino_version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+      "available_devices": [
+        "CPU",
+        "GPU"
+      ],
+      "intel_gpu_available": true,
+      "intel_gpu_name": "Intel(R) UHD Graphics (iGPU)",
+      "intel_gpu_arch": "GPU: vendor=0x8086 arch=v12.3.0",
+      "intel_gpu_eu_count": 64,
+      "probe_error": null
+    },
+    "cpu_inference": {
+      "passed": true,
+      "device": "PyTorch CPU",
+      "objects": 2,
+      "plates": [
+        "TN18D1866"
+      ]
+    },
+    "intel_gpu_inference": {
+      "passed": true,
+      "device": "OpenVINO GPU.0 FP16",
+      "plate_device": "OpenVINO GPU.0 FP16",
+      "objects": 2,
+      "plates": [
+        "TN18D1866"
+      ],
+      "visual_overlay_mean_abs_pixel_delta": 1.2942
+    },
+    "auto_and_cpu_fallback": {
+      "passed": true,
+      "auto_active_backend": "INTEL_GPU",
+      "auto_no_gpu_fallback_backend": "CPU",
+      "fallback_reason": "Intel GPU requested for object_detector, but OpenVINO GPU device is unavailable (devices=['CPU'], err=None). | Intel GPU requested for plate_detector, but OpenVINO GPU device is unavailable (devices=['CPU'], err=None)."
+    },
+    "missing_and_invalid_model_handling": {
+      "passed": true,
+      "cases": {
+        "missing_pt_object_detector": {
+          "handled_cleanly": true,
+          "exception": "FileNotFoundError: [Errno 2] No such file or directory: 'missing_does_not_exist.pt'"
+        },
+        "missing_pt_pipeline_cpu": {
+          "handled_cleanly": true,
+          "exception": "FileNotFoundError: [Errno 2] No such file or directory: 'missing_does_not_exist.pt'"
+        },
+        "missing_ir_pipeline_intel_gpu": {
+          "handled_cleanly": true,
+          "exception": "RuntimeError: No pre-exported OpenVINO IR directory found for object_detector ('missing_does_not_exist.pt' @ 640px). Keep production defaults or choose a "
+        },
+        "corrupt_pt_object_detector": {
+          "handled_cleanly": true,
+          "exception": "TypeError: ERROR  C:\\Users\\LAKSHM~1\\AppData\\Local\\Temp\\tmpz4ynxhvw\\corrupt.pt is not a loadable checkpoint \u2014 the file is empty, truncated or corrupted "
+        },
+        "corrupt_pt_pipeline_cpu": {
+          "handled_cleanly": true,
+          "exception": "TypeError: ERROR  C:\\Users\\LAKSHM~1\\AppData\\Local\\Temp\\tmpz4ynxhvw\\corrupt.pt is not a loadable checkpoint \u2014 the file is empty, truncated or corrupted "
+        },
+        "corrupt_ov_ir_dir_pipeline_cpu": {
+          "handled_cleanly": true,
+          "exception": "RuntimeError: Exception from src\\inference\\src\\cpp\\core.cpp:84:\nException from src\\inference\\src\\model_reader.cpp:153:\nUnable to read the model: \"C:\\Users"
+        },
+        "corrupt_ov_ir_dir_pipeline_gpu": {
+          "handled_cleanly": true,
+          "exception": "RuntimeError: Exception from src\\inference\\src\\cpp\\core.cpp:84:\nException from src\\inference\\src\\model_reader.cpp:153:\nUnable to read the model: \"C:\\Users"
+        },
+        "api_settings_rejects_invalid_model": {
+          "handled_cleanly": true,
+          "status_code": 400,
+          "runtime_ok_after": true,
+          "preserved_backend": "INTEL_GPU"
+        }
+      }
+    },
+    "video_realtime_tracking_anpr": {
+      "passed": true,
+      "frames_loaded": 10,
+      "unique_track_ids": 4,
+      "plates_recognized": [
+        "9447568804",
+        "KL34A465"
+      ],
+      "pipeline_closed_cleanly": true
+    }
+  },
+  "sec10_reproducibility_verification": {
+    "dataset_and_split_reproducibility": {
+      "passed": true,
+      "canonical_vehicles": 1285,
+      "coco_vehicles": 1285,
+      "canonical_ignores": 58,
+      "coco_ignores": 58,
+      "confounders": 97,
+      "phase5_disjoint": true,
+      "count_reconciliation_1283_vs_1285": "Pass 2 QA (v1.1.1) held 1283 vehicles; Pass 3 remediation (v1.1.2) removed 1 ghost FP (V1_F0300_A020) and added +3 separated/missed vehicles (V1_F0600, V1_F0120, V1_F0500) -> net +2 = 1285."
+    },
+    "metrics_consistency_cross_stage": {
+      "passed": true,
+      "uvh26_stage2": {
+        "tp": 470,
+        "fp": 789,
+        "fn": 815,
+        "preds": 1265,
+        "map50": 0.1865
+      },
+      "uvh26_stage7": {
+        "tp": 470,
+        "fp": 775,
+        "fn": 815,
+        "preds": 1251,
+        "map50": 0.1859
+      },
+      "difference_explained": "Identical 470 TP & 815 FN; -14 FPs in Stage 7 stems cleanly from post-scale_boxes clipped NMS + 0.01 rank floor vs Stage 2 pre-scale letterbox NMS + 0.005 rank floor."
+    },
+    "evaluation_inference_repeatability": {
+      "passed": true,
+      "backend": "INTEL_GPU",
+      "detections_count_run1": 2,
+      "detections_count_run2": 2,
+      "exact_bitwise_detection_match": true
+    },
+    "seeded_training_loss_reproducibility": {
+      "passed": true,
+      "run_seed42_a": {
+        "hier": 599.478577,
+        "nwd": 0.895399,
+        "distill": 35.748207
+      },
+      "run_seed42_b": {
+        "hier": 599.478577,
+        "nwd": 0.895399,
+        "distill": 35.748207
+      },
+      "note": "Deterministic loss math verified across identical seeds; full V8+ weight training reproducibility remains BLOCKED pending V8+ dataset & Colab CUDA GPU."
+    }
+  },
+  "all_sec9_checks_passed": true,
+  "all_sec10_checks_passed": true
+}

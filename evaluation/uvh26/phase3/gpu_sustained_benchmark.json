@@ -1,0 +1,417 @@
+{
+  "benchmark_scope": "UVH-26 YOLOv11-S OpenVINO FP16 sustained GPU.0 sequential 293-frame evaluation (Frames 6..298)",
+  "software": {
+    "python": "3.11.18 (main, Dec  1 2026, 15:59:28) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "openvino": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+    "torch": "2.15.0+cpu"
+  },
+  "experiment_a_conf010_cold_compile": {
+    "experiment_tag": "conf010",
+    "settings": {
+      "model_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\intel_gpu\\UVH-26-MV-YOLOv11-S_openvino_model",
+      "precision": "FP16",
+      "imgsz": 640,
+      "static_input_shape": [
+        [
+          1,
+          3,
+          640,
+          640
+        ]
+      ],
+      "conf": 0.1,
+      "iou": 0.6,
+      "agnostic_nms": true,
+      "max_det": 1000,
+      "device": "xpu:0",
+      "isolated_cache_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase3\\cache"
+    },
+    "power_state": {
+      "before": {
+        "BatteryStatus": 2,
+        "EstimatedChargeRemaining": 49
+      },
+      "after": {
+        "BatteryStatus": 2,
+        "EstimatedChargeRemaining": 50
+      },
+      "power_mode_label": "AC_POWER"
+    },
+    "hardware": {
+      "Name": "Intel(R) UHD Graphics",
+      "DriverVersion": "32.0.101.7076",
+      "AdapterRAM": 2147479552,
+      "VideoProcessor": "Intel(R) UHD Graphics Family"
+    },
+    "gpu_integrity": {
+      "ov_runtime_properties": {
+        "EXECUTION_DEVICES": [
+          "GPU.0"
+        ],
+        "INFERENCE_PRECISION_HINT": "<Type: 'float16'>",
+        "PERFORMANCE_HINT": "PerformanceMode.LATENCY",
+        "LOADED_FROM_CACHE": "False",
+        "compiled_input_shape": "[1,3,640,640]"
+      },
+      "confirmed_device": [
+        "GPU.0"
+      ],
+      "confirmed_precision": "<Type: 'float16'>",
+      "cpu_fallback_count": 0,
+      "frame6_det_count": 108,
+      "phase2_gpu_frame6_det_count": 108,
+      "frame6_matches_phase2_exact": true
+    },
+    "video_segment": {
+      "video_path": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\uploaded_media\\videos\\1796829077_13269027_3840_2160_30fps.mp4",
+      "original_dimensions": "3840x2160",
+      "original_fps": 30.0,
+      "video_total_frames_header": 299,
+      "total_frames_decoded_or_reached": 299,
+      "requested_frames_from_frame6": 300,
+      "actual_start_frame": 6,
+      "actual_end_frame": 298,
+      "actual_frames_processed": 293,
+      "resize_method": "cv2.INTER_AREA",
+      "resized_dimensions": "960x540",
+      "frame6_raw_sha256": "12e2f2fa63c23381d98642a67d6321f6c046e1a02c627eb510774aa23a0ae496",
+      "frame6_sha256_verified": true,
+      "extraction_and_resize_seconds": 63.822,
+      "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\_phase3_work\\frames_bmp"
+    },
+    "startup_and_cache": {
+      "model_object_init_seconds": 0.0039,
+      "first_inference_wall_ms": 13567.63,
+      "first_inference_speed_ms": {
+        "preprocess": 11.288,
+        "inference": 114.256,
+        "postprocess": 8.415
+      },
+      "warmup_runs": 5,
+      "warmup_walls_ms": [
+        181.6,
+        46.15,
+        53.88,
+        47.34,
+        43.66
+      ],
+      "warmup_total_ms": 372.69,
+      "cache_files_after_run": [
+        {
+          "name": "13742604160960623684.blob",
+          "size_bytes": 25760678
+        }
+      ],
+      "cache_file_count": 1,
+      "cache_total_bytes": 25760678
+    },
+    "timings_293_frames": {
+      "frames_processed": 293,
+      "preprocess_ms": {
+        "mean": 8.91,
+        "median": 6.728,
+        "p95": 18.651,
+        "min": 4.766,
+        "max": 69.119,
+        "std": 6.582,
+        "sum": 2610.715
+      },
+      "inference_ms": {
+        "mean": 63.674,
+        "median": 51.402,
+        "p95": 88.62,
+        "min": 22.928,
+        "max": 569.755,
+        "std": 76.601,
+        "sum": 18656.398
+      },
+      "postprocess_ms": {
+        "mean": 4.736,
+        "median": 2.907,
+        "p95": 11.012,
+        "min": 2.228,
+        "max": 194.578,
+        "std": 11.814,
+        "sum": 1387.751
+      },
+      "wall_predict_ms": {
+        "mean": 78.301,
+        "median": 65.11,
+        "p95": 113.826,
+        "min": 31.967,
+        "max": 589.624,
+        "std": 79.217,
+        "sum": 22942.293
+      },
+      "disk_read_bmp_ms": {
+        "mean": 27.881,
+        "median": 23.064,
+        "p95": 52.223,
+        "min": 5.109,
+        "max": 250.186,
+        "std": 17.518,
+        "sum": 8169.193
+      },
+      "total_predict_wall_seconds": 22.9423,
+      "total_loop_with_bmp_read_seconds": 31.884,
+      "effective_fps_predict_wall": 12.771,
+      "effective_fps_inference_only": 15.705,
+      "effective_fps_with_bmp_read": 9.19
+    },
+    "memory_mb": {
+      "before_load": {
+        "rss_mb": 228.7,
+        "vms_mb": 685.53,
+        "peak_wset_mb": 231.66,
+        "private_mb": 685.53,
+        "sys_avail_ram_mb": 2209.88
+      },
+      "after_first_infer": {
+        "rss_mb": 551.63,
+        "vms_mb": 1028.39,
+        "peak_wset_mb": 551.63,
+        "private_mb": 1028.39,
+        "sys_avail_ram_mb": 1870.95
+      },
+      "after_warmup": {
+        "rss_mb": 565.58,
+        "vms_mb": 1020.85,
+        "peak_wset_mb": 566.76,
+        "private_mb": 1020.85,
+        "sys_avail_ram_mb": 1852.93
+      },
+      "after_293_frames": {
+        "rss_mb": 577.16,
+        "vms_mb": 1027.86,
+        "peak_wset_mb": 582.3,
+        "private_mb": 1027.86,
+        "sys_avail_ram_mb": 1915.19
+      }
+    },
+    "detection_aggregate": {
+      "total_detections_all_frames": 32932,
+      "avg_detections_per_frame": 112.396,
+      "min_detections_per_frame": 100,
+      "max_detections_per_frame": 131,
+      "std_detections_per_frame": 5.354,
+      "per_class_total_detections": {
+        "LCV": 2493,
+        "Sedan": 3669,
+        "Two-wheeler": 3821,
+        "Three-wheeler": 6264,
+        "Hatchback": 13184,
+        "Bus": 1401,
+        "SUV": 1491,
+        "tempo-traveller": 14,
+        "MUV": 363,
+        "Truck": 231,
+        "Van": 1
+      }
+    }
+  },
+  "experiment_b_conf015_cached_load": {
+    "experiment_tag": "conf015",
+    "settings": {
+      "model_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\intel_gpu\\UVH-26-MV-YOLOv11-S_openvino_model",
+      "precision": "FP16",
+      "imgsz": 640,
+      "static_input_shape": [
+        [
+          1,
+          3,
+          640,
+          640
+        ]
+      ],
+      "conf": 0.15,
+      "iou": 0.6,
+      "agnostic_nms": true,
+      "max_det": 1000,
+      "device": "xpu:0",
+      "isolated_cache_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase3\\cache"
+    },
+    "power_state": {
+      "before": {
+        "BatteryStatus": 2,
+        "EstimatedChargeRemaining": 50
+      },
+      "after": {
+        "BatteryStatus": 2,
+        "EstimatedChargeRemaining": 51
+      },
+      "power_mode_label": "AC_POWER"
+    },
+    "hardware": {
+      "Name": "Intel(R) UHD Graphics",
+      "DriverVersion": "32.0.101.7076",
+      "AdapterRAM": 2147479552,
+      "VideoProcessor": "Intel(R) UHD Graphics Family"
+    },
+    "gpu_integrity": {
+      "ov_runtime_properties": {
+        "EXECUTION_DEVICES": [
+          "GPU.0"
+        ],
+        "INFERENCE_PRECISION_HINT": "<Type: 'float16'>",
+        "PERFORMANCE_HINT": "LATENCY",
+        "LOADED_FROM_CACHE": "True",
+        "compiled_input_shape": "[1,3,640,640]"
+      },
+      "confirmed_device": [
+        "GPU.0"
+      ],
+      "confirmed_precision": "<Type: 'float16'>",
+      "cpu_fallback_count": 0,
+      "frame6_det_count": 97,
+      "phase2_gpu_frame6_det_count": 97,
+      "frame6_matches_phase2_exact": true
+    },
+    "video_segment": {
+      "video_path": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\uploaded_media\\videos\\1796829077_13269027_3840_2160_30fps.mp4",
+      "original_dimensions": "3840x2160",
+      "original_fps": 30.0,
+      "video_total_frames_header": 299,
+      "total_frames_decoded_or_reached": 299,
+      "requested_frames_from_frame6": 300,
+      "actual_start_frame": 6,
+      "actual_end_frame": 298,
+      "actual_frames_processed": 293,
+      "resize_method": "cv2.INTER_AREA",
+      "resized_dimensions": "960x540",
+      "frame6_raw_sha256": "12e2f2fa63c23381d98642a67d6321f6c046e1a02c627eb510774aa23a0ae496",
+      "frame6_sha256_verified": true,
+      "extraction_and_resize_seconds": 63.822,
+      "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\_phase3_work\\frames_bmp"
+    },
+    "startup_and_cache": {
+      "model_object_init_seconds": 0.0034,
+      "first_inference_wall_ms": 8645.1,
+      "first_inference_speed_ms": {
+        "preprocess": 10.071,
+        "inference": 80.755,
+        "postprocess": 4.86
+      },
+      "warmup_runs": 5,
+      "warmup_walls_ms": [
+        173.43,
+        44.58,
+        39.64,
+        44.44,
+        57.73
+      ],
+      "warmup_total_ms": 359.9,
+      "cache_files_after_run": [
+        {
+          "name": "13742604160960623684.blob",
+          "size_bytes": 25760678
+        }
+      ],
+      "cache_file_count": 1,
+      "cache_total_bytes": 25760678
+    },
+    "timings_293_frames": {
+      "frames_processed": 293,
+      "preprocess_ms": {
+        "mean": 10.477,
+        "median": 8.436,
+        "p95": 21.391,
+        "min": 5.14,
+        "max": 40.961,
+        "std": 5.87,
+        "sum": 3069.84
+      },
+      "inference_ms": {
+        "mean": 48.222,
+        "median": 41.377,
+        "p95": 69.009,
+        "min": 25.552,
+        "max": 558.736,
+        "std": 52.768,
+        "sum": 14129.08
+      },
+      "postprocess_ms": {
+        "mean": 5.494,
+        "median": 3.15,
+        "p95": 13.313,
+        "min": 2.414,
+        "max": 204.36,
+        "std": 12.349,
+        "sum": 1609.616
+      },
+      "wall_predict_ms": {
+        "mean": 65.248,
+        "median": 56.105,
+        "p95": 93.686,
+        "min": 36.51,
+        "max": 595.635,
+        "std": 57.083,
+        "sum": 19117.758
+      },
+      "disk_read_bmp_ms": {
+        "mean": 8.362,
+        "median": 7.141,
+        "p95": 14.636,
+        "min": 4.516,
+        "max": 29.372,
+        "std": 3.262,
+        "sum": 2450.107
+      },
+      "total_predict_wall_seconds": 19.1178,
+      "total_loop_with_bmp_read_seconds": 22.3519,
+      "effective_fps_predict_wall": 15.326,
+      "effective_fps_inference_only": 20.737,
+      "effective_fps_with_bmp_read": 13.109
+    },
+    "memory_mb": {
+      "before_load": {
+        "rss_mb": 228.04,
+        "vms_mb": 684.95,
+        "peak_wset_mb": 231.0,
+        "private_mb": 684.95,
+        "sys_avail_ram_mb": 2087.11
+      },
+      "after_first_infer": {
+        "rss_mb": 506.92,
+        "vms_mb": 978.02,
+        "peak_wset_mb": 506.92,
+        "private_mb": 978.02,
+        "sys_avail_ram_mb": 1676.04
+      },
+      "after_warmup": {
+        "rss_mb": 516.78,
+        "vms_mb": 980.96,
+        "peak_wset_mb": 517.96,
+        "private_mb": 980.96,
+        "sys_avail_ram_mb": 1665.99
+      },
+      "after_293_frames": {
+        "rss_mb": 532.77,
+        "vms_mb": 981.46,
+        "peak_wset_mb": 537.18,
+        "private_mb": 981.46,
+        "sys_avail_ram_mb": 1490.48
+      }
+    },
+    "detection_aggregate": {
+      "total_detections_all_frames": 29245,
+      "avg_detections_per_frame": 99.812,
+      "min_detections_per_frame": 88,
+      "max_detections_per_frame": 118,
+      "std_detections_per_frame": 5.274,
+      "per_class_total_detections": {
+        "LCV": 2347,
+        "Sedan": 3524,
+        "Two-wheeler": 3228,
+        "Three-wheeler": 5810,
+        "Hatchback": 11335,
+        "Bus": 1156,
+        "SUV": 1302,
+        "tempo-traveller": 2,
+        "MUV": 311,
+        "Truck": 229,
+        "Van": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "EXP-A1-0_BASE_AGNOSTIC",
+    "mode": "agnostic",
+    "conf": 0.1,
+    "iou": 0.6
+  },
+  {
+    "id": "EXP-A1-1_CLASS_AWARE",
+    "mode": "class_aware",
+    "conf": 0.1,
+    "iou": 0.6
+  },
+  {
+    "id": "EXP-A1-2_HIER_COARSEREL",
+    "mode": "hier_group",
+    "conf": 0.1,
+    "iou": 0.55
+  },
+  {
+    "id": "EXP-A1-3_TOP2_PROB_RETENTION",
+    "mode": "top2_retain",
+    "conf": 0.1,
+    "iou": 0.6
+  },
+  {
+    "id": "EXP-A1-4_CTRL_INTRA_D4FIX",
+    "mode": "controlled_d4_fix",
+    "conf": 0.1,
+    "iou": 0.6
+  }
+]

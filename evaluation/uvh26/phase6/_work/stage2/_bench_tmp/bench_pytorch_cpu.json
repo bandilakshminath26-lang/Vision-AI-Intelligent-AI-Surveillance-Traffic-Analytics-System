@@ -1,0 +1,72 @@
+{
+  "backend": "PyTorch_FP32_CPU",
+  "requested_device": "cpu",
+  "execution_devices": [
+    "CPU (PyTorch)"
+  ],
+  "battery_before": {
+    "BatteryStatus": 1,
+    "power_source": "Battery",
+    "EstimatedChargeRemaining": 66
+  },
+  "battery_after": {
+    "BatteryStatus": 1,
+    "power_source": "Battery",
+    "EstimatedChargeRemaining": 65
+  },
+  "load_compile_ms": 402.97,
+  "cold_first_infer_ms": 2234.8,
+  "warmup_3_iters_ms": 7606.13,
+  "passes": 1,
+  "frames_per_pass": 44,
+  "total_iterations": 44,
+  "total_detections_across_passes": 1259,
+  "preprocess_ms": {
+    "count": 44,
+    "mean": 11.736,
+    "median": 9.068,
+    "std": 7.451,
+    "p90": 19.281,
+    "p95": 27.548,
+    "min": 5.679,
+    "max": 39.737
+  },
+  "inference_ms": {
+    "count": 44,
+    "mean": 3112.926,
+    "median": 2762.444,
+    "std": 1433.597,
+    "p90": 3869.929,
+    "p95": 4207.004,
+    "min": 2032.348,
+    "max": 11610.709
+  },
+  "postprocess_ms": {
+    "count": 44,
+    "mean": 3.483,
+    "median": 2.725,
+    "std": 3.119,
+    "p90": 5.507,
+    "p95": 6.5,
+    "min": 1.168,
+    "max": 21.17
+  },
+  "end_to_end_ms": {
+    "count": 44,
+    "mean": 3128.151,
+    "median": 2774.167,
+    "std": 1434.86,
+    "p90": 3884.727,
+    "p95": 4225.89,
+    "min": 2046.18,
+    "max": 11626.532
+  },
+  "effective_end_to_end_fps": 0.32,
+  "pure_inference_fps": 0.321,
+  "memory": {
+    "rss_before_mb": 293.77,
+    "rss_after_mb": 440.55,
+    "peak_wset_mb": 482.8,
+    "avail_system_ram_mb": 2745.5
+  }
+}

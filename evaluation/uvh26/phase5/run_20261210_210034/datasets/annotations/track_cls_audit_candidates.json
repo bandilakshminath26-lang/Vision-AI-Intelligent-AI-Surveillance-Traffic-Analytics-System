@@ -1,0 +1,487 @@
+[
+  {
+    "audit_idx": 0,
+    "video_id": "V1_urban_gantry",
+    "track_id": 360,
+    "observed_frames": 255,
+    "raw_first_frame_class": "Two-wheeler",
+    "raw_dominant_class": "Hatchback",
+    "raw_class_hist": {
+      "Two-wheeler": 2,
+      "Hatchback": 195,
+      "Three-wheeler": 43,
+      "Sedan": 14,
+      "MUV": 1
+    },
+    "s4a_final_class": "Hatchback",
+    "raw_switches": 53,
+    "s4a_switches": 3
+  },
+  {
+    "audit_idx": 1,
+    "video_id": "V1_urban_gantry",
+    "track_id": 257,
+    "observed_frames": 291,
+    "raw_first_frame_class": "Hatchback",
+    "raw_dominant_class": "Three-wheeler",
+    "raw_class_hist": {
+      "Hatchback": 46,
+      "MUV": 35,
+      "SUV": 9,
+      "Van": 29,
+      "Three-wheeler": 172
+    },
+    "s4a_final_class": "Three-wheeler",
+    "raw_switches": 50,
+    "s4a_switches": 5
+  },
+  {
+    "audit_idx": 2,
+    "video_id": "V1_urban_gantry",
+    "track_id": 597,
+    "observed_frames": 117,
+    "raw_first_frame_class": "Hatchback",
+    "raw_dominant_class": "Van",
+    "raw_class_hist": {
+      "Hatchback": 35,
+      "Three-wheeler": 2,
+      "MUV": 20,
+      "Van": 57,
+      "Sedan": 3
+    },
+    "s4a_final_class": "Van",
+    "raw_switches": 42,
+    "s4a_switches": 3
+  },
+  {
+    "audit_idx": 3,
+    "video_id": "V1_urban_gantry",
+    "track_id": 13,
+    "observed_frames": 231,
+    "raw_first_frame_class": "Three-wheeler",
+    "raw_dominant_class": "LCV",
+    "raw_class_hist": {
+      "Three-wheeler": 48,
+      "LCV": 179,
+      "Bus": 3,
+      "MUV": 1
+    },
+    "s4a_final_class": "LCV",
+    "raw_switches": 28,
+    "s4a_switches": 3
+  },
+  {
+    "audit_idx": 4,
+    "video_id": "V1_urban_gantry",
+    "track_id": 2,
+    "observed_frames": 209,
+    "raw_first_frame_class": "LCV",
+    "raw_dominant_class": "LCV",
+    "raw_class_hist": {
+      "LCV": 115,
+      "Bus": 94
+    },
+    "s4a_final_class": "Bus",
+    "raw_switches": 24,
+    "s4a_switches": 1
+  },
+  {
+    "audit_idx": 5,
+    "video_id": "V1_urban_gantry",
+    "track_id": 504,
+    "observed_frames": 166,
+    "raw_first_frame_class": "Hatchback",
+    "raw_dominant_class": "Sedan",
+    "raw_class_hist": {
+      "Hatchback": 78,
+      "Three-wheeler": 1,
+      "Sedan": 87
+    },
+    "s4a_final_class": "Sedan",
+    "raw_switches": 24,
+    "s4a_switches": 1
+  },
+  {
+    "audit_idx": 6,
+    "video_id": "V1_urban_gantry",
+    "track_id": 235,
+    "observed_frames": 95,
+    "raw_first_frame_class": "Sedan",
+    "raw_dominant_class": "Three-wheeler",
+    "raw_class_hist": {
+      "Sedan": 10,
+      "Hatchback": 38,
+      "Three-wheeler": 47
+    },
+    "s4a_final_class": "Three-wheeler",
+    "raw_switches": 23,
+    "s4a_switches": 4
+  },
+  {
+    "audit_idx": 7,
+    "video_id": "V2_highway_street_60fps",
+    "track_id": 12,
+    "observed_frames": 454,
+    "raw_first_frame_class": "Truck",
+    "raw_dominant_class": "Hatchback",
+    "raw_class_hist": {
+      "Truck": 32,
+      "tempo-traveller": 6,
+      "LCV": 22,
+      "SUV": 55,
+      "Hatchback": 245,
+      "Sedan": 63,
+      "Two-wheeler": 31
+    },
+    "s4a_final_class": "Hatchback",
+    "raw_switches": 30,
+    "s4a_switches": 2
+  },
+  {
+    "audit_idx": 8,
+    "video_id": "V2_highway_street_60fps",
+    "track_id": 61,
+    "observed_frames": 385,
+    "raw_first_frame_class": "Two-wheeler",
+    "raw_dominant_class": "Three-wheeler",
+    "raw_class_hist": {
+      "Two-wheeler": 2,
+      "Three-wheeler": 223,
+      "LCV": 147,
+      "Truck": 13
+    },
+    "s4a_final_class": "Three-wheeler",
+    "raw_switches": 18,
+    "s4a_switches": 1
+  },
+  {
+    "audit_idx": 9,
+    "video_id": "V2_highway_street_60fps",
+    "track_id": 45,
+    "observed_frames": 111,
+    "raw_first_frame_class": "LCV",
+    "raw_dominant_class": "Truck",
+    "raw_class_hist": {
+      "LCV": 28,
+      "Truck": 62,
+      "Bus": 13,
+      "tempo-traveller": 8
+    },
+    "s4a_final_class": "Truck",
+    "raw_switches": 18,
+    "s4a_switches": 1
+  },
+  {
+    "audit_idx": 10,
+    "video_id": "V2_highway_street_60fps",
+    "track_id": 5,
+    "observed_frames": 96,
+    "raw_first_frame_class": "Truck",
+    "raw_dominant_class": "Truck",
+    "raw_class_hist": {
+      "Truck": 67,
+      "LCV": 26,
+      "Three-wheeler": 3
+    },
+    "s4a_final_class": "Truck",
+    "raw_switches": 10,
+    "s4a_switches": 0
+  },
+  {
+    "audit_idx": 11,
+    "video_id": "V2_highway_street_60fps",
+    "track_id": 52,
+    "observed_frames": 83,
+    "raw_first_frame_class": "LCV",
+    "raw_dominant_class": "Truck",
+    "raw_class_hist": {
+      "LCV": 3,
+      "Truck": 56,
+      "Bus": 12,
+      "tempo-traveller": 12
+    },
+    "s4a_final_class": "Truck",
+    "raw_switches": 9,
+    "s4a_switches": 1
+  },
+  {
+    "audit_idx": 12,
+    "video_id": "V3_dense_auto_junction",
+    "track_id": 48,
+    "observed_frames": 610,
+    "raw_first_frame_class": "MUV",
+    "raw_dominant_class": "Sedan",
+    "raw_class_hist": {
+      "MUV": 244,
+      "Hatchback": 50,
+      "Sedan": 285,
+      "SUV": 31
+    },
+    "s4a_final_class": "Sedan",
+    "raw_switches": 72,
+    "s4a_switches": 4
+  },
+  {
+    "audit_idx": 13,
+    "video_id": "V3_dense_auto_junction",
+    "track_id": 154,
+    "observed_frames": 129,
+    "raw_first_frame_class": "Two-wheeler",
+    "raw_dominant_class": "Three-wheeler",
+    "raw_class_hist": {
+      "Two-wheeler": 1,
+      "Hatchback": 31,
+      "Three-wheeler": 89,
+      "SUV": 4,
+      "LCV": 3,
+      "Van": 1
+    },
+    "s4a_final_class": "Three-wheeler",
+    "raw_switches": 46,
+    "s4a_switches": 2
+  },
+  {
+    "audit_idx": 14,
+    "video_id": "V3_dense_auto_junction",
+    "track_id": 49,
+    "observed_frames": 610,
+    "raw_first_frame_class": "MUV",
+    "raw_dominant_class": "tempo-traveller",
+    "raw_class_hist": {
+      "MUV": 205,
+      "tempo-traveller": 391,
+      "LCV": 14
+    },
+    "s4a_final_class": "tempo-traveller",
+    "raw_switches": 44,
+    "s4a_switches": 3
+  },
+  {
+    "audit_idx": 15,
+    "video_id": "V3_dense_auto_junction",
+    "track_id": 168,
+    "observed_frames": 154,
+    "raw_first_frame_class": "Two-wheeler",
+    "raw_dominant_class": "Two-wheeler",
+    "raw_class_hist": {
+      "Two-wheeler": 84,
+      "Hatchback": 26,
+      "Three-wheeler": 22,
+      "LCV": 13,
+      "MUV": 1,
+      "Sedan": 8
+    },
+    "s4a_final_class": "Two-wheeler",
+    "raw_switches": 36,
+    "s4a_switches": 2
+  },
+  {
+    "audit_idx": 16,
+    "video_id": "V3_dense_auto_junction",
+    "track_id": 30,
+    "observed_frames": 610,
+    "raw_first_frame_class": "Hatchback",
+    "raw_dominant_class": "Hatchback",
+    "raw_class_hist": {
+      "Hatchback": 501,
+      "Van": 109
+    },
+    "s4a_final_class": "Hatchback",
+    "raw_switches": 22,
+    "s4a_switches": 0
+  },
+  {
+    "audit_idx": 17,
+    "video_id": "V3_dense_auto_junction",
+    "track_id": 44,
+    "observed_frames": 610,
+    "raw_first_frame_class": "Hatchback",
+    "raw_dominant_class": "MUV",
+    "raw_class_hist": {
+      "Hatchback": 135,
+      "MUV": 475
+    },
+    "s4a_final_class": "MUV",
+    "raw_switches": 20,
+    "s4a_switches": 1
+  },
+  {
+    "audit_idx": 18,
+    "video_id": "V3_dense_auto_junction",
+    "track_id": 188,
+    "observed_frames": 76,
+    "raw_first_frame_class": "MUV",
+    "raw_dominant_class": "Three-wheeler",
+    "raw_class_hist": {
+      "MUV": 5,
+      "Hatchback": 29,
+      "Three-wheeler": 41,
+      "LCV": 1
+    },
+    "s4a_final_class": "Three-wheeler",
+    "raw_switches": 20,
+    "s4a_switches": 2
+  },
+  {
+    "audit_idx": 19,
+    "video_id": "V4_portrait_highway",
+    "track_id": 186,
+    "observed_frames": 271,
+    "raw_first_frame_class": "LCV",
+    "raw_dominant_class": "LCV",
+    "raw_class_hist": {
+      "LCV": 126,
+      "Bus": 83,
+      "Truck": 3,
+      "tempo-traveller": 59
+    },
+    "s4a_final_class": "LCV",
+    "raw_switches": 56,
+    "s4a_switches": 5
+  },
+  {
+    "audit_idx": 20,
+    "video_id": "V4_portrait_highway",
+    "track_id": 217,
+    "observed_frames": 221,
+    "raw_first_frame_class": "Three-wheeler",
+    "raw_dominant_class": "Three-wheeler",
+    "raw_class_hist": {
+      "Three-wheeler": 147,
+      "SUV": 1,
+      "LCV": 56,
+      "Bus": 3,
+      "Hatchback": 14
+    },
+    "s4a_final_class": "Three-wheeler",
+    "raw_switches": 42,
+    "s4a_switches": 2
+  },
+  {
+    "audit_idx": 21,
+    "video_id": "V4_portrait_highway",
+    "track_id": 228,
+    "observed_frames": 176,
+    "raw_first_frame_class": "Sedan",
+    "raw_dominant_class": "Hatchback",
+    "raw_class_hist": {
+      "Sedan": 76,
+      "Hatchback": 98,
+      "Three-wheeler": 2
+    },
+    "s4a_final_class": "Sedan",
+    "raw_switches": 31,
+    "s4a_switches": 0
+  },
+  {
+    "audit_idx": 22,
+    "video_id": "V4_portrait_highway",
+    "track_id": 285,
+    "observed_frames": 116,
+    "raw_first_frame_class": "Truck",
+    "raw_dominant_class": "LCV",
+    "raw_class_hist": {
+      "Truck": 12,
+      "Mini-bus": 8,
+      "Three-wheeler": 8,
+      "LCV": 84,
+      "Bus": 4
+    },
+    "s4a_final_class": "LCV",
+    "raw_switches": 29,
+    "s4a_switches": 1
+  },
+  {
+    "audit_idx": 23,
+    "video_id": "V5_portrait_dense_market",
+    "track_id": 9,
+    "observed_frames": 215,
+    "raw_first_frame_class": "MUV",
+    "raw_dominant_class": "MUV",
+    "raw_class_hist": {
+      "MUV": 103,
+      "Hatchback": 42,
+      "Sedan": 70
+    },
+    "s4a_final_class": "MUV",
+    "raw_switches": 36,
+    "s4a_switches": 0
+  },
+  {
+    "audit_idx": 24,
+    "video_id": "V5_portrait_dense_market",
+    "track_id": 13,
+    "observed_frames": 192,
+    "raw_first_frame_class": "Two-wheeler",
+    "raw_dominant_class": "Three-wheeler",
+    "raw_class_hist": {
+      "Two-wheeler": 55,
+      "Three-wheeler": 137
+    },
+    "s4a_final_class": "Three-wheeler",
+    "raw_switches": 33,
+    "s4a_switches": 1
+  },
+  {
+    "audit_idx": 25,
+    "video_id": "V5_portrait_dense_market",
+    "track_id": 7,
+    "observed_frames": 215,
+    "raw_first_frame_class": "Sedan",
+    "raw_dominant_class": "Sedan",
+    "raw_class_hist": {
+      "Sedan": 138,
+      "Hatchback": 69,
+      "SUV": 8
+    },
+    "s4a_final_class": "Sedan",
+    "raw_switches": 25,
+    "s4a_switches": 0
+  },
+  {
+    "audit_idx": 26,
+    "video_id": "V6_indian_street_closeup",
+    "track_id": 11,
+    "observed_frames": 48,
+    "raw_first_frame_class": "SUV",
+    "raw_dominant_class": "SUV",
+    "raw_class_hist": {
+      "SUV": 38,
+      "MUV": 10
+    },
+    "s4a_final_class": "SUV",
+    "raw_switches": 10,
+    "s4a_switches": 0
+  },
+  {
+    "audit_idx": 27,
+    "video_id": "V6_indian_street_closeup",
+    "track_id": 9,
+    "observed_frames": 26,
+    "raw_first_frame_class": "Sedan",
+    "raw_dominant_class": "SUV",
+    "raw_class_hist": {
+      "Sedan": 9,
+      "Hatchback": 3,
+      "SUV": 14
+    },
+    "s4a_final_class": "SUV",
+    "raw_switches": 10,
+    "s4a_switches": 1
+  },
+  {
+    "audit_idx": 28,
+    "video_id": "V6_indian_street_closeup",
+    "track_id": 6,
+    "observed_frames": 74,
+    "raw_first_frame_class": "Truck",
+    "raw_dominant_class": "Truck",
+    "raw_class_hist": {
+      "Truck": 71,
+      "SUV": 3
+    },
+    "s4a_final_class": "Truck",
+    "raw_switches": 6,
+    "s4a_switches": 0
+  }
+]

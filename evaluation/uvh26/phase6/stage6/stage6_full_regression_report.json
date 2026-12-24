@@ -1,0 +1,191 @@
+{
+  "stage": "Phase 6 - Stage 6 Full End-to-End Regression Report",
+  "timestamp": "2026-12-23T21:57:33+05:30",
+  "battery_start": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 56,
+    "is_ac_power": true
+  },
+  "battery_end": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 72,
+    "is_ac_power": true
+  },
+  "production_python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+  "experimental_python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\.venv-uvh-test\\Scripts\\python.exe",
+  "total_production_test_files": 10,
+  "passed_production_test_files": 10,
+  "production_all_passed": true,
+  "experimental_candidate_soak_and_teardown": {
+    "passed": true,
+    "duration_sec": 56.77,
+    "unit_tests": {
+      "dual_aspect_routing_passed": true,
+      "letterbox_inverse_errors_px": {
+        "land_960x540": 0.0,
+        "port_540x960": 0.0,
+        "land_960x576": 0.5138,
+        "land_768x432": 0.0
+      },
+      "letterbox_inverse_passed": true,
+      "sliver_vs_truncated_passed": true,
+      "d4fix_tie_intragroup_and_vru_shield_passed": true,
+      "all_unit_tests_passed": true
+    },
+    "soak_10x44_inferences": 440,
+    "soak_e2e_ms_mean": 72.996,
+    "soak_e2e_fps": 13.699,
+    "soak_rss_per_pass_mb": [
+      645.79,
+      645.04,
+      645.04,
+      645.05,
+      645.08,
+      645.08,
+      645.09,
+      645.09,
+      645.09,
+      645.09
+    ],
+    "soak_rss_drift_mb": -0.7,
+    "lifecycle_5cycles": [
+      {
+        "cycle": 1,
+        "land_dets": 45,
+        "port_dets": 47,
+        "rss_before": 608.95,
+        "rss_active": 894.1,
+        "rss_closed": 857.95
+      },
+      {
+        "cycle": 2,
+        "land_dets": 45,
+        "port_dets": 47,
+        "rss_before": 857.95,
+        "rss_active": 1088.43,
+        "rss_closed": 1052.27
+      },
+      {
+        "cycle": 3,
+        "land_dets": 45,
+        "port_dets": 47,
+        "rss_before": 1052.27,
+        "rss_active": 1088.86,
+        "rss_closed": 1052.7
+      },
+      {
+        "cycle": 4,
+        "land_dets": 45,
+        "port_dets": 47,
+        "rss_before": 1052.7,
+        "rss_active": 1092.41,
+        "rss_closed": 1056.25
+      },
+      {
+        "cycle": 5,
+        "land_dets": 45,
+        "port_dets": 47,
+        "rss_before": 1056.25,
+        "rss_active": 1092.55,
+        "rss_closed": 1056.39
+      }
+    ],
+    "all_passed": true
+  },
+  "overall_all_passed": true,
+  "total_duration_sec": 845.47,
+  "production_results": [
+    {
+      "script": "tests/test_stage6_fixes.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 109.51,
+      "stdout": "Loading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n\u001b[31m\u001b[1mrequirements:\u001b[0m Ultralytics requirement ['pi-heif'] not found, attempting AutoUpdate...\nWARNING Retry 1/2 failed: Command '['C:\\\\Users\\\\Lakshminath Bandi\\\\OneDrive\\\\Desktop\\\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'pi-heif']' returned non-zero exit status 1.\nWARNING Retry 2/2 failed: Command '['C:\\\\Users\\\\Lakshminath Bandi\\\\OneDrive\\\\Desktop\\\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'pi-heif']' returned non-zero exit status 1.\nWARNING \u001b[31m\u001b[1mrequirements:\u001b[0m  Command '['C:\\\\Users\\\\Lakshminath Bandi\\\\OneDrive\\\\Desktop\\\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'pi-heif']' returned non-zero exit status 1.\nC:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe: No module named pip\n\n\u001b[31m\u001b[1mrequirements:\u001b[0m Ultralytics requirement ['pi-heif'] not found, attempting AutoUpdate...\nWARNING Retry 1/2 failed: Command '['C:\\\\Users\\\\Lakshminath Bandi\\\\OneDrive\\\\Desktop\\\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'pi-heif']' returned non-zero exit status 1.\nWARNING Retry 2/2 failed: Command '['C:\\\\Users\\\\Lakshminath Bandi\\\\OneDrive\\\\Desktop\\\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'pi-heif']' returned non-zero exit status 1.\nWARNING \u001b[31m\u001b[1mrequirements:\u001b[0m  Command '['C:\\\\Users\\\\Lakshminath Bandi\\\\OneDrive\\\\Desktop\\\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pip', 'install', '--no-cache-dir', 'pi-heif']' returned non-zero exit status 1.\nC:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe: No module named pip\n\n[PASS] test_task_2_1_concurrent_same_filename_uploads_and_formats\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_task_2_2_camera_reset_reconnect_backward_and_multicamera_isolation\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_task_2_3_and_2_4_per_call_latency_and_ocr_success_rate\n[PASS] test_task_2_5_health_exposes_ocr_execution_stats\n[PASS] test_task_3_1_warmup_isolation_and_crnn_batch_vs_slice\n[PASS] test_task_3_2_strict_gpu_checks_target_and_no_silent_cpu_fallback\n[PASS] test_task_3_3_stationary_retry_limit_and_reset_on_change\nALL STAGE 6 FIX TESTS PASSED!\n",
+      "stderr": ""
+    },
+    {
+      "script": "tests/test_visionguard_api.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 66.04,
+      "stdout": "[PASS] GET / serves compiled VisionGuard React SPA\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] GET /api/state real bootstrap: objs=6, plates=5\n[PASS] POST /api/infer/image verified (.jpg, .png, .webp -> TN18D1866 + thumbnails; rejected .txt)\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] WS /ws/stream video ByteTrack streamed 4 frames & wrote readable MP4\n[PASS] WS /ws/stream live camera frame processed & reset cleanly\n[PASS] GET /api/{benchmarks,reports,recordings,export/csv}, HITL API & POST /api/settings verified\nALL VISIONGUARD FASTAPI + WEBSOCKET END-TO-END TESTS PASSED!\n",
+      "stderr": ""
+    },
+    {
+      "script": "tests/test_intel_gpu_backend.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 183.93,
+      "stdout": "ading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_runtime_gpu_error_and_misreport_protection\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26s_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_frontend_dist_and_api_intel_gpu_default_e2e\nALL INTEL GPU BACKEND & REGRESSION TESTS PASSED!\n",
+      "stderr": ""
+    },
+    {
+      "script": "tests/test_ocr_phase_e.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 67.12,
+      "stdout": "[PASS] test_indian_plate_validation_and_normalization\n[PASS] test_ocr_preprocessing_and_antihallucination\n[PASS] test_gt_accuracy_and_stress_conditions\n[PASS] test_ocr_openvino_to_cpu_fallback\n[PASS] test_track_caching_similarity_and_retries\n[PASS] test_vehicle_plate_association_geometry\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_ocr_telemetry_and_streaming_api\nALL PHASE E OCR TESTS PASSED!\n",
+      "stderr": ""
+    },
+    {
+      "script": "tests/test_f2_1_gpu_execution_integrity.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 50.33,
+      "stdout": "[PASS] test_bounded_det_preprocess_enforces_max_side\n[PASS] test_invalid_crops_and_cpu_telemetry\n[PASS] test_strict_intel_gpu_and_auto_cpu_modes\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_gpu_all_buckets_crop_variants_and_off_bucket_telemetry\nALL PHASE F2.1 GPU EXECUTION INTEGRITY TESTS PASSED!\n",
+      "stderr": ""
+    },
+    {
+      "script": "tests/test_f2_1_2_e5b_integration.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 40.56,
+      "stdout": "[PASS] test_production_e5b_defaults_and_independent_params\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nE5B_INTEGRATION_SUMMARY: {'lowlight': {'exact': 20, 'raw_exact': 19, 'cer': 0.1688}, 'clean': {'exact': 23, 'raw_exact': 22, 'cer': 0.039}, 'motion_blur': {'exact': 20, 'raw_exact': 18, 'cer': 0.1688}} STATS: {'requested_ocr_runtime': 'ov_gpu', 'strict_gpu': True, 'ocr_running_on_gpu': True, 'cls_enabled': False, 'cls_loaded': False, 'det_limit_side_len': 416, 'upscale_max_width': 284, 'max_plate_height': 200, 'preserve_aspect': True, 'execution_device_label': 'OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)', 'last_execution_backend': 'openvino_gpu', 'last_execution_device': 'OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)', 'warmup_calls': 3, 'det_warmup_bucket_counts': {'1x3x192x352': 1, '1x3x352x352': 1, '1x3x416x416': 1}, 'rec_warmup_bucket_counts': {'1x3x48x480': 3}, 'warmup_rec_slice_bucket_counts': {'1x3x48x480': 3}, 'det_gpu_calls': 88, 'det_cpu_calls': 0, 'det_cpu_fallback_calls': 0, 'det_gpu_coverage_pct': 100.0, 'det_static_buckets': [[1, 3, 192, 352], [1, 3, 352, 352], [1, 3, 416, 416]], 'det_bucket_counts': {'1x3x192x352': 40, '1x3x416x416': 42, '1x3x352x352': 6}, 'rec_gpu_calls': 90, 'rec_batch_calls': 90, 'rec_slice_calls': 120, 'rec_cpu_calls': 0, 'rec_cpu_fallback_calls': 0, 'rec_gpu_coverage_pct': 100.0, 'rec_static_buckets': [[1, 3, 48, 320], [1, 3, 48, 480]], 'rec_bucket_counts': {'1x3x48x320': 83, '1x3x48x480': 7}, 'rec_slice_bucket_counts': {'1x3x48x320': 113, '1x3x48x480': 7}, 'ort_cpu_calls': 0, 'failed_calls': 0, 'rejected_shapes_count': 0, 'rejected_shapes': [], 'fallback_used': False, 'fallback_count': 0, 'fallback_reason': None}\n[PASS] test_gpu_e5b_buckets_aspect_strict_rejection_and_datasets\nALL PHASE F2.1.2 E5B INTEGRATION TESTS PASSED!\n",
+      "stderr": ""
+    },
+    {
+      "script": "tests/test_f2_2_ocr_memory_hygiene.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 49.0,
+      "stdout": "[PASS] test_ctc_character_dictionary_exact_parity\n[PASS] test_zero_ort_sessions_under_openvino_paths\n[PASS] test_explicit_ort_cpu_and_runtime_fallback_integrity\n[PASS] test_clean_dataset_parity_zero_ort\nALL PHASE F2.2 OCR MEMORY HYGIENE TESTS PASSED!\n",
+      "stderr": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_2_ocr_memory_hygiene.py:34: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead\n  return sum(1 for obj in gc.get_objects() if isinstance(obj, ort.InferenceSession))\n"
+    },
+    {
+      "script": "tests/test_f2_4_1_session_lifecycle.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 149.33,
+      "stdout": "Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_repeated_pipeline_lifecycle_no_gc\n[PASS] test_partial_init_and_active_inference_close_safety\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26s_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26s_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_runtime_update_settings_closes_old_pipeline\n[PASS] test_d4_concurrent_recognize_isolation\nALL PHASE F2.4 STAGE 1 SESSION LIFECYCLE TESTS PASSED!\n",
+      "stderr": "ov_core\": sum(1 for o in objs if isinstance(o, ov.Core)),\nC:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:51: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead\n  \"ov_infer_request\": sum(1 for o in objs if isinstance(o, ov.InferRequest)),\nC:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:52: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead\n  \"ort_sessions\": sum(1 for o in objs if isinstance(o, ort.InferenceSession)),\nC:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:49: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead\n  \"ov_ocr_adapters\": sum(1 for o in objs if isinstance(o, _OpenVINOOCRSessAdapter)),\nC:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:50: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead\n  \"ov_core\": sum(1 for o in objs if isinstance(o, ov.Core)),\nC:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:51: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead\n  \"ov_infer_request\": sum(1 for o in objs if isinstance(o, ov.InferRequest)),\nC:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\tests\\test_f2_4_1_session_lifecycle.py:52: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead\n  \"ort_sessions\": sum(1 for o in objs if isinstance(o, ort.InferenceSession)),\n"
+    },
+    {
+      "script": "tests/test_f2_4_2_cache_correctness.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 58.69,
+      "stdout": "[PASS] test_c1_crop_signature_blind_spot_and_jitter_invariance\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_c2_zero_sharpness_retry_and_tiny_skip_protection\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\object_detection\\yolo26n_640_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\nLoading C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\models\\number_plate\\experiments\\exp5_yolo26n_416_sgd\\weights\\best_416_openvino_model for OpenVINO inference...\nUsing OpenVINO LATENCY mode for batch=1 inference on GPU.0...\n[PASS] test_c3_realtime_roi_skip_and_cache_metadata\n[PASS] test_c4_cache_and_retry_state_consistency\n",
+      "stderr": ""
+    },
+    {
+      "script": "tests/test_system.py",
+      "python": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 14.19,
+      "stdout": "[PASS] test_levenshtein_and_cer\n[PASS] test_geometry_vehicle_plate_association\n[PASS] test_track_plate_cache_and_majority_vote\n[PASS] test_colab_notebook_structure\n[PASS] test_exif_transpose_image_loader\n[PASS] test_extension_validators\nALL 6 UNIT & NOTEBOOK TESTS PASSED!\n",
+      "stderr": ""
+    }
+  ]
+}

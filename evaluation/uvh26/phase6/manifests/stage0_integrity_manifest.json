@@ -1,0 +1,2330 @@
+{
+  "stage": "Phase 6 \u2014 Stage 0 (Repository & Baseline Inspection)",
+  "generated_at": "2026-12-11T18:02:52+0530",
+  "phase6_workspace": "evaluation/uvh26/phase6",
+  "trusted_anchor_verification": {
+    "all_match": true,
+    "checks": {
+      "requirements.txt": {
+        "expected": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+        "actual": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+        "match": true
+      },
+      "src/pipeline.py": {
+        "expected": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+        "actual": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+        "match": true
+      },
+      "src/object_detector.py": {
+        "expected": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+        "actual": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+        "match": true
+      },
+      "src/object_tracker.py": {
+        "expected": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+        "actual": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+        "match": true
+      },
+      "backend/server.py": {
+        "expected": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+        "actual": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+        "match": true
+      },
+      "models/object_detection/yolo26n.pt": {
+        "expected": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+        "actual": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+        "match": true
+      },
+      "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+        "expected": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+        "actual": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+        "match": true
+      }
+    }
+  },
+  "git": {
+    "git_available": true,
+    "head_commit": "3964069bcb96d63f574a52c819a2b636dda11f28",
+    "branch_line": "## master",
+    "modified_tracked_files": [
+      "backend/server.py",
+      "frontend/src/App.jsx",
+      "frontend/src/components/LiveView.jsx",
+      "frontend/src/components/SecondaryViews.jsx",
+      "src/image_processor.py",
+      "src/object_tracker.py",
+      "src/ocr_engine.py",
+      "src/pipeline.py",
+      "src/video_processor.py",
+      "tests/test_intel_gpu_backend.py"
+    ],
+    "untracked_entries_count": 42,
+    "untracked_entries": [
+      "documentation/PHASE_E_OCR_OPTIMIZATION_REPORT.md",
+      "documentation/PHASE_F1_READ_ONLY_AUDIT_REPORT.md",
+      "documentation/PHASE_F211_LOWLIGHT_VALIDATION_REPORT.md",
+      "documentation/PHASE_F212_PRODUCTION_INTEGRATION_REPORT.md",
+      "documentation/PHASE_F23_STAGE_B_OPTIMIZATION_REPORT.md",
+      "documentation/PHASE_F23_STAGE_C_COMBINED_BENCHMARK_REPORT.md",
+      "documentation/PHASE_F23_STAGE_D_PRODUCTION_INTEGRATION_REPORT.md",
+      "documentation/PHASE_F24_STAGE_0_READ_ONLY_AUDIT_REPORT.md",
+      "documentation/PHASE_F24_STAGE_1_SESSION_LIFECYCLE_REPORT.md",
+      "documentation/PHASE_F24_STAGE_2_CACHE_CORRECTNESS_REPORT.md",
+      "documentation/PHASE_F2_1_GPU_EXECUTION_INTEGRITY_REPORT.md",
+      "documentation/PHASE_F2_2_OCR_MEMORY_OPTIMIZATION_REPORT.md",
+      "evaluation/",
+      "models/benchmarks/",
+      "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/",
+      "models/object_detection/yolo26s_640_openvino_model/",
+      "results/experiments/",
+      "results/metrics/phase_e_ocr_ablations.json",
+      "results/metrics/phase_e_ocr_after.json",
+      "results/metrics/phase_e_ocr_baseline.json",
+      "results/metrics/phase_e_ocr_comparison.csv",
+      "results/metrics/phase_e_ocr_comparison.json",
+      "results/metrics/phase_e_stability_10min.json",
+      "results/metrics/phase_f211_lowlight/",
+      "results/metrics/phase_f23_stage_b/",
+      "results/metrics/phase_f23_stage_c/",
+      "results/metrics/phase_f23_stage_d/",
+      "results/metrics/phase_f24_stage_0/",
+      "results/metrics/phase_f24_stage_1/",
+      "results/metrics/phase_f24_stage_2/",
+      "scripts/exp_phase_e_ocr_ablations.py",
+      "scripts/exp_phase_e_ocr_baseline_and_eval.py",
+      "scripts/exp_phase_f211_lowlight.py",
+      "scripts/exp_phase_f23_stage_b.py",
+      "scripts/exp_phase_f23_stage_b_paired.py",
+      "scripts/exp_phase_f23_stage_c.py",
+      "tests/test_f2_1_2_e5b_integration.py",
+      "tests/test_f2_1_gpu_execution_integrity.py",
+      "tests/test_f2_2_ocr_memory_hygiene.py",
+      "tests/test_f2_4_1_session_lifecycle.py",
+      "tests/test_f2_4_2_cache_correctness.py",
+      "tests/test_ocr_phase_e.py"
+    ],
+    "recent_commits": [
+      "3964069 Phase D Intel iGPU default activation and pre-Phase-E audit checkpoint",
+      "6ab8fb7 Phase D review checkpoint: pre-review baseline",
+      "bd29c5b Phase 2 checkpoint: pre-optimization baseline"
+    ]
+  },
+  "hardware_and_openvino": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "wmi_battery": {
+      "BatteryStatus": 2,
+      "EstimatedChargeRemaining": 92
+    },
+    "wmi_cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "NumberOfCores": 10,
+      "NumberOfLogicalProcessors": 16,
+      "CurrentClockSpeed": 2400,
+      "MaxClockSpeed": 2400
+    },
+    "wmi_gpu": {
+      "Name": "Intel(R) UHD Graphics",
+      "DriverVersion": "32.0.101.7076",
+      "AdapterRAM": 2147479552
+    },
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 2.44,
+    "disk_free_gb": 125.17,
+    "disk_total_gb": 474.72,
+    "openvino_version": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+    "openvino_devices": [
+      "CPU",
+      "GPU"
+    ],
+    "openvino_gpu_properties": {
+      "GPU": {
+        "FULL_DEVICE_NAME": "Intel(R) UHD Graphics (iGPU)",
+        "DEVICE_ARCHITECTURE": "GPU: vendor=0x8086 arch=v12.3.0",
+        "GPU_EXECUTION_UNITS_COUNT": 64
+      }
+    }
+  },
+  "python_environments": {
+    "isolated_uvh26_venv": {
+      "exists": true,
+      "executable": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\.venv-uvh-test\\Scripts\\python.exe",
+      "python": "3.11.18",
+      "packages": {
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "ultralytics": "8.4.231",
+        "openvino": "2026.5.1",
+        "opencv-python": "5.1.0.95",
+        "numpy": "2.4.6",
+        "scipy": null,
+        "lapx": null,
+        "lap": "0.5.14",
+        "motmetrics": null,
+        "scikit-learn": null,
+        "pandas": null,
+        "pyyaml": null,
+        "psutil": "7.2.2",
+        "pycocotools": null,
+        "supervision": null,
+        "trackeval": null,
+        "onnxruntime": null,
+        "rapidocr-onnxruntime": null
+      }
+    },
+    "production_venv": {
+      "exists": true,
+      "executable": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+      "python": "3.11.18",
+      "packages": {
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "ultralytics": "8.4.226",
+        "openvino": "2026.5.0",
+        "opencv-python": "5.1.0.95",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "lapx": "0.13.1",
+        "lap": null,
+        "motmetrics": "1.4.0",
+        "scikit-learn": "1.9.1",
+        "pandas": "3.1.2",
+        "pyyaml": "6.0.4",
+        "psutil": "7.2.2",
+        "pycocotools": null,
+        "supervision": null,
+        "trackeval": null,
+        "onnxruntime": "1.32.0",
+        "rapidocr-onnxruntime": "1.4.4"
+      }
+    }
+  },
+  "production_and_repo_files": [
+    {
+      "exists": true,
+      "rel_path": ".gitignore",
+      "size_bytes": 298,
+      "last_modified": "2026-12-05T19:11:26",
+      "sha256": "C3E80865DBD4B8382B1B50231209819DB87D9AC6DABE67948C20CABFC7B604B2"
+    },
+    {
+      "exists": true,
+      "rel_path": "backend/__init__.py",
+      "size_bytes": 64,
+      "last_modified": "2026-12-05T10:39:50",
+      "sha256": "551805129CCA494E357FB5F174479F7132C80B482EB9C7C89B14D0171A3617D2"
+    },
+    {
+      "exists": true,
+      "rel_path": "backend/server.py",
+      "size_bytes": 65971,
+      "last_modified": "2026-12-08T21:54:09",
+      "sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2"
+    },
+    {
+      "exists": true,
+      "rel_path": "frontend/src/App.jsx",
+      "size_bytes": 12459,
+      "last_modified": "2026-12-06T20:38:37",
+      "sha256": "5C4490C7F8CEC527BA833DD852A80B6F914C9942395A6A69AE0CB07A55DC4BC4"
+    },
+    {
+      "exists": true,
+      "rel_path": "frontend/src/components/LiveView.jsx",
+      "size_bytes": 42209,
+      "last_modified": "2026-12-06T20:38:37",
+      "sha256": "7BE2146F54724BABE43262AA930829DB6E036FDAC8614999405299CC1A691329"
+    },
+    {
+      "exists": true,
+      "rel_path": "frontend/src/components/SecondaryViews.jsx",
+      "size_bytes": 42650,
+      "last_modified": "2026-12-06T20:38:37",
+      "sha256": "B49381B5F0E8D69D429448945E2DC91BFF15D672F4236ACEDEB8AF97E810CE65"
+    },
+    {
+      "exists": true,
+      "rel_path": "README.md",
+      "size_bytes": 18344,
+      "last_modified": "2026-12-05T18:25:45",
+      "sha256": "86BEE38DDBDC8A64F95115394D3CDFEE7DDE8337DBEE0F6F87784B2A2C688CFA"
+    },
+    {
+      "exists": true,
+      "rel_path": "requirements.txt",
+      "size_bytes": 800,
+      "last_modified": "2026-12-05T17:57:44",
+      "sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/__init__.py",
+      "size_bytes": 1069,
+      "last_modified": "2026-12-05T18:18:29",
+      "sha256": "EE556F9FA019EFCB75ECD6CABA62F1A8BBC0CF9C9CA1BA0BB44E68AB2EDA5713"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/accel_backend.py",
+      "size_bytes": 6605,
+      "last_modified": "2026-12-06T15:22:19",
+      "sha256": "EC6205D27E19606C27637633F32ED3BE75F83228F3A094506190D37C67C65436"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/app.py",
+      "size_bytes": 9761,
+      "last_modified": "2026-12-05T09:17:50",
+      "sha256": "E796F5C5A7CC6DF66CF0BA61252202A686D05A2C09671894811BCA3EA702AC71"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/image_processor.py",
+      "size_bytes": 9865,
+      "last_modified": "2026-12-08T22:04:02",
+      "sha256": "5FB3D29067ADDEF884A94F38AE0D5688D33930A7F76385E137824E341D60EDF4"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/object_detector.py",
+      "size_bytes": 10173,
+      "last_modified": "2026-12-05T19:22:26",
+      "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/object_tracker.py",
+      "size_bytes": 21279,
+      "last_modified": "2026-12-08T23:01:18",
+      "sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/ocr_engine.py",
+      "size_bytes": 82402,
+      "last_modified": "2026-12-08T22:06:36",
+      "sha256": "B5845B280C660D8975769B71FFA08E15E1D422E8332155C8B32B82DEB65034B5"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/pipeline.py",
+      "size_bytes": 42694,
+      "last_modified": "2026-12-08T22:59:14",
+      "sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/plate_detector.py",
+      "size_bytes": 14305,
+      "last_modified": "2026-12-05T11:57:17",
+      "sha256": "A69F9964B4CC2360F5CE908397C4C827FBA6E88E611ACA0E57EC466F761F9AC5"
+    },
+    {
+      "exists": true,
+      "rel_path": "src/video_processor.py",
+      "size_bytes": 9184,
+      "last_modified": "2026-12-08T22:59:15",
+      "sha256": "8AE28B44B3E672C4FD5989F1B6CE3FDDFD0F2688CB7E0CFE42D1E5217ED51498"
+    }
+  ],
+  "models_and_checkpoints": [
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/export_times.json",
+      "size_bytes": 163,
+      "last_modified": "2026-12-06T11:15:21",
+      "sha256": "5537D36162BC4F2BDD4C1F4A1C7A35EDB761125D7FB86EB751C3F6276457E64D"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/plate_yolo26n_416_fp32_openvino_model/best.bin",
+      "size_bytes": 9601752,
+      "last_modified": "2026-12-06T11:07:04",
+      "sha256": "04458810D9F148A94060F27B705E3ABB507E71A68381D6D8067E9558A785C646"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/plate_yolo26n_416_fp32_openvino_model/best.xml",
+      "size_bytes": 363914,
+      "last_modified": "2026-12-06T11:07:04",
+      "sha256": "8DC20DCC9683F6E8EE1EF000B2CDC010EA2EE8D191D39E4F95CC60289750E8B9"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/plate_yolo26n_416_fp32_openvino_model/metadata.yaml",
+      "size_bytes": 605,
+      "last_modified": "2026-12-06T11:07:05",
+      "sha256": "AE1F4D0588BE938266C46F08575B21E46BA3C74BB0C06CD175F244BDCABEDA34"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/plate_yolo26s_416_fp32_openvino_model/best.bin",
+      "size_bytes": 37905080,
+      "last_modified": "2026-12-06T11:06:53",
+      "sha256": "ECE9774D8FC722E73A4B259707E05DAE4913F77A199B42D4C4546894BFC8070E"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/plate_yolo26s_416_fp32_openvino_model/best.xml",
+      "size_bytes": 364835,
+      "last_modified": "2026-12-06T11:06:53",
+      "sha256": "F9FBEB84C876E22256861310E61A479D4743DA9E32AE1A35F6DD0E4504522560"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/plate_yolo26s_416_fp32_openvino_model/metadata.yaml",
+      "size_bytes": 605,
+      "last_modified": "2026-12-06T11:06:54",
+      "sha256": "ECDB0470AABFB084E02303ED30EE4592238F2FBF47190AA6CFA798C6A93A458D"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/yolo26n_640_fp16_openvino_model/metadata.yaml",
+      "size_bytes": 1670,
+      "last_modified": "2026-12-06T11:06:42",
+      "sha256": "42D1DED392BF7182508ABC8A47756C6BAB75907A832D700F9FB74917ADE590A9"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/yolo26n_640_fp16_openvino_model/yolo26n.bin",
+      "size_bytes": 4868488,
+      "last_modified": "2026-12-06T11:06:42",
+      "sha256": "1006390BD98C794508424FFE638D236E10792BFF7017BE7D4DDCADE9085F9C16"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/yolo26n_640_fp16_openvino_model/yolo26n.xml",
+      "size_bytes": 494561,
+      "last_modified": "2026-12-06T11:06:42",
+      "sha256": "B96220F6083264AB1E523F60285840B2662819EFC4BD7EB1DFDFDDB18FD8EF96"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/yolo26n_640_fp32_openvino_model/metadata.yaml",
+      "size_bytes": 1672,
+      "last_modified": "2026-12-06T11:06:31",
+      "sha256": "C9DFB07B22F3002A1A9B1662741571481242621D648C864B9008D54007A3DB06"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/yolo26n_640_fp32_openvino_model/yolo26n.bin",
+      "size_bytes": 9736752,
+      "last_modified": "2026-12-06T11:06:31",
+      "sha256": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/benchmarks/igpu_eval/yolo26n_640_fp32_openvino_model/yolo26n.xml",
+      "size_bytes": 364734,
+      "last_modified": "2026-12-06T11:06:31",
+      "sha256": "71A78D496B2765F8E6A6928803CA310557D30CE9ADB0CA1BAFBAE5FD81EA4248"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/best.pt",
+      "size_bytes": 20275333,
+      "last_modified": "2026-12-05T15:59:15",
+      "sha256": "5AF05BED92129D9A81FC75893C55618457C8D4C5C3FA35FB243D6517AD7456AE"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/best_416.onnx",
+      "size_bytes": 38059012,
+      "last_modified": "2026-12-05T16:02:02",
+      "sha256": "79D73889990A8C15ACC716393C64C2B72E8897CA99299BD8523C08CD79C67066"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/best_416_openvino_model/best.bin",
+      "size_bytes": 37905080,
+      "last_modified": "2026-12-05T16:02:08",
+      "sha256": "ECE9774D8FC722E73A4B259707E05DAE4913F77A199B42D4C4546894BFC8070E"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/best_416_openvino_model/best.xml",
+      "size_bytes": 364816,
+      "last_modified": "2026-12-05T16:02:08",
+      "sha256": "5B5009FDB0CB6E4002CDF928CF15DBC696F8000C8C4BE3A8AE8CA4324B378667"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/best_416_openvino_model/metadata.yaml",
+      "size_bytes": 605,
+      "last_modified": "2026-12-05T16:02:08",
+      "sha256": "5958DDAAF04D66937BDDE3A1CF9E592C4AE3CA1CC2DC0524D7A1BF40F167835C"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp1_yolo11n_416_sgd/args.yaml",
+      "size_bytes": 2174,
+      "last_modified": "2026-12-04T18:58:44",
+      "sha256": "65FA025CBE9C8105D804107B24C641A9BFC52C1C6D57F303229486D69A3437F5"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp1_yolo11n_416_sgd/exp_summary.json",
+      "size_bytes": 1030,
+      "last_modified": "2026-12-04T20:45:54",
+      "sha256": "7DA61FD1D3B3481DCDD57327164D83E1B467F293D3AC4054A6DBE116CB0F2B51"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp1_yolo11n_416_sgd/weights/best.pt",
+      "size_bytes": 5472026,
+      "last_modified": "2026-12-04T19:15:43",
+      "sha256": "D839A4E421F92F48E373DBA58059B673DCC2C9C4698F968471B72EB51A697405"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp1_yolo11n_416_sgd/weights/last.pt",
+      "size_bytes": 5472026,
+      "last_modified": "2026-12-04T19:15:43",
+      "sha256": "AF863EB63377DC00319598DF1EFE58B11FBF858A1817A1CB168ACD0A3B755535"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp2_yolo11n_640_adamw/args.yaml",
+      "size_bytes": 2181,
+      "last_modified": "2026-12-04T19:18:23",
+      "sha256": "2FA3F426AA6FDA5EC8146EB9AE8805E784C1614D92019CCF53779E5D5D85A631"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp2_yolo11n_640_adamw/exp_summary.json",
+      "size_bytes": 1043,
+      "last_modified": "2026-12-04T20:45:54",
+      "sha256": "2D89FC57A4E1770256A6BBD180C4F8DCC64B3CF3F018794FB7251E47A411DB14"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp2_yolo11n_640_adamw/weights/best.pt",
+      "size_bytes": 5503002,
+      "last_modified": "2026-12-04T20:01:56",
+      "sha256": "4DAB02D87148468CAD17B2E6F6448F8F3E85D26200FBA5490842606CB965D493"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp2_yolo11n_640_adamw/weights/last.pt",
+      "size_bytes": 5503002,
+      "last_modified": "2026-12-04T20:01:56",
+      "sha256": "ED5BFFD249BA18534AB5DFCB34665C97EDF7357E1178918DB8A689A6AE613AFF"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp3_yolov8n_416_adamw/args.yaml",
+      "size_bytes": 2181,
+      "last_modified": "2026-12-04T20:06:29",
+      "sha256": "D1EE6907F61CF9C58F3A6EF2A7F0027C06B7C58B02031B23C6EF1AF929BDF8AE"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp3_yolov8n_416_adamw/exp_summary.json",
+      "size_bytes": 1043,
+      "last_modified": "2026-12-04T20:45:54",
+      "sha256": "973B58F1D0AAB49153BF50935DD069355E079C59CC0255E4DBCCFE7B4E54339F"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp3_yolov8n_416_adamw/weights/best.pt",
+      "size_bytes": 6471082,
+      "last_modified": "2026-12-04T20:24:55",
+      "sha256": "820BB3C08BE7C8DC526DC82727B0BDF446DFE5AFAECFD1215104E3C4C50C3856"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp3_yolov8n_416_adamw/weights/last.pt",
+      "size_bytes": 6471082,
+      "last_modified": "2026-12-04T20:24:54",
+      "sha256": "9F9271743480BD0F66899EDA7BC2E5439C6B861DDAC29F4185522861A76E1262"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp4_yolo11s_416_adamw/args.yaml",
+      "size_bytes": 2182,
+      "last_modified": "2026-12-04T20:26:02",
+      "sha256": "C8B79BFE6599346BDFEF6133A02CFF7786EF980CDF79692B93F67CF9709A71B3"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp4_yolo11s_416_adamw/exp_summary.json",
+      "size_bytes": 1045,
+      "last_modified": "2026-12-04T20:45:54",
+      "sha256": "33887991477597E29BFAB879C004E59C41273AE32BE5E54AB33B66BE8F4630B6"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp4_yolo11s_416_adamw/weights/best.pt",
+      "size_bytes": 19140762,
+      "last_modified": "2026-12-04T20:38:37",
+      "sha256": "751B840ACF7CA0A27B9151F52A1AA7F1B8DCBBB0A7D901CBFAD3FDC6BD3ECA81"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp4_yolo11s_416_adamw/weights/last.pt",
+      "size_bytes": 19140762,
+      "last_modified": "2026-12-04T20:38:36",
+      "sha256": "9895DB83A33915A38430BB370EC2E42C583E0F5273F74EC5EA09FDC295640C03"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/args.yaml",
+      "size_bytes": 2294,
+      "last_modified": "2026-12-05T11:58:37",
+      "sha256": "E2DCBF4DAC19DEE4A20DE0311FB4255F10414CC6EB4BC40CD6FB06AD8B7BA84D"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/exp_summary.json",
+      "size_bytes": 1162,
+      "last_modified": "2026-12-05T12:10:59",
+      "sha256": "A6AC368670469FE89BA664327DC69957BBA577A76A85E673A8B1B3F912880C54"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best.pt",
+      "size_bytes": 5422341,
+      "last_modified": "2026-12-05T12:10:24",
+      "sha256": "1363BB933F18DC5E5F18322F69870B85229CDEB79903905EAB6A4965B3FD7321"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best_416_openvino_model/best.bin",
+      "size_bytes": 9601752,
+      "last_modified": "2026-12-06T13:24:33",
+      "sha256": "04458810D9F148A94060F27B705E3ABB507E71A68381D6D8067E9558A785C646"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best_416_openvino_model/best.xml",
+      "size_bytes": 363895,
+      "last_modified": "2026-12-06T13:24:33",
+      "sha256": "7342A8C514A1A3445263B8FAC76AD3F11671713AB36264E44840DD92E18DDEEF"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best_416_openvino_model/metadata.yaml",
+      "size_bytes": 605,
+      "last_modified": "2026-12-06T13:24:33",
+      "sha256": "255B3B310FC760FA8E4196603374819FA0B1970DC65FA4C812AC92DA59B10130"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/last.pt",
+      "size_bytes": 5422341,
+      "last_modified": "2026-12-05T12:10:24",
+      "sha256": "C81104C6DFC422F03D6EA4D8FA5F1F663C37C8F32D897FF9D3D4157EBC696F95"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp6_yolo26s_416_sgd/args.yaml",
+      "size_bytes": 2487,
+      "last_modified": "2026-12-05T13:16:01",
+      "sha256": "CCC5C627DAA07C2C5838FC098DE1C6DA38EDD25B3AD4BA97FCD3D0E606AC6D0B"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp6_yolo26s_416_sgd/exp_summary.json",
+      "size_bytes": 1161,
+      "last_modified": "2026-12-05T16:01:56",
+      "sha256": "A7EAACA6A289273CB53768A699632EB9F471883D2BF6D23D5D0D88297E469D3F"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp6_yolo26s_416_sgd/weights/best.pt",
+      "size_bytes": 20275333,
+      "last_modified": "2026-12-05T15:59:15",
+      "sha256": "5AF05BED92129D9A81FC75893C55618457C8D4C5C3FA35FB243D6517AD7456AE"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/number_plate/experiments/exp6_yolo26s_416_sgd/weights/last.pt",
+      "size_bytes": 20275333,
+      "last_modified": "2026-12-05T15:59:14",
+      "sha256": "D932CD929C4880CA28066B49B8CEF731E04435252898937B88C9E5C8F86DD052"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/imagenet_vehicle23_mobilenetv3.pt",
+      "size_bytes": 17135137,
+      "last_modified": "2026-12-04T18:39:15",
+      "sha256": "EFAC65F947426DAE3E88C04B2B4343F4D9FFF43CEDACEE1F957F606C36EFC31D"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/rtdetr-l.pt",
+      "size_bytes": 66511432,
+      "last_modified": "2026-12-06T09:53:43",
+      "sha256": "6DE60B10D4BC566F00CDA0F5B4D64AFE4B66D48DC9695D2171EFFB7859D8E73F"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11m.pt",
+      "size_bytes": 40684120,
+      "last_modified": "2026-12-04T17:47:31",
+      "sha256": "D5FFC1A674953A08E11A8D21E022781B1B23A19B730AFC309290BD9FB5305B95"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11n.pt",
+      "size_bytes": 5613764,
+      "last_modified": "2026-12-04T17:28:23",
+      "sha256": "0EBBC80D4A7680D14987A577CD21342B65ECFD94632BD9A8DA63AE6417644EE1"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11n_416.onnx",
+      "size_bytes": 10644300,
+      "last_modified": "2026-12-05T11:45:02",
+      "sha256": "8540818AFCC9E768FB46B12DED46B122A2042AFED803A979899A8684C3E91D9E"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11n_416_openvino_model/metadata.yaml",
+      "size_bytes": 1666,
+      "last_modified": "2026-12-05T11:45:07",
+      "sha256": "D0318D9312B07801459DD36B8368E2D4ABB082E47FF6481BFCF3A3B03C5C2BBC"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11n_416_openvino_model/yolo11n.bin",
+      "size_bytes": 10507896,
+      "last_modified": "2026-12-05T11:45:07",
+      "sha256": "6D387CBB6D0A19E1DF268FF9BE9F87FF922D0A5E036080477773FD2937281AA7"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11n_416_openvino_model/yolo11n.xml",
+      "size_bytes": 319300,
+      "last_modified": "2026-12-05T11:45:07",
+      "sha256": "221C7B08DE9B57AF57CC6C93A3F49628E9823529AE406C43B8F6C2223E011B8A"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11n_640.onnx",
+      "size_bytes": 10741398,
+      "last_modified": "2026-12-05T11:44:52",
+      "sha256": "EAB53F6BFCB3533EFBF161F690757F283C5C5BF70B9B3EFE2A4A9BA464CDAD53"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11n_640_openvino_model/metadata.yaml",
+      "size_bytes": 1666,
+      "last_modified": "2026-12-05T11:44:58",
+      "sha256": "FC236B47D7D58FA491A7E7E82A5F18197AC00B2485D2FA67D6F853979CC43E60"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11n_640_openvino_model/yolo11n.bin",
+      "size_bytes": 10566104,
+      "last_modified": "2026-12-05T11:44:58",
+      "sha256": "C238135E2604164368AC7F734C4CD53E15707D8F927ABC7A275B0F80B792CD73"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11n_640_openvino_model/yolo11n.xml",
+      "size_bytes": 319295,
+      "last_modified": "2026-12-05T11:44:58",
+      "sha256": "770F0663349A68FDCCC2612FB4B2C468F9656553311BD07B6C5A6A6BA8413B0F"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo11s.pt",
+      "size_bytes": 19313732,
+      "last_modified": "2026-12-04T17:29:09",
+      "sha256": "85A76FE86DD8AFE384648546B56A7A78580C7CB7B404FC595F97969322D502D5"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26m.pt",
+      "size_bytes": 44255705,
+      "last_modified": "2026-12-05T11:43:12",
+      "sha256": "401CEA9AB23AD19246FF7744859816BC599F350E93C9DD30367B6F0A0745D0B7"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26n.pt",
+      "size_bytes": 5544453,
+      "last_modified": "2026-12-05T11:41:38",
+      "sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26n_416.onnx",
+      "size_bytes": 9833210,
+      "last_modified": "2026-12-05T11:45:21",
+      "sha256": "30CA8B7AB82241A657F41D80031A16A2B3EEADC65D080C7D0ABBB37A27DB8FBE"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26n_416_openvino_model/metadata.yaml",
+      "size_bytes": 1672,
+      "last_modified": "2026-12-05T11:45:26",
+      "sha256": "709C01675F0CAEE524C30117DEC8D89013C2355789F58BC9F054851F312E972C"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26n_416_openvino_model/yolo26n.bin",
+      "size_bytes": 9678544,
+      "last_modified": "2026-12-05T11:45:26",
+      "sha256": "0993F82E5542F54FCF53DABFA1C34E87B04F0B6A9EB63E14003AB9076438D600"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26n_416_openvino_model/yolo26n.xml",
+      "size_bytes": 364752,
+      "last_modified": "2026-12-05T11:45:26",
+      "sha256": "BB59C1DB56B1D87854348EF440E246C7517034404C3203440B56F7BB1BCC3A89"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26n_640.onnx",
+      "size_bytes": 9930308,
+      "last_modified": "2026-12-05T11:45:11",
+      "sha256": "E301067072B9ED54723255C60B05C44927D7AD0AF5E7DA3E0AB794B7218AAC3F"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26n_640_openvino_model/metadata.yaml",
+      "size_bytes": 1672,
+      "last_modified": "2026-12-05T11:45:17",
+      "sha256": "56731A948716242A257B02BD503AEC28AFA863BD82E840387CAC8A126726E9D2"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin",
+      "size_bytes": 9736752,
+      "last_modified": "2026-12-05T11:45:17",
+      "sha256": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml",
+      "size_bytes": 364755,
+      "last_modified": "2026-12-05T11:45:17",
+      "sha256": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26s.pt",
+      "size_bytes": 20422725,
+      "last_modified": "2026-12-05T11:43:00",
+      "sha256": "646F8BC3FE0A656803D95C294F7852321748CB29D13466A1AF8862E2DB384A1B"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26s_640_openvino_model/metadata.yaml",
+      "size_bytes": 1672,
+      "last_modified": "2026-12-06T13:24:58",
+      "sha256": "DFB2FBAB4531F1317AA57267F198DCCC39C31C6F078EE294AE880087E430E97E"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26s_640_openvino_model/yolo26s.bin",
+      "size_bytes": 38085584,
+      "last_modified": "2026-12-06T13:24:57",
+      "sha256": "BDA4C7CF861FA477B22BC40E061B92A7D1FC9C88961D0D1A1961935B4E76BB6A"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/object_detection/yolo26s_640_openvino_model/yolo26s.xml",
+      "size_bytes": 365501,
+      "last_modified": "2026-12-06T13:24:57",
+      "sha256": "C4639D28F898C2ADCB562D84932D825CE655E49739F22E2D4FB92834A9E94BDB"
+    },
+    {
+      "exists": true,
+      "rel_path": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt",
+      "size_bytes": 57142241,
+      "last_modified": "2026-12-10T17:48:30",
+      "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150"
+    }
+  ],
+  "configuration_files": [
+    {
+      "exists": true,
+      "rel_path": "../.venv/Lib/site-packages/ultralytics/cfg/trackers/bytetrack.yaml",
+      "size_bytes": 856,
+      "last_modified": "2026-12-03T21:26:30",
+      "sha256": "395701D947A749179DEE3E327B1181B730C4CA98E7CAC5A2AB05280AAE573B8B"
+    },
+    {
+      "exists": true,
+      "rel_path": ".venv-uvh-test/Lib/site-packages/ultralytics/cfg/trackers/botsort.yaml",
+      "size_bytes": 1385,
+      "last_modified": "2026-12-10T18:00:56",
+      "sha256": "8CD88930D3BE5557BE0777F384EECFF0A36A7011850FE613FC0A68178BFD5B01"
+    },
+    {
+      "exists": true,
+      "rel_path": ".venv-uvh-test/Lib/site-packages/ultralytics/cfg/trackers/bytetrack.yaml",
+      "size_bytes": 856,
+      "last_modified": "2026-12-10T18:00:56",
+      "sha256": "395701D947A749179DEE3E327B1181B730C4CA98E7CAC5A2AB05280AAE573B8B"
+    },
+    {
+      "exists": true,
+      "rel_path": "datasets/coco/coco2017_val_stratified/data.yaml",
+      "size_bytes": 1364,
+      "last_modified": "2026-12-04T17:28:08",
+      "sha256": "AA3CE4DA0C5892C527044CBA8EE2E832063B28E7EF4AD7E2751C8DECD52BC9BF"
+    },
+    {
+      "exists": true,
+      "rel_path": "datasets/hitl_curated/pending_queue.json",
+      "size_bytes": 2,
+      "last_modified": "2026-12-09T18:51:15",
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "exists": true,
+      "rel_path": "datasets/indian_number_plates/datacluster_eval/data.yaml",
+      "size_bytes": 241,
+      "last_modified": "2026-12-03T21:48:27",
+      "sha256": "8D00736D04EE833963C345F6D77CFDB930AE35641B13C051657B6664D3EEE643"
+    },
+    {
+      "exists": true,
+      "rel_path": "datasets/indian_number_plates/iurs_clean/data.yaml",
+      "size_bytes": 235,
+      "last_modified": "2026-12-03T21:47:52",
+      "sha256": "92AF25F7F41BA5F1C7B212530FDFEA65BD6201A85FE2C7ABB204F3614C332689"
+    },
+    {
+      "exists": true,
+      "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/config/phase5_configuration.json",
+      "size_bytes": 1645,
+      "last_modified": "2026-12-10T21:07:22",
+      "sha256": "C7AA039E671BC8080BDAE8E14911223BA72446E05796F451FB47D2FFD144FB98"
+    }
+  ],
+  "evaluation_scripts": [
+    {
+      "exists": true,
+      "rel_path": "scripts/build_colab_notebook.py",
+      "size_bytes": 21817,
+      "last_modified": "2026-12-05T11:16:44",
+      "sha256": "2085047ED2E01CC94EEEAC2911DAA0D98D6B07E223114A735F0F5EC1CAA2820C"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/build_pdfs_docs.py",
+      "size_bytes": 67203,
+      "last_modified": "2026-12-05T18:53:10",
+      "sha256": "001F05BCDDC419DE1F732D2851B71FD53870463997C3AC9F872E1A419E1D0CA4"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/build_pdfs_handbook.py",
+      "size_bytes": 66852,
+      "last_modified": "2026-12-05T18:52:44",
+      "sha256": "0C82786E173B3A2B278E7FEB7FBD3C4CA565180B0CF16CF9447ED638BD8227F9"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_coco_and_imagenet.py",
+      "size_bytes": 17067,
+      "last_modified": "2026-12-04T18:08:35",
+      "sha256": "0E2E738D8AD1C56A129B18569C36AD20FB8C28897B836D98EA76503B218E3720"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_ocr_and_tracking.py",
+      "size_bytes": 17857,
+      "last_modified": "2026-12-04T21:09:01",
+      "sha256": "AFC7708B7EA968CDDD726E3A7BD93B4B33C5950B8E53ADC780A57C8F8A9D1797"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase10_benchmarks.py",
+      "size_bytes": 13257,
+      "last_modified": "2026-12-05T18:18:29",
+      "sha256": "29D5C2B1155B3963C2B88D2808B85382309D205BF85D29FDFDE5B6D09911473A"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase2_3_yolo26_and_accel.py",
+      "size_bytes": 10198,
+      "last_modified": "2026-12-05T11:45:54",
+      "sha256": "6BECDA70F3DEF0E0FC5471608A56FCA7AE5AF076909AFA376BF55AA7BF682284"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase2_benchmark.py",
+      "size_bytes": 19179,
+      "last_modified": "2026-12-05T19:24:55",
+      "sha256": "D8A99275A5EAAE161A240F98B988151BC0BF43E32CF09CD63B3EEA52AF53EF85"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase3_rtdetr_vs_yolo.py",
+      "size_bytes": 10629,
+      "last_modified": "2026-12-06T09:55:57",
+      "sha256": "02C98105C81F7F9ABA7076C0A5A3284FD9956DC1AAB88C2E23A702D32D8B02C4"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase4_audit_and_eval.py",
+      "size_bytes": 24594,
+      "last_modified": "2026-12-06T10:57:43",
+      "sha256": "92E92146C33F0C12A9D840DCB7FD533595AF58C854499DAB9EE328C9E50FA9A0"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase4_plate_yolo26.py",
+      "size_bytes": 18302,
+      "last_modified": "2026-12-05T13:12:40",
+      "sha256": "7A1AD03D6A9FE01498A18548A93FC61261C3B6D4D3DAB8A8ACC5F350D00E29CE"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase5_ocr_benchmark.py",
+      "size_bytes": 8320,
+      "last_modified": "2026-12-05T17:17:43",
+      "sha256": "673C53117056866DDABA1A91057C63EE93ADB50257F7C9E3398749EDDD9EE534"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase_d_full_validation.py",
+      "size_bytes": 34658,
+      "last_modified": "2026-12-06T15:05:19",
+      "sha256": "AD738CA8412A2A13A537C9CC6200A988AA241D9157B6846E459276627B9B2662"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase_e_ocr_ablations.py",
+      "size_bytes": 15260,
+      "last_modified": "2026-12-06T18:27:34",
+      "sha256": "E861342EE1D6F57280C8BB07B316C03DBC0EA0E8966314A7AC42E0454FE01698"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase_e_ocr_baseline_and_eval.py",
+      "size_bytes": 23226,
+      "last_modified": "2026-12-06T20:46:48",
+      "sha256": "B797ED513D04D2A3956B62CAAD9FA47ACDBE0017A1880DF3EE9AD48B4BEC9B28"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase_f211_lowlight.py",
+      "size_bytes": 55033,
+      "last_modified": "2026-12-07T18:44:20",
+      "sha256": "AA9FE1641CB09344BBE45DC59719CFF99B1E0DAED6609A6BE2F77EE6FDF58BB9"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase_f23_stage_b.py",
+      "size_bytes": 71693,
+      "last_modified": "2026-12-08T17:48:48",
+      "sha256": "F6567E8D0BFCCE3B970A6A2386C104308707F571BE72A0BB9C0836D094ABCCC8"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase_f23_stage_b_paired.py",
+      "size_bytes": 14902,
+      "last_modified": "2026-12-08T17:48:49",
+      "sha256": "1C009FCDB2B36BC89A7FB423FA08E88668FC29C1004F74D39A18CEE4E2F30668"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase_f23_stage_c.py",
+      "size_bytes": 58249,
+      "last_modified": "2026-12-08T18:10:15",
+      "sha256": "73CD56BAA32731D705781F54070E9342FFACA977EBABB69046B531FE3851C649"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase_igpu_audit_bench.py",
+      "size_bytes": 26669,
+      "last_modified": "2026-12-06T11:15:08",
+      "sha256": "2F5A4965E3E9E3E65A171F273A0FDB976E687FDB9F5AD40089A2D3DAA2B630EA"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_phase_igpu_pipeline_bench.py",
+      "size_bytes": 17502,
+      "last_modified": "2026-12-06T11:44:40",
+      "sha256": "996F1DFCE3F997DED773C2870A9C44D39FF244EDE2ADFA40712FBCCA3659C860"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/exp_plate_detector.py",
+      "size_bytes": 9485,
+      "last_modified": "2026-12-04T20:45:51",
+      "sha256": "098D62721D36022E48BC491AF4F0A4CADB9F9E2848844893CC9F4F014790167F"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/generate_diagrams.py",
+      "size_bytes": 14521,
+      "last_modified": "2026-12-03T21:55:19",
+      "sha256": "11037455A908892BB45A4F246C1CB5475ED4D96D7288129B50AF5FCC323EA788"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/generate_plots.py",
+      "size_bytes": 28828,
+      "last_modified": "2026-12-05T18:29:18",
+      "sha256": "00DA89B4775F94F3AA46FD9B15060FD082EE25363370145667952D4F6BAF3108"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/pdf_utils.py",
+      "size_bytes": 22357,
+      "last_modified": "2026-12-05T18:48:25",
+      "sha256": "BC6D0A0CCE2CD669326231D5F930493E3718A291C728594A5324EF1A5B100024"
+    },
+    {
+      "exists": true,
+      "rel_path": "scripts/prepare_datasets.py",
+      "size_bytes": 19940,
+      "last_modified": "2026-12-03T21:40:56",
+      "sha256": "12FA3F05D2B0113A7E5C8D607BF89C724EF5B1E8874980214A0797D774EF914D"
+    }
+  ],
+  "test_files": [
+    {
+      "exists": true,
+      "rel_path": "tests/test_f2_1_2_e5b_integration.py",
+      "size_bytes": 6825,
+      "last_modified": "2026-12-07T19:01:23",
+      "sha256": "9BF911A98762D68F7700B1833203FEC457EDEE219848A82F4507110A1B3042C9"
+    },
+    {
+      "exists": true,
+      "rel_path": "tests/test_f2_1_gpu_execution_integrity.py",
+      "size_bytes": 8781,
+      "last_modified": "2026-12-07T17:40:11",
+      "sha256": "F64F39BFE2B7A9C78D1CAE147E554077C28DC01D7D536322B50A77977AE27796"
+    },
+    {
+      "exists": true,
+      "rel_path": "tests/test_f2_2_ocr_memory_hygiene.py",
+      "size_bytes": 9420,
+      "last_modified": "2026-12-07T19:19:59",
+      "sha256": "45FC481093A8224DA8115A4B1332D97A02937963F94E56E9015147C854913184"
+    },
+    {
+      "exists": true,
+      "rel_path": "tests/test_f2_4_1_session_lifecycle.py",
+      "size_bytes": 16178,
+      "last_modified": "2026-12-08T22:08:39",
+      "sha256": "59F127B3CA8A77FDF00FCF00B6DA7E52FE46862541F4EE0138F8C9BEF99DCEF1"
+    },
+    {
+      "exists": true,
+      "rel_path": "tests/test_f2_4_2_cache_correctness.py",
+      "size_bytes": 20602,
+      "last_modified": "2026-12-09T18:28:13",
+      "sha256": "0B76254E6AD5DD4DA7EC79295C904B03584C9B35CAC3B270C1258CBF6B3ED7BD"
+    },
+    {
+      "exists": true,
+      "rel_path": "tests/test_intel_gpu_backend.py",
+      "size_bytes": 16449,
+      "last_modified": "2026-12-06T20:39:06",
+      "sha256": "E9DE7EC84934B4180D6FF2A50EAB39CD260A6D738A0AB3BB17BED383FF249A70"
+    },
+    {
+      "exists": true,
+      "rel_path": "tests/test_ocr_phase_e.py",
+      "size_bytes": 11993,
+      "last_modified": "2026-12-06T20:41:59",
+      "sha256": "397D728BD52D8F4DFA8D429DEE017A82CF7D618195657C89048ED1F5AFA14404"
+    },
+    {
+      "exists": true,
+      "rel_path": "tests/test_system.py",
+      "size_bytes": 4595,
+      "last_modified": "2026-12-05T19:27:57",
+      "sha256": "1A54BB3F68C71D4FFDCA58FE55B3B3C28E4C492B652E7443CFF825E95B69D758"
+    },
+    {
+      "exists": true,
+      "rel_path": "tests/test_visionguard_api.py",
+      "size_bytes": 8118,
+      "last_modified": "2026-12-05T19:27:45",
+      "sha256": "AA417903A35ACE1312E7DCB864D6DEC989B639D841204E95E7A86046EDD006A8"
+    }
+  ],
+  "datasets_media": {
+    "source_videos": [
+      {
+        "exists": true,
+        "rel_path": "datasets/sample_videos/multi_vehicle_indian_street_gt.mp4",
+        "size_bytes": 997603,
+        "last_modified": "2026-12-04T21:11:09",
+        "sha256": "5E3383DFBD3C25B501CB8A5E78C7B7D46A85DAA8C3270F1327C8F4525D040ADC",
+        "width": 960,
+        "height": 576,
+        "fps": 15.0,
+        "header_frame_count": 75,
+        "duration_s": 5.0,
+        "sample_gray_mean_luma": [
+          116.9,
+          135.5,
+          129.4
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/sample_videos/real_traffic_sample.mp4",
+        "size_bytes": 2811553,
+        "last_modified": "2026-12-04T21:26:55",
+        "sha256": "D31E0EBF194CC16E50EEA784E7C3B0B1BB7976A4FB9B3FEC26CB92A6704CCA34",
+        "width": 768,
+        "height": 432,
+        "fps": 12.5,
+        "header_frame_count": 377,
+        "duration_s": 30.16,
+        "sample_gray_mean_luma": [
+          114.2,
+          114.8,
+          109.2
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796475786_13654799_1920_1080_30fps.mp4",
+        "size_bytes": 29231466,
+        "last_modified": "2026-12-05T18:33:06",
+        "sha256": "BB0DAFBA7C4B99E73BC3154998FCAD4ABE637059915D6AD89B19220DC19F6312",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "header_frame_count": 625,
+        "duration_s": 20.83,
+        "sample_gray_mean_luma": [
+          96.4,
+          96.3,
+          97.3
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796564971_13654799_1920_1080_30fps.mp4",
+        "size_bytes": 29231466,
+        "last_modified": "2026-12-06T19:19:31",
+        "sha256": "BB0DAFBA7C4B99E73BC3154998FCAD4ABE637059915D6AD89B19220DC19F6312",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "header_frame_count": 625,
+        "duration_s": 20.83,
+        "sample_gray_mean_luma": [
+          96.4,
+          96.3,
+          97.3
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796823284_13654799_1920_1080_30fps.mp4",
+        "size_bytes": 29231466,
+        "last_modified": "2026-12-09T19:04:44",
+        "sha256": "BB0DAFBA7C4B99E73BC3154998FCAD4ABE637059915D6AD89B19220DC19F6312",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "header_frame_count": 625,
+        "duration_s": 20.83,
+        "sample_gray_mean_luma": [
+          96.4,
+          96.3,
+          97.3
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796823420_14571103_3840_2160_60fps.mp4",
+        "size_bytes": 81479163,
+        "last_modified": "2026-12-09T19:07:00",
+        "sha256": "211207F2E3D1AA6DC0219259F2B720D230CF60D000CAB0BB3B6ACDF60B1C61B7",
+        "width": 3840,
+        "height": 2160,
+        "fps": 60.0,
+        "header_frame_count": 750,
+        "duration_s": 12.5,
+        "sample_gray_mean_luma": [
+          118.2,
+          118.0,
+          134.5
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796823548_15035729_2160_3840_30fps.mp4",
+        "size_bytes": 42319001,
+        "last_modified": "2026-12-09T19:09:08",
+        "sha256": "5C458DD5BA0715DF36CE69B046CE90F8CFBA9D958AE135EC3DA1C888F4F05F71",
+        "width": 2160,
+        "height": 3840,
+        "fps": 30.0,
+        "header_frame_count": 383,
+        "duration_s": 12.77,
+        "sample_gray_mean_luma": [
+          140.0,
+          133.2,
+          136.9
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796823640_15035729_2160_3840_30fps.mp4",
+        "size_bytes": 42319001,
+        "last_modified": "2026-12-09T19:10:40",
+        "sha256": "5C458DD5BA0715DF36CE69B046CE90F8CFBA9D958AE135EC3DA1C888F4F05F71",
+        "width": 2160,
+        "height": 3840,
+        "fps": 30.0,
+        "header_frame_count": 383,
+        "duration_s": 12.77,
+        "sample_gray_mean_luma": [
+          140.0,
+          133.2,
+          136.9
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796828350_14386292_2160_3840_30fps.mp4",
+        "size_bytes": 64445908,
+        "last_modified": "2026-12-09T20:29:10",
+        "sha256": "DDEA6F5567EA8D0AC705748B175C536BDC775B4D32410F84D3C0A71A0749F14D",
+        "width": 2160,
+        "height": 3840,
+        "fps": 30.0,
+        "header_frame_count": 215,
+        "duration_s": 7.17,
+        "sample_gray_mean_luma": [
+          107.8,
+          104.9,
+          103.9
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796828468_13275503_3840_2160_30fps.mp4",
+        "size_bytes": 62445506,
+        "last_modified": "2026-12-09T20:31:08",
+        "sha256": "6C739296AE47B9A260E190E3CACEAB782F7F2EBF3DD7ECAA9E3F6E59F259C618",
+        "width": 3840,
+        "height": 2160,
+        "fps": 30.0,
+        "header_frame_count": 610,
+        "duration_s": 20.33,
+        "sample_gray_mean_luma": [
+          116.1,
+          117.5,
+          122.3
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796828791_13269027_3840_2160_30fps.mp4",
+        "size_bytes": 37218014,
+        "last_modified": "2026-12-09T20:36:31",
+        "sha256": "9D87C61E8334C7205CDDEFE4C280BE2D74B70592C7586E6588B0C725B795B6A7",
+        "width": 3840,
+        "height": 2160,
+        "fps": 30.0,
+        "header_frame_count": 299,
+        "duration_s": 9.97,
+        "sample_gray_mean_luma": [
+          113.9,
+          109.0,
+          109.5
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796829077_13269027_3840_2160_30fps.mp4",
+        "size_bytes": 37218014,
+        "last_modified": "2026-12-09T20:41:17",
+        "sha256": "9D87C61E8334C7205CDDEFE4C280BE2D74B70592C7586E6588B0C725B795B6A7",
+        "width": 3840,
+        "height": 2160,
+        "fps": 30.0,
+        "header_frame_count": 299,
+        "duration_s": 9.97,
+        "sample_gray_mean_luma": [
+          113.9,
+          109.0,
+          109.5
+        ]
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/videos/1796913707_13275503_3840_2160_30fps.mp4",
+        "size_bytes": 62445506,
+        "last_modified": "2026-12-10T20:11:47",
+        "sha256": "6C739296AE47B9A260E190E3CACEAB782F7F2EBF3DD7ECAA9E3F6E59F259C618",
+        "width": 3840,
+        "height": 2160,
+        "fps": 30.0,
+        "header_frame_count": 610,
+        "duration_s": 20.33,
+        "sample_gray_mean_luma": [
+          116.1,
+          117.5,
+          122.3
+        ]
+      }
+    ],
+    "uploaded_images": [
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/images/Datacluster_number_plates (22).jpg",
+        "size_bytes": 4168282,
+        "last_modified": "2026-12-08T19:22:40",
+        "sha256": "607667100FED6A985FAD27BF141BCDD454394A7D6A7B3C65E5AADB997CF6CD46",
+        "width": 3000,
+        "height": 4000,
+        "gray_mean_luma": 117.3
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/images/dc_auto_image_000021_bMXgvtud5K.jpg",
+        "size_bytes": 1712798,
+        "last_modified": "2026-12-09T18:53:38",
+        "sha256": "7DC484B8B1D7FAEC132EB5A48B8F24FB34EDA59F82A370190EFC4708FA8589B4",
+        "width": 2448,
+        "height": 3264,
+        "gray_mean_luma": 132.0
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/images/istockphoto-1247667822-612x612.jpg",
+        "size_bytes": 81164,
+        "last_modified": "2026-12-05T18:41:27",
+        "sha256": "1F0087E5BC1E260D7A6974AFDBCE2C8AD115BF4524588BA24CBDC317D396DCE6",
+        "width": 612,
+        "height": 408,
+        "gray_mean_luma": 131.0
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/images/sample.jpg",
+        "size_bytes": 1501896,
+        "last_modified": "2026-12-09T18:50:52",
+        "sha256": "E4E294F457B4EB219E5FD8F59D09703419BB64884183F66B910AA7DCE453E53C",
+        "width": 3000,
+        "height": 4000,
+        "gray_mean_luma": 117.3
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/images/sample.png",
+        "size_bytes": 13425024,
+        "last_modified": "2026-12-09T18:50:57",
+        "sha256": "96261C3D90628EACA4E2E15180562CB37A5C169675EEFEA39D7D8DCD3C42F915",
+        "width": 3000,
+        "height": 4000,
+        "gray_mean_luma": 117.3
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/images/sample.webp",
+        "size_bytes": 1282164,
+        "last_modified": "2026-12-09T18:51:05",
+        "sha256": "B8D30918BDCA9BBE606DC57CAB7035B6A00D75ED3BE7A83AD059FC69002FA2AC",
+        "width": 3000,
+        "height": 4000,
+        "gray_mean_luma": 117.4
+      },
+      {
+        "exists": true,
+        "rel_path": "datasets/uploaded_media/images/street-scene-showing-people-traffic-bangalore-karnataka-india-march-447599603.webp",
+        "size_bytes": 98618,
+        "last_modified": "2026-12-05T18:42:30",
+        "sha256": "C3AF7843BA8C2DCEC5251D2940337EC86032C52EF280CC7296F29D3DD6BBA5B0",
+        "width": 800,
+        "height": 533,
+        "gray_mean_luma": 100.3
+      }
+    ]
+  },
+  "historical_phase_artifacts": {
+    "phase1_baseline": [
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/uvh26_detections.json",
+        "size_bytes": 45034,
+        "last_modified": "2026-12-10T18:09:41",
+        "sha256": "89EF05ADB4EAB3C115C52E3852B5BACCE11064982CD05A7D99F3424C203FFD5A"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/uvh26_test_report.txt",
+        "size_bytes": 11710,
+        "last_modified": "2026-12-10T18:11:37",
+        "sha256": "AD473A3A2E167FCE2361EA1D0D06C36373862C09AAED81CE7D2395B290BC304F"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/uvh26_test_result.jpg",
+        "size_bytes": 328960,
+        "last_modified": "2026-12-10T18:09:39",
+        "sha256": "FA57B4F4D53EEC7B0108BD864EDD83050C2F0A66693DAE9DC5486B269DD4EF89"
+      }
+    ],
+    "intel_gpu_export": [
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/intel_gpu/gpu_fp16_conf010.jpg",
+        "size_bytes": 359451,
+        "last_modified": "2026-12-10T18:35:52",
+        "sha256": "906A88CF4ACE175D966DB5ADD7366A86535D8D2E0E851352661186F753997028"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/intel_gpu/gpu_fp16_conf015.jpg",
+        "size_bytes": 356171,
+        "last_modified": "2026-12-10T18:35:52",
+        "sha256": "6A17233DEB60F988437552B41F249FF66BCF015D74199AF3B1398E560BF5C8BA"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S.pt",
+        "size_bytes": 57142241,
+        "last_modified": "2026-12-10T17:48:30",
+        "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/metadata.yaml",
+        "size_bytes": 704,
+        "last_modified": "2026-12-10T18:34:27",
+        "sha256": "B62E5466CDA253E2FAAC14B7F27CCF7063487326DEED7B65E88055B9879D5C33"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.bin",
+        "size_bytes": 18887152,
+        "last_modified": "2026-12-10T18:34:26",
+        "sha256": "1CBD05F8940A4C52EB6F822E48958AC0700B0ED9E780D15070669FE8FA7D932C"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.xml",
+        "size_bytes": 431369,
+        "last_modified": "2026-12-10T18:34:26",
+        "sha256": "C0DA0C9A4D6F8121F2FF68469D62C5098B1B724ECF96FD2299C1E9DB26C463C9"
+      }
+    ],
+    "phase2": [
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase2/confidence_comparison.json",
+        "size_bytes": 135613,
+        "last_modified": "2026-12-10T18:26:03",
+        "sha256": "47223828BC82509020ADFF889E3A3F2C235CC7C5BA330B7411E96A9EF6874D81"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase2/duplicate_analysis.jpg",
+        "size_bytes": 451159,
+        "last_modified": "2026-12-10T18:39:01",
+        "sha256": "15A649D062F8511BC1510B4AE2A2F58EEB9B1313498ABC27B51807D0CE61BD1D"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase2/gpu_benchmark.json",
+        "size_bytes": 257188,
+        "last_modified": "2026-12-10T18:35:52",
+        "sha256": "290C2E7E7788F2F76CDAFB2DBFAAD267A4D2A86FB12F21A0FC4D5FD25B57AD5B"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase2/nms_comparison.json",
+        "size_bytes": 284705,
+        "last_modified": "2026-12-10T18:17:33",
+        "sha256": "CF8F76F8FC6D8D10311961333EBF9CB4A148526D0F45A3BC5FA673AB5BB00F77"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase2/phase2_comparison.jpg",
+        "size_bytes": 715627,
+        "last_modified": "2026-12-10T18:39:01",
+        "sha256": "599315D2212D4C59E5F0D39165AF0442EF2AD65FFF3792304117150BB40E455B"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase2/phase2_recommendation.txt",
+        "size_bytes": 6294,
+        "last_modified": "2026-12-10T18:40:55",
+        "sha256": "0D8F40A374DAF5694CF9A28D7E57556A0D2C46BB9B2580C9B6E53644B12F1740"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase2/phase2_report.txt",
+        "size_bytes": 23234,
+        "last_modified": "2026-12-10T18:41:33",
+        "sha256": "B178C3F415995E2ACDBFC5275AD92EFF37DA8365F7825581A48B88B0F2237D31"
+      }
+    ],
+    "phase3": [
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/classification_flicker_example.jpg",
+        "size_bytes": 359986,
+        "last_modified": "2026-12-10T19:01:27",
+        "sha256": "4C6BEBA39BF7E5996D69CDB6F8AF67EA572A893F67755E3FA4C4EDE2A44A7240"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/contact_sheet_frames.jpg",
+        "size_bytes": 944881,
+        "last_modified": "2026-12-10T19:01:06",
+        "sha256": "170B23A0C539F53E8FB015718C259C854A0C44273BEB60EA14CF5585E643B199"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/gpu_sustained_benchmark.json",
+        "size_bytes": 12652,
+        "last_modified": "2026-12-10T18:56:26",
+        "sha256": "564866A90620BB83B1DB1DE8ECE13DC12B608FB859202C60D34656F1F5B9CFAE"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/missed_distant_vehicles_example.jpg",
+        "size_bytes": 277783,
+        "last_modified": "2026-12-10T19:01:27",
+        "sha256": "5251F314E5567A310FCCA393CD4B5F90EED0C12DAE6251E94553CAB2E23584CB"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/multiframe_detections_conf010.json",
+        "size_bytes": 8839195,
+        "last_modified": "2026-12-10T18:55:27",
+        "sha256": "942FA49B0A931B94201FFBD59CED801408533C4E9E0B45FDDDB7174CE4FEB631"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/multiframe_detections_conf015.json",
+        "size_bytes": 7855605,
+        "last_modified": "2026-12-10T18:56:13",
+        "sha256": "DD24C13115253371B226B5C3FAFA4C7188734497CFF729C71AE6D8D1C25EFE9E"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/phase3_comparison.jpg",
+        "size_bytes": 1357734,
+        "last_modified": "2026-12-10T19:01:06",
+        "sha256": "07682E47663EE40021D27EB0DD9E398C57A2475214CE7E38B3D99DDE453C7B04"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/phase3_recommendation.txt",
+        "size_bytes": 7958,
+        "last_modified": "2026-12-10T19:03:01",
+        "sha256": "FAD1B36552301FEF7D39219A106E842B17CB0CFCA1C0D919988CDF36691F7C85"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/phase3_report.txt",
+        "size_bytes": 16924,
+        "last_modified": "2026-12-10T19:02:39",
+        "sha256": "96D92D5BEEE5D14AA9622BADBAE91BE695D89ED5B98E92A8F5326B994B31FA70"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/three_wheeler_tracking_example.jpg",
+        "size_bytes": 394179,
+        "last_modified": "2026-12-10T19:01:27",
+        "sha256": "71D9DC4EED9F1FFC1F5138DD825B88D075A7679439D7332E8575DB04E2D4BBFF"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/track_fragmentation_example.jpg",
+        "size_bytes": 311961,
+        "last_modified": "2026-12-10T19:01:27",
+        "sha256": "4F8D89450A2DD84C066734D53BD3340722ABA17CF9C9E87B85CB64EEF4F93A63"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/tracking_conf010.json",
+        "size_bytes": 11976977,
+        "last_modified": "2026-12-10T18:57:58",
+        "sha256": "980E7DA6B3EB9FBF4A741FF3B412788A248E7DD8DE1D000038F6F0F954B3D1E5"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/tracking_conf015.json",
+        "size_bytes": 11519116,
+        "last_modified": "2026-12-10T18:58:12",
+        "sha256": "2C9E39C84310A19BD973420BC2E2F4DB71022686105096CB8F343C7CE227075F"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/tracking_visualization_conf010.mp4",
+        "size_bytes": 37882616,
+        "last_modified": "2026-12-10T19:00:56",
+        "sha256": "F6430C788441632AF09123E497A837F77A28F42FCB8E958721794E4BEA9732FA"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/tracking_visualization_conf015.mp4",
+        "size_bytes": 37391434,
+        "last_modified": "2026-12-10T19:01:06",
+        "sha256": "455C5FCC47C5C3FADD86A1CC1D21BA55841B012969465E8D17B0B77992114A36"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase3/two_wheeler_tracking_example.jpg",
+        "size_bytes": 274049,
+        "last_modified": "2026-12-10T19:01:27",
+        "sha256": "C9CD541279699D9EC45372F17498825296D2031C146117DC49586EFADDCAC3FA"
+      }
+    ],
+    "phase4": [
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/classification_stability.json",
+        "size_bytes": 76781,
+        "last_modified": "2026-12-10T20:26:58",
+        "sha256": "EC3C9AE3DCB3A69283D47B19F43E5AE880BE27CCFFBD344725DFD0E5BEBFBF98"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/duplicate_suppression.json",
+        "size_bytes": 31889,
+        "last_modified": "2026-12-10T20:32:23",
+        "sha256": "51D076A3A16002A71497CD7B0140F49FEE1634F0A3CF7692F1372090D01514A4"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/exp1_classification_stabilization.jpg",
+        "size_bytes": 279404,
+        "last_modified": "2026-12-10T20:47:07",
+        "sha256": "D103F1DDD8A0491E1EC4CAE7B50171A99E0544CB0FF8C8BF2C3B64DE7A5535FA"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/exp2_duplicate_suppression.jpg",
+        "size_bytes": 131607,
+        "last_modified": "2026-12-10T20:47:07",
+        "sha256": "279173C78A81635E9C2A0D8ECC7C5B4C3F7CEB8BA0E8561A201C9B3EDBD23CFE"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/exp3_tracking_optimization.jpg",
+        "size_bytes": 269438,
+        "last_modified": "2026-12-10T20:47:07",
+        "sha256": "6416CC5710DBDD2B5A4EC321C6AA04030A4750E115CCF2CAC1E33AF32B7C2E44"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/exp4_gpu_latency_analysis.jpg",
+        "size_bytes": 126886,
+        "last_modified": "2026-12-10T20:47:09",
+        "sha256": "2A3A758D75767EADD5B565BA09B5B8202465C75384E208950F9464668B694025"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/gpu_latency_analysis.json",
+        "size_bytes": 524828,
+        "last_modified": "2026-12-10T20:44:41",
+        "sha256": "3F7E2AC05CC75E4A709A69D9026367093CEB68A4A7086B0563A818583A28C0CB"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/phase4_comparison.json",
+        "size_bytes": 3428,
+        "last_modified": "2026-12-10T20:46:25",
+        "sha256": "135A0F89676109D567BA5B5BDB275FB5820277F47969F95C3A6A8630323B6115"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/phase4_comparison_baseline_vs_optimized.mp4",
+        "size_bytes": 75171295,
+        "last_modified": "2026-12-10T20:46:50",
+        "sha256": "96C2FFAF69E53C3A07590DE04B58B6436506FADE56F885E0BCE068DBFEDE8481"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/phase4_comparison_snapshot.jpg",
+        "size_bytes": 1356227,
+        "last_modified": "2026-12-10T20:46:50",
+        "sha256": "611B5EEE9846CF7EB0C6C4F2C644FD5801C27D2FEDE5E75F1336708ECD493475"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/phase4_optimized_conf010.mp4",
+        "size_bytes": 37216127,
+        "last_modified": "2026-12-10T20:46:50",
+        "sha256": "E7D5AD2FD9EAE973FFDED9C67EB61BF6D385CC207560F7E0E6197D17000CB113"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/phase4_recommendation.txt",
+        "size_bytes": 7108,
+        "last_modified": "2026-12-10T20:50:02",
+        "sha256": "67A0A6A8958D6C1CBCA02CFE65FA8F882C6153055A600086A7E215C6223DDBD2"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/phase4_report.txt",
+        "size_bytes": 16720,
+        "last_modified": "2026-12-10T20:48:33",
+        "sha256": "23FA03980607A48B144DB8B20628F567DAE722CE0F617C7BDA06CE55BEFB3973"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase4/tracking_optimization.json",
+        "size_bytes": 30966,
+        "last_modified": "2026-12-10T20:36:18",
+        "sha256": "8932E4E1E4D7B981DF6C032D2C5852BE11E31CEBDD45A3BF898C3CD2F769C4D1"
+      }
+    ],
+    "phase5_run_20261210_210034": [
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/benchmarks/gpu_benchmark_conf010.json",
+        "size_bytes": 57434,
+        "last_modified": "2026-12-10T21:15:49",
+        "sha256": "E7AB262ECC2DBE0F0D6FCA313D502BC77CF5D8CBB2A73645B393A4619AE3280A"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/benchmarks/gpu_benchmark_conf015.json",
+        "size_bytes": 54975,
+        "last_modified": "2026-12-10T21:21:05",
+        "sha256": "6965650A5F4704C1C8B001EAF63E47F4E288BDC123D9B303AC82818F7C131F52"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/benchmarks/gpu_telemetry.json",
+        "size_bytes": 78906,
+        "last_modified": "2026-12-10T21:37:27",
+        "sha256": "9862DA8A5EAB9D07A8CA99F2590F7180013597459FC9EEB832C7F0DD95FA7F5A"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/classification/classification_stability_conf010.json",
+        "size_bytes": 293160,
+        "last_modified": "2026-12-10T21:22:52",
+        "sha256": "DC28BC91687B745DC7315C996FFD8124AAF6A043D71AA5CE3BA0F0B27CEC5D86"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/classification/classification_stability_conf015.json",
+        "size_bytes": 290196,
+        "last_modified": "2026-12-10T21:23:46",
+        "sha256": "0F338DA91CE8572F27364B08920E23F7FFBB5091130F2DF54A1412783DE702B5"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/config/phase5_configuration.json",
+        "size_bytes": 1645,
+        "last_modified": "2026-12-10T21:07:22",
+        "sha256": "C7AA039E671BC8080BDAE8E14911223BA72446E05796F451FB47D2FFD144FB98"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/annotations/gt_audit_candidates.json",
+        "size_bytes": 63053,
+        "last_modified": "2026-12-10T21:24:54",
+        "sha256": "EF63F73B909E8D8FB8D056A7C9E983906A423BBA7FFE02B5D4549FA745278463"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/annotations/manual_gt_annotations.json",
+        "size_bytes": 83097,
+        "last_modified": "2026-12-10T21:29:49",
+        "sha256": "E335002C2E394C5C8635CD60BC29D70B06D2241A58C0E341339FB2F268301A43"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/annotations/track_cls_audit_candidates.json",
+        "size_bytes": 11571,
+        "last_modified": "2026-12-10T21:24:59",
+        "sha256": "35807415CD4B8D0F6CF93C3C0F0FFF1C7CD1EB10B5D23AFA4F718ACF675592C1"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/phase5_dataset_manifest.json",
+        "size_bytes": 17637,
+        "last_modified": "2026-12-10T21:11:23",
+        "sha256": "067B1DE182A3B4BECE29AF512DD01C0695F952661D55364CE1D62728A63EE9E9"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/source_manifest.json",
+        "size_bytes": 17637,
+        "last_modified": "2026-12-10T21:11:23",
+        "sha256": "067B1DE182A3B4BECE29AF512DD01C0695F952661D55364CE1D62728A63EE9E9"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/detections/detections_conf010.json",
+        "size_bytes": 11744661,
+        "last_modified": "2026-12-10T21:15:49",
+        "sha256": "735DDC9E5089AB91D7EF71773490776129F1F217E5E1969352816D9903C88D3D"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/detections/detections_conf015.json",
+        "size_bytes": 10740684,
+        "last_modified": "2026-12-10T21:21:05",
+        "sha256": "831EF54E16CEF62CC3036062C0EF40789C847E9C3C128B7E8DEEC60092D19064"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/classification_flicker_examples.jpg",
+        "size_bytes": 147581,
+        "last_modified": "2026-12-11T17:03:37",
+        "sha256": "A2991235415A01B15B09B182468291EAC37364028E61E259C7747A8318E586E9"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/contact_sheet.jpg",
+        "size_bytes": 467973,
+        "last_modified": "2026-12-11T17:03:37",
+        "sha256": "3568365C0517F703724B1D80BF0F34DEC600DECECB1EB49AD7B594F4275FE68B"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/dense_traffic_examples.jpg",
+        "size_bytes": 191889,
+        "last_modified": "2026-12-11T17:03:37",
+        "sha256": "6D686C1DDF96A527A35095C4E5D2D0B9F939022E5B5695DA768B2D9D5DFC198B"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/distant_vehicle_examples.jpg",
+        "size_bytes": 286656,
+        "last_modified": "2026-12-11T17:03:37",
+        "sha256": "CCC039E5F1CE8D257CFDFD51AADAFD24D55D91F39EC9FCE84E7993183C4538BE"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/duplicate_suppression_examples.jpg",
+        "size_bytes": 430725,
+        "last_modified": "2026-12-10T21:24:59",
+        "sha256": "93271F77593E2DD6E39B78CD768FC63FF837EA52F2B709D4A43A782D21D65EFE"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/gt_audit_batch1_V1.png",
+        "size_bytes": 2077116,
+        "last_modified": "2026-12-10T21:24:54",
+        "sha256": "A74BF8B280E327C0353643AB1BDD6817A8A254ABAC68AF0CF5119E16F72ECCD0"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/gt_audit_batch2_V2.png",
+        "size_bytes": 1931489,
+        "last_modified": "2026-12-10T21:24:54",
+        "sha256": "82C7AE3C7619960E6043290AE614E92E5516A64AAC3CB917FD0057C9509073E2"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/gt_audit_batch3_V3.png",
+        "size_bytes": 1927301,
+        "last_modified": "2026-12-10T21:24:54",
+        "sha256": "47328BC46A7E3C0854EB608B63E5A7E2EF8E1A4B1A401451047BFCA37C86CB98"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/gt_audit_batch4_V4_V5.png",
+        "size_bytes": 1993813,
+        "last_modified": "2026-12-10T21:24:54",
+        "sha256": "E83F5FF7731DFB25CD9C32586D63223EBE9FECB0834EC43A6F0FFF38880177C5"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/gt_audit_batch5_V6_V7.png",
+        "size_bytes": 905555,
+        "last_modified": "2026-12-10T21:24:54",
+        "sha256": "78D0D366F874ADB535FFE9E714D3C6EDD40BDE53FB2B4BDC2B1E842E0BE97399"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/gt_distant_zoom_1.png",
+        "size_bytes": 2629322,
+        "last_modified": "2026-12-10T21:26:29",
+        "sha256": "8A60666707A0D7496BE666B31EE01BFD413B4AF41FBC5CB56F77A978945C8A1B"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/gt_distant_zoom_2.png",
+        "size_bytes": 3363234,
+        "last_modified": "2026-12-10T21:26:30",
+        "sha256": "02CFAFC00066A1A2CBBB51BFE7431F9597778170102105728E70FBD70D42CC02"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/heldout_videos_timelines.jpg",
+        "size_bytes": 691037,
+        "last_modified": "2026-12-10T21:04:59",
+        "sha256": "B85E941F76F4189A6DC4D1543D8353CCEB889C87522B621F35F07AB99F78F75E"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/manual_gt_verified_grid.jpg",
+        "size_bytes": 627938,
+        "last_modified": "2026-12-10T21:29:49",
+        "sha256": "D65BF3E0311F2EF56AC8093D4A3117FB3BB3AD9CB1F6B59E8A88CB5C86FA3D96"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/phase5_comparison.jpg",
+        "size_bytes": 136507,
+        "last_modified": "2026-12-11T17:02:05",
+        "sha256": "CCD953589A368744C6035BB144B7B4063AAEB9AF8B93C44A5565DCB3DB5BB2BC"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/real_traffic_sample_check.jpg",
+        "size_bytes": 65781,
+        "last_modified": "2026-12-10T21:03:00",
+        "sha256": "104A9AA01E3234A6BBD280DC2CFE9611350D4372E945E1F462B611D7B0333FBB"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/three_wheeler_examples.jpg",
+        "size_bytes": 229881,
+        "last_modified": "2026-12-11T17:03:37",
+        "sha256": "8FF7D2AE8A191FFFCF4B3693A54519F497C0A2796AC4C9D45CBE542771BADF13"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/track_cls_audit_part1.jpg",
+        "size_bytes": 732779,
+        "last_modified": "2026-12-10T21:24:59",
+        "sha256": "2F67B132D4367487DFB3637D29738CB97EFE0F943B778EBA1C8733715AE2C970"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/track_cls_audit_part2.jpg",
+        "size_bytes": 625367,
+        "last_modified": "2026-12-10T21:24:59",
+        "sha256": "F73E59AED1140334A74B71BB5894B038EBEEDAEA54BB73DBF59BED3A489AA931"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/track_fragmentation_examples.jpg",
+        "size_bytes": 729428,
+        "last_modified": "2026-12-10T21:24:55",
+        "sha256": "FBD825226BAD18EF76B4AFC50AC4118ABCCB883C8AFAD5FA50D258010B8CD079"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/track_handoff_audit.jpg",
+        "size_bytes": 729428,
+        "last_modified": "2026-12-10T21:24:55",
+        "sha256": "FBD825226BAD18EF76B4AFC50AC4118ABCCB883C8AFAD5FA50D258010B8CD079"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/two_wheeler_examples.jpg",
+        "size_bytes": 183546,
+        "last_modified": "2026-12-11T17:03:37",
+        "sha256": "90E3C85569087FA6370101E99502D50F43DA96FFD43FA0B6AA2DE19EB88EC2DF"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/diagnostic_images/video_inventory_preview.jpg",
+        "size_bytes": 678215,
+        "last_modified": "2026-12-10T21:02:04",
+        "sha256": "14A22740C3E2E65775E3EE9C2156B20FFE9EDE963B6776A77A21F622C5F9F75C"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/logs/typeperf_conf010.csv",
+        "size_bytes": 435391,
+        "last_modified": "2026-12-10T21:15:45",
+        "sha256": "CFC557F6B477DF27533280AC7374358091B606753FE6E3D1182C458A5C0522E4"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/logs/typeperf_conf015.csv",
+        "size_bytes": 423917,
+        "last_modified": "2026-12-10T21:21:01",
+        "sha256": "E7376D8926454CC31875C3BA63A3E3ED75E4CB7A53163B59BD63F6DDA527BE03"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/logs/typeperf_soak_300s.csv",
+        "size_bytes": 627532,
+        "last_modified": "2026-12-10T21:37:23",
+        "sha256": "2435B278A62C8CA60411AFBB5D3826011AAFE71DA23AF2CB8988CF55E60C5C0C"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/reports/detection_metrics.json",
+        "size_bytes": 20214,
+        "last_modified": "2026-12-10T21:30:01",
+        "sha256": "DDAFB34A621200B7240A30E262EE3564530FCD0D46EA8710026254680A7C4159"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/reports/duplicate_suppression_metrics.json",
+        "size_bytes": 206614,
+        "last_modified": "2026-12-10T21:23:46",
+        "sha256": "42D6DEEF2ABB49A0A5F8B7CBEB6B195B3EF0AA819B0617DCE508D6EEED558916"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/reports/phase5_comparison.json",
+        "size_bytes": 4272,
+        "last_modified": "2026-12-11T17:01:59",
+        "sha256": "321201E2FECCA65558F1D2245F313D1B9D93C1848464CE23992B370E0C71A3F3"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/reports/phase5_environment.json",
+        "size_bytes": 1257,
+        "last_modified": "2026-12-10T21:07:22",
+        "sha256": "BC37965E59505098ACF14C54B72FFCA70CA34D64ECBE7BB5F5D2EEC96B73C2A4"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/reports/phase5_recommendation.txt",
+        "size_bytes": 4622,
+        "last_modified": "2026-12-11T17:05:35",
+        "sha256": "BB9AB1DFCA3719F58451D3A562047B82A8098809C61E98C58AC12EA1FB8E69F3"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/reports/phase5_report.txt",
+        "size_bytes": 21212,
+        "last_modified": "2026-12-11T17:05:34",
+        "sha256": "970D5DF8390DD4CEBB048569306DB23F3F4037D9D2CF42FC3A6F0EF5664D5D13"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/reports/track_gt_audit.json",
+        "size_bytes": 9869,
+        "last_modified": "2026-12-10T21:31:00",
+        "sha256": "7C78A1CBAC7A597E5AE84ED9DE813A56528DBBE5D0F0A7D0662DDD82E5404F1D"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/build_and_eval_manual_gt.py",
+        "size_bytes": 22233,
+        "last_modified": "2026-12-10T21:29:45",
+        "sha256": "ACD175DAC36E6D2883E1FAC52039224EC8C25972D1710B87EFFE4388862F7075"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/build_phase5_visuals_and_comparison.py",
+        "size_bytes": 28377,
+        "last_modified": "2026-12-11T17:03:17",
+        "sha256": "4066DE41A76E02DC74590282242C512343DDEEA68D36573E1B62EEDFDB53E1DA"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/inspect_gt_candidates_and_zoom.py",
+        "size_bytes": 3381,
+        "last_modified": "2026-12-10T21:26:25",
+        "sha256": "A1C95C1936A502664389FB761DAAC982507A22C56269EE4E0B779420FD48C756"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/prepare_phase5_datasets.py",
+        "size_bytes": 16694,
+        "last_modified": "2026-12-10T21:07:04",
+        "sha256": "DC77E6852F498907A637CD9E8AE210EC3931D13327307F92F3F126C78FFB58EA"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/render_audit_sheets.py",
+        "size_bytes": 16547,
+        "last_modified": "2026-12-10T21:24:46",
+        "sha256": "14D3A9247ABA997657894A569DCECDD9F3866A992555D43B48DEDB384D13763A"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/run_phase5_gpu_passes.py",
+        "size_bytes": 17814,
+        "last_modified": "2026-12-10T21:17:21",
+        "sha256": "0505373CF7D93EB261E073D6389DFE9A30A0DF45056907884C2C2FCCF86966BC"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/run_phase5_gpu_soak.py",
+        "size_bytes": 12299,
+        "last_modified": "2026-12-10T21:17:22",
+        "sha256": "31127461F39050DD73C7CB8F0D8D23B3D481DFE3FB37F03E816F340D3EF38565"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/run_phase5_postproc_track_class.py",
+        "size_bytes": 24531,
+        "last_modified": "2026-12-10T21:12:13",
+        "sha256": "BBB2F6A089E5E5221419EB28F95EBF375ADDBA0B12BB0B2037B048958A17D884"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/run_phase5_track_gt_audit.py",
+        "size_bytes": 10734,
+        "last_modified": "2026-12-10T21:30:55",
+        "sha256": "58F14F191C9A9AAA8A8DD6B20EEF2639E9571C6F019DDB73F39A891A371D8B7D"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/scripts/step1_manifest_and_parity.py",
+        "size_bytes": 7080,
+        "last_modified": "2026-12-10T21:03:43",
+        "sha256": "D52ABA38519BCE7C27443F93048C19A92500870FB480E4B3249D353A080FB389"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/tracking/tracking_conf010.json",
+        "size_bytes": 12305843,
+        "last_modified": "2026-12-10T21:22:51",
+        "sha256": "7CA31E9B30BA87E922EF38847C289B671B7493E53A7948BCA8AEFC1B8327F330"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/tracking/tracking_conf015.json",
+        "size_bytes": 12019642,
+        "last_modified": "2026-12-10T21:23:46",
+        "sha256": "91AE6B18E7B0DDADB0AE88BAE7F2C869700078AB064BCA41D7213D812298253B"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/tracking/tracking_metrics.json",
+        "size_bytes": 40462,
+        "last_modified": "2026-12-10T21:23:46",
+        "sha256": "ACB1A5424D40A0C8428A2FFC982886E9609729E74965AA35629C1EA873DDE0E3"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/visualizations/annotated_video_conf010.mp4",
+        "size_bytes": 41560179,
+        "last_modified": "2026-12-11T17:01:57",
+        "sha256": "BFB8144C00DC47BDF7C9F2B415B5947CA3E343D3D9BFD7456F27272E2E76A3BD"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/visualizations/annotated_video_conf015.mp4",
+        "size_bytes": 41277224,
+        "last_modified": "2026-12-11T17:01:57",
+        "sha256": "7A6BAF5BB14F9035813927253B7D4CC3B7BFBC89DEDCA7B33243E1674D84002E"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5/run_20261210_210034/visualizations/phase5_comparison_video.mp4",
+        "size_bytes": 38077608,
+        "last_modified": "2026-12-11T17:01:57",
+        "sha256": "C31A75DB11774EE0D739249EFCB1CE537EEC57A42A10AE5E358F6780E0A701B9"
+      }
+    ],
+    "phase5_audit_20261211_173221": [
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/_work/audit_step1_integrity_and_dataset.py",
+        "size_bytes": 14354,
+        "last_modified": "2026-12-11T17:32:58",
+        "sha256": "8BC972B8C9CD2D726554D95CF9B8CB7DC7F4210361A30F5ED41B4ED8F174031F"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/_work/audit_step2_recalc_all_metrics.py",
+        "size_bytes": 31379,
+        "last_modified": "2026-12-11T17:34:13",
+        "sha256": "2042FF08227A1A383E8F5F6781221755BB7D8D5616843FF390379669C3C412F6"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/_work/audit_step3_cross_check_scripts_and_logs.py",
+        "size_bytes": 10675,
+        "last_modified": "2026-12-11T17:40:38",
+        "sha256": "57B7EA6E8A12D5D2FD83DFF95D85C035625808051A3396EBA2E2ED3A85F2C5AF"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/_work/audit_step3_details.json",
+        "size_bytes": 7770,
+        "last_modified": "2026-12-11T17:41:05",
+        "sha256": "3DA88EBE98C8ADEF81FF9B5CA771251E628A26B1BDA7F8C7030A27663F04509E"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/_work/audit_step4_generate_deliverables.py",
+        "size_bytes": 39032,
+        "last_modified": "2026-12-11T17:43:36",
+        "sha256": "AD91AFA9F9F79F25A5E89B2CD02D8CD98CE0F11227B33393C3D6D55659B6A7DE"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/_work/complete_file_inventory.json",
+        "size_bytes": 1245349,
+        "last_modified": "2026-12-11T17:33:54",
+        "sha256": "9D85037C5E76762891F36F0EDBF0D0962E3DF80791EF5733C916491548306CFA"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_audit_findings.json",
+        "size_bytes": 11061,
+        "last_modified": "2026-12-11T17:43:47",
+        "sha256": "FD86B002C2E6C6D9F8E8F5696862C8AEFB892032ED4D23D73A478FF2F40AA8E5"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_audit_recommendation.txt",
+        "size_bytes": 1917,
+        "last_modified": "2026-12-11T17:43:47",
+        "sha256": "9E1E973520658F57EFEA54401CB65C290ABFE352CB6438BE65A92013E3553858"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_audit_report.txt",
+        "size_bytes": 10678,
+        "last_modified": "2026-12-11T17:43:47",
+        "sha256": "63FC3798A0442FCF8F8589A4AE765B16A48B212E16DE92286749538CB665A848"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_audit_sha256_manifest.txt",
+        "size_bytes": 1676,
+        "last_modified": "2026-12-11T17:43:48",
+        "sha256": "7798F634B41EFD10C61C1B63AD8A284F35A1D8B7BE76BD0FA489172592BAB5CD"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_audit_summary.txt",
+        "size_bytes": 1873,
+        "last_modified": "2026-12-11T17:43:47",
+        "sha256": "98C8DF8103995B468D22E9CB455453FFF780A54D7A2EEF2F3EFC7F164D2AE9EC"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_claims_verification.json",
+        "size_bytes": 8917,
+        "last_modified": "2026-12-11T17:43:47",
+        "sha256": "E17ED91538AD8CC5B5AEF8BA00D4473EF79692F2F0481630130EB95610C58B9E"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_dataset_audit.json",
+        "size_bytes": 22268,
+        "last_modified": "2026-12-11T17:37:39",
+        "sha256": "B993A67B8A9F1A023936A8C0794CE32E2254A2929873030DE8EA3CB6BC0907B2"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_gpu_audit.json",
+        "size_bytes": 4472,
+        "last_modified": "2026-12-11T17:39:54",
+        "sha256": "181183695EAF8547734A79621B47FCEE2D83957AAB1858BA48217996BC3FC985"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_integrity_audit.json",
+        "size_bytes": 7042,
+        "last_modified": "2026-12-11T17:43:47",
+        "sha256": "D0463CA02CB6877D8EC9D5DC78A8BB50129A93FCD0F1B81AF0E9F008ADF04B3B"
+      },
+      {
+        "exists": true,
+        "rel_path": "evaluation/uvh26/phase5_audit/audit_20261211_173221/phase5_metrics_recalculated.json",
+        "size_bytes": 37162,
+        "last_modified": "2026-12-11T17:39:54",
+        "sha256": "5735D50448ADF190B483533EB717ED8C588DF8BB859B4D244265700C4B3B9499"
+      }
+    ]
+  }
+}

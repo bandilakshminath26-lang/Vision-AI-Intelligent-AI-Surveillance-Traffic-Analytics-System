@@ -1,0 +1,60 @@
+{
+  "step": "D2_1_B4",
+  "power": {
+    "battery_status": 2,
+    "charge_pct": 93
+  },
+  "ocr_engine_py_sha256": "4d10603caac28d5e6d6299abe93131787397dd9d40520503477d03c89441dc5c",
+  "init_ms": 4307.21,
+  "warmup_ms": 82.03,
+  "datasets": {
+    "lowlight": {
+      "raw_exact": 19,
+      "repaired_exact": 20,
+      "raw_cer": 0.1732,
+      "repaired_cer": 0.1688,
+      "mean_ms": 51.52,
+      "p50_ms": 43.96,
+      "p95_ms": 115.7
+    },
+    "clean": {
+      "raw_exact": 22,
+      "repaired_exact": 23,
+      "raw_cer": 0.0433,
+      "repaired_cer": 0.039,
+      "mean_ms": 31.05,
+      "p50_ms": 28.1,
+      "p95_ms": 61.01
+    },
+    "motion_blur": {
+      "raw_exact": 18,
+      "repaired_exact": 20,
+      "raw_cer": 0.1818,
+      "repaired_cer": 0.1688,
+      "mean_ms": 26.86,
+      "p50_ms": 25.79,
+      "p95_ms": 38.58
+    }
+  },
+  "diffs_vs_c0": 0,
+  "diffs_vs_c1": 0,
+  "gpu_integrity": {
+    "det_gpu_calls": 88,
+    "rec_gpu_calls": 90,
+    "det_gpu_coverage_pct": 100.0,
+    "rec_gpu_coverage_pct": 100.0,
+    "cpu_fallbacks": 0,
+    "rejected_shapes_count": 0
+  },
+  "mem_end": {
+    "ws_mb": 656.6,
+    "peak_ws_mb": 831.29,
+    "priv_mb": 1102.43,
+    "uss_mb": 558.25
+  },
+  "extra": {
+    "b4_classification_agreement": "75/75",
+    "false_positives": 0,
+    "false_negatives": 0
+  }
+}

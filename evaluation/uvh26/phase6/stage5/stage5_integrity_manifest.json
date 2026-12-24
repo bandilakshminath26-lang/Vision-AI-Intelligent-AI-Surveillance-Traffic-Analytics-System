@@ -1,0 +1,158 @@
+{
+  "stage": "Phase 6 - Stage 5 Final Post-Flight Integrity Manifest",
+  "timestamp": "2026-12-22T21:57:16+05:30",
+  "all_protected_checks_passed": true,
+  "protected_stages": {
+    "stage0": {
+      "checked": 277,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage1": {
+      "checked": 60,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage2": {
+      "checked": 65,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage3": {
+      "checked": 103,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage4": {
+      "checked": 59,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    }
+  },
+  "production_assets_unchanged": true,
+  "production_assets": {
+    "requirements.txt": {
+      "exists": true,
+      "sha256": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+      "matches_stage0_baseline": true
+    },
+    "src/pipeline.py": {
+      "exists": true,
+      "sha256": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+      "matches_stage0_baseline": true
+    },
+    "src/object_detector.py": {
+      "exists": true,
+      "sha256": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+      "matches_stage0_baseline": true
+    },
+    "src/object_tracker.py": {
+      "exists": true,
+      "sha256": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+      "matches_stage0_baseline": true
+    },
+    "src/ocr_engine.py": {
+      "exists": true,
+      "sha256": "B5845B280C660D8975769B71FFA08E15E1D422E8332155C8B32B82DEB65034B5",
+      "matches_stage0_baseline": true
+    },
+    "src/image_processor.py": {
+      "exists": true,
+      "sha256": "5FB3D29067ADDEF884A94F38AE0D5688D33930A7F76385E137824E341D60EDF4",
+      "matches_stage0_baseline": true
+    },
+    "src/video_processor.py": {
+      "exists": true,
+      "sha256": "8AE28B44B3E672C4FD5989F1B6CE3FDDFD0F2688CB7E0CFE42D1E5217ED51498",
+      "matches_stage0_baseline": true
+    },
+    "backend/server.py": {
+      "exists": true,
+      "sha256": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+      "matches_stage0_baseline": true
+    },
+    "models/object_detection/yolo26n.pt": {
+      "exists": true,
+      "sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "matches_stage0_baseline": true
+    },
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml": {
+      "exists": true,
+      "sha256": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB",
+      "matches_stage0_baseline": true
+    },
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin": {
+      "exists": true,
+      "sha256": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37",
+      "matches_stage0_baseline": true
+    },
+    "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+      "exists": true,
+      "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+      "matches_stage0_baseline": true
+    },
+    "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.xml": {
+      "exists": true,
+      "sha256": "C0DA0C9A4D6F8121F2FF68469D62C5098B1B724ECF96FD2299C1E9DB26C463C9",
+      "matches_stage0_baseline": true
+    },
+    "evaluation/uvh26/intel_gpu/UVH-26-MV-YOLOv11-S_openvino_model/UVH-26-MV-YOLOv11-S.bin": {
+      "exists": true,
+      "sha256": "1CBD05F8940A4C52EB6F822E48958AC0700B0ED9E780D15070669FE8FA7D932C",
+      "matches_stage0_baseline": true
+    }
+  },
+  "git_identical_to_stage0": true,
+  "git_modified_tracked_files": [
+    "backend/server.py",
+    "frontend/src/App.jsx",
+    "frontend/src/components/LiveView.jsx",
+    "frontend/src/components/SecondaryViews.jsx",
+    "src/image_processor.py",
+    "src/object_tracker.py",
+    "src/ocr_engine.py",
+    "src/pipeline.py",
+    "src/video_processor.py",
+    "tests/test_intel_gpu_backend.py"
+  ],
+  "stage5_deliverables_count": 8,
+  "stage5_deliverables": {
+    "candidate_pipeline_validation.json": {
+      "size_bytes": 6782,
+      "sha256": "98E5747380CA4ABDB8A6B5843B8118B02DFE9D405A17F168EF5769AB3C38293D"
+    },
+    "dataset_split_strategy.md": {
+      "size_bytes": 6150,
+      "sha256": "12951F399AF8814EE5F609763D96FB865D45DEE462B3A033775A92795A5DB4A2"
+    },
+    "group_d_readiness_audit.json": {
+      "size_bytes": 3807,
+      "sha256": "5C180B027FC376AA999F0AC609C5527E70A08ABB2100965C812EE5A78E841A77"
+    },
+    "stage5_execution_log.md": {
+      "size_bytes": 4307,
+      "sha256": "0F7AE389451B6A437716D8F80248F183E82C0F0F0F7946A94270BC0B4D61B618"
+    },
+    "stage5_experiment_protocol.md": {
+      "size_bytes": 5448,
+      "sha256": "76896321316A1829982557AA8C9D0E212DE2C66207A4F176D083B8049066365C"
+    },
+    "stage5_preflight_audit.json": {
+      "size_bytes": 10869,
+      "sha256": "A782D949696CA16A1BF56B92F83D833F9B410451EB40E129A2B6C784AB386222"
+    },
+    "training_readiness_report.md": {
+      "size_bytes": 6250,
+      "sha256": "36E3247F1F8B007AE9DC70DE7E4176E981C5E90C12858AD67BF80A5DFA192FC0"
+    },
+    "v8_data_collection_protocol.md": {
+      "size_bytes": 8423,
+      "sha256": "B856F75234BBF57BF79A955DB4355B0C14705E4C01CB94E27ECB37D0E51D3DD5"
+    }
+  }
+}

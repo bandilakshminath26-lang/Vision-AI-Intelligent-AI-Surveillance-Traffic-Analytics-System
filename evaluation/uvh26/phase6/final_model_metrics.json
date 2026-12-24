@@ -1,0 +1,119 @@
+{
+  "report": "Phase 6 Final Model Selection & Comparative Evaluation Metrics (Section 9)",
+  "selection_date": "2026-12-24",
+  "selected_production_model": {
+    "model_id": "YOLO26n_OpenVINO_FP16_640",
+    "ir_xml": "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml",
+    "ir_bin": "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin",
+    "pt_checkpoint": "models/object_detection/yolo26n.pt",
+    "sha256_xml": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB",
+    "sha256_bin": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37",
+    "sha256_pt": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+    "verified_exec_device": "GPU.0",
+    "fallback_device_supported": "CPU",
+    "production_integration_of_uvh26": "NOT_APPROVED (1/9 acceptance gates passed)"
+  },
+  "primary_research_candidate_retained_for_group_d": {
+    "candidate_id": "EXP_S7_COMB1 + ByteTrack_E3",
+    "checkpoint": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt",
+    "sha256_pt": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+    "ir_models": [
+      "evaluation/uvh26/phase6/stage4/experimental_models/ov_fp16_h544_w960/UVH-26-MV-YOLOv11-S.xml",
+      "evaluation/uvh26/phase6/stage4/experimental_models/ov_fp16_h960_w544/UVH-26-MV-YOLOv11-S.xml"
+    ]
+  },
+  "stage1_holdout_benchmark_gpu_ac_power": {
+    "holdout": "phase6_detection_gt_v1 (44 frames, 1285 vehicles, 58 ignore regions, 97 confounders)",
+    "YOLO26n_PROD_025": {
+      "e2e_ms_mean": 72.263,
+      "e2e_fps": 13.838,
+      "coarse_f1": 0.2440,
+      "coarse_map50": 0.1649,
+      "agnostic_geom_recall": 0.2397,
+      "distant_geom_recall": 0.0303,
+      "confounder_fp_count": 0,
+      "duplicate_fp_count": 17
+    },
+    "YOLO26s_PROD_025": {
+      "e2e_ms_mean": 69.811,
+      "e2e_fps": 14.324,
+      "coarse_f1": 0.3235,
+      "coarse_map50": 0.2093,
+      "agnostic_geom_recall": 0.3463,
+      "distant_geom_recall": 0.0943,
+      "confounder_fp_count": 1,
+      "duplicate_fp_count": 34
+    },
+    "UVH26_BASE_640": {
+      "e2e_ms_mean": 59.073,
+      "e2e_fps": 16.928,
+      "exact_f1": 0.3715,
+      "exact_map50_12supp": 0.1859,
+      "exact_map75_12supp": 0.0346,
+      "coarse_f1": 0.4814,
+      "coarse_map50": 0.3537,
+      "distant_geom_recall": 0.2357,
+      "confounder_fp_count": 26,
+      "duplicate_fp_count": 85
+    },
+    "EXP_S7_COMB1": {
+      "e2e_ms_mean": 73.827,
+      "e2e_fps": 13.545,
+      "exact_f1": 0.3770,
+      "exact_map50_12supp": 0.2114,
+      "exact_map75_12supp": 0.0303,
+      "coarse_f1": 0.4789,
+      "coarse_map50": 0.3522,
+      "distant_geom_recall": 0.2727,
+      "confounder_fp_count": 22,
+      "duplicate_fp_count": 40
+    },
+    "EXP_S7_COMB2_800": {
+      "e2e_ms_mean": 80.935,
+      "e2e_fps": 12.356,
+      "exact_f1": 0.3743,
+      "exact_map50_12supp": 0.2080,
+      "exact_map75_12supp": 0.0377,
+      "coarse_f1": 0.4709,
+      "coarse_map50": 0.3489,
+      "distant_geom_recall": 0.2761,
+      "confounder_fp_count": 25,
+      "duplicate_fp_count": 38
+    },
+    "EXP_S7_COMB1_E3_TRACKED": {
+      "combined_mean_ms": 80.489,
+      "combined_fps": 12.424,
+      "exact_f1": 0.3913,
+      "exact_map50_12supp": 0.1944,
+      "exact_map75_12supp": 0.0251,
+      "coarse_f1": 0.4771,
+      "coarse_map50": 0.3109,
+      "distant_geom_recall": 0.2626,
+      "confounder_fp_count": 13,
+      "duplicate_fp_count": 17
+    }
+  },
+  "anpr_and_stability_evidence": {
+    "ocr_e5b_gpu_100pct": true,
+    "datacluster_ocr_25": {
+      "clean_exact": 23,
+      "clean_cer": 0.0390,
+      "lowlight_exact": 20,
+      "motion_blur_exact": 20,
+      "cpu_fallback_calls": 0,
+      "rejected_shapes": 0
+    },
+    "phase_e_600s_stability": {
+      "duration_sec": 600.0,
+      "frames_processed": 3618,
+      "errors_count": 0,
+      "peak_rss_mb": 1318.8,
+      "rss_end_mb": 506.6
+    },
+    "stage6_440frame_soak": {
+      "inferences": 440,
+      "e2e_fps": 13.699,
+      "rss_drift_mb": -0.7
+    }
+  }
+}

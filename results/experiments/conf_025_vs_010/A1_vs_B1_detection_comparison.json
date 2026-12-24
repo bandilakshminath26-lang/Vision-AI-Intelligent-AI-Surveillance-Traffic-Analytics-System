@@ -1,0 +1,1517 @@
+{
+  "experiment": "Experiment A - Single-Frame Detection (conf=0.25 vs conf=0.10)",
+  "power_status": {
+    "BatteryStatus": 2,
+    "EstimatedChargeRemaining": 100
+  },
+  "openvino_probe": {
+    "openvino_installed": true,
+    "openvino_version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+    "available_devices": [
+      "CPU",
+      "GPU"
+    ],
+    "intel_gpu_available": true,
+    "intel_gpu_name": "Intel(R) UHD Graphics (iGPU)",
+    "intel_gpu_arch": "GPU: vendor=0x8086 arch=v12.3.0",
+    "intel_gpu_eu_count": 64,
+    "probe_error": null
+  },
+  "video_metadata": {
+    "video_path": "c:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\datasets\\uploaded_media\\videos\\1796829077_13269027_3840_2160_30fps.mp4",
+    "raw_width": 3840,
+    "raw_height": 2160,
+    "source_fps": 30.0,
+    "total_frames": 299,
+    "target_width": 960,
+    "target_height": 540,
+    "resize_interpolation": "cv2.INTER_AREA (matching server.py:1316-1320,1345)"
+  },
+  "frame_index": 6,
+  "frame_sha256_prefix16": "12e2f2fa63c23381",
+  "identical_frame_verified": true,
+  "Arm_A1_conf_0_25": {
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "imgsz": 640,
+    "max_det": 300,
+    "classes": null,
+    "total_detections": 20,
+    "per_class_counts": {
+      "car": 13,
+      "truck": 2,
+      "bus": 4,
+      "person": 1
+    },
+    "timings_ms": {
+      "repeats": 5,
+      "preprocess_mean_ms": 13.45,
+      "inference_mean_ms": 22.63,
+      "nms_postprocess_mean_ms": 4.24,
+      "total_wall_mean_ms": 42.62,
+      "total_wall_p50_ms": 45.16
+    },
+    "gpu_integrity": {
+      "arm": "ExpA_ArmA1_conf025",
+      "detector_device_arg": "xpu",
+      "backend_format": "openvino",
+      "execution_devices": [
+        "GPU.0"
+      ],
+      "inference_precision_hint": "<Type: 'float16'>",
+      "actual_ov_gpu_calls": 5,
+      "expected_calls": 5,
+      "cpu_fallback_count": 0,
+      "ort_sessions_used": 0
+    },
+    "detections": [
+      {
+        "index": 0,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.60889,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          326.62,
+          265.88,
+          386.25,
+          316.12
+        ],
+        "width_px": 59.62,
+        "height_px": 50.25
+      },
+      {
+        "index": 1,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.59473,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          71.25,
+          475.69,
+          180.0,
+          539.81
+        ],
+        "width_px": 108.75,
+        "height_px": 64.12
+      },
+      {
+        "index": 2,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.46875,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          616.31,
+          444.38,
+          721.69,
+          540.0
+        ],
+        "width_px": 105.38,
+        "height_px": 95.62
+      },
+      {
+        "index": 3,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.46045,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          201.0,
+          259.88,
+          255.75,
+          307.88
+        ],
+        "width_px": 54.75,
+        "height_px": 48.0
+      },
+      {
+        "index": 4,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.45557,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          66.89,
+          333.56,
+          190.36,
+          489.94
+        ],
+        "width_px": 123.47,
+        "height_px": 156.38
+      },
+      {
+        "index": 5,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.40869,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          438.94,
+          509.44,
+          551.06,
+          540.0
+        ],
+        "width_px": 112.12,
+        "height_px": 30.56
+      },
+      {
+        "index": 6,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.36743,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          789.0,
+          471.56,
+          940.5,
+          539.44
+        ],
+        "width_px": 151.5,
+        "height_px": 67.88
+      },
+      {
+        "index": 7,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.36523,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          67.17,
+          332.44,
+          189.7,
+          486.56
+        ],
+        "width_px": 122.53,
+        "height_px": 154.12
+      },
+      {
+        "index": 8,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.3623,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          759.56,
+          110.91,
+          804.94,
+          185.34
+        ],
+        "width_px": 45.38,
+        "height_px": 74.44
+      },
+      {
+        "index": 9,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.35449,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          0.28,
+          354.38,
+          50.81,
+          429.38
+        ],
+        "width_px": 50.53,
+        "height_px": 75.0
+      },
+      {
+        "index": 10,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.3479,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          799.12,
+          210.75,
+          856.88,
+          248.25
+        ],
+        "width_px": 57.75,
+        "height_px": 37.5
+      },
+      {
+        "index": 11,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.34741,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          161.81,
+          319.31,
+          225.19,
+          378.19
+        ],
+        "width_px": 63.38,
+        "height_px": 58.88
+      },
+      {
+        "index": 12,
+        "class_id": 0,
+        "class_name": "person",
+        "confidence": 0.34448,
+        "is_vehicle": false,
+        "bbox_xyxy": [
+          650.62,
+          504.75,
+          694.12,
+          540.0
+        ],
+        "width_px": 43.5,
+        "height_px": 35.25
+      },
+      {
+        "index": 13,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.31006,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          740.62,
+          362.81,
+          864.38,
+          523.69
+        ],
+        "width_px": 123.75,
+        "height_px": 160.88
+      },
+      {
+        "index": 14,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.27905,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          811.88,
+          272.44,
+          895.12,
+          374.06
+        ],
+        "width_px": 83.25,
+        "height_px": 101.62
+      },
+      {
+        "index": 15,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.27637,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          360.38,
+          243.75,
+          406.88,
+          285.0
+        ],
+        "width_px": 46.5,
+        "height_px": 41.25
+      },
+      {
+        "index": 16,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.2749,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          496.12,
+          421.69,
+          573.38,
+          506.81
+        ],
+        "width_px": 77.25,
+        "height_px": 85.12
+      },
+      {
+        "index": 17,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.27441,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          768.0,
+          266.44,
+          822.0,
+          315.56
+        ],
+        "width_px": 54.0,
+        "height_px": 49.12
+      },
+      {
+        "index": 18,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.26147,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          532.31,
+          381.38,
+          592.69,
+          461.62
+        ],
+        "width_px": 60.38,
+        "height_px": 80.25
+      },
+      {
+        "index": 19,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.25293,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          291.28,
+          122.62,
+          343.97,
+          187.12
+        ],
+        "width_px": 52.69,
+        "height_px": 64.5
+      }
+    ],
+    "_raw_shape": [
+      540,
+      960
+    ]
+  },
+  "Arm_B1_conf_0_10": {
+    "conf_threshold": 0.1,
+    "iou_threshold": 0.45,
+    "imgsz": 640,
+    "max_det": 300,
+    "classes": null,
+    "total_detections": 36,
+    "per_class_counts": {
+      "car": 23,
+      "truck": 5,
+      "bus": 6,
+      "person": 2
+    },
+    "timings_ms": {
+      "repeats": 5,
+      "preprocess_mean_ms": 9.9,
+      "inference_mean_ms": 17.32,
+      "nms_postprocess_mean_ms": 3.0,
+      "total_wall_mean_ms": 31.97,
+      "total_wall_p50_ms": 32.32
+    },
+    "gpu_integrity": {
+      "arm": "ExpA_ArmB1_conf010",
+      "detector_device_arg": "xpu",
+      "backend_format": "openvino",
+      "execution_devices": [
+        "GPU.0"
+      ],
+      "inference_precision_hint": "<Type: 'float16'>",
+      "actual_ov_gpu_calls": 5,
+      "expected_calls": 5,
+      "cpu_fallback_count": 0,
+      "ort_sessions_used": 0
+    },
+    "detections": [
+      {
+        "index": 0,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.60889,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          326.62,
+          265.88,
+          386.25,
+          316.12
+        ],
+        "width_px": 59.62,
+        "height_px": 50.25,
+        "in_arm_a1": true
+      },
+      {
+        "index": 1,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.59473,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          71.25,
+          475.69,
+          180.0,
+          539.81
+        ],
+        "width_px": 108.75,
+        "height_px": 64.12,
+        "in_arm_a1": true
+      },
+      {
+        "index": 2,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.46875,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          616.31,
+          444.38,
+          721.69,
+          540.0
+        ],
+        "width_px": 105.38,
+        "height_px": 95.62,
+        "in_arm_a1": true
+      },
+      {
+        "index": 3,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.46045,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          201.0,
+          259.88,
+          255.75,
+          307.88
+        ],
+        "width_px": 54.75,
+        "height_px": 48.0,
+        "in_arm_a1": true
+      },
+      {
+        "index": 4,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.45557,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          66.89,
+          333.56,
+          190.36,
+          489.94
+        ],
+        "width_px": 123.47,
+        "height_px": 156.38,
+        "in_arm_a1": true
+      },
+      {
+        "index": 5,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.40869,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          438.94,
+          509.44,
+          551.06,
+          540.0
+        ],
+        "width_px": 112.12,
+        "height_px": 30.56,
+        "in_arm_a1": true
+      },
+      {
+        "index": 6,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.36743,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          789.0,
+          471.56,
+          940.5,
+          539.44
+        ],
+        "width_px": 151.5,
+        "height_px": 67.88,
+        "in_arm_a1": true
+      },
+      {
+        "index": 7,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.36523,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          67.17,
+          332.44,
+          189.7,
+          486.56
+        ],
+        "width_px": 122.53,
+        "height_px": 154.12,
+        "in_arm_a1": true
+      },
+      {
+        "index": 8,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.3623,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          759.56,
+          110.91,
+          804.94,
+          185.34
+        ],
+        "width_px": 45.38,
+        "height_px": 74.44,
+        "in_arm_a1": true
+      },
+      {
+        "index": 9,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.35449,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          0.28,
+          354.38,
+          50.81,
+          429.38
+        ],
+        "width_px": 50.53,
+        "height_px": 75.0,
+        "in_arm_a1": true
+      },
+      {
+        "index": 10,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.3479,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          799.12,
+          210.75,
+          856.88,
+          248.25
+        ],
+        "width_px": 57.75,
+        "height_px": 37.5,
+        "in_arm_a1": true
+      },
+      {
+        "index": 11,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.34741,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          161.81,
+          319.31,
+          225.19,
+          378.19
+        ],
+        "width_px": 63.38,
+        "height_px": 58.88,
+        "in_arm_a1": true
+      },
+      {
+        "index": 12,
+        "class_id": 0,
+        "class_name": "person",
+        "confidence": 0.34448,
+        "is_vehicle": false,
+        "bbox_xyxy": [
+          650.62,
+          504.75,
+          694.12,
+          540.0
+        ],
+        "width_px": 43.5,
+        "height_px": 35.25,
+        "in_arm_a1": true
+      },
+      {
+        "index": 13,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.31006,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          740.62,
+          362.81,
+          864.38,
+          523.69
+        ],
+        "width_px": 123.75,
+        "height_px": 160.88,
+        "in_arm_a1": true
+      },
+      {
+        "index": 14,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.27905,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          811.88,
+          272.44,
+          895.12,
+          374.06
+        ],
+        "width_px": 83.25,
+        "height_px": 101.62,
+        "in_arm_a1": true
+      },
+      {
+        "index": 15,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.27637,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          360.38,
+          243.75,
+          406.88,
+          285.0
+        ],
+        "width_px": 46.5,
+        "height_px": 41.25,
+        "in_arm_a1": true
+      },
+      {
+        "index": 16,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.2749,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          496.12,
+          421.69,
+          573.38,
+          506.81
+        ],
+        "width_px": 77.25,
+        "height_px": 85.12,
+        "in_arm_a1": true
+      },
+      {
+        "index": 17,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.27441,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          768.0,
+          266.44,
+          822.0,
+          315.56
+        ],
+        "width_px": 54.0,
+        "height_px": 49.12,
+        "in_arm_a1": true
+      },
+      {
+        "index": 18,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.26147,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          532.31,
+          381.38,
+          592.69,
+          461.62
+        ],
+        "width_px": 60.38,
+        "height_px": 80.25,
+        "in_arm_a1": true
+      },
+      {
+        "index": 19,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.25293,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          291.28,
+          122.62,
+          343.97,
+          187.12
+        ],
+        "width_px": 52.69,
+        "height_px": 64.5,
+        "in_arm_a1": true
+      },
+      {
+        "index": 20,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.24329,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          253.59,
+          239.25,
+          300.66,
+          286.5
+        ],
+        "width_px": 47.06,
+        "height_px": 47.25,
+        "in_arm_a1": false,
+        "rec_id": 1,
+        "max_iou_with_arm_a1_same_class": 0.012,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 3,
+          "class_name": "car",
+          "conf": 0.46045,
+          "iou": 0.012
+        },
+        "visual_category": "1. Correct car",
+        "visual_notes": "Blue sedan on left carriageway."
+      },
+      {
+        "index": 21,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.22107,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          621.75,
+          330.0,
+          696.0,
+          381.75
+        ],
+        "width_px": 74.25,
+        "height_px": 51.75,
+        "in_arm_a1": false,
+        "rec_id": 2,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "Silver/white MPV (Toyota Innova) in center-right lane."
+      },
+      {
+        "index": 22,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.17566,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          71.67,
+          207.19,
+          125.95,
+          277.31
+        ],
+        "width_px": 54.28,
+        "height_px": 70.12,
+        "in_arm_a1": false,
+        "rec_id": 3,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "6. Other vehicle",
+        "visual_notes": "White shutter-door mini box truck parked on far-left curb."
+      },
+      {
+        "index": 23,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.17053,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          119.44,
+          260.81,
+          168.38,
+          304.69
+        ],
+        "width_px": 48.94,
+        "height_px": 43.88,
+        "in_arm_a1": false,
+        "rec_id": 4,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "White hatchback/SUV angled rear on left carriageway."
+      },
+      {
+        "index": 24,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.17004,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          768.38,
+          182.25,
+          812.62,
+          221.25
+        ],
+        "width_px": 44.25,
+        "height_px": 39.0,
+        "in_arm_a1": false,
+        "rec_id": 5,
+        "max_iou_with_arm_a1_same_class": 0.0378,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 10,
+          "class_name": "car",
+          "conf": 0.3479,
+          "iou": 0.0378
+        },
+        "visual_category": "1. Correct car",
+        "visual_notes": "Dark SUV approaching on right carriageway."
+      },
+      {
+        "index": 25,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.15527,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          71.2,
+          209.06,
+          126.05,
+          278.44
+        ],
+        "width_px": 54.84,
+        "height_px": 69.38,
+        "in_arm_a1": false,
+        "rec_id": 6,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "4. Duplicate detection",
+        "visual_notes": "Cross-class duplicate (bus) on identical white box truck #R3 (IoU ~0.94)."
+      },
+      {
+        "index": 26,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.14258,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          811.5,
+          270.94,
+          894.0,
+          374.06
+        ],
+        "width_px": 82.5,
+        "height_px": 103.12,
+        "in_arm_a1": false,
+        "rec_id": 7,
+        "max_iou_with_arm_a1_same_class": 0.0214,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 14,
+          "class_name": "bus",
+          "conf": 0.27905,
+          "iou": 0.968
+        },
+        "visual_category": "4. Duplicate detection",
+        "visual_notes": "Cross-class duplicate (truck) on white/yellow box truck already in Arm A1 #14 as bus (IoU=0.968)."
+      },
+      {
+        "index": 27,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.13977,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          8.7,
+          516.75,
+          93.68,
+          540.0
+        ],
+        "width_px": 84.98,
+        "height_px": 23.25,
+        "in_arm_a1": false,
+        "rec_id": 8,
+        "max_iou_with_arm_a1_same_class": 0.0613,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 1,
+          "class_name": "car",
+          "conf": 0.59473,
+          "iou": 0.0613
+        },
+        "visual_category": "3. Auto-rickshaw incorrectly classified as a COCO class",
+        "visual_notes": "Curved black-and-silver canvas roof of passenger auto-rickshaw entering bottom-left edge, labeled car."
+      },
+      {
+        "index": 28,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.13489,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          28.57,
+          353.44,
+          74.55,
+          408.56
+        ],
+        "width_px": 45.98,
+        "height_px": 55.12,
+        "in_arm_a1": false,
+        "rec_id": 9,
+        "max_iou_with_arm_a1_same_class": 0.2354,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 9,
+          "class_name": "car",
+          "conf": 0.35449,
+          "iou": 0.2354
+        },
+        "visual_category": "1. Correct car",
+        "visual_notes": "Occluded rear vehicle tucked behind Arm A1 #9 blue car (IoU=0.235 partial overlap)."
+      },
+      {
+        "index": 29,
+        "class_id": 0,
+        "class_name": "person",
+        "confidence": 0.13159,
+        "is_vehicle": false,
+        "bbox_xyxy": [
+          521.06,
+          464.25,
+          572.44,
+          540.0
+        ],
+        "width_px": 51.38,
+        "height_px": 75.75,
+        "in_arm_a1": false,
+        "rec_id": 10,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 16,
+          "class_name": "car",
+          "conf": 0.2749,
+          "iou": 0.264
+        },
+        "visual_category": "6. Other vehicle",
+        "visual_notes": "Valid person detection on helmeted rider on white scooter; underlying motorcycle received no motorcycle box."
+      },
+      {
+        "index": 30,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.12354,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          585.0,
+          376.5,
+          693.0,
+          498.75
+        ],
+        "width_px": 108.0,
+        "height_px": 122.25,
+        "in_arm_a1": false,
+        "rec_id": 11,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 2,
+          "class_name": "car",
+          "conf": 0.46875,
+          "iou": 0.2182
+        },
+        "visual_category": "6. Other vehicle",
+        "visual_notes": "Blue-tarpaulin three-wheeler cargo tempo / mini goods carrier labeled truck (IoU=0.218 with Arm A1 #2 corner)."
+      },
+      {
+        "index": 31,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.1192,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          883.5,
+          233.25,
+          919.5,
+          279.75
+        ],
+        "width_px": 36.0,
+        "height_px": 46.5,
+        "in_arm_a1": false,
+        "rec_id": 12,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 14,
+          "class_name": "bus",
+          "conf": 0.27905,
+          "iou": 0.0085
+        },
+        "visual_category": "1. Correct car",
+        "visual_notes": "White hatchback approaching on far-right lane."
+      },
+      {
+        "index": 32,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.11871,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          584.81,
+          377.81,
+          691.69,
+          498.19
+        ],
+        "width_px": 106.88,
+        "height_px": 120.38,
+        "in_arm_a1": false,
+        "rec_id": 13,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 2,
+          "class_name": "car",
+          "conf": 0.46875,
+          "iou": 0.2148
+        },
+        "visual_category": "4. Duplicate detection",
+        "visual_notes": "Cross-class duplicate (bus) on identical blue-canopy cargo tempo #R11 (IoU ~0.97)."
+      },
+      {
+        "index": 33,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.10498,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          713.44,
+          147.38,
+          743.06,
+          175.5
+        ],
+        "width_px": 29.62,
+        "height_px": 28.12,
+        "in_arm_a1": false,
+        "rec_id": 14,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "Distant silver hatchback approaching on upper-right lane."
+      },
+      {
+        "index": 34,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.10248,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          897.38,
+          215.62,
+          947.62,
+          260.62
+        ],
+        "width_px": 50.25,
+        "height_px": 45.0,
+        "in_arm_a1": false,
+        "rec_id": 15,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "Dark SUV approaching on far-right lane."
+      },
+      {
+        "index": 35,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.10016,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          888.0,
+          382.5,
+          960.0,
+          464.25
+        ],
+        "width_px": 72.0,
+        "height_px": 81.75,
+        "in_arm_a1": false,
+        "rec_id": 16,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "Black SUV/MPV rear on bottom-right edge."
+      }
+    ],
+    "_raw_shape": [
+      540,
+      960
+    ]
+  },
+  "comparison": {
+    "arm_a1_matched_in_arm_b1": 20,
+    "arm_a1_subset_fully_preserved": true,
+    "newly_recovered_count": 16,
+    "newly_recovered_per_class": {
+      "car": 10,
+      "truck": 3,
+      "bus": 2,
+      "person": 1
+    },
+    "delta_total_detections": 16,
+    "newly_recovered_detections": [
+      {
+        "index": 20,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.24329,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          253.59,
+          239.25,
+          300.66,
+          286.5
+        ],
+        "width_px": 47.06,
+        "height_px": 47.25,
+        "in_arm_a1": false,
+        "rec_id": 1,
+        "max_iou_with_arm_a1_same_class": 0.012,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 3,
+          "class_name": "car",
+          "conf": 0.46045,
+          "iou": 0.012
+        },
+        "visual_category": "1. Correct car",
+        "visual_notes": "Blue sedan on left carriageway."
+      },
+      {
+        "index": 21,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.22107,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          621.75,
+          330.0,
+          696.0,
+          381.75
+        ],
+        "width_px": 74.25,
+        "height_px": 51.75,
+        "in_arm_a1": false,
+        "rec_id": 2,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "Silver/white MPV (Toyota Innova) in center-right lane."
+      },
+      {
+        "index": 22,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.17566,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          71.67,
+          207.19,
+          125.95,
+          277.31
+        ],
+        "width_px": 54.28,
+        "height_px": 70.12,
+        "in_arm_a1": false,
+        "rec_id": 3,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "6. Other vehicle",
+        "visual_notes": "White shutter-door mini box truck parked on far-left curb."
+      },
+      {
+        "index": 23,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.17053,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          119.44,
+          260.81,
+          168.38,
+          304.69
+        ],
+        "width_px": 48.94,
+        "height_px": 43.88,
+        "in_arm_a1": false,
+        "rec_id": 4,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "White hatchback/SUV angled rear on left carriageway."
+      },
+      {
+        "index": 24,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.17004,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          768.38,
+          182.25,
+          812.62,
+          221.25
+        ],
+        "width_px": 44.25,
+        "height_px": 39.0,
+        "in_arm_a1": false,
+        "rec_id": 5,
+        "max_iou_with_arm_a1_same_class": 0.0378,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 10,
+          "class_name": "car",
+          "conf": 0.3479,
+          "iou": 0.0378
+        },
+        "visual_category": "1. Correct car",
+        "visual_notes": "Dark SUV approaching on right carriageway."
+      },
+      {
+        "index": 25,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.15527,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          71.2,
+          209.06,
+          126.05,
+          278.44
+        ],
+        "width_px": 54.84,
+        "height_px": 69.38,
+        "in_arm_a1": false,
+        "rec_id": 6,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "4. Duplicate detection",
+        "visual_notes": "Cross-class duplicate (bus) on identical white box truck #R3 (IoU ~0.94)."
+      },
+      {
+        "index": 26,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.14258,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          811.5,
+          270.94,
+          894.0,
+          374.06
+        ],
+        "width_px": 82.5,
+        "height_px": 103.12,
+        "in_arm_a1": false,
+        "rec_id": 7,
+        "max_iou_with_arm_a1_same_class": 0.0214,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 14,
+          "class_name": "bus",
+          "conf": 0.27905,
+          "iou": 0.968
+        },
+        "visual_category": "4. Duplicate detection",
+        "visual_notes": "Cross-class duplicate (truck) on white/yellow box truck already in Arm A1 #14 as bus (IoU=0.968)."
+      },
+      {
+        "index": 27,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.13977,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          8.7,
+          516.75,
+          93.68,
+          540.0
+        ],
+        "width_px": 84.98,
+        "height_px": 23.25,
+        "in_arm_a1": false,
+        "rec_id": 8,
+        "max_iou_with_arm_a1_same_class": 0.0613,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 1,
+          "class_name": "car",
+          "conf": 0.59473,
+          "iou": 0.0613
+        },
+        "visual_category": "3. Auto-rickshaw incorrectly classified as a COCO class",
+        "visual_notes": "Curved black-and-silver canvas roof of passenger auto-rickshaw entering bottom-left edge, labeled car."
+      },
+      {
+        "index": 28,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.13489,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          28.57,
+          353.44,
+          74.55,
+          408.56
+        ],
+        "width_px": 45.98,
+        "height_px": 55.12,
+        "in_arm_a1": false,
+        "rec_id": 9,
+        "max_iou_with_arm_a1_same_class": 0.2354,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 9,
+          "class_name": "car",
+          "conf": 0.35449,
+          "iou": 0.2354
+        },
+        "visual_category": "1. Correct car",
+        "visual_notes": "Occluded rear vehicle tucked behind Arm A1 #9 blue car (IoU=0.235 partial overlap)."
+      },
+      {
+        "index": 29,
+        "class_id": 0,
+        "class_name": "person",
+        "confidence": 0.13159,
+        "is_vehicle": false,
+        "bbox_xyxy": [
+          521.06,
+          464.25,
+          572.44,
+          540.0
+        ],
+        "width_px": 51.38,
+        "height_px": 75.75,
+        "in_arm_a1": false,
+        "rec_id": 10,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 16,
+          "class_name": "car",
+          "conf": 0.2749,
+          "iou": 0.264
+        },
+        "visual_category": "6. Other vehicle",
+        "visual_notes": "Valid person detection on helmeted rider on white scooter; underlying motorcycle received no motorcycle box."
+      },
+      {
+        "index": 30,
+        "class_id": 7,
+        "class_name": "truck",
+        "confidence": 0.12354,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          585.0,
+          376.5,
+          693.0,
+          498.75
+        ],
+        "width_px": 108.0,
+        "height_px": 122.25,
+        "in_arm_a1": false,
+        "rec_id": 11,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 2,
+          "class_name": "car",
+          "conf": 0.46875,
+          "iou": 0.2182
+        },
+        "visual_category": "6. Other vehicle",
+        "visual_notes": "Blue-tarpaulin three-wheeler cargo tempo / mini goods carrier labeled truck (IoU=0.218 with Arm A1 #2 corner)."
+      },
+      {
+        "index": 31,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.1192,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          883.5,
+          233.25,
+          919.5,
+          279.75
+        ],
+        "width_px": 36.0,
+        "height_px": 46.5,
+        "in_arm_a1": false,
+        "rec_id": 12,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 14,
+          "class_name": "bus",
+          "conf": 0.27905,
+          "iou": 0.0085
+        },
+        "visual_category": "1. Correct car",
+        "visual_notes": "White hatchback approaching on far-right lane."
+      },
+      {
+        "index": 32,
+        "class_id": 5,
+        "class_name": "bus",
+        "confidence": 0.11871,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          584.81,
+          377.81,
+          691.69,
+          498.19
+        ],
+        "width_px": 106.88,
+        "height_px": 120.38,
+        "in_arm_a1": false,
+        "rec_id": 13,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": {
+          "a1_index": 2,
+          "class_name": "car",
+          "conf": 0.46875,
+          "iou": 0.2148
+        },
+        "visual_category": "4. Duplicate detection",
+        "visual_notes": "Cross-class duplicate (bus) on identical blue-canopy cargo tempo #R11 (IoU ~0.97)."
+      },
+      {
+        "index": 33,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.10498,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          713.44,
+          147.38,
+          743.06,
+          175.5
+        ],
+        "width_px": 29.62,
+        "height_px": 28.12,
+        "in_arm_a1": false,
+        "rec_id": 14,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "Distant silver hatchback approaching on upper-right lane."
+      },
+      {
+        "index": 34,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.10248,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          897.38,
+          215.62,
+          947.62,
+          260.62
+        ],
+        "width_px": 50.25,
+        "height_px": 45.0,
+        "in_arm_a1": false,
+        "rec_id": 15,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "Dark SUV approaching on far-right lane."
+      },
+      {
+        "index": 35,
+        "class_id": 2,
+        "class_name": "car",
+        "confidence": 0.10016,
+        "is_vehicle": true,
+        "bbox_xyxy": [
+          888.0,
+          382.5,
+          960.0,
+          464.25
+        ],
+        "width_px": 72.0,
+        "height_px": 81.75,
+        "in_arm_a1": false,
+        "rec_id": 16,
+        "max_iou_with_arm_a1_same_class": 0.0,
+        "nearest_arm_a1_any_class": null,
+        "visual_category": "1. Correct car",
+        "visual_notes": "Black SUV/MPV rear on bottom-right edge."
+      }
+    ],
+    "visual_audit_summary": {
+      "1. Correct car": 9,
+      "6. Other vehicle": 3,
+      "4. Duplicate detection": 3,
+      "3. Auto-rickshaw incorrectly classified as a COCO class": 1
+    }
+  }
+}

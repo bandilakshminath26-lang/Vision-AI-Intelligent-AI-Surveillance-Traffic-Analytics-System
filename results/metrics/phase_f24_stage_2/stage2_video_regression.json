@@ -1,0 +1,170 @@
+{
+  "power": {
+    "battery_status": 2,
+    "charge_pct": 58,
+    "ac_online": true
+  },
+  "git_head": "3964069bcb96d63f574a52c819a2b636dda11f28",
+  "integrity": {
+    "file_sha256": {
+      "src/pipeline.py": "92a2890b65ab5bc8e898669658ac040021d0c27e9434839acbdfb40214feaed9",
+      "src/object_tracker.py": "645510b568b82034c23a8416e5554adef25c789bd16a76ed9850d0d421f3b652",
+      "src/ocr_engine.py": "b5845b280c660d8975769b71ffa08e15e1d422e8332155c8b32b82deb65034b5",
+      "src/video_processor.py": "8ae28b44b3e672c4fd5989f1b6ce3fddfd0f2688cb7e0cfe42d1e5217ed51498",
+      "src/image_processor.py": "5fb3d29067addef884a94f38ae0d5688d33930a7f76385e137824e341d60edf4",
+      "src/accel_backend.py": "ec6205d27e19606c27637633f32ed3be75f83228f3a094506190d37c67c65436",
+      "backend/server.py": "06335b56e2140220aba5d0c676c1d3b228c21901bd516c11ad9de5e28994b9e2"
+    },
+    "model_sha256": {
+      "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+      "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+      "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    }
+  },
+  "balanced": {
+    "mode": "balanced",
+    "video_processor_e2e": {
+      "processed_frames": 75,
+      "processing_fps": 4.2,
+      "mean_frame_latency_ms": 223.53,
+      "total_ocr_calls": 31,
+      "ocr_calls_saved_by_cache": 159,
+      "recognized_plates": {
+        "1": "KL35F4337",
+        "3": "KL34A465",
+        "5": "KL35",
+        "14": "KL34A465"
+      }
+    },
+    "frame_breakdown_pass": {
+      "processed_frames": 75,
+      "fps": 4.96,
+      "mean_frame_latency_ms": 196.05,
+      "total_ocr_calls": 31,
+      "positive_cache_hits": 141,
+      "negative_cache_hits": 18,
+      "total_ocr_cache_hits_frame_sum": 159,
+      "tracker_total_ocr_cache_hits": 159,
+      "cache_hit_accounting_exact_match": true,
+      "roi_cache_skips": 0,
+      "ocr_eligibility_skips": 0,
+      "ocr_retries": 18,
+      "recognized_plates": {
+        "1": "KL35F4337",
+        "3": "KL34A465",
+        "5": "KL35",
+        "14": "KL34A465"
+      },
+      "track_states": {
+        "1": {
+          "text": "KL35F4337",
+          "status": "Confirmed",
+          "ocr_calls": 2,
+          "cache_hits": 50,
+          "locked": true
+        },
+        "3": {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "ocr_calls": 2,
+          "cache_hits": 82,
+          "locked": true
+        },
+        "5": {
+          "text": "KL35",
+          "status": "Uncertain",
+          "ocr_calls": 6,
+          "cache_hits": 7,
+          "locked": false
+        },
+        "14": {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "ocr_calls": 1,
+          "cache_hits": 2,
+          "locked": false
+        }
+      }
+    },
+    "gpu_integrity": {
+      "active_backend": "INTEL_GPU",
+      "det_gpu_coverage_pct": 100.0,
+      "rec_gpu_coverage_pct": 100.0,
+      "cpu_fallbacks": 0,
+      "rejected_shapes_count": 0
+    }
+  },
+  "realtime": {
+    "mode": "realtime",
+    "video_processor_e2e": {
+      "processed_frames": 75,
+      "processing_fps": 5.93,
+      "mean_frame_latency_ms": 155.46,
+      "total_ocr_calls": 25,
+      "ocr_calls_saved_by_cache": 59,
+      "recognized_plates": {
+        "1": "KL34A465",
+        "2": "9447568804",
+        "4": "KL35F4337",
+        "5": "KL35"
+      }
+    },
+    "frame_breakdown_pass": {
+      "processed_frames": 75,
+      "fps": 8.26,
+      "mean_frame_latency_ms": 115.78,
+      "total_ocr_calls": 25,
+      "positive_cache_hits": 35,
+      "negative_cache_hits": 24,
+      "total_ocr_cache_hits_frame_sum": 59,
+      "tracker_total_ocr_cache_hits": 59,
+      "cache_hit_accounting_exact_match": true,
+      "roi_cache_skips": 94,
+      "ocr_eligibility_skips": 0,
+      "ocr_retries": 0,
+      "recognized_plates": {
+        "1": "KL34A465",
+        "2": "9447568804",
+        "4": "KL35F4337",
+        "5": "KL35"
+      },
+      "track_states": {
+        "1": {
+          "text": "KL34A465",
+          "status": "Confirmed",
+          "ocr_calls": 2,
+          "cache_hits": 19,
+          "locked": true
+        },
+        "2": {
+          "text": "9447568804",
+          "status": "Uncertain",
+          "ocr_calls": 1,
+          "cache_hits": 0,
+          "locked": false
+        },
+        "4": {
+          "text": "KL35F4337",
+          "status": "Confirmed",
+          "ocr_calls": 2,
+          "cache_hits": 10,
+          "locked": true
+        },
+        "5": {
+          "text": "KL35",
+          "status": "Uncertain",
+          "ocr_calls": 5,
+          "cache_hits": 6,
+          "locked": false
+        }
+      }
+    },
+    "gpu_integrity": {
+      "active_backend": "INTEL_GPU",
+      "det_gpu_coverage_pct": 100.0,
+      "rec_gpu_coverage_pct": 100.0,
+      "cpu_fallbacks": 0,
+      "rejected_shapes_count": 0
+    }
+  }
+}

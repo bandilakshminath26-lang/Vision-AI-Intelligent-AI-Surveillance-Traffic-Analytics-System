@@ -1,0 +1,3614 @@
+{
+  "timestamp": "2026-12-06 18:26:19",
+  "power_start": {
+    "battery_status": 1,
+    "charge_pct": 61
+  },
+  "power_end": {
+    "battery_status": 1,
+    "charge_pct": 57
+  },
+  "openvino_probe": {
+    "openvino_installed": true,
+    "openvino_version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+    "available_devices": [
+      "CPU",
+      "GPU"
+    ],
+    "intel_gpu_available": true,
+    "intel_gpu_name": "Intel(R) UHD Graphics (iGPU)",
+    "intel_gpu_arch": "GPU: vendor=0x8086 arch=v12.3.0",
+    "intel_gpu_eu_count": 64,
+    "probe_error": null
+  },
+  "crops_benchmark": {
+    "balanced_clean_25": {
+      "mode_name": "balanced_clean_25",
+      "total_plates": 25,
+      "exact_matches": 21,
+      "exact_accuracy": 0.84,
+      "character_accuracy": 0.9524,
+      "character_error_rate": 0.0476,
+      "small_plates_total": 6,
+      "small_plate_exact_matches": 3,
+      "small_plate_exact_accuracy": 0.5,
+      "small_plate_cer": 0.2041,
+      "mean_confidence": 0.9316,
+      "status_counts": {
+        "Confirmed": 22,
+        "Uncertain": 2,
+        "Unreadable": 1
+      },
+      "mean_latency_ms": 1288.81,
+      "p50_latency_ms": 1095.43,
+      "p95_latency_ms": 2865.3,
+      "mean_det_stage_ms": 337.37,
+      "mean_cls_stage_ms": 0.0,
+      "mean_rec_stage_ms": 858.25,
+      "per_plate": [
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            66,
+            47
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "KL34A465",
+          "raw_text": "KL34 A465",
+          "confidence": 0.9868,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2115.42,
+          "det_ms": 75.38,
+          "cls_ms": 0.0,
+          "rec_ms": 1247.59,
+          "steps": [
+            "lanczos_upscale_2.11x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            30,
+            53
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "",
+          "raw_text": "",
+          "confidence": 0.0,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 1005.45,
+          "det_ms": 116.0,
+          "cls_ms": 0.0,
+          "rec_ms": 880.76,
+          "steps": [
+            "none"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            53,
+            22
+          ],
+          "ground_truth": "KL34F",
+          "predicted": "KL34F",
+          "raw_text": "KL34F",
+          "confidence": 0.9308,
+          "recognition_status": "Uncertain",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 778.02,
+          "det_ms": 169.85,
+          "cls_ms": 0.0,
+          "rec_ms": 584.67,
+          "steps": [
+            "lanczos_upscale_4.00x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            121,
+            44
+          ],
+          "ground_truth": "KL35F4337",
+          "predicted": "KL35F4337",
+          "raw_text": "KL35F4337",
+          "confidence": 0.9856,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 635.69,
+          "det_ms": 225.83,
+          "cls_ms": 0.0,
+          "rec_ms": 380.38,
+          "steps": [
+            "lanczos_upscale_2.24x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            412,
+            217
+          ],
+          "ground_truth": "KL35H5834",
+          "predicted": "KL35H5834",
+          "raw_text": "KL35H5834",
+          "confidence": 0.9923,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 806.29,
+          "det_ms": 415.45,
+          "cls_ms": 0.0,
+          "rec_ms": 343.06,
+          "steps": [
+            "area_downscale_0.79x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            75,
+            48
+          ],
+          "ground_truth": "KL03S6894",
+          "predicted": "XL03S6894",
+          "raw_text": "XL03 S6894",
+          "confidence": 0.9415,
+          "recognition_status": "Confirmed",
+          "exact_match": false,
+          "cer": 0.1111,
+          "latency_ms": 981.29,
+          "det_ms": 212.64,
+          "cls_ms": 0.0,
+          "rec_ms": 740.74,
+          "steps": [
+            "lanczos_upscale_2.07x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000024_fqvRhfiO6i.xml",
+          "crop_wh": [
+            272,
+            128
+          ],
+          "ground_truth": "UP84AE9889",
+          "predicted": "UP84AE9889",
+          "raw_text": "UP84AE9889",
+          "confidence": 0.9885,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1147.79,
+          "det_ms": 427.27,
+          "cls_ms": 0.0,
+          "rec_ms": 676.38,
+          "steps": [
+            "deskew_-10.3deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000033_XUH0eV452t.xml",
+          "crop_wh": [
+            98,
+            32
+          ],
+          "ground_truth": "GJ01DY6855",
+          "predicted": "GJ010Y6855",
+          "raw_text": "GJ010Y6855",
+          "confidence": 0.9375,
+          "recognition_status": "Uncertain",
+          "exact_match": false,
+          "cer": 0.1,
+          "latency_ms": 1321.24,
+          "det_ms": 457.94,
+          "cls_ms": 0.0,
+          "rec_ms": 840.77,
+          "steps": [
+            "lanczos_upscale_3.11x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000039_9NispLHmAo.xml",
+          "crop_wh": [
+            307,
+            101
+          ],
+          "ground_truth": "KL498262",
+          "predicted": "KL498262",
+          "raw_text": "KL498262",
+          "confidence": 0.9752,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1095.43,
+          "det_ms": 139.97,
+          "cls_ms": 0.0,
+          "rec_ms": 927.18,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RBAQHKIXQMDFYZD.xml",
+          "crop_wh": [
+            678,
+            206
+          ],
+          "ground_truth": "WB42AX7446",
+          "predicted": "WB42AX7446",
+          "raw_text": "WB42AX7446",
+          "confidence": 0.9558,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1231.43,
+          "det_ms": 601.51,
+          "cls_ms": 0.0,
+          "rec_ms": 597.1,
+          "steps": [
+            "area_downscale_0.84x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RRPJCID3RRLSFTI.xml",
+          "crop_wh": [
+            422,
+            97
+          ],
+          "ground_truth": "MP07L7524",
+          "predicted": "MP077524",
+          "raw_text": "MP07 7524",
+          "confidence": 0.9793,
+          "recognition_status": "Confirmed",
+          "exact_match": false,
+          "cer": 0.1111,
+          "latency_ms": 1390.73,
+          "det_ms": 621.2,
+          "cls_ms": 0.0,
+          "rec_ms": 691.19,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2D9KWCA7PLD0NW31.xml",
+          "crop_wh": [
+            2093,
+            574
+          ],
+          "ground_truth": "MP04PA0434",
+          "predicted": "MP04PA0434",
+          "raw_text": "MP04PA0434",
+          "confidence": 0.9583,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2164.09,
+          "det_ms": 793.96,
+          "cls_ms": 0.0,
+          "rec_ms": 1113.37,
+          "steps": [
+            "area_downscale_0.30x",
+            "deskew_+8.1deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2DZ4YT4ZJ9XJZSO0.xml",
+          "crop_wh": [
+            160,
+            84
+          ],
+          "ground_truth": "RJ11GB1829",
+          "predicted": "RJ11GB1829",
+          "raw_text": "RJ11GB1829",
+          "confidence": 0.9346,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 562.46,
+          "det_ms": 171.65,
+          "cls_ms": 0.0,
+          "rec_ms": 354.11,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3GKHBM5PWHYXHMTE.xml",
+          "crop_wh": [
+            506,
+            137
+          ],
+          "ground_truth": "KL41L7001",
+          "predicted": "KL41L7001",
+          "raw_text": "KL41L7001",
+          "confidence": 0.981,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3336.58,
+          "det_ms": 549.36,
+          "cls_ms": 0.0,
+          "rec_ms": 2743.48,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3HE1J0YIRGRDENVO.xml",
+          "crop_wh": [
+            899,
+            548
+          ],
+          "ground_truth": "TN58D5353",
+          "predicted": "TN58D5353",
+          "raw_text": "TN58 D5353",
+          "confidence": 0.9218,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1315.3,
+          "det_ms": 279.77,
+          "cls_ms": 0.0,
+          "rec_ms": 949.72,
+          "steps": [
+            "area_downscale_0.32x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7K9NEIDD2KK46L6F.xml",
+          "crop_wh": [
+            456,
+            251
+          ],
+          "ground_truth": "KL07BX7197",
+          "predicted": "KL07BX7197",
+          "raw_text": "KL07 BX7197",
+          "confidence": 0.9606,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3040.61,
+          "det_ms": 304.91,
+          "cls_ms": 0.0,
+          "rec_ms": 2659.3,
+          "steps": [
+            "area_downscale_0.69x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7L53OMODJOLUGUOE.xml",
+          "crop_wh": [
+            2082,
+            1082
+          ],
+          "ground_truth": "UP84AE6664",
+          "predicted": "UP84AE6664",
+          "raw_text": "UP84AE6664",
+          "confidence": 0.958,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 805.64,
+          "det_ms": 249.88,
+          "cls_ms": 0.0,
+          "rec_ms": 361.35,
+          "steps": [
+            "area_downscale_0.16x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VTPRN3NAPF8MUGNF.xml",
+          "crop_wh": [
+            548,
+            407
+          ],
+          "ground_truth": "KL10AG7249",
+          "predicted": "KL10AG7249",
+          "raw_text": "KL10 AG7249",
+          "confidence": 0.9956,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1408.67,
+          "det_ms": 191.1,
+          "cls_ms": 0.0,
+          "rec_ms": 1149.95,
+          "steps": [
+            "area_downscale_0.42x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VYA8KOAVKLW6PJYK.xml",
+          "crop_wh": [
+            309,
+            204
+          ],
+          "ground_truth": "TN58AP5280",
+          "predicted": "TN58AP5280",
+          "raw_text": "TN58 AP5280",
+          "confidence": 0.995,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 987.53,
+          "det_ms": 295.3,
+          "cls_ms": 0.0,
+          "rec_ms": 644.2,
+          "steps": [
+            "area_downscale_0.84x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VZUYOAPZ8633ZQTN.xml",
+          "crop_wh": [
+            362,
+            107
+          ],
+          "ground_truth": "DL3CD1210",
+          "predicted": "DL3CD1210",
+          "raw_text": "DL3CD1210",
+          "confidence": 0.9968,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1208.17,
+          "det_ms": 289.64,
+          "cls_ms": 0.0,
+          "rec_ms": 895.06,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_W1W3000C6IAY3F1X.xml",
+          "crop_wh": [
+            1267,
+            352
+          ],
+          "ground_truth": "RJ11GB8850",
+          "predicted": "RJ11GB8850",
+          "raw_text": "RJ11 GB8850",
+          "confidence": 0.9898,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1613.89,
+          "det_ms": 419.89,
+          "cls_ms": 0.0,
+          "rec_ms": 1069.81,
+          "steps": [
+            "area_downscale_0.49x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000489_73h4cMU8Z1.xml",
+          "crop_wh": [
+            400,
+            182
+          ],
+          "ground_truth": "MP13GA9462",
+          "predicted": "MP13GA9462",
+          "raw_text": "MP13GA9462",
+          "confidence": 0.9766,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 809.01,
+          "det_ms": 420.48,
+          "cls_ms": 0.0,
+          "rec_ms": 333.55,
+          "steps": [
+            "area_downscale_0.95x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000490_CF9bwJsyoX.xml",
+          "crop_wh": [
+            257,
+            74
+          ],
+          "ground_truth": "KA09C2763",
+          "predicted": "KA09C2763",
+          "raw_text": "KA09C2763",
+          "confidence": 0.9897,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 954.64,
+          "det_ms": 358.13,
+          "cls_ms": 0.0,
+          "rec_ms": 542.83,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "deskew_-3.6deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001561_IEhCyPTs.xml",
+          "crop_wh": [
+            340,
+            185
+          ],
+          "ground_truth": "MH18AA1002",
+          "predicted": "MH18AA1002",
+          "raw_text": "MH18 AA1002",
+          "confidence": 0.9637,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 714.58,
+          "det_ms": 257.85,
+          "cls_ms": 0.0,
+          "rec_ms": 362.65,
+          "steps": [
+            "area_downscale_0.93x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001564_RZeQ1TZR.xml",
+          "crop_wh": [
+            382,
+            139
+          ],
+          "ground_truth": "KA01AJ7533",
+          "predicted": "KA01AJ7533",
+          "raw_text": "KA01AJ7533",
+          "confidence": 0.9962,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 790.26,
+          "det_ms": 389.2,
+          "cls_ms": 0.0,
+          "rec_ms": 367.1,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        }
+      ]
+    },
+    "accuracy_clean_25": {
+      "mode_name": "accuracy_clean_25",
+      "total_plates": 25,
+      "exact_matches": 21,
+      "exact_accuracy": 0.84,
+      "character_accuracy": 0.9524,
+      "character_error_rate": 0.0476,
+      "small_plates_total": 6,
+      "small_plate_exact_matches": 3,
+      "small_plate_exact_accuracy": 0.5,
+      "small_plate_cer": 0.2041,
+      "mean_confidence": 0.9354,
+      "status_counts": {
+        "Confirmed": 22,
+        "Uncertain": 2,
+        "Unreadable": 1
+      },
+      "mean_latency_ms": 3172.14,
+      "p50_latency_ms": 3061.52,
+      "p95_latency_ms": 5349.62,
+      "mean_det_stage_ms": 944.7,
+      "mean_cls_stage_ms": 87.74,
+      "mean_rec_stage_ms": 2032.61,
+      "per_plate": [
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            66,
+            47
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "KL34A465",
+          "raw_text": "KL34 A465",
+          "confidence": 0.9907,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 4016.76,
+          "det_ms": 530.09,
+          "cls_ms": 80.89,
+          "rec_ms": 3345.06,
+          "steps": [
+            "lanczos_upscale_2.11x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            30,
+            53
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "",
+          "raw_text": "",
+          "confidence": 0.0,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 1077.95,
+          "det_ms": 163.14,
+          "cls_ms": 63.94,
+          "rec_ms": 832.07,
+          "steps": [
+            "none"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            53,
+            22
+          ],
+          "ground_truth": "KL34F",
+          "predicted": "KL34F",
+          "raw_text": "KL34F",
+          "confidence": 0.9308,
+          "recognition_status": "Uncertain",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1704.81,
+          "det_ms": 376.16,
+          "cls_ms": 68.01,
+          "rec_ms": 1237.25,
+          "steps": [
+            "lanczos_upscale_4.00x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            121,
+            44
+          ],
+          "ground_truth": "KL35F4337",
+          "predicted": "KL35F4337",
+          "raw_text": "KL35F4337",
+          "confidence": 0.9944,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2882.06,
+          "det_ms": 1763.46,
+          "cls_ms": 67.2,
+          "rec_ms": 986.7,
+          "steps": [
+            "lanczos_upscale_2.24x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            412,
+            217
+          ],
+          "ground_truth": "KL35H5834",
+          "predicted": "KL35H5834",
+          "raw_text": "KL35H5834",
+          "confidence": 0.9923,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2080.69,
+          "det_ms": 984.38,
+          "cls_ms": 51.24,
+          "rec_ms": 968.85,
+          "steps": [
+            "area_downscale_0.79x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            75,
+            48
+          ],
+          "ground_truth": "KL03S6894",
+          "predicted": "XL03S6894",
+          "raw_text": "XL03 S6894",
+          "confidence": 0.9415,
+          "recognition_status": "Confirmed",
+          "exact_match": false,
+          "cer": 0.1111,
+          "latency_ms": 2166.47,
+          "det_ms": 305.11,
+          "cls_ms": 79.35,
+          "rec_ms": 1756.9,
+          "steps": [
+            "lanczos_upscale_2.07x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000024_fqvRhfiO6i.xml",
+          "crop_wh": [
+            272,
+            128
+          ],
+          "ground_truth": "UP84AE9889",
+          "predicted": "UP84AE9889",
+          "raw_text": "UP84AE9889",
+          "confidence": 0.9929,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2862.19,
+          "det_ms": 983.33,
+          "cls_ms": 132.22,
+          "rec_ms": 1692.66,
+          "steps": [
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000033_XUH0eV452t.xml",
+          "crop_wh": [
+            98,
+            32
+          ],
+          "ground_truth": "GJ01DY6855",
+          "predicted": "GJ010Y6855",
+          "raw_text": "GJ010Y6855",
+          "confidence": 0.9375,
+          "recognition_status": "Uncertain",
+          "exact_match": false,
+          "cer": 0.1,
+          "latency_ms": 1783.48,
+          "det_ms": 691.04,
+          "cls_ms": 51.66,
+          "rec_ms": 983.91,
+          "steps": [
+            "lanczos_upscale_3.11x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000039_9NispLHmAo.xml",
+          "crop_wh": [
+            307,
+            101
+          ],
+          "ground_truth": "KL498262",
+          "predicted": "KL498262",
+          "raw_text": "KL498262",
+          "confidence": 0.9927,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1666.29,
+          "det_ms": 578.44,
+          "cls_ms": 53.29,
+          "rec_ms": 988.53,
+          "steps": [
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RBAQHKIXQMDFYZD.xml",
+          "crop_wh": [
+            678,
+            206
+          ],
+          "ground_truth": "WB42AX7446",
+          "predicted": "WB42AX7446",
+          "raw_text": "WB42AX7446",
+          "confidence": 0.9558,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3604.75,
+          "det_ms": 1454.15,
+          "cls_ms": 136.92,
+          "rec_ms": 1891.66,
+          "steps": [
+            "area_downscale_0.84x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RRPJCID3RRLSFTI.xml",
+          "crop_wh": [
+            422,
+            97
+          ],
+          "ground_truth": "MP07L7524",
+          "predicted": "MP077524",
+          "raw_text": "MP07 7524",
+          "confidence": 0.9815,
+          "recognition_status": "Confirmed",
+          "exact_match": false,
+          "cer": 0.1111,
+          "latency_ms": 3735.14,
+          "det_ms": 1577.68,
+          "cls_ms": 88.54,
+          "rec_ms": 1943.56,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2D9KWCA7PLD0NW31.xml",
+          "crop_wh": [
+            2093,
+            574
+          ],
+          "ground_truth": "MP04PA0434",
+          "predicted": "MP04PA0434",
+          "raw_text": "MP04PA0434",
+          "confidence": 0.9661,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 5353.05,
+          "det_ms": 1152.06,
+          "cls_ms": 37.89,
+          "rec_ms": 3805.05,
+          "steps": [
+            "area_downscale_0.30x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2DZ4YT4ZJ9XJZSO0.xml",
+          "crop_wh": [
+            160,
+            84
+          ],
+          "ground_truth": "RJ11GB1829",
+          "predicted": "RJ11GB1829",
+          "raw_text": "RJ11GB1829",
+          "confidence": 0.944,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2361.25,
+          "det_ms": 907.28,
+          "cls_ms": 64.54,
+          "rec_ms": 1342.05,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3GKHBM5PWHYXHMTE.xml",
+          "crop_wh": [
+            506,
+            137
+          ],
+          "ground_truth": "KL41L7001",
+          "predicted": "KL41L7001",
+          "raw_text": "KL41L7001",
+          "confidence": 0.981,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 7093.46,
+          "det_ms": 1634.56,
+          "cls_ms": 110.85,
+          "rec_ms": 5276.34,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3HE1J0YIRGRDENVO.xml",
+          "crop_wh": [
+            899,
+            548
+          ],
+          "ground_truth": "TN58D5353",
+          "predicted": "TN58D5353",
+          "raw_text": "TN58 D5353",
+          "confidence": 0.9494,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3939.15,
+          "det_ms": 771.3,
+          "cls_ms": 141.86,
+          "rec_ms": 2949.73,
+          "steps": [
+            "area_downscale_0.32x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7K9NEIDD2KK46L6F.xml",
+          "crop_wh": [
+            456,
+            251
+          ],
+          "ground_truth": "KL07BX7197",
+          "predicted": "KL07BX7197",
+          "raw_text": "KL07 BX7197",
+          "confidence": 0.9683,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 5335.91,
+          "det_ms": 853.54,
+          "cls_ms": 202.53,
+          "rec_ms": 4167.35,
+          "steps": [
+            "area_downscale_0.69x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7L53OMODJOLUGUOE.xml",
+          "crop_wh": [
+            2082,
+            1082
+          ],
+          "ground_truth": "UP84AE6664",
+          "predicted": "UP84AE6664",
+          "raw_text": "UP84AE6664",
+          "confidence": 0.958,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3391.11,
+          "det_ms": 1055.24,
+          "cls_ms": 63.65,
+          "rec_ms": 1743.92,
+          "steps": [
+            "area_downscale_0.16x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VTPRN3NAPF8MUGNF.xml",
+          "crop_wh": [
+            548,
+            407
+          ],
+          "ground_truth": "KL10AG7249",
+          "predicted": "KL10AG7249",
+          "raw_text": "KL10 AG7249",
+          "confidence": 0.9957,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3940.47,
+          "det_ms": 862.83,
+          "cls_ms": 89.97,
+          "rec_ms": 2857.83,
+          "steps": [
+            "area_downscale_0.42x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VYA8KOAVKLW6PJYK.xml",
+          "crop_wh": [
+            309,
+            204
+          ],
+          "ground_truth": "TN58AP5280",
+          "predicted": "TN58AP5280",
+          "raw_text": "TN58 AP5280",
+          "confidence": 0.995,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3061.52,
+          "det_ms": 812.83,
+          "cls_ms": 103.12,
+          "rec_ms": 2066.12,
+          "steps": [
+            "area_downscale_0.84x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VZUYOAPZ8633ZQTN.xml",
+          "crop_wh": [
+            362,
+            107
+          ],
+          "ground_truth": "DL3CD1210",
+          "predicted": "DL3CD1210",
+          "raw_text": "DL3CD1210",
+          "confidence": 0.9973,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3395.03,
+          "det_ms": 887.39,
+          "cls_ms": 109.08,
+          "rec_ms": 2347.26,
+          "steps": [
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_W1W3000C6IAY3F1X.xml",
+          "crop_wh": [
+            1267,
+            352
+          ],
+          "ground_truth": "RJ11GB8850",
+          "predicted": "RJ11GB8850",
+          "raw_text": "RJ11 GB8850",
+          "confidence": 0.9899,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3849.06,
+          "det_ms": 1398.48,
+          "cls_ms": 95.37,
+          "rec_ms": 2153.1,
+          "steps": [
+            "area_downscale_0.49x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000489_73h4cMU8Z1.xml",
+          "crop_wh": [
+            400,
+            182
+          ],
+          "ground_truth": "MP13GA9462",
+          "predicted": "MP13GA9462",
+          "raw_text": "MP13GA9462",
+          "confidence": 0.9775,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2584.3,
+          "det_ms": 1370.82,
+          "cls_ms": 52.2,
+          "rec_ms": 1041.75,
+          "steps": [
+            "area_downscale_0.95x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000490_CF9bwJsyoX.xml",
+          "crop_wh": [
+            257,
+            74
+          ],
+          "ground_truth": "KA09C2763",
+          "predicted": "KA09C2763",
+          "raw_text": "KA09C2763",
+          "confidence": 0.9929,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2383.63,
+          "det_ms": 1068.91,
+          "cls_ms": 86.79,
+          "rec_ms": 1127.07,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001561_IEhCyPTs.xml",
+          "crop_wh": [
+            340,
+            185
+          ],
+          "ground_truth": "MH18AA1002",
+          "predicted": "MH18AA1002",
+          "raw_text": "MH18 AA1002",
+          "confidence": 0.9637,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3258.83,
+          "det_ms": 687.67,
+          "cls_ms": 118.16,
+          "rec_ms": 2367.87,
+          "steps": [
+            "area_downscale_0.93x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001564_RZeQ1TZR.xml",
+          "crop_wh": [
+            382,
+            139
+          ],
+          "ground_truth": "KA01AJ7533",
+          "predicted": "KA01AJ7533",
+          "raw_text": "KA01AJ7533",
+          "confidence": 0.9962,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1776.11,
+          "det_ms": 747.67,
+          "cls_ms": 44.3,
+          "rec_ms": 942.59,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        }
+      ]
+    },
+    "realtime_clean_25": {
+      "mode_name": "realtime_clean_25",
+      "total_plates": 25,
+      "exact_matches": 21,
+      "exact_accuracy": 0.84,
+      "character_accuracy": 0.9524,
+      "character_error_rate": 0.0476,
+      "small_plates_total": 6,
+      "small_plate_exact_matches": 3,
+      "small_plate_exact_accuracy": 0.5,
+      "small_plate_cer": 0.2041,
+      "mean_confidence": 0.9316,
+      "status_counts": {
+        "Confirmed": 22,
+        "Uncertain": 2,
+        "Unreadable": 1
+      },
+      "mean_latency_ms": 1243.63,
+      "p50_latency_ms": 1086.73,
+      "p95_latency_ms": 2566.51,
+      "mean_det_stage_ms": 418.2,
+      "mean_cls_stage_ms": 0.0,
+      "mean_rec_stage_ms": 757.7,
+      "per_plate": [
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            66,
+            47
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "KL34A465",
+          "raw_text": "KL34 A465",
+          "confidence": 0.9868,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1212.34,
+          "det_ms": 93.47,
+          "cls_ms": 0.0,
+          "rec_ms": 1096.29,
+          "steps": [
+            "lanczos_upscale_2.11x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            30,
+            53
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "",
+          "raw_text": "",
+          "confidence": 0.0,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 907.32,
+          "det_ms": 128.4,
+          "cls_ms": 0.0,
+          "rec_ms": 770.27,
+          "steps": [
+            "none"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            53,
+            22
+          ],
+          "ground_truth": "KL34F",
+          "predicted": "KL34F",
+          "raw_text": "KL34F",
+          "confidence": 0.9308,
+          "recognition_status": "Uncertain",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1275.56,
+          "det_ms": 315.66,
+          "cls_ms": 0.0,
+          "rec_ms": 934.4,
+          "steps": [
+            "lanczos_upscale_4.00x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            121,
+            44
+          ],
+          "ground_truth": "KL35F4337",
+          "predicted": "KL35F4337",
+          "raw_text": "KL35F4337",
+          "confidence": 0.9856,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 664.87,
+          "det_ms": 203.63,
+          "cls_ms": 0.0,
+          "rec_ms": 428.87,
+          "steps": [
+            "lanczos_upscale_2.24x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            412,
+            217
+          ],
+          "ground_truth": "KL35H5834",
+          "predicted": "KL35H5834",
+          "raw_text": "KL35H5834",
+          "confidence": 0.9923,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1191.84,
+          "det_ms": 760.79,
+          "cls_ms": 0.0,
+          "rec_ms": 338.53,
+          "steps": [
+            "area_downscale_0.79x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            75,
+            48
+          ],
+          "ground_truth": "KL03S6894",
+          "predicted": "XL03S6894",
+          "raw_text": "XL03 S6894",
+          "confidence": 0.9415,
+          "recognition_status": "Confirmed",
+          "exact_match": false,
+          "cer": 0.1111,
+          "latency_ms": 915.53,
+          "det_ms": 147.54,
+          "cls_ms": 0.0,
+          "rec_ms": 745.09,
+          "steps": [
+            "lanczos_upscale_2.07x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000024_fqvRhfiO6i.xml",
+          "crop_wh": [
+            272,
+            128
+          ],
+          "ground_truth": "UP84AE9889",
+          "predicted": "UP84AE9889",
+          "raw_text": "UP84AE9889",
+          "confidence": 0.9885,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 691.89,
+          "det_ms": 322.82,
+          "cls_ms": 0.0,
+          "rec_ms": 342.55,
+          "steps": [
+            "deskew_-10.3deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000033_XUH0eV452t.xml",
+          "crop_wh": [
+            98,
+            32
+          ],
+          "ground_truth": "GJ01DY6855",
+          "predicted": "GJ010Y6855",
+          "raw_text": "GJ010Y6855",
+          "confidence": 0.9375,
+          "recognition_status": "Uncertain",
+          "exact_match": false,
+          "cer": 0.1,
+          "latency_ms": 1058.73,
+          "det_ms": 430.32,
+          "cls_ms": 0.0,
+          "rec_ms": 592.9,
+          "steps": [
+            "lanczos_upscale_3.11x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000039_9NispLHmAo.xml",
+          "crop_wh": [
+            307,
+            101
+          ],
+          "ground_truth": "KL498262",
+          "predicted": "KL498262",
+          "raw_text": "KL498262",
+          "confidence": 0.9752,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 656.57,
+          "det_ms": 178.63,
+          "cls_ms": 0.0,
+          "rec_ms": 457.06,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RBAQHKIXQMDFYZD.xml",
+          "crop_wh": [
+            678,
+            206
+          ],
+          "ground_truth": "WB42AX7446",
+          "predicted": "WB42AX7446",
+          "raw_text": "WB42AX7446",
+          "confidence": 0.9558,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1288.78,
+          "det_ms": 604.98,
+          "cls_ms": 0.0,
+          "rec_ms": 600.12,
+          "steps": [
+            "area_downscale_0.84x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RRPJCID3RRLSFTI.xml",
+          "crop_wh": [
+            422,
+            97
+          ],
+          "ground_truth": "MP07L7524",
+          "predicted": "MP077524",
+          "raw_text": "MP07 7524",
+          "confidence": 0.9793,
+          "recognition_status": "Confirmed",
+          "exact_match": false,
+          "cer": 0.1111,
+          "latency_ms": 1403.76,
+          "det_ms": 529.83,
+          "cls_ms": 0.0,
+          "rec_ms": 797.62,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2D9KWCA7PLD0NW31.xml",
+          "crop_wh": [
+            2093,
+            574
+          ],
+          "ground_truth": "MP04PA0434",
+          "predicted": "MP04PA0434",
+          "raw_text": "MP04PA0434",
+          "confidence": 0.9583,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2447.0,
+          "det_ms": 741.15,
+          "cls_ms": 0.0,
+          "rec_ms": 1460.7,
+          "steps": [
+            "area_downscale_0.30x",
+            "deskew_+8.1deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2DZ4YT4ZJ9XJZSO0.xml",
+          "crop_wh": [
+            160,
+            84
+          ],
+          "ground_truth": "RJ11GB1829",
+          "predicted": "RJ11GB1829",
+          "raw_text": "RJ11GB1829",
+          "confidence": 0.9346,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 607.44,
+          "det_ms": 194.36,
+          "cls_ms": 0.0,
+          "rec_ms": 383.64,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3GKHBM5PWHYXHMTE.xml",
+          "crop_wh": [
+            506,
+            137
+          ],
+          "ground_truth": "KL41L7001",
+          "predicted": "KL41L7001",
+          "raw_text": "KL41L7001",
+          "confidence": 0.981,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 3299.61,
+          "det_ms": 1296.6,
+          "cls_ms": 0.0,
+          "rec_ms": 1910.14,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3HE1J0YIRGRDENVO.xml",
+          "crop_wh": [
+            899,
+            548
+          ],
+          "ground_truth": "TN58D5353",
+          "predicted": "TN58D5353",
+          "raw_text": "TN58 D5353",
+          "confidence": 0.9218,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1856.73,
+          "det_ms": 726.35,
+          "cls_ms": 0.0,
+          "rec_ms": 1065.8,
+          "steps": [
+            "area_downscale_0.32x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7K9NEIDD2KK46L6F.xml",
+          "crop_wh": [
+            456,
+            251
+          ],
+          "ground_truth": "KL07BX7197",
+          "predicted": "KL07BX7197",
+          "raw_text": "KL07 BX7197",
+          "confidence": 0.9606,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2596.38,
+          "det_ms": 560.19,
+          "cls_ms": 0.0,
+          "rec_ms": 1916.68,
+          "steps": [
+            "area_downscale_0.69x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7L53OMODJOLUGUOE.xml",
+          "crop_wh": [
+            2082,
+            1082
+          ],
+          "ground_truth": "UP84AE6664",
+          "predicted": "UP84AE6664",
+          "raw_text": "UP84AE6664",
+          "confidence": 0.958,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 834.46,
+          "det_ms": 300.9,
+          "cls_ms": 0.0,
+          "rec_ms": 344.52,
+          "steps": [
+            "area_downscale_0.16x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VTPRN3NAPF8MUGNF.xml",
+          "crop_wh": [
+            548,
+            407
+          ],
+          "ground_truth": "KL10AG7249",
+          "predicted": "KL10AG7249",
+          "raw_text": "KL10 AG7249",
+          "confidence": 0.9956,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1307.46,
+          "det_ms": 339.74,
+          "cls_ms": 0.0,
+          "rec_ms": 869.49,
+          "steps": [
+            "area_downscale_0.42x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VYA8KOAVKLW6PJYK.xml",
+          "crop_wh": [
+            309,
+            204
+          ],
+          "ground_truth": "TN58AP5280",
+          "predicted": "TN58AP5280",
+          "raw_text": "TN58 AP5280",
+          "confidence": 0.995,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1297.73,
+          "det_ms": 412.02,
+          "cls_ms": 0.0,
+          "rec_ms": 840.87,
+          "steps": [
+            "area_downscale_0.84x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VZUYOAPZ8633ZQTN.xml",
+          "crop_wh": [
+            362,
+            107
+          ],
+          "ground_truth": "DL3CD1210",
+          "predicted": "DL3CD1210",
+          "raw_text": "DL3CD1210",
+          "confidence": 0.9968,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 971.28,
+          "det_ms": 277.54,
+          "cls_ms": 0.0,
+          "rec_ms": 665.97,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_W1W3000C6IAY3F1X.xml",
+          "crop_wh": [
+            1267,
+            352
+          ],
+          "ground_truth": "RJ11GB8850",
+          "predicted": "RJ11GB8850",
+          "raw_text": "RJ11 GB8850",
+          "confidence": 0.9898,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1181.7,
+          "det_ms": 388.53,
+          "cls_ms": 0.0,
+          "rec_ms": 637.48,
+          "steps": [
+            "area_downscale_0.49x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000489_73h4cMU8Z1.xml",
+          "crop_wh": [
+            400,
+            182
+          ],
+          "ground_truth": "MP13GA9462",
+          "predicted": "MP13GA9462",
+          "raw_text": "MP13GA9462",
+          "confidence": 0.9766,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 864.02,
+          "det_ms": 538.26,
+          "cls_ms": 0.0,
+          "rec_ms": 276.35,
+          "steps": [
+            "area_downscale_0.95x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000490_CF9bwJsyoX.xml",
+          "crop_wh": [
+            257,
+            74
+          ],
+          "ground_truth": "KA09C2763",
+          "predicted": "KA09C2763",
+          "raw_text": "KA09C2763",
+          "confidence": 0.9897,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 818.92,
+          "det_ms": 418.94,
+          "cls_ms": 0.0,
+          "rec_ms": 349.93,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "deskew_-3.6deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001561_IEhCyPTs.xml",
+          "crop_wh": [
+            340,
+            185
+          ],
+          "ground_truth": "MH18AA1002",
+          "predicted": "MH18AA1002",
+          "raw_text": "MH18 AA1002",
+          "confidence": 0.9637,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1086.73,
+          "det_ms": 247.95,
+          "cls_ms": 0.0,
+          "rec_ms": 785.47,
+          "steps": [
+            "area_downscale_0.93x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001564_RZeQ1TZR.xml",
+          "crop_wh": [
+            382,
+            139
+          ],
+          "ground_truth": "KA01AJ7533",
+          "predicted": "KA01AJ7533",
+          "raw_text": "KA01AJ7533",
+          "confidence": 0.9962,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 654.16,
+          "det_ms": 296.41,
+          "cls_ms": 0.0,
+          "rec_ms": 331.79,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        }
+      ]
+    },
+    "balanced_low_light_25": {
+      "mode_name": "balanced_low_light_25",
+      "total_plates": 25,
+      "exact_matches": 18,
+      "exact_accuracy": 0.72,
+      "character_accuracy": 0.8139,
+      "character_error_rate": 0.1861,
+      "small_plates_total": 6,
+      "small_plate_exact_matches": 1,
+      "small_plate_exact_accuracy": 0.1667,
+      "small_plate_cer": 0.6735,
+      "mean_confidence": 0.8243,
+      "status_counts": {
+        "Confirmed": 19,
+        "Uncertain": 2,
+        "Unreadable": 4
+      },
+      "mean_latency_ms": 1236.12,
+      "p50_latency_ms": 1010.37,
+      "p95_latency_ms": 2037.38,
+      "mean_det_stage_ms": 0.0,
+      "mean_cls_stage_ms": 0.0,
+      "mean_rec_stage_ms": 0.0,
+      "per_plate": [
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            66,
+            47
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "",
+          "raw_text": "AL",
+          "confidence": 0.651,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 874.84,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_2.11x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            30,
+            53
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "",
+          "raw_text": "",
+          "confidence": 0.0,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 947.86,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "none"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            53,
+            22
+          ],
+          "ground_truth": "KL34F",
+          "predicted": "",
+          "raw_text": "",
+          "confidence": 0.0,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 866.76,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "none"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            121,
+            44
+          ],
+          "ground_truth": "KL35F4337",
+          "predicted": "KL35F4337",
+          "raw_text": "KL35F4337",
+          "confidence": 0.9935,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 947.07,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_2.24x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            412,
+            217
+          ],
+          "ground_truth": "KL35H5834",
+          "predicted": "KL35H5834",
+          "raw_text": "KL35H5834",
+          "confidence": 0.9928,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 838.17,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.79x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            75,
+            48
+          ],
+          "ground_truth": "KL03S6894",
+          "predicted": "",
+          "raw_text": "",
+          "confidence": 0.0,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 1706.71,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "none"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000024_fqvRhfiO6i.xml",
+          "crop_wh": [
+            272,
+            128
+          ],
+          "ground_truth": "UP84AE9889",
+          "predicted": "UP84AE9889",
+          "raw_text": "UP84AE9889",
+          "confidence": 0.9822,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 865.5,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "deskew_+5.3deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000033_XUH0eV452t.xml",
+          "crop_wh": [
+            98,
+            32
+          ],
+          "ground_truth": "GJ01DY6855",
+          "predicted": "63010Y6855",
+          "raw_text": "63010Y6855",
+          "confidence": 0.9078,
+          "recognition_status": "Uncertain",
+          "exact_match": false,
+          "cer": 0.3,
+          "latency_ms": 1163.06,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_3.11x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000039_9NispLHmAo.xml",
+          "crop_wh": [
+            307,
+            101
+          ],
+          "ground_truth": "KL498262",
+          "predicted": "KL498262",
+          "raw_text": "KL498262",
+          "confidence": 0.958,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 642.8,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "deskew_+3.8deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RBAQHKIXQMDFYZD.xml",
+          "crop_wh": [
+            678,
+            206
+          ],
+          "ground_truth": "WB42AX7446",
+          "predicted": "WB42AX7446",
+          "raw_text": "WB42AX7446",
+          "confidence": 0.9368,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2059.03,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.84x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RRPJCID3RRLSFTI.xml",
+          "crop_wh": [
+            422,
+            97
+          ],
+          "ground_truth": "MP07L7524",
+          "predicted": "MP077524",
+          "raw_text": "MP07 7524",
+          "confidence": 0.9816,
+          "recognition_status": "Confirmed",
+          "exact_match": false,
+          "cer": 0.1111,
+          "latency_ms": 1623.65,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2D9KWCA7PLD0NW31.xml",
+          "crop_wh": [
+            2093,
+            574
+          ],
+          "ground_truth": "MP04PA0434",
+          "predicted": "MP04PA0434",
+          "raw_text": "MP04PA0434",
+          "confidence": 0.9412,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1950.75,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.30x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2DZ4YT4ZJ9XJZSO0.xml",
+          "crop_wh": [
+            160,
+            84
+          ],
+          "ground_truth": "RJ11GB1829",
+          "predicted": "RJ11GB1829",
+          "raw_text": "RJ11GB1829",
+          "confidence": 0.9118,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1044.18,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3GKHBM5PWHYXHMTE.xml",
+          "crop_wh": [
+            506,
+            137
+          ],
+          "ground_truth": "KL41L7001",
+          "predicted": "KL41L7001",
+          "raw_text": "KL41L7001",
+          "confidence": 0.9221,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1242.71,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3HE1J0YIRGRDENVO.xml",
+          "crop_wh": [
+            899,
+            548
+          ],
+          "ground_truth": "TN58D5353",
+          "predicted": "TN58D5353",
+          "raw_text": "TN58 D5353",
+          "confidence": 0.9153,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1381.43,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.32x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7K9NEIDD2KK46L6F.xml",
+          "crop_wh": [
+            456,
+            251
+          ],
+          "ground_truth": "KL07BX7197",
+          "predicted": "KL07BX7197",
+          "raw_text": "KL07 BX7197",
+          "confidence": 0.9728,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1352.85,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.69x",
+            "deskew_+4.4deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7L53OMODJOLUGUOE.xml",
+          "crop_wh": [
+            2082,
+            1082
+          ],
+          "ground_truth": "UP84AE6664",
+          "predicted": "UP84AE6664",
+          "raw_text": "UP84AE6664",
+          "confidence": 0.9692,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 951.52,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.16x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VTPRN3NAPF8MUGNF.xml",
+          "crop_wh": [
+            548,
+            407
+          ],
+          "ground_truth": "KL10AG7249",
+          "predicted": "KL10AG7249",
+          "raw_text": "KL10 AG7249",
+          "confidence": 0.9951,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 902.63,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.42x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VYA8KOAVKLW6PJYK.xml",
+          "crop_wh": [
+            309,
+            204
+          ],
+          "ground_truth": "TN58AP5280",
+          "predicted": "TN58AP5280",
+          "raw_text": "TN58 AP5280",
+          "confidence": 0.9671,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1010.37,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.84x",
+            "deskew_-11.6deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VZUYOAPZ8633ZQTN.xml",
+          "crop_wh": [
+            362,
+            107
+          ],
+          "ground_truth": "DL3CD1210",
+          "predicted": "DL3CD1210",
+          "raw_text": "DL3CD1210",
+          "confidence": 0.9967,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1001.45,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_W1W3000C6IAY3F1X.xml",
+          "crop_wh": [
+            1267,
+            352
+          ],
+          "ground_truth": "RJ11GB8850",
+          "predicted": "RJ11GB8850",
+          "raw_text": "RJ11 GB8850",
+          "confidence": 0.9894,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1775.05,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.49x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000489_73h4cMU8Z1.xml",
+          "crop_wh": [
+            400,
+            182
+          ],
+          "ground_truth": "MP13GA9462",
+          "predicted": "MP13GA9462",
+          "raw_text": "MP13GA9462",
+          "confidence": 0.9793,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 822.11,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.95x",
+            "deskew_+4.8deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000490_CF9bwJsyoX.xml",
+          "crop_wh": [
+            257,
+            74
+          ],
+          "ground_truth": "KA09C2763",
+          "predicted": "KA09C2763",
+          "raw_text": "KA09C2763",
+          "confidence": 0.974,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 684.7,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "deskew_-3.3deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001561_IEhCyPTs.xml",
+          "crop_wh": [
+            340,
+            185
+          ],
+          "ground_truth": "MH18AA1002",
+          "predicted": "MH18AA1002",
+          "raw_text": "MH18 AA1002",
+          "confidence": 0.9379,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2414.05,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.93x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001564_RZeQ1TZR.xml",
+          "crop_wh": [
+            382,
+            139
+          ],
+          "ground_truth": "KA01AJ7533",
+          "predicted": "XAOLUTE",
+          "raw_text": "XAOLUTE",
+          "confidence": 0.7319,
+          "recognition_status": "Uncertain",
+          "exact_match": false,
+          "cer": 0.9,
+          "latency_ms": 1833.72,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "border_18px"
+          ]
+        }
+      ]
+    },
+    "balanced_motion_blur_25": {
+      "mode_name": "balanced_motion_blur_25",
+      "total_plates": 25,
+      "exact_matches": 18,
+      "exact_accuracy": 0.72,
+      "character_accuracy": 0.8268,
+      "character_error_rate": 0.1732,
+      "small_plates_total": 6,
+      "small_plate_exact_matches": 2,
+      "small_plate_exact_accuracy": 0.3333,
+      "small_plate_cer": 0.5714,
+      "mean_confidence": 0.8243,
+      "status_counts": {
+        "Confirmed": 19,
+        "Uncertain": 2,
+        "Unreadable": 4
+      },
+      "mean_latency_ms": 1180.13,
+      "p50_latency_ms": 1064.74,
+      "p95_latency_ms": 2073.42,
+      "mean_det_stage_ms": 0.0,
+      "mean_cls_stage_ms": 0.0,
+      "mean_rec_stage_ms": 0.0,
+      "per_plate": [
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            66,
+            47
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "KL34A465",
+          "raw_text": "KL34 A465",
+          "confidence": 0.9619,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 794.37,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_2.11x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            30,
+            53
+          ],
+          "ground_truth": "KL34A465",
+          "predicted": "",
+          "raw_text": "",
+          "confidence": 0.0,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 973.69,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "none"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            53,
+            22
+          ],
+          "ground_truth": "KL34F",
+          "predicted": "",
+          "raw_text": "",
+          "confidence": 0.0,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 887.58,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "none"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            121,
+            44
+          ],
+          "ground_truth": "KL35F4337",
+          "predicted": "KL35F4337",
+          "raw_text": "KL35F4337",
+          "confidence": 0.9808,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 525.29,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_2.24x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            412,
+            217
+          ],
+          "ground_truth": "KL35H5834",
+          "predicted": "KL35H5834",
+          "raw_text": "KL35H5834",
+          "confidence": 0.9949,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 977.03,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.79x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000021_bMXgvtud5K.xml",
+          "crop_wh": [
+            75,
+            48
+          ],
+          "ground_truth": "KL03S6894",
+          "predicted": "",
+          "raw_text": "L",
+          "confidence": 0.5416,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 982.64,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_2.07x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_auto_image_000024_fqvRhfiO6i.xml",
+          "crop_wh": [
+            272,
+            128
+          ],
+          "ground_truth": "UP84AE9889",
+          "predicted": "UP84AE9889",
+          "raw_text": "UP84AE9889",
+          "confidence": 0.9905,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 796.81,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "deskew_-11.1deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000033_XUH0eV452t.xml",
+          "crop_wh": [
+            98,
+            32
+          ],
+          "ground_truth": "GJ01DY6855",
+          "predicted": "6301016153",
+          "raw_text": "6301016153",
+          "confidence": 0.7978,
+          "recognition_status": "Uncertain",
+          "exact_match": false,
+          "cer": 0.6,
+          "latency_ms": 1630.66,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_3.11x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_bus_image_000039_9NispLHmAo.xml",
+          "crop_wh": [
+            307,
+            101
+          ],
+          "ground_truth": "KL498262",
+          "predicted": "KL498262",
+          "raw_text": "KL498262",
+          "confidence": 0.9621,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 898.21,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RBAQHKIXQMDFYZD.xml",
+          "crop_wh": [
+            678,
+            206
+          ],
+          "ground_truth": "WB42AX7446",
+          "predicted": "WB42AX7446",
+          "raw_text": "WB42AX7446",
+          "confidence": 0.9637,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1247.68,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.84x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_0RRPJCID3RRLSFTI.xml",
+          "crop_wh": [
+            422,
+            97
+          ],
+          "ground_truth": "MP07L7524",
+          "predicted": "MP077524",
+          "raw_text": "MP07 7524",
+          "confidence": 0.9899,
+          "recognition_status": "Confirmed",
+          "exact_match": false,
+          "cer": 0.1111,
+          "latency_ms": 2133.41,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2D9KWCA7PLD0NW31.xml",
+          "crop_wh": [
+            2093,
+            574
+          ],
+          "ground_truth": "MP04PA0434",
+          "predicted": "",
+          "raw_text": "",
+          "confidence": 0.0,
+          "recognition_status": "Unreadable",
+          "exact_match": false,
+          "cer": 1.0,
+          "latency_ms": 130.93,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "skipped_severely_blurry"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_2DZ4YT4ZJ9XJZSO0.xml",
+          "crop_wh": [
+            160,
+            84
+          ],
+          "ground_truth": "RJ11GB1829",
+          "predicted": "RJ116B1829",
+          "raw_text": "RJ116B1829",
+          "confidence": 0.9343,
+          "recognition_status": "Uncertain",
+          "exact_match": false,
+          "cer": 0.1,
+          "latency_ms": 1280.16,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3GKHBM5PWHYXHMTE.xml",
+          "crop_wh": [
+            506,
+            137
+          ],
+          "ground_truth": "KL41L7001",
+          "predicted": "KL41L7001",
+          "raw_text": "KL41L7001 20",
+          "confidence": 0.841,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1833.46,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_3HE1J0YIRGRDENVO.xml",
+          "crop_wh": [
+            899,
+            548
+          ],
+          "ground_truth": "TN58D5353",
+          "predicted": "TN58D5353",
+          "raw_text": "TN58 D5353",
+          "confidence": 0.9362,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1700.67,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.32x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7K9NEIDD2KK46L6F.xml",
+          "crop_wh": [
+            456,
+            251
+          ],
+          "ground_truth": "KL07BX7197",
+          "predicted": "KL07BX7197",
+          "raw_text": "KL07 BX7197",
+          "confidence": 0.97,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1392.2,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.69x",
+            "deskew_+3.5deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_7L53OMODJOLUGUOE.xml",
+          "crop_wh": [
+            2082,
+            1082
+          ],
+          "ground_truth": "UP84AE6664",
+          "predicted": "UP84AE6664",
+          "raw_text": "UP84AE6664",
+          "confidence": 0.9364,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 2171.93,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.16x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VTPRN3NAPF8MUGNF.xml",
+          "crop_wh": [
+            548,
+            407
+          ],
+          "ground_truth": "KL10AG7249",
+          "predicted": "KL10AG7249",
+          "raw_text": "KL10 AG7249",
+          "confidence": 0.9961,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1092.95,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.42x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VYA8KOAVKLW6PJYK.xml",
+          "crop_wh": [
+            309,
+            204
+          ],
+          "ground_truth": "TN58AP5280",
+          "predicted": "TN58AP5280",
+          "raw_text": "TN58 AP5280",
+          "confidence": 0.9973,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 992.46,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.84x",
+            "deskew_-11.2deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_VZUYOAPZ8633ZQTN.xml",
+          "crop_wh": [
+            362,
+            107
+          ],
+          "ground_truth": "DL3CD1210",
+          "predicted": "DL3CD1210",
+          "raw_text": "DL3CD1210 SUZUIET",
+          "confidence": 0.9025,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1327.69,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_license_plates_W1W3000C6IAY3F1X.xml",
+          "crop_wh": [
+            1267,
+            352
+          ],
+          "ground_truth": "RJ11GB8850",
+          "predicted": "RJ11GB8850",
+          "raw_text": "RJ11 GB8850",
+          "confidence": 0.9898,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1392.36,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.49x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000489_73h4cMU8Z1.xml",
+          "crop_wh": [
+            400,
+            182
+          ],
+          "ground_truth": "MP13GA9462",
+          "predicted": "MP13GA9462",
+          "raw_text": "MP13GA9462",
+          "confidence": 0.9848,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1015.56,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.95x",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_tempo_van__image_000490_CF9bwJsyoX.xml",
+          "crop_wh": [
+            257,
+            74
+          ],
+          "ground_truth": "KA09C2763",
+          "predicted": "KA09C2763",
+          "raw_text": "KA09C2763",
+          "confidence": 0.9947,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1620.71,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lanczos_upscale_1.50x",
+            "deskew_-3.7deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001561_IEhCyPTs.xml",
+          "crop_wh": [
+            340,
+            185
+          ],
+          "ground_truth": "MH18AA1002",
+          "predicted": "MH18AA1002",
+          "raw_text": "MH18 AA1002",
+          "confidence": 0.9436,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 1064.74,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "area_downscale_0.93x",
+            "deskew_+7.2deg",
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        },
+        {
+          "source_xml": "dc_truck_image_001564_RZeQ1TZR.xml",
+          "crop_wh": [
+            382,
+            139
+          ],
+          "ground_truth": "KA01AJ7533",
+          "predicted": "KA01AJ7533",
+          "raw_text": "KA01AJ7533",
+          "confidence": 0.9969,
+          "recognition_status": "Confirmed",
+          "exact_match": true,
+          "cer": 0.0,
+          "latency_ms": 640.02,
+          "det_ms": 0.0,
+          "cls_ms": 0.0,
+          "rec_ms": 0.0,
+          "steps": [
+            "lab_clahe",
+            "unsharp_mask",
+            "replicate_border_18px"
+          ]
+        }
+      ]
+    }
+  },
+  "pipeline_balanced_igpu": {
+    "mode": "balanced",
+    "warmup_ms": {
+      "obj_warmup_ms": 15976.65,
+      "plate_warmup_ms": 6043.93,
+      "ocr_warmup_ms": 3138.1,
+      "total_warmup_ms": 25158.69
+    },
+    "system_info": {
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "fallback_used": false
+    },
+    "images_benchmark": {
+      "total_inferences": 15,
+      "mean_total_ms": 3271.9,
+      "p50_total_ms": 3603.22,
+      "p95_total_ms": 6572.19,
+      "mean_obj_ms": 83.11,
+      "mean_plate_ms": 203.37,
+      "mean_ocr_ms": 2691.89,
+      "p50_ocr_ms": 3107.09,
+      "p95_ocr_ms": 5577.1,
+      "app_fps": 0.31,
+      "detector_fps": 12.03,
+      "ocr_calls_per_image": 2.2,
+      "plate_detections_total": 33,
+      "unique_recognized_texts": [
+        "AMTS",
+        "KL34A465",
+        "KL34F",
+        "KL35F4337",
+        "KL35H5834",
+        "KL498262",
+        "P172152",
+        "TN18D1866",
+        "UP84AE9889",
+        "XL03S6894"
+      ],
+      "status_counts": {
+        "Confirmed": 21,
+        "Uncertain": 9,
+        "Unreadable": 3
+      },
+      "per_image": [
+        {
+          "image": "Datacluster_number_plates (22).jpg",
+          "shape_hwc": [
+            4000,
+            3000,
+            3
+          ],
+          "mean_total_ms": 1304.64,
+          "mean_ocr_ms": 827.49,
+          "objects": 2,
+          "plates": 1,
+          "ocr_calls_last_run": 1,
+          "recognized_plates": [
+            {
+              "text": "TN18D1866",
+              "raw": "TN18D1866",
+              "status": "Confirmed",
+              "conf": 0.9922,
+              "veh_idx": 1
+            }
+          ]
+        },
+        {
+          "image": "dc_auto_image_000021_bMXgvtud5K.jpg",
+          "shape_hwc": [
+            3264,
+            2448,
+            3
+          ],
+          "mean_total_ms": 5909.12,
+          "mean_ocr_ms": 5079.15,
+          "objects": 6,
+          "plates": 5,
+          "ocr_calls_last_run": 5,
+          "recognized_plates": [
+            {
+              "text": "KL35H5834",
+              "raw": "KL35H5834",
+              "status": "Confirmed",
+              "conf": 0.9923,
+              "veh_idx": 0
+            },
+            {
+              "text": "KL35F4337",
+              "raw": "KL35F4337",
+              "status": "Confirmed",
+              "conf": 0.9747,
+              "veh_idx": 1
+            },
+            {
+              "text": "KL34A465",
+              "raw": "KL34 A465",
+              "status": "Confirmed",
+              "conf": 0.9804,
+              "veh_idx": 2
+            },
+            {
+              "text": "KL34F",
+              "raw": "KL34F",
+              "status": "Uncertain",
+              "conf": 0.8129,
+              "veh_idx": 3
+            },
+            {
+              "text": "XL03S6894",
+              "raw": "XL03 S6894",
+              "status": "Confirmed",
+              "conf": 0.9252,
+              "veh_idx": 4
+            }
+          ]
+        },
+        {
+          "image": "dc_auto_image_000024_fqvRhfiO6i.jpg",
+          "shape_hwc": [
+            4032,
+            3024,
+            3
+          ],
+          "mean_total_ms": 1194.24,
+          "mean_ocr_ms": 659.33,
+          "objects": 2,
+          "plates": 1,
+          "ocr_calls_last_run": 1,
+          "recognized_plates": [
+            {
+              "text": "UP84AE9889",
+              "raw": "UP84AE9889",
+              "status": "Confirmed",
+              "conf": 0.9868,
+              "veh_idx": 0
+            }
+          ]
+        },
+        {
+          "image": "dc_bus_image_000033_XUH0eV452t.jpg",
+          "shape_hwc": [
+            3840,
+            2880,
+            3
+          ],
+          "mean_total_ms": 3714.07,
+          "mean_ocr_ms": 3308.04,
+          "objects": 10,
+          "plates": 2,
+          "ocr_calls_last_run": 2,
+          "recognized_plates": [
+            {
+              "text": "P172152",
+              "raw": "P172152",
+              "status": "Uncertain",
+              "conf": 0.8193,
+              "veh_idx": 4
+            },
+            {
+              "text": "AMTS",
+              "raw": "AMTS",
+              "status": "Uncertain",
+              "conf": 0.9836,
+              "veh_idx": 0
+            }
+          ]
+        },
+        {
+          "image": "dc_bus_image_000039_9NispLHmAo.jpg",
+          "shape_hwc": [
+            3120,
+            4160,
+            3
+          ],
+          "mean_total_ms": 4237.46,
+          "mean_ocr_ms": 3585.44,
+          "objects": 5,
+          "plates": 2,
+          "ocr_calls_last_run": 2,
+          "recognized_plates": [
+            {
+              "text": "KL498262",
+              "raw": "KL498262",
+              "status": "Confirmed",
+              "conf": 0.9847,
+              "veh_idx": 1
+            },
+            {
+              "text": "",
+              "raw": "",
+              "status": "Unreadable",
+              "conf": 0.0,
+              "veh_idx": 0
+            }
+          ]
+        }
+      ]
+    },
+    "video_75f_benchmark": {
+      "processed_frames": 75,
+      "wall_sec": 81.58,
+      "app_fps": 0.92,
+      "detector_fps": 6.01,
+      "mean_frame_ms": 1087.65,
+      "mean_obj_ms": 166.43,
+      "mean_plate_ms": 245.44,
+      "mean_ocr_ms": 675.76,
+      "p50_ocr_ms": 0.58,
+      "p95_ocr_ms": 1970.93,
+      "plate_detections_total": 190,
+      "total_ocr_calls": 48,
+      "ocr_calls_saved": 142,
+      "ocr_calls_per_frame": 0.64,
+      "unique_track_ids": 9,
+      "tracked_vehicles": 9,
+      "ocr_calls_per_unique_track": 5.33,
+      "status_counts": {
+        "Confirmed": 142,
+        "Uncertain": 15,
+        "Unreadable": 33
+      },
+      "recognized_plates": {
+        "1": {
+          "vehicle_class": "car",
+          "plate_text": "KL35F4337",
+          "confidence": 0.9498,
+          "recognition_status": "Confirmed",
+          "ocr_calls": 2,
+          "locked": true
+        },
+        "3": {
+          "vehicle_class": "truck",
+          "plate_text": "KL34A465",
+          "confidence": 0.9922,
+          "recognition_status": "Confirmed",
+          "ocr_calls": 2,
+          "locked": true
+        },
+        "5": {
+          "vehicle_class": "car",
+          "plate_text": "KL35H",
+          "confidence": 0.9894,
+          "recognition_status": "Uncertain",
+          "ocr_calls": 5,
+          "locked": false
+        },
+        "14": {
+          "vehicle_class": "car",
+          "plate_text": "KL34A465",
+          "confidence": 0.9431,
+          "recognition_status": "Confirmed",
+          "ocr_calls": 1,
+          "locked": false
+        }
+      }
+    },
+    "resources": {
+      "cpu_pct": 14.9,
+      "rss_mb": 893.5,
+      "peak_rss_mb": 958.5
+    }
+  },
+  "pipeline_realtime_igpu": {
+    "mode": "realtime",
+    "warmup_ms": {
+      "obj_warmup_ms": 13744.11,
+      "plate_warmup_ms": 2945.84,
+      "ocr_warmup_ms": 2124.03,
+      "total_warmup_ms": 18813.98
+    },
+    "system_info": {
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "fallback_used": false
+    },
+    "images_benchmark": {
+      "total_inferences": 15,
+      "mean_total_ms": 1489.89,
+      "p50_total_ms": 1282.99,
+      "p95_total_ms": 2568.31,
+      "mean_obj_ms": 48.17,
+      "mean_plate_ms": 142.48,
+      "mean_ocr_ms": 1081.45,
+      "p50_ocr_ms": 892.86,
+      "p95_ocr_ms": 2036.92,
+      "app_fps": 0.67,
+      "detector_fps": 20.76,
+      "ocr_calls_per_image": 1.6,
+      "plate_detections_total": 24,
+      "unique_recognized_texts": [
+        "AMTS",
+        "KL34A465",
+        "KL35F4337",
+        "KL35H5834",
+        "KL498262",
+        "TN18D1866",
+        "UP84AE9889"
+      ],
+      "status_counts": {
+        "Confirmed": 18,
+        "Uncertain": 3,
+        "Unreadable": 3
+      },
+      "per_image": [
+        {
+          "image": "Datacluster_number_plates (22).jpg",
+          "shape_hwc": [
+            4000,
+            3000,
+            3
+          ],
+          "mean_total_ms": 1629.2,
+          "mean_ocr_ms": 1201.32,
+          "objects": 2,
+          "plates": 1,
+          "ocr_calls_last_run": 1,
+          "recognized_plates": [
+            {
+              "text": "TN18D1866",
+              "raw": "TN18D1866",
+              "status": "Confirmed",
+              "conf": 0.9935,
+              "veh_idx": 0
+            }
+          ]
+        },
+        {
+          "image": "dc_auto_image_000021_bMXgvtud5K.jpg",
+          "shape_hwc": [
+            3264,
+            2448,
+            3
+          ],
+          "mean_total_ms": 2509.03,
+          "mean_ocr_ms": 2055.65,
+          "objects": 7,
+          "plates": 3,
+          "ocr_calls_last_run": 3,
+          "recognized_plates": [
+            {
+              "text": "KL35H5834",
+              "raw": "KL35H5834",
+              "status": "Confirmed",
+              "conf": 0.9924,
+              "veh_idx": 0
+            },
+            {
+              "text": "KL35F4337",
+              "raw": "KL35F4337",
+              "status": "Confirmed",
+              "conf": 0.9735,
+              "veh_idx": 1
+            },
+            {
+              "text": "KL34A465",
+              "raw": "KL34 A465",
+              "status": "Confirmed",
+              "conf": 0.9823,
+              "veh_idx": 3
+            }
+          ]
+        },
+        {
+          "image": "dc_auto_image_000024_fqvRhfiO6i.jpg",
+          "shape_hwc": [
+            4032,
+            3024,
+            3
+          ],
+          "mean_total_ms": 984.67,
+          "mean_ocr_ms": 599.16,
+          "objects": 2,
+          "plates": 1,
+          "ocr_calls_last_run": 1,
+          "recognized_plates": [
+            {
+              "text": "UP84AE9889",
+              "raw": "UP84AE9889",
+              "status": "Confirmed",
+              "conf": 0.993,
+              "veh_idx": 0
+            }
+          ]
+        },
+        {
+          "image": "dc_bus_image_000033_XUH0eV452t.jpg",
+          "shape_hwc": [
+            3840,
+            2880,
+            3
+          ],
+          "mean_total_ms": 1220.0,
+          "mean_ocr_ms": 915.98,
+          "objects": 8,
+          "plates": 2,
+          "ocr_calls_last_run": 2,
+          "recognized_plates": [
+            {
+              "text": "",
+              "raw": "000",
+              "status": "Unreadable",
+              "conf": 0.5471,
+              "veh_idx": 1
+            },
+            {
+              "text": "AMTS",
+              "raw": "AMTS",
+              "status": "Uncertain",
+              "conf": 0.9861,
+              "veh_idx": 1
+            }
+          ]
+        },
+        {
+          "image": "dc_bus_image_000039_9NispLHmAo.jpg",
+          "shape_hwc": [
+            3120,
+            4160,
+            3
+          ],
+          "mean_total_ms": 1106.54,
+          "mean_ocr_ms": 635.13,
+          "objects": 5,
+          "plates": 1,
+          "ocr_calls_last_run": 1,
+          "recognized_plates": [
+            {
+              "text": "KL498262",
+              "raw": "KL498262",
+              "status": "Confirmed",
+              "conf": 0.9809,
+              "veh_idx": 1
+            }
+          ]
+        }
+      ]
+    },
+    "video_75f_benchmark": {
+      "processed_frames": 75,
+      "wall_sec": 56.48,
+      "app_fps": 1.33,
+      "detector_fps": 8.11,
+      "mean_frame_ms": 752.95,
+      "mean_obj_ms": 123.34,
+      "mean_plate_ms": 223.1,
+      "mean_ocr_ms": 406.49,
+      "p50_ocr_ms": 1.61,
+      "p95_ocr_ms": 1351.22,
+      "plate_detections_total": 212,
+      "total_ocr_calls": 48,
+      "ocr_calls_saved": 164,
+      "ocr_calls_per_frame": 0.64,
+      "unique_track_ids": 6,
+      "tracked_vehicles": 6,
+      "ocr_calls_per_unique_track": 8.0,
+      "status_counts": {
+        "Confirmed": 165,
+        "Uncertain": 12,
+        "Unreadable": 35
+      },
+      "recognized_plates": {
+        "1": {
+          "vehicle_class": "truck",
+          "plate_text": "KL34A465",
+          "confidence": 0.9921,
+          "recognition_status": "Confirmed",
+          "ocr_calls": 2,
+          "locked": true
+        },
+        "2": {
+          "vehicle_class": "truck",
+          "plate_text": "9447568804",
+          "confidence": 0.9954,
+          "recognition_status": "Uncertain",
+          "ocr_calls": 1,
+          "locked": false
+        },
+        "4": {
+          "vehicle_class": "car",
+          "plate_text": "KL35F4337",
+          "confidence": 0.9498,
+          "recognition_status": "Confirmed",
+          "ocr_calls": 2,
+          "locked": true
+        },
+        "5": {
+          "vehicle_class": "car",
+          "plate_text": "KL35",
+          "confidence": 0.9915,
+          "recognition_status": "Uncertain",
+          "ocr_calls": 4,
+          "locked": false
+        }
+      }
+    },
+    "resources": {
+      "cpu_pct": 14.7,
+      "rss_mb": 867.6,
+      "peak_rss_mb": 912.5
+    }
+  },
+  "live_camera_ws": {
+    "frames_sent": 20,
+    "analyzed_frames": 20,
+    "dropped_frames": 0,
+    "wall_sec": 43.42,
+    "app_fps": 0.46,
+    "mean_frame_ms": 2016.02,
+    "mean_ocr_ms": 1243.25,
+    "p50_ocr_ms": 1096.7,
+    "p95_ocr_ms": 2300.74,
+    "hardware": {
+      "cuda_available": false,
+      "device_name": "Intel GPU (Intel(R) UHD Graphics (iGPU))",
+      "requested_backend": "INTEL_GPU",
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+      "intel_gpu_available": true,
+      "intel_gpu_name": "Intel(R) UHD Graphics (iGPU)",
+      "openvino_version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+      "fallback_used": false,
+      "fallback_reason": null
+    },
+    "recognized_plates": [
+      {
+        "text": "KL34A465",
+        "status": "Confirmed",
+        "track_id": 3
+      },
+      {
+        "text": "KL35",
+        "status": "Uncertain",
+        "track_id": null
+      }
+    ]
+  }
+}

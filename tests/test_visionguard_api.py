@@ -22,7 +22,7 @@ def run_visionguard_api_tests():
     # 1. Verify SPA root & initial real state
     root_res = client.get("/")
     assert root_res.status_code == 200
-    assert "AI VisionGuard" in root_res.text
+    assert "Vision — Intelligent AI Surveillance System" in root_res.text
     print("[PASS] GET / serves compiled VisionGuard React SPA")
 
     state_res = client.get("/api/state")

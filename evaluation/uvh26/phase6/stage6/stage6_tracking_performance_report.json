@@ -1,0 +1,178 @@
+{
+  "stage": "Phase 6 - Stage 6 Section 4 Experimental Tracking & Postprocess Optimization",
+  "timestamp": "2026-12-23T21:41:25+05:30",
+  "target_file": "evaluation/uvh26/phase6/_work/stage5/isolated_candidate_pipeline.py",
+  "optimizations_applied": [
+    "Vectorized _d4fix_keep_mask_np (NxN NumPy float64 pairwise IoU/IoS/class-group conflict matrix + greedy scan)",
+    "Vectorized sliver filter + Top-2 np.argsort(axis=1) BEFORE Python dict construction in postprocess_raw_tensor",
+    "_FastTrackBoxes eliminating per-frame torch.from_numpy + ultralytics.Boxes instantiation",
+    "_FastKalmanFilterXYAH + _FastSTrack caching tlwh/xyxy cleanly + incremental O(1) cls_top class voting"
+  ],
+  "unit_tests": {
+    "dual_aspect_routing_passed": true,
+    "letterbox_inverse_errors_px": {
+      "land_960x540": 0.0,
+      "port_540x960": 0.0,
+      "land_960x576": 0.5138,
+      "land_768x432": 0.0
+    },
+    "letterbox_inverse_passed": true,
+    "sliver_vs_truncated_passed": true,
+    "d4fix_tie_intragroup_and_vru_shield_passed": true,
+    "all_unit_tests_passed": true
+  },
+  "parity_verification": {
+    "stage1_raw_box_diffs": 0,
+    "stage1_raw_class_diffs": 0,
+    "p34_raw_box_diffs": 0,
+    "p34_raw_class_diffs": 0,
+    "p34_tracked_len_diffs": 0,
+    "p34_tracked_id_diffs": 0,
+    "p34_tracked_class_diffs": 0,
+    "p34_tracked_max_bbox_diff_px": 0.0,
+    "exact_functional_parity_passed": true
+  },
+  "before_metrics": {
+    "label": "before",
+    "battery": {
+      "BatteryStatus": 2,
+      "power_source": "AC",
+      "EstimatedChargeRemaining": 40,
+      "is_ac_power": true
+    },
+    "frames": 299,
+    "execution_devices_landscape": [
+      "GPU.0"
+    ],
+    "stage1_44frames": {
+      "raw_detections_total": 1342,
+      "postprocess_ms_mean": 9.868,
+      "e2e_ms_mean": 66.377
+    },
+    "ref_p34_video_loop_299frames": {
+      "total_wall_ms_incl_4k_decode": 89123.0,
+      "4k_decode_resize_ms_mean": 104.582,
+      "preprocess_ms_mean": 29.096,
+      "infer_ms_mean": 35.557,
+      "postprocess_ms_mean": 83.341,
+      "postprocess_ms_p95": 160.362,
+      "detector_e2e_ms_mean": 147.994,
+      "detector_e2e_fps": 6.757,
+      "bytetrack_e3_cpu_ms_mean": 43.395,
+      "bytetrack_e3_cpu_ms_p95": 87.024,
+      "detector_plus_tracker_ms_mean": 191.389,
+      "detector_plus_tracker_fps": 5.225,
+      "cpu_time_sec": 77.359
+    },
+    "ref_p34_in_memory_compute_loop_299frames": {
+      "total_compute_wall_ms": 53703.99,
+      "preprocess_ms_mean": 24.862,
+      "infer_ms_mean": 32.749,
+      "postprocess_ms_mean": 79.584,
+      "postprocess_ms_p95": 127.097,
+      "detector_e2e_ms_mean": 137.195,
+      "detector_e2e_fps": 7.289,
+      "bytetrack_e3_cpu_ms_mean": 41.327,
+      "bytetrack_e3_cpu_ms_p95": 69.194,
+      "detector_plus_tracker_ms_mean": 178.522,
+      "detector_plus_tracker_fps": 5.602,
+      "pure_isolated_track_loop_ms_total": 12395.12,
+      "pure_isolated_track_step_ms_mean": 41.455
+    },
+    "outputs_summary": {
+      "raw_detector_detections_total": 37838,
+      "tracked_observations_total": 33020,
+      "unique_tracks_emitted": 206,
+      "raw_intra_track_class_switches": 1188,
+      "smoothed_intra_track_class_switches": 115
+    },
+    "memory_mb": {
+      "rss_start": 294.63,
+      "rss_post_init": 645.34,
+      "rss_peak_after_loop": 1111.59,
+      "rss_after_close": 1075.47
+    }
+  },
+  "after_metrics": {
+    "label": "after",
+    "battery": {
+      "BatteryStatus": 2,
+      "power_source": "AC",
+      "EstimatedChargeRemaining": 51,
+      "is_ac_power": true
+    },
+    "frames": 299,
+    "execution_devices_landscape": [
+      "GPU.0"
+    ],
+    "stage1_44frames": {
+      "raw_detections_total": 1342,
+      "postprocess_ms_mean": 7.316,
+      "e2e_ms_mean": 93.498
+    },
+    "ref_p34_video_loop_299frames": {
+      "total_wall_ms_incl_4k_decode": 61318.39,
+      "4k_decode_resize_ms_mean": 94.051,
+      "preprocess_ms_mean": 26.764,
+      "infer_ms_mean": 33.628,
+      "postprocess_ms_mean": 17.356,
+      "postprocess_ms_p95": 26.941,
+      "detector_e2e_ms_mean": 77.748,
+      "detector_e2e_fps": 12.862,
+      "bytetrack_e3_cpu_ms_mean": 31.857,
+      "bytetrack_e3_cpu_ms_p95": 52.323,
+      "detector_plus_tracker_ms_mean": 109.605,
+      "detector_plus_tracker_fps": 9.124,
+      "cpu_time_sec": 63.5
+    },
+    "ref_p34_in_memory_compute_loop_299frames": {
+      "total_compute_wall_ms": 32511.39,
+      "preprocess_ms_mean": 25.04,
+      "infer_ms_mean": 33.063,
+      "postprocess_ms_mean": 16.536,
+      "postprocess_ms_p95": 24.594,
+      "detector_e2e_ms_mean": 74.639,
+      "detector_e2e_fps": 13.398,
+      "bytetrack_e3_cpu_ms_mean": 33.093,
+      "bytetrack_e3_cpu_ms_p95": 56.606,
+      "detector_plus_tracker_ms_mean": 107.732,
+      "detector_plus_tracker_fps": 9.282,
+      "pure_isolated_track_loop_ms_total": 12876.5,
+      "pure_isolated_track_step_ms_mean": 43.065
+    },
+    "outputs_summary": {
+      "raw_detector_detections_total": 37838,
+      "tracked_observations_total": 33020,
+      "unique_tracks_emitted": 206,
+      "raw_intra_track_class_switches": 1188,
+      "smoothed_intra_track_class_switches": 115
+    },
+    "memory_mb": {
+      "rss_start": 296.16,
+      "rss_post_init": 646.94,
+      "rss_peak_after_loop": 1163.48,
+      "rss_after_close": 1127.34
+    }
+  },
+  "speedup_summary": {
+    "in_memory_postprocess_ms_before": 79.584,
+    "in_memory_postprocess_ms_after": 16.536,
+    "postprocess_speedup_x": 4.81,
+    "in_memory_bytetrack_ms_before": 41.327,
+    "in_memory_bytetrack_ms_after": 33.093,
+    "bytetrack_speedup_x": 1.25,
+    "pure_isolated_track_step_ms_before": 41.455,
+    "pure_isolated_track_step_ms_after": 43.065,
+    "pure_track_step_speedup_x": 0.96,
+    "in_memory_detector_plus_tracker_fps_before": 5.602,
+    "in_memory_detector_plus_tracker_fps_after": 9.282,
+    "in_memory_e2e_fps_gain_pct": 65.69,
+    "video_loop_detector_e2e_fps_before": 6.757,
+    "video_loop_detector_e2e_fps_after": 12.862,
+    "video_loop_detector_plus_tracker_fps_before": 5.225,
+    "video_loop_detector_plus_tracker_fps_after": 9.124,
+    "video_loop_fps_gain_pct": 74.62,
+    "stage1_postprocess_ms_before": 9.868,
+    "stage1_postprocess_ms_after": 7.316
+  }
+}

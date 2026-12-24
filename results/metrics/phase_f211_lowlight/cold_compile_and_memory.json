@@ -1,0 +1,122 @@
+{
+  "B_352": {
+    "buckets": [
+      [
+        1,
+        3,
+        192,
+        352
+      ],
+      [
+        1,
+        3,
+        352,
+        352
+      ]
+    ],
+    "uncached_compile_ms": 4083.19,
+    "cold_bucket_first_infer_ms": {
+      "1x3x192x352": 32.49,
+      "1x3x352x352": 14.4
+    },
+    "mem_before": {
+      "working_set_mb": 264.78,
+      "peak_working_set_mb": 264.78,
+      "private_committed_mb": 232.72,
+      "uss_mb": 207.8
+    },
+    "mem_after": {
+      "working_set_mb": 542.22,
+      "peak_working_set_mb": 543.64,
+      "private_committed_mb": 503.68,
+      "uss_mb": 443.41
+    }
+  },
+  "B_416_sq": {
+    "buckets": [
+      [
+        1,
+        3,
+        192,
+        352
+      ],
+      [
+        1,
+        3,
+        352,
+        352
+      ],
+      [
+        1,
+        3,
+        416,
+        416
+      ]
+    ],
+    "uncached_compile_ms": 5345.64,
+    "cold_bucket_first_infer_ms": {
+      "1x3x192x352": 12.95,
+      "1x3x352x352": 19.9,
+      "1x3x416x416": 27.3
+    },
+    "mem_before": {
+      "working_set_mb": 445.33,
+      "peak_working_set_mb": 544.36,
+      "private_committed_mb": 413.08,
+      "uss_mb": 357.41
+    },
+    "mem_after": {
+      "working_set_mb": 636.98,
+      "peak_working_set_mb": 646.89,
+      "private_committed_mb": 597.81,
+      "uss_mb": 538.67
+    }
+  },
+  "B_416_wide": {
+    "buckets": [
+      [
+        1,
+        3,
+        192,
+        352
+      ],
+      [
+        1,
+        3,
+        224,
+        416
+      ],
+      [
+        1,
+        3,
+        352,
+        352
+      ],
+      [
+        1,
+        3,
+        416,
+        416
+      ]
+    ],
+    "uncached_compile_ms": 19478.91,
+    "cold_bucket_first_infer_ms": {
+      "1x3x192x352": 15.29,
+      "1x3x224x416": 21.78,
+      "1x3x352x352": 24.54,
+      "1x3x416x416": 28.83
+    },
+    "mem_before": {
+      "working_set_mb": 517.06,
+      "peak_working_set_mb": 646.89,
+      "private_committed_mb": 497.41,
+      "uss_mb": 429.92
+    },
+    "mem_after": {
+      "working_set_mb": 824.54,
+      "peak_working_set_mb": 826.53,
+      "private_committed_mb": 726.19,
+      "uss_mb": 659.11
+    }
+  }
+}

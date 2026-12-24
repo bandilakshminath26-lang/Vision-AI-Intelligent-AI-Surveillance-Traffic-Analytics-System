@@ -1,0 +1,33 @@
+# Group D Experimental Training Configuration D2: Hierarchical Loss + NWD Small-Box Localization + CutOut/Aspect
+# STATUS: EXPERIMENTAL RESEARCH CONFIG ONLY - EXECUTABLE AFTER V8+ DATA COLLECTION ON TRAINING SERVER
+
+model: yolov11s_p3p4p5_base.yaml
+pretrained_weights: models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt
+data: data_uvh26_v8plus_split.yaml
+
+loss_design:
+  box_regression_loss:
+    type: hybrid_ciou_plus_nwd
+    ciou_weight: 0.55
+    nwd_weight: 0.45         # Normalized Wasserstein Distance stabilizes <24x24px distant/small box gradients (zero GPU infer overhead)
+    nwd_constant_c: 12.8
+  classification_loss:
+    type: hierarchical_coarse_plus_seesaw
+    coarse_groups: 4         # passenger_vehicle, two_wheeler, three_wheeler, heavy_commercial
+    coarse_head_weight: 0.35 # Prevents cross-group leaks (MUV->tempo-traveller, LCV->Three-wheeler)
+    fine_seesaw_weight: 0.65 # Rebalances Van/SUV/Mini-bus tail without exploding common Two-wheeler FPs
+    label_smoothing: 0.05
+
+occlusion_and_aspect_augmentation:
+  erasing: 0.25              # Rectangular erasing simulates gantry beam & pedestrian bisection (V5_F0065_A007)
+  custom_pedestrian_bisect_paste_prob: 0.20  # Paste pedestrian strips across 15-35% of vehicle box center
+  rect_portrait_mix_prob: 0.35 # Alternates 9:16 portrait crops with 16:9 landscape crops per epoch to eliminate V4/V5 squeeze bias
+  close_mosaic_clean_epochs: 20
+
+knowledge_distillation_teacher_student:
+  enabled_in_d3_variant: true
+  teacher_model: yolov11l_uvh26_960px_teacher.pt
+  student_model: models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt
+  logit_kl_temp: 2.0
+  cwd_fpn_distill_weight: 0.5
+  runtime_inference_cost_change_ms: 0.0  # Student inference topology & Intel UHD GPU.0 FP16 latency unchanged

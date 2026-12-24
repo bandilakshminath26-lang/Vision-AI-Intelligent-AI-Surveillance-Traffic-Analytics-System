@@ -1,0 +1,240 @@
+{
+  "stage": "Phase 7 - Stage 7B, 7D & 7E Verification & Reproducible 8-Scenario Demonstrations",
+  "timestamp": "2026-12-24T18:50:38+05:30",
+  "duration_sec": 59.63,
+  "power_state": {
+    "BatteryStatus": 2,
+    "power_source": "AC",
+    "EstimatedChargeRemaining": 49,
+    "is_ac_power": true
+  },
+  "hardware_protocol_note": "If BatteryStatus != 2 (DC power), live demo timings reflect battery clocks; formal AC benchmarks cite Stage 6 soak & Stage 7 GPU suite (BatteryStatus=2).",
+  "stage7d_installation_and_ui_bundle": {
+    "isolated_venv": true,
+    "python_executable": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\.venv\\Scripts\\python.exe",
+    "python_version": "3.11.18",
+    "packages_checked": 22,
+    "missing_packages": [],
+    "all_packages_ok": true,
+    "frontend_bundle_checks": {
+      "index_html_exists": true,
+      "has_intel_gpu_default_label": true,
+      "has_actual_hw_status_panel": true,
+      "has_live_hw_pill": true
+    },
+    "all_ui_markers_ok": true
+  },
+  "stage7b_reliability_fixes": {
+    "corrupt_video_http_400": true,
+    "empty_video_http_400": true,
+    "orphaned_corrupt_video_files": [],
+    "pipeline_loaded_during_app_session": true,
+    "pipeline_closed_cleanly_on_lifespan_shutdown": true,
+    "all_stage7b_checks_passed": true
+  },
+  "stage7e_8_scenarios": {
+    "1_urban_traffic_detection": {
+      "frame_key": "V1_urban_gantry__F0030",
+      "resolution_wh": [
+        960,
+        540
+      ],
+      "gt_vehicle_count": 46,
+      "detected_total": 13,
+      "detected_by_class": {
+        "car": 9,
+        "person": 2,
+        "bus": 1,
+        "motorcycle": 1
+      },
+      "obj_det_ms": 26.5,
+      "e2e_latency_ms": 119.48,
+      "e2e_fps": 8.37,
+      "process_rss_mb": 1060.21,
+      "cpu_pct_sample": 137.5,
+      "exec_device": "OpenVINO GPU.0 FP16",
+      "known_failure_case_note": "COCO YOLO26n detects foreground cars cleanly but misses tiny upper-flyover vehicles (<1024 px^2)."
+    },
+    "2_dense_junction_detection": {
+      "frame_key": "V3_dense_auto_junction__F0035",
+      "resolution_wh": [
+        960,
+        540
+      ],
+      "gt_vehicle_count": 54,
+      "detected_total": 26,
+      "detected_by_class": {
+        "car": 18,
+        "person": 8
+      },
+      "obj_det_ms": 25.82,
+      "e2e_latency_ms": 208.89,
+      "e2e_fps": 4.79,
+      "process_rss_mb": 1068.41,
+      "cpu_pct_sample": 100.3,
+      "exec_device": "OpenVINO GPU.0 FP16",
+      "known_failure_case_note": "COCO taxonomy lacks 'Three-wheeler', forcing auto-rickshaws into 'car' or missed detections."
+    },
+    "3_highway_vehicle_detection": {
+      "frame_key": "V2_highway_street_60fps__F0030",
+      "resolution_wh": [
+        960,
+        540
+      ],
+      "gt_vehicle_count": 11,
+      "detected_total": 10,
+      "detected_by_class": {
+        "truck": 1,
+        "motorcycle": 4,
+        "person": 4,
+        "car": 1
+      },
+      "obj_det_ms": 36.55,
+      "e2e_latency_ms": 243.31,
+      "e2e_fps": 4.11,
+      "process_rss_mb": 1069.16,
+      "cpu_pct_sample": 60.1,
+      "exec_device": "OpenVINO GPU.0 FP16",
+      "known_failure_case_note": "Clean daytime highway recall on medium/near vehicles; compact commercial LCVs can map to car/truck."
+    },
+    "4_two_wheeler_detection": {
+      "frame_key": "V5_portrait_dense_market__F0015",
+      "resolution_wh": [
+        540,
+        960
+      ],
+      "gt_vehicle_count": 32,
+      "detected_total": 16,
+      "detected_by_class": {
+        "car": 4,
+        "person": 10,
+        "motorcycle": 2
+      },
+      "obj_det_ms": 25.17,
+      "e2e_latency_ms": 157.69,
+      "e2e_fps": 6.34,
+      "process_rss_mb": 1070.49,
+      "cpu_pct_sample": 110.2,
+      "exec_device": "OpenVINO GPU.0 FP16",
+      "known_failure_case_note": "Dense slow-moving market motorcycles partially recovered; COCO pipeline excludes class 1 bicycle from plate-carrier vehicles."
+    },
+    "5_vehicle_tracking": {
+      "video": "datasets/sample_videos/multi_vehicle_indian_street_gt.mp4",
+      "frames_processed": 30,
+      "unique_track_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "unique_track_count": 6,
+      "mean_e2e_ms": 189.6,
+      "mean_e2e_fps": 5.27,
+      "exec_device": "OpenVINO GPU.0 FP16"
+    },
+    "6_number_plate_and_ocr": {
+      "plate_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)",
+      "samples": [
+        {
+          "image": "dc_auto_image_000021_bMXgvtud5K.jpg",
+          "plates_detected": 5,
+          "recognized_plates": [
+            {
+              "text": "KL35H5834",
+              "confidence": 0.9922,
+              "status": "Confirmed"
+            },
+            {
+              "text": "KL35F4337",
+              "confidence": 0.9456,
+              "status": "Confirmed"
+            },
+            {
+              "text": "KL34A465",
+              "confidence": 0.9862,
+              "status": "Confirmed"
+            },
+            {
+              "text": "KL34F",
+              "confidence": 0.8979,
+              "status": "Uncertain"
+            },
+            {
+              "text": "XL03S6894",
+              "confidence": 0.9591,
+              "status": "Confirmed"
+            }
+          ],
+          "plate_det_ms": 103.73,
+          "ocr_ms": 170.3,
+          "e2e_ms": 467.3
+        },
+        {
+          "image": "Datacluster_number_plates (22).jpg",
+          "plates_detected": 1,
+          "recognized_plates": [
+            {
+              "text": "TN18D1866",
+              "confidence": 0.9932,
+              "status": "Confirmed"
+            }
+          ],
+          "plate_det_ms": 17.78,
+          "ocr_ms": 45.93,
+          "e2e_ms": 193.62
+        }
+      ]
+    },
+    "7_cpu_vs_intel_gpu": {
+      "CPU": {
+        "active_backend": "CPU",
+        "object_detector_device": "PyTorch CPU",
+        "plate_detector_device": "PyTorch CPU",
+        "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+        "obj_det_ms_mean": 448.08,
+        "e2e_ms_mean": 2776.61,
+        "e2e_fps_mean": 0.36,
+        "detected_objects": 6,
+        "plates_text": [
+          "KL35H5834",
+          "KL35F4337",
+          "KL34F",
+          "KL34A465",
+          "XL03S6894"
+        ]
+      },
+      "INTEL_GPU": {
+        "active_backend": "INTEL_GPU",
+        "object_detector_device": "OpenVINO GPU.0 FP16",
+        "plate_detector_device": "OpenVINO GPU.0 FP16",
+        "ocr_device": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)",
+        "obj_det_ms_mean": 36.64,
+        "e2e_ms_mean": 579.9,
+        "e2e_fps_mean": 1.72,
+        "detected_objects": 6,
+        "plates_text": [
+          "KL35H5834",
+          "KL35F4337",
+          "KL34A465",
+          "KL34F",
+          "XL03S6894"
+        ]
+      }
+    },
+    "8_missing_model_error_handling": {
+      "missing_pt_cpu": {
+        "handled": true,
+        "exception_type": "FileNotFoundError",
+        "message": "[Errno 2] No such file or directory: 'nonexistent_release_demo.pt'"
+      },
+      "missing_ir_gpu": {
+        "handled": true,
+        "exception_type": "RuntimeError",
+        "message": "No pre-exported OpenVINO IR directory found for object_detector ('nonexistent_release_demo.pt' @ 640px). Keep production defaults or choose "
+      }
+    }
+  }
+}

@@ -13,12 +13,16 @@ import asyncio
 import base64
 import csv
 import gc
+import importlib
 import io
 import json
+import os
 import shutil
 import sys
 import threading
 import time
+import uuid
+from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -31,6 +35,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket, W
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from PIL import Image, ImageOps
 from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,7 +44,7 @@ if str(ROOT) not in sys.path:
 
 from src.accel_backend import normalize_accel_backend, probe_openvino_devices  # noqa: E402
 from src.image_processor import SUPPORTED_IMAGE_EXTENSIONS, draw_frame_annotations  # noqa: E402
-from src.object_detector import load_image_bgr  # noqa: E402
+from src.object_detector import classify_detection_bucket, load_image_bgr  # noqa: E402
 from src.pipeline import PROCESSING_MODE_CONFIGS, AIVisionPipeline  # noqa: E402
 from src.video_processor import SUPPORTED_VIDEO_EXTENSIONS, _open_video_writer  # noqa: E402
 
@@ -53,8 +58,43 @@ UPLOAD_DIR = ROOT / "datasets" / "uploaded_media"
 HITL_DIR = ROOT / "datasets" / "hitl_curated"
 HITL_PENDING_FILE = HITL_DIR / "pending_queue.json"
 HITL_V1_DIR = HITL_DIR / "v1"
+UVH26_MODEL_PT = ROOT / "models" / "uvh26" / "weights" / "YOLOv11-S" / "UVH-26-MV-YOLOv11-S.pt"
+YOLO26N_MODEL_PT = ROOT / "models" / "object_detection" / "yolo26n.pt"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
-ALLOWED_UI_IMAGE_EXTS = SUPPORTED_IMAGE_EXTENSIONS | {".bmp", ".jfif", ".tif", ".tiff"}
+ALLOWED_UI_IMAGE_EXTS = SUPPORTED_IMAGE_EXTENSIONS | {".bmp", ".jfif", ".tif", ".tiff", ".heic", ".heif"}
+
+
+def _decode_uploaded_image_bgr(raw_bytes: bytes, filename: str = "upload") -> np.ndarray:
+    """Decode uploaded image bytes in memory with EXIF transpose and optional HEIC/HEIF support."""
+    if not raw_bytes:
+        raise HTTPException(status_code=400, detail=f"Uploaded image '{filename}' is empty.")
+
+    ext = Path(filename).suffix.lower()
+    if ext in (".heic", ".heif"):
+        for mod_name in ("pillow_heif", "pi_heif"):
+            try:
+                if importlib.util.find_spec(mod_name) is not None:
+                    mod = importlib.import_module(mod_name)
+                    if hasattr(mod, "register_heif_opener"):
+                        mod.register_heif_opener()
+                    break
+            except Exception:
+                pass
+
+    try:
+        with Image.open(io.BytesIO(raw_bytes)) as pil_im:
+            return load_image_bgr(pil_im)
+    except Exception:
+        arr = np.frombuffer(raw_bytes, dtype=np.uint8)
+        bgr = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+        if bgr is not None and bgr.size > 0:
+            return bgr
+        if ext in (".heic", ".heif"):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Unable to decode HEIC/HEIF image '{filename}'; install pillow-heif or provide JPEG/PNG/WebP.",
+            )
+        raise HTTPException(status_code=400, detail=f"Invalid or corrupted image file '{filename}'.")
 ALLOWED_UI_VIDEO_EXTS = SUPPORTED_VIDEO_EXTENSIONS | {".mkv", ".webm"}
 
 CLASS_HEX_COLORS: Dict[int, str] = {
@@ -163,6 +203,7 @@ class VisionGuardRuntime:
                 "vehicles": 0,
                 "buses": 0,
                 "motorcycles": 0,
+                "three_wheelers": 0,
                 "bicycles": 0,
                 "number_plates": 0,
                 "cars": 0,
@@ -181,6 +222,7 @@ class VisionGuardRuntime:
                     "vehicles": 0,
                     "cars": 0,
                     "motorcycles": 0,
+                    "three_wheelers": 0,
                     "buses": 0,
                     "trucks": 0,
                     "bicycles": 0,
@@ -191,6 +233,7 @@ class VisionGuardRuntime:
                     "vehicles": 0,
                     "cars": 0,
                     "motorcycles": 0,
+                    "three_wheelers": 0,
                     "buses": 0,
                     "trucks": 0,
                     "bicycles": 0,
@@ -201,6 +244,7 @@ class VisionGuardRuntime:
                     "vehicles": 0,
                     "cars": 0,
                     "motorcycles": 0,
+                    "three_wheelers": 0,
                     "buses": 0,
                     "trucks": 0,
                     "bicycles": 0,
@@ -219,9 +263,170 @@ class VisionGuardRuntime:
             "settings": SettingsPayload().model_dump(),
             "hardware": self._initial_hardware_info(),
         }
+        self._ocr_metrics = self._fresh_ocr_metrics()
+        self.state["ocr_telemetry"] = self._build_ocr_telemetry(self.state["hardware"]["ocr_device"])
         self._event_seq = 0
         self._plate_by_track: Dict[int, dict] = {}
         self._seen_classes_by_track: Dict[int, str] = {}
+        self._camera_states: Dict[str, Dict[str, Any]] = {}
+        self._camera_track_caches: Dict[str, Dict[str, Any]] = {}
+        self._active_track_camera: str = "default"
+        self._sync_default_camera_aliases()
+
+    @staticmethod
+    def _fresh_ocr_metrics() -> Dict[str, Any]:
+        return {
+            "total_plate_detections": 0,
+            "total_ocr_attempts": 0,
+            "successful_ocr_attempts": 0,
+            "failed_ocr_attempts": 0,
+            "skipped_ocr_attempts": 0,
+            "roi_cache_skips": 0,
+            "ocr_eligibility_skips": 0,
+            "confirmed_reads": 0,
+            "uncertain_reads": 0,
+            "rejected_unreadable": 0,
+            "cached_ocr_hits": 0,
+            "ocr_retries": 0,
+            "unique_texts": set(),
+            "confirmed_assoc_keys": set(),
+            "ocr_ms_samples": [],
+            "frame_ocr_ms_samples": [],
+        }
+
+    def _get_camera_state(self, camera_id: str = "default") -> Dict[str, Any]:
+        cam_key = str(camera_id or "default")
+        if cam_key not in self._camera_states:
+            self._camera_states[cam_key] = {
+                "plate_by_track": self._plate_by_track if cam_key == "default" else {},
+                "seen_classes_by_track": self._seen_classes_by_track if cam_key == "default" else {},
+                "plate_records": [],
+                "alerts": [],
+                "recent_detections": [],
+                "ocr_metrics": self._ocr_metrics if cam_key == "default" else self._fresh_ocr_metrics(),
+                "last_frame_idx": None,
+            }
+        return self._camera_states[cam_key]
+
+    def _sync_default_camera_aliases(self) -> None:
+        cam = self._get_camera_state("default")
+        self._plate_by_track = cam["plate_by_track"]
+        self._seen_classes_by_track = cam["seen_classes_by_track"]
+        self._ocr_metrics = cam["ocr_metrics"]
+
+    def _swap_tracker_camera_locked(self, pipe: AIVisionPipeline, camera_id: str) -> None:
+        """Preserve per-camera tracker state inside _infer_lock so independent cameras never collide."""
+        cam_key = str(camera_id or "default")
+        if cam_key == self._active_track_camera:
+            return
+        prev_key = self._active_track_camera
+        pred = getattr(pipe.object_detector.model, "predictor", None)
+        pred_trackers = list(getattr(pred, "trackers", [])) if pred is not None else []
+        self._camera_track_caches[prev_key] = {
+            "plate_cache": dict(pipe.tracker.track_plate_cache),
+            "history": dict(pipe.tracker.track_history),
+            "seen": set(pipe.tracker.total_tracks_seen),
+            "pred_trackers": pred_trackers,
+        }
+        saved = self._camera_track_caches.get(cam_key)
+        if saved is not None:
+            pipe.tracker.track_plate_cache = dict(saved["plate_cache"])
+            pipe.tracker.track_history = dict(saved["history"])
+            pipe.tracker.total_tracks_seen = set(saved["seen"])
+            if pred is not None and hasattr(pred, "trackers"):
+                pred.trackers = list(saved["pred_trackers"])
+        else:
+            pipe.reset_tracking()
+        self._active_track_camera = cam_key
+
+    def _build_ocr_telemetry(self, ocr_backend: Optional[str], metrics: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        m = self._ocr_metrics if metrics is None else metrics
+        total_det = int(m["total_plate_detections"])
+        attempts = int(m["total_ocr_attempts"])
+        succ_attempts = int(m.get("successful_ocr_attempts", 0))
+        fail_attempts = int(m.get("failed_ocr_attempts", max(0, attempts - succ_attempts)))
+        skipped_attempts = int(m.get("skipped_ocr_attempts", 0))
+        confirmed = int(m["confirmed_reads"])
+        samples = m["ocr_ms_samples"]
+        frame_samples = m.get("frame_ocr_ms_samples", [])
+        avg_ms = round(float(np.mean(samples)), 1) if samples else None
+        median_ms = round(float(np.median(samples)), 1) if samples else None
+        p95_ms = round(float(np.percentile(samples, 95)), 1) if samples else None
+        avg_frame_ms = round(float(np.mean(frame_samples)), 1) if frame_samples else None
+        # Compute OCR success rate strictly over genuine non-skipped recognition attempts (excluding cached frame re-emissions)
+        success_rate = round(succ_attempts / float(attempts), 4) if attempts > 0 else None
+        confirmed_det_rate = round(confirmed / float(total_det), 4) if total_det > 0 else None
+        return {
+            "total_plate_detections": total_det,
+            "total_ocr_attempts": attempts,
+            "successful_ocr_attempts": succ_attempts,
+            "failed_ocr_attempts": fail_attempts,
+            "skipped_ocr_attempts": skipped_attempts,
+            "roi_cache_skips": int(m.get("roi_cache_skips", 0)),
+            "ocr_eligibility_skips": int(m.get("ocr_eligibility_skips", 0)),
+            "unique_plates_processed": len(m["unique_texts"]),
+            "confirmed_reads": confirmed,
+            "uncertain_reads": int(m["uncertain_reads"]),
+            "rejected_unreadable": int(m["rejected_unreadable"]),
+            "ocr_success_rate": success_rate,
+            "confirmed_detection_rate": confirmed_det_rate,
+            "avg_ocr_ms": avg_ms,
+            "median_ocr_ms": median_ms,
+            "p95_ocr_ms": p95_ms,
+            "avg_frame_ocr_ms": avg_frame_ms,
+            "cached_ocr_hits": int(m["cached_ocr_hits"]),
+            "ocr_retries": int(m["ocr_retries"]),
+            "confirmed_vehicle_associations": len(m["confirmed_assoc_keys"]),
+            "ocr_backend": ocr_backend or "Unavailable",
+        }
+
+    def reset_ocr_telemetry(self, camera_id: str = "default") -> None:
+        with self._lock:
+            cam_key = str(camera_id or "default")
+            cam = self._get_camera_state(cam_key)
+            cam["ocr_metrics"] = self._fresh_ocr_metrics()
+            if cam_key == "default":
+                self._ocr_metrics = cam["ocr_metrics"]
+            ocr_dev = (self.state.get("hardware") or {}).get("ocr_device")
+            self.state["ocr_telemetry"] = self._build_ocr_telemetry(ocr_dev, cam["ocr_metrics"])
+
+    def reset_camera(self, camera_id: str = "default") -> dict:
+        """Deterministically clear tracker cache, per-track plate/class maps, alerts, and OCR telemetry for one camera."""
+        cam_key = str(camera_id or "default")
+        with self._infer_lock:
+            self._camera_track_caches.pop(cam_key, None)
+            if self._active_track_camera == cam_key and self.pipeline is not None and not self.pipeline.is_closed:
+                self.pipeline.reset_tracking()
+            elif cam_key == "default" and len(self._camera_track_caches) == 0 and self.pipeline is not None and not self.pipeline.is_closed:
+                self.pipeline.reset_tracking()
+        with self._lock:
+            cam = self._get_camera_state(cam_key)
+            cam["plate_by_track"].clear()
+            cam["seen_classes_by_track"].clear()
+            cam["plate_records"].clear()
+            cam["alerts"].clear()
+            cam["recent_detections"].clear()
+            cam["last_frame_idx"] = None
+            cam["ocr_metrics"] = self._fresh_ocr_metrics()
+            if cam_key == "default":
+                self._ocr_metrics = cam["ocr_metrics"]
+                self._plate_by_track = cam["plate_by_track"]
+                self._seen_classes_by_track = cam["seen_classes_by_track"]
+            self.state["plate_records"] = [
+                p for p in self.state.get("plate_records", [])
+                if p.get("camera_id", "default") != cam_key
+            ]
+            self.state["alerts"] = [
+                a for a in self.state.get("alerts", [])
+                if a.get("camera_id", "default") != cam_key
+            ]
+            self.state["recent_detections"] = [
+                d for d in self.state.get("recent_detections", [])
+                if d.get("camera_id", "default") != cam_key
+            ]
+            ocr_dev = (self.state.get("hardware") or {}).get("ocr_device")
+            self.state["ocr_telemetry"] = self._build_ocr_telemetry(ocr_dev, cam["ocr_metrics"])
+            return json.loads(json.dumps(self.state["ocr_telemetry"]))
 
     @staticmethod
     def _initial_hardware_info() -> Dict[str, Any]:
@@ -237,11 +442,13 @@ class VisionGuardRuntime:
             active = "Pending Verification"
             obj_dev = "Pending OpenVINO GPU Verification"
             pl_dev = "Pending OpenVINO GPU Verification"
+            ocr_dev = "Pending OpenVINO GPU Verification"
         else:
             dev_name = "CPU"
             active = "CPU"
             obj_dev = "PyTorch CPU"
             pl_dev = "PyTorch CPU"
+            ocr_dev = "CPU (ONNX Runtime CPUExecutionProvider)"
         return {
             "cuda_available": torch.cuda.is_available(),
             "device_name": dev_name,
@@ -249,12 +456,18 @@ class VisionGuardRuntime:
             "active_backend": active,
             "object_detector_device": obj_dev,
             "plate_detector_device": pl_dev,
-            "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)",
+            "ocr_device": ocr_dev,
             "intel_gpu_available": bool(ov_probe.get("intel_gpu_available")),
             "intel_gpu_name": ov_probe.get("intel_gpu_name"),
             "openvino_version": ov_probe.get("openvino_version"),
             "fallback_used": False,
             "fallback_reason": None,
+            "ocr_execution_stats": None,
+            "active_model": "YOLO26n (Existing)",
+            "active_model_key": "auto",
+            "model_architecture": "YOLO26n",
+            "model_loading_status": "Initializing",
+            "dual_detector_active": False,
         }
 
     def _sync_hardware_state(self, pipe: AIVisionPipeline) -> None:
@@ -280,9 +493,19 @@ class VisionGuardRuntime:
             "openvino_version": ov_probe.get("openvino_version"),
             "fallback_used": bool(info.get("fallback_used", False)),
             "fallback_reason": info.get("fallback_reason"),
+            "ocr_execution_stats": info.get("ocr_execution_stats"),
+            "active_model": str(info.get("object_model_label", "YOLO26n (Existing)")),
+            "active_model_key": str(info.get("object_model_key", "auto")),
+            "model_architecture": str(info.get("object_model_architecture", "YOLO26n")),
+            "model_loading_status": str(info.get("model_loading_status", "Loaded • Verified")),
+            "dual_detector_active": bool(info.get("dual_detector_active", False)),
         }
 
     def _resolve_object_weights(self, model_key: str) -> str:
+        if model_key in ("uvh26", "uvh26_dual"):
+            if not UVH26_MODEL_PT.exists():
+                raise FileNotFoundError(f"Required UVH-26 checkpoint missing: {UVH26_MODEL_PT}")
+            return str(UVH26_MODEL_PT)
         valid = {
             "yolo11n": "yolo11n.pt",
             "yolo11s": "yolo11s.pt",
@@ -294,7 +517,11 @@ class VisionGuardRuntime:
             "yolo26n_ov640": "yolo26n_640_openvino_model",
             "yolo26n_ov_gpu": "yolo26n_640_openvino_model",
         }
-        fname = valid.get(model_key, "yolo26n.pt")
+        fname = valid.get(model_key)
+        if fname is None:
+            raise ValueError(
+                f"Unsupported object_model '{model_key}'. Valid options: {sorted(list(valid.keys()) + ['auto', 'uvh26', 'uvh26_dual'])}"
+            )
         local_ckpt = ROOT / "models" / "object_detection" / fname
         return str(local_ckpt) if local_ckpt.exists() else fname
 
@@ -310,7 +537,16 @@ class VisionGuardRuntime:
                 obj_key = s.get("object_model", "auto")
                 accel_req = normalize_accel_backend(s.get("accel_backend", "INTEL_GPU"))
                 obj_path = None if obj_key in ("", "auto", None) else self._resolve_object_weights(obj_key)
-                imgsz_override = 416 if obj_key == "yolo26n_ov" else (640 if obj_key in ("yolo26n_ov640", "yolo26n_ov_gpu") else None)
+                dual_general_path = None
+                if obj_key == "uvh26_dual":
+                    if not YOLO26N_MODEL_PT.exists():
+                        raise FileNotFoundError(f"Required YOLO26n general detector checkpoint missing: {YOLO26N_MODEL_PT}")
+                    dual_general_path = str(YOLO26N_MODEL_PT)
+                imgsz_override = (
+                    416
+                    if obj_key == "yolo26n_ov"
+                    else (640 if obj_key in ("yolo26n_ov640", "yolo26n_ov_gpu", "uvh26", "uvh26_dual") else None)
+                )
                 obj_dev_override = "xpu" if obj_key == "yolo26n_ov_gpu" else None
                 pipe = AIVisionPipeline(
                     object_model_path=obj_path,
@@ -323,8 +559,14 @@ class VisionGuardRuntime:
                     imgsz=imgsz_override,
                     object_device=obj_dev_override,
                     accel_backend=accel_req,
+                    dual_general_model_path=dual_general_path,
+                    object_model_key=str(obj_key or "auto"),
                 )
-                pipe.warmup()
+                try:
+                    pipe.warmup()
+                except Exception:
+                    pipe.close()
+                    raise
                 with self._lock:
                     self.pipeline = pipe
                     self._sync_hardware_state(pipe)
@@ -333,9 +575,12 @@ class VisionGuardRuntime:
 
     def update_settings(self, payload: SettingsPayload) -> dict:
         normalized_accel = normalize_accel_backend(payload.accel_backend)
+        if payload.object_model not in ("", "auto", None):
+            self._resolve_object_weights(payload.object_model)
         new_settings = payload.model_dump()
         new_settings["accel_backend"] = normalized_accel
         with self._infer_lock:
+            old_pipe: Optional[AIVisionPipeline] = None
             with self._lock:
                 prev_settings = dict(self.state["settings"])
                 old_mode = prev_settings.get("processing_mode", "balanced")
@@ -350,8 +595,8 @@ class VisionGuardRuntime:
                     or self.pipeline is None
                 )
                 if reinit_needed:
-                    self.pipeline = None  # Reinitialize cleanly without keeping duplicate model instances in RAM
-                    gc.collect()
+                    old_pipe = self.pipeline
+                    self.pipeline = None  # Detach before deterministic close outside _lock
                 else:
                     self.pipeline.object_detector.conf_threshold = float(payload.obj_conf)
                     self.pipeline.plate_detector.conf_threshold = float(payload.plate_conf)
@@ -361,14 +606,21 @@ class VisionGuardRuntime:
                         self.pipeline.tracker.tracker_type = payload.tracker_type
                         self.pipeline.tracker.tracker_cfg = f"{payload.tracker_type}.yaml"
                         self.pipeline.reset_tracking()
+            if old_pipe is not None:
+                old_pipe.close()
+                del old_pipe
             try:
                 self.ensure_pipeline()
             except Exception:
+                rollback_pipe: Optional[AIVisionPipeline] = None
                 with self._lock:
                     self.state["settings"] = prev_settings
                     self.state["processing_mode"] = prev_settings.get("processing_mode", "balanced")
+                    rollback_pipe = self.pipeline
                     self.pipeline = None
-                    gc.collect()
+                if rollback_pipe is not None:
+                    rollback_pipe.close()
+                    del rollback_pipe
                 try:
                     self.ensure_pipeline()
                 except Exception:
@@ -376,6 +628,16 @@ class VisionGuardRuntime:
                 raise
             with self._lock:
                 return dict(self.state["settings"])
+
+    def close(self) -> None:
+        """Deterministically detach and close any loaded pipeline outside _lock."""
+        with self._infer_lock:
+            with self._lock:
+                old_pipe = self.pipeline
+                self.pipeline = None
+            if old_pipe is not None:
+                old_pipe.close()
+                del old_pipe
 
     def _bootstrap_if_empty(self) -> None:
         with self._bootstrap_lock:
@@ -424,9 +686,19 @@ class VisionGuardRuntime:
         dropped_frames: int = 0,
         received_frames: Optional[int] = None,
         stream_fps: Optional[float] = None,
+        camera_id: str = "default",
     ) -> dict:
+        cam_key = str(camera_id or "default")
         with self._infer_lock:
             pipe = self.ensure_pipeline()
+            if track:
+                self._swap_tracker_camera_locked(pipe, cam_key)
+                cam_check = self._get_camera_state(cam_key)
+                prev_idx = cam_check["last_frame_idx"]
+                if (prev_idx is not None and frame_idx < prev_idx) or (
+                    source_mode in ("camera", "video") and frame_idx == 0 and prev_idx is not None
+                ):
+                    pipe.reset_tracking()
             res = pipe.process_frame(frame_bgr, frame_idx=frame_idx, track=track)
 
         annotated = draw_frame_annotations(
@@ -448,6 +720,8 @@ class VisionGuardRuntime:
             "cars": 0,
             "buses": 0,
             "motorcycles": 0,
+            "three_wheelers": 0,
+            "other_vehicles": 0,
             "bicycles": 0,
             "trucks": 0,
         }
@@ -456,46 +730,76 @@ class VisionGuardRuntime:
             "cars": 0,
             "buses": 0,
             "motorcycles": 0,
+            "three_wheelers": 0,
+            "other_vehicles": 0,
             "bicycles": 0,
             "trucks": 0,
         }
         for obj in res.objects:
-            target_key = None
-            if obj.class_id == 0:
-                target_key = "people"
-            elif obj.class_id == 1:
-                target_key = "bicycles"
-            elif obj.class_id == 2:
-                target_key = "cars"
-            elif obj.class_id == 3:
-                target_key = "motorcycles"
-            elif obj.class_id == 5:
-                target_key = "buses"
-            elif obj.class_id == 7:
-                target_key = "trucks"
-            if target_key is not None:
+            target_key = classify_detection_bucket(obj.class_name, obj.class_id, obj.taxonomy)
+            if target_key in counts:
                 counts[target_key] += 1
                 if track and obj.track_id is not None:
                     active_counts[target_key] += 1
 
-        vehicles_total = counts["cars"] + counts["buses"] + counts["motorcycles"] + counts["trucks"]
-        active_vehicles = active_counts["cars"] + active_counts["buses"] + active_counts["motorcycles"] + active_counts["trucks"]
+        vehicles_total = (
+            counts["cars"]
+            + counts["buses"]
+            + counts["motorcycles"]
+            + counts["trucks"]
+            + counts["three_wheelers"]
+            + counts["other_vehicles"]
+        )
+        active_vehicles = (
+            active_counts["cars"]
+            + active_counts["buses"]
+            + active_counts["motorcycles"]
+            + active_counts["trucks"]
+            + active_counts["three_wheelers"]
+            + active_counts["other_vehicles"]
+        )
         active_tracked_total = sum(1 for o in res.objects if o.track_id is not None) if track else 0
         active_plates_count = sum(1 for p in res.plates if p.plate.vehicle_track_id is not None) if track else 0
         unique_tracks = len(pipe.tracker.total_tracks_seen) if track else 0
 
         with self._lock:
+            cam = self._get_camera_state(cam_key)
+            prev_f_idx = cam["last_frame_idx"]
+            backward_jump = (prev_f_idx is not None and frame_idx < prev_f_idx)
+            fresh_stream = (
+                (not track)
+                or frame_idx == 0
+                or source_mode == "image"
+                or backward_jump
+                or (prev_f_idx is None and analyzed_frames == 1)
+            )
+            cam["last_frame_idx"] = int(frame_idx)
             self._last_raw_frame_bgr = frame_bgr.copy()
             self._last_annotated_bgr = annotated
             new_det_items: List[dict] = []
             for obj in res.objects[:12]:
                 self._event_seq += 1
                 obj_thumb = _crop_thumbnail_uri(frame_bgr, obj.bbox_xyxy, max_dim=112)
+                bucket_key = classify_detection_bucket(obj.class_name, obj.class_id, obj.taxonomy)
+                bucket_hex = {
+                    "people": "#00D68F",
+                    "bicycles": "#F59E0B",
+                    "cars": "#D9A441",
+                    "motorcycles": "#F0BD55",
+                    "three_wheelers": "#FB923C",
+                    "buses": "#EF4444",
+                    "trucks": "#D9A441",
+                    "other_vehicles": "#A3A3A3",
+                }
                 new_det_items.append({
                     "id": f"det-{self._event_seq}",
-                    "class_name": obj.class_name.title(),
+                    "camera_id": cam_key,
+                    "class_name": obj.class_name if obj.taxonomy == "uvh26" else obj.class_name.title(),
                     "raw_class": obj.class_name,
                     "class_id": obj.class_id,
+                    "taxonomy": obj.taxonomy,
+                    "model_source": obj.model_source,
+                    "is_vehicle": bool(obj.is_vehicle),
                     "confidence": round(float(obj.confidence), 2),
                     "track_id": obj.track_id,
                     "source_name": source_label,
@@ -503,25 +807,37 @@ class VisionGuardRuntime:
                     "time_only": ts_short,
                     "thumbnail_b64": obj_thumb,
                     "bbox_xyxy": [round(float(v), 1) for v in obj.bbox_xyxy],
-                    "color_hex": CLASS_HEX_COLORS.get(obj.class_id, "#38BDF8"),
+                    "color_hex": bucket_hex.get(bucket_key, CLASS_HEX_COLORS.get(obj.class_id, "#D9A441")),
                 })
 
-            if not track or frame_idx == 0:
-                self.state["recent_detections"] = new_det_items
-                self._seen_classes_by_track.clear()
-                if source_mode == "image" or frame_idx == 0:
-                    self._plate_by_track.clear()
-                    self.state["plate_records"] = []
-                    self.state["alerts"] = []
+            if fresh_stream:
+                cam["recent_detections"] = list(new_det_items)
+                cam["seen_classes_by_track"].clear()
+                cam["plate_by_track"].clear()
+                cam["plate_records"].clear()
+                cam["alerts"].clear()
+                cam["ocr_metrics"] = self._fresh_ocr_metrics()
+                if cam_key == "default":
+                    self._ocr_metrics = cam["ocr_metrics"]
+                self.state["recent_detections"] = list(new_det_items)
+                self.state["plate_records"] = [
+                    p for p in self.state.get("plate_records", [])
+                    if p.get("camera_id", "default") != cam_key
+                ]
+                self.state["alerts"] = [
+                    a for a in self.state.get("alerts", [])
+                    if a.get("camera_id", "default") != cam_key
+                ]
             else:
-                combined_det = new_det_items + self.state["recent_detections"]
-                self.state["recent_detections"] = combined_det[:60]
+                cam["recent_detections"] = (new_det_items + cam["recent_detections"])[:60]
+                self.state["recent_detections"] = (new_det_items + self.state["recent_detections"])[:60]
 
             if track:
                 for obj in res.objects:
                     if obj.track_id is not None:
-                        self._seen_classes_by_track[obj.track_id] = obj.class_name
+                        cam["seen_classes_by_track"][obj.track_id] = obj.class_name
 
+            cam_metrics = cam["ocr_metrics"]
             new_plate_items: List[dict] = []
             for rec in res.plates:
                 self._event_seq += 1
@@ -539,8 +855,13 @@ class VisionGuardRuntime:
                 )
                 entry = {
                     "id": f"plate-{self._event_seq}",
+                    "camera_id": cam_key,
                     "plate_text": rec.ocr.text or "",
                     "raw_text": rec.ocr.raw_text or "",
+                    "normalized_text": rec.ocr.normalized_text or "",
+                    "syntax_repaired": bool(rec.ocr.syntax_repaired),
+                    "validation_reason": rec.ocr.validation_reason or "",
+                    "retry_count": int(rec.ocr.retry_count),
                     "status": rec.ocr.status,
                     "recognition_status": rec.ocr.recognition_status,
                     "blur_score": round(float(rec.ocr.blur_score), 1),
@@ -556,13 +877,26 @@ class VisionGuardRuntime:
                     "thumbnail_b64": crop_uri,
                     "bbox_xyxy": [round(float(v), 1) for v in rec.plate.bbox_xyxy],
                 }
+                cam_metrics["total_plate_detections"] += 1
+                if entry["recognition_status"] == "Confirmed":
+                    cam_metrics["confirmed_reads"] += 1
+                    if v_idx is not None:
+                        assoc_k = f"t:{tid}" if tid is not None else f"v:{v_idx}"
+                        cam_metrics["confirmed_assoc_keys"].add((assoc_k, entry["plate_text"]))
+                elif entry["recognition_status"] == "Uncertain":
+                    cam_metrics["uncertain_reads"] += 1
+                else:
+                    cam_metrics["rejected_unreadable"] += 1
+                if entry["plate_text"]:
+                    cam_metrics["unique_texts"].add(entry["plate_text"])
                 new_plate_items.append(entry)
                 if tid is not None and entry["plate_text"]:
-                    self._plate_by_track[tid] = entry
+                    cam["plate_by_track"][tid] = entry
 
                 if entry["plate_text"]:
-                    self.state["alerts"].insert(0, {
+                    alert_item = {
                         "id": f"al-{self._event_seq}",
+                        "camera_id": cam_key,
                         "severity": "info" if entry["recognition_status"] == "Confirmed" else "warning",
                         "title": f"Plate {entry['recognition_status']}: {entry['plate_text']}",
                         "detail": (
@@ -570,62 +904,80 @@ class VisionGuardRuntime:
                         ) + f" • OCR Conf {entry['ocr_confidence']*100:.1f}%",
                         "timestamp": ts_short,
                         "source": source_label,
-                    })
+                    }
+                    cam["alerts"].insert(0, alert_item)
+                    self.state["alerts"].insert(0, alert_item)
                 elif entry["status"] == "LOW_CONFIDENCE":
-                    self.state["alerts"].insert(0, {
+                    alert_item = {
                         "id": f"al-{self._event_seq}",
+                        "camera_id": cam_key,
                         "severity": "warning",
                         "title": "Uncertain Plate Flagged",
                         "detail": f"Raw '{entry['raw_text']}' below confidence threshold ({entry['ocr_confidence']*100:.1f}%)",
                         "timestamp": ts_short,
                         "source": source_label,
-                    })
+                    }
+                    cam["alerts"].insert(0, alert_item)
+                    self.state["alerts"].insert(0, alert_item)
 
-            if not track or frame_idx == 0:
-                self.state["plate_records"] = new_plate_items
+            if fresh_stream:
+                cam["plate_records"] = list(new_plate_items)
+                other_plates = [p for p in self.state.get("plate_records", []) if p.get("camera_id", "default") != cam_key]
+                self.state["plate_records"] = (new_plate_items + other_plates)[:40]
             else:
-                merged_plates: List[dict] = list(self._plate_by_track.values())
+                merged_plates: List[dict] = list(cam["plate_by_track"].values())
                 for np_item in new_plate_items:
                     if np_item["vehicle_track_id"] is None:
                         merged_plates.append(np_item)
                 merged_plates.sort(key=lambda x: x["timestamp"], reverse=True)
-                self.state["plate_records"] = merged_plates[:40]
+                cam["plate_records"] = merged_plates[:40]
+                other_plates = [p for p in self.state.get("plate_records", []) if p.get("camera_id", "default") != cam_key]
+                self.state["plate_records"] = (cam["plate_records"] + other_plates)[:40]
 
             if counts["people"] + vehicles_total >= 6:
-                self.state["alerts"].insert(0, {
+                crowd_alert = {
                     "id": f"al-crowd-{self._event_seq}",
+                    "camera_id": cam_key,
                     "severity": "alert",
                     "title": f"Active Scene Activity ({len(res.objects)} objects)",
                     "detail": f"{counts['people']} people, {vehicles_total} vehicles on {source_label}",
                     "timestamp": ts_short,
                     "source": source_label,
-                })
+                }
+                cam["alerts"].insert(0, crowd_alert)
+                self.state["alerts"].insert(0, crowd_alert)
+            cam["alerts"] = cam["alerts"][:30]
             self.state["alerts"] = self.state["alerts"][:30]
 
-            active_plates = self.state["plate_records"] if track else new_plate_items
+            active_plates = cam["plate_records"] if track else new_plate_items
             plate_confirmed = sum(1 for p in active_plates if p.get("recognition_status") == "Confirmed")
             plate_uncertain = sum(1 for p in active_plates if p.get("recognition_status") == "Uncertain")
             plate_unreadable = sum(1 for p in active_plates if p.get("recognition_status") == "Unreadable")
 
-            uniq_counts = {"people": 0, "cars": 0, "motorcycles": 0, "buses": 0, "trucks": 0, "bicycles": 0}
-            if track and self._seen_classes_by_track:
-                for cls_n in self._seen_classes_by_track.values():
-                    if cls_n == "person":
-                        uniq_counts["people"] += 1
-                    elif cls_n == "car":
-                        uniq_counts["cars"] += 1
-                    elif cls_n == "motorcycle":
-                        uniq_counts["motorcycles"] += 1
-                    elif cls_n == "bus":
-                        uniq_counts["buses"] += 1
-                    elif cls_n == "truck":
-                        uniq_counts["trucks"] += 1
-                    elif cls_n == "bicycle":
-                        uniq_counts["bicycles"] += 1
+            uniq_counts = {
+                "people": 0,
+                "cars": 0,
+                "motorcycles": 0,
+                "three_wheelers": 0,
+                "other_vehicles": 0,
+                "buses": 0,
+                "trucks": 0,
+                "bicycles": 0,
+            }
+            if track and cam["seen_classes_by_track"]:
+                for cls_n in cam["seen_classes_by_track"].values():
+                    u_key = classify_detection_bucket(cls_n)
+                    if u_key in uniq_counts:
+                        uniq_counts[u_key] += 1
             else:
                 uniq_counts = dict(counts)
             uniq_vehicles = (
-                uniq_counts["cars"] + uniq_counts["buses"] + uniq_counts["motorcycles"] + uniq_counts["trucks"]
+                uniq_counts["cars"]
+                + uniq_counts["buses"]
+                + uniq_counts["motorcycles"]
+                + uniq_counts["trucks"]
+                + uniq_counts["three_wheelers"]
+                + uniq_counts["other_vehicles"]
             )
             uniq_plates_cnt = len({p["plate_text"] for p in active_plates if p.get("plate_text")})
 
@@ -666,6 +1018,7 @@ class VisionGuardRuntime:
                     "vehicles": vehicles_total,
                     "buses": counts["buses"],
                     "motorcycles": counts["motorcycles"],
+                    "three_wheelers": counts["three_wheelers"],
                     "bicycles": counts["bicycles"],
                     "number_plates": len(res.plates),
                     "cars": counts["cars"],
@@ -684,6 +1037,7 @@ class VisionGuardRuntime:
                         "vehicles": vehicles_total,
                         "cars": counts["cars"],
                         "motorcycles": counts["motorcycles"],
+                        "three_wheelers": counts["three_wheelers"],
                         "buses": counts["buses"],
                         "trucks": counts["trucks"],
                         "bicycles": counts["bicycles"],
@@ -694,6 +1048,7 @@ class VisionGuardRuntime:
                         "vehicles": active_vehicles,
                         "cars": active_counts["cars"],
                         "motorcycles": active_counts["motorcycles"],
+                        "three_wheelers": active_counts["three_wheelers"],
                         "buses": active_counts["buses"],
                         "trucks": active_counts["trucks"],
                         "bicycles": active_counts["bicycles"],
@@ -704,6 +1059,7 @@ class VisionGuardRuntime:
                         "vehicles": uniq_vehicles,
                         "cars": uniq_counts["cars"],
                         "motorcycles": uniq_counts["motorcycles"],
+                        "three_wheelers": uniq_counts["three_wheelers"],
                         "buses": uniq_counts["buses"],
                         "trucks": uniq_counts["trucks"],
                         "bicycles": uniq_counts["bicycles"],
@@ -735,6 +1091,30 @@ class VisionGuardRuntime:
             })
             self.state["analytics_history"] = self.state["analytics_history"][-80:]
             self._sync_hardware_state(pipe)
+            cam_metrics["total_ocr_attempts"] += int(res.ocr_calls_made)
+            succ_calls = int(getattr(res, "ocr_successful_calls", 0))
+            fail_calls = int(getattr(res, "ocr_failed_calls", max(0, int(res.ocr_calls_made) - succ_calls)))
+            cam_metrics["successful_ocr_attempts"] += succ_calls
+            cam_metrics["failed_ocr_attempts"] += fail_calls
+            roi_skips = int(getattr(res, "roi_cache_skips", 0))
+            elig_skips = int(getattr(res, "ocr_eligibility_skips", 0))
+            cam_metrics["roi_cache_skips"] += roi_skips
+            cam_metrics["ocr_eligibility_skips"] += elig_skips
+            cam_metrics["skipped_ocr_attempts"] += roi_skips + elig_skips
+            cam_metrics["cached_ocr_hits"] += int(res.ocr_cache_hits)
+            cam_metrics["ocr_retries"] += int(res.ocr_retries)
+            call_latencies = list(getattr(res, "ocr_call_latencies_ms", None) or [])
+            if call_latencies:
+                cam_metrics["ocr_ms_samples"].extend(float(v) for v in call_latencies)
+                if len(cam_metrics["ocr_ms_samples"]) > 1000:
+                    cam_metrics["ocr_ms_samples"] = cam_metrics["ocr_ms_samples"][-1000:]
+            if res.ocr_calls_made > 0:
+                cam_metrics["frame_ocr_ms_samples"].append(float(res.ocr_ms))
+                if len(cam_metrics["frame_ocr_ms_samples"]) > 500:
+                    cam_metrics["frame_ocr_ms_samples"] = cam_metrics["frame_ocr_ms_samples"][-500:]
+            if cam_key == "default":
+                self._sync_default_camera_aliases()
+            self.state["ocr_telemetry"] = self._build_ocr_telemetry(self.state["hardware"].get("ocr_device"), cam_metrics)
 
             return json.loads(json.dumps(self.state))
 
@@ -745,10 +1125,23 @@ class VisionGuardRuntime:
 
 
 runtime = VisionGuardRuntime()
-app = FastAPI(title="AI VisionGuard API", version="1.0.0")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    try:
+        yield
+    finally:
+        runtime.close()
+
+
+_cors_origins_env = os.getenv("VISIONGUARD_CORS_ORIGINS", "*").strip()
+_cors_origins = ["*"] if _cors_origins_env == "*" else [o.strip() for o in _cors_origins_env.split(",") if o.strip()]
+
+app = FastAPI(title="AI VisionGuard API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -758,9 +1151,12 @@ app.add_middleware(
 @app.get("/api/health")
 def health() -> dict:
     s = runtime.get_snapshot()
+    hw = s["hardware"]
     return {
         "ok": True,
-        "hardware": s["hardware"],
+        "hardware": hw,
+        "ocr_execution_stats": hw.get("ocr_execution_stats"),
+        "ocr_telemetry": s.get("ocr_telemetry"),
         "settings": s["settings"],
         "plate_weights_exists": (ROOT / "models" / "number_plate" / "best.pt").exists(),
     }
@@ -775,7 +1171,7 @@ def get_state() -> dict:
 def post_settings(payload: SettingsPayload) -> dict:
     try:
         updated = runtime.update_settings(payload)
-    except (ValueError, RuntimeError) as exc:
+    except (ValueError, RuntimeError, FileNotFoundError, OSError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return {"ok": True, "settings": updated, "hardware": runtime.state["hardware"]}
 
@@ -810,19 +1206,16 @@ async def infer_image(
     sample_name: Optional[str] = Form(default=None),
 ) -> dict:
     if file is not None and file.filename:
-        ext = Path(file.filename).suffix.lower()
+        safe_name = Path(file.filename).name
+        ext = Path(safe_name).suffix.lower()
         if ext not in ALLOWED_UI_IMAGE_EXTS:
             raise HTTPException(
                 status_code=400,
                 detail=f"Unsupported image extension '{ext}'. Allowed: {sorted(ALLOWED_UI_IMAGE_EXTS)}",
             )
         raw_bytes = await file.read()
-        up_dir = UPLOAD_DIR / "images"
-        up_dir.mkdir(parents=True, exist_ok=True)
-        save_p = up_dir / Path(file.filename).name
-        save_p.write_bytes(raw_bytes)
-        bgr = load_image_bgr(save_p)
-        label = f"Cam 01 - {save_p.name}"
+        bgr = await asyncio.to_thread(_decode_uploaded_image_bgr, raw_bytes, safe_name)
+        label = f"Cam 01 - {safe_name}"
     elif sample_name:
         target = SAMPLE_IMAGES_DIR / Path(sample_name).name
         if not target.exists():
@@ -854,18 +1247,24 @@ async def upload_video(file: UploadFile = File(...)) -> dict:
             status_code=400,
             detail=f"Unsupported video extension '{ext}'. Allowed: {sorted(ALLOWED_UI_VIDEO_EXTS)}",
         )
+    raw_bytes = await file.read()
+    if not raw_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded video file is empty.")
     up_dir = UPLOAD_DIR / "videos"
     up_dir.mkdir(parents=True, exist_ok=True)
     safe_name = f"{int(time.time())}_{Path(file.filename).name}"
     dest = up_dir / safe_name
-    dest.write_bytes(await file.read())
+    dest.write_bytes(raw_bytes)
 
     cap = cv2.VideoCapture(str(dest))
-    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
-    src_fps = float(cap.get(cv2.CAP_PROP_FPS) or 15.0)
-    ok, first = cap.read()
-    cap.release()
-    if not ok:
+    try:
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        src_fps = float(cap.get(cv2.CAP_PROP_FPS) or 15.0)
+        ok, first = cap.read()
+    finally:
+        cap.release()
+    if not ok or first is None or first.size == 0:
+        dest.unlink(missing_ok=True)
         raise HTTPException(status_code=400, detail="Could not decode uploaded video file.")
 
     preview_b64 = _bgr_to_data_uri(first, max_dim=960, quality=80)
@@ -1330,53 +1729,76 @@ async def ws_stream(websocket: WebSocket):
             except Exception:
                 pass
 
-    cam_slot: Dict[str, Any] = {"latest": None, "dropped": 0, "received": 0, "processed": 0, "t0": None}
+    cam_slots: Dict[str, Dict[str, Any]] = {}
     cam_event = asyncio.Event()
     cam_worker: Optional[asyncio.Task] = None
+
+    def _get_ws_cam_slot(cam_id: str = "default") -> Dict[str, Any]:
+        cid = str(cam_id or "default")
+        if cid not in cam_slots:
+            cam_slots[cid] = {
+                "latest": None,
+                "dropped": 0,
+                "received": 0,
+                "processed": 0,
+                "t0": None,
+                "last_frame_idx": None,
+            }
+        return cam_slots[cid]
 
     async def _camera_consumer():
         while not cancel_flag["stop"]:
             await cam_event.wait()
             cam_event.clear()
-            item = cam_slot["latest"]
-            cam_slot["latest"] = None
-            if item is None:
+            pending_items: List[tuple[str, Dict[str, Any], tuple[Any, ...]]] = []
+            for cid, cslot in list(cam_slots.items()):
+                item = cslot["latest"]
+                cslot["latest"] = None
+                if item is not None:
+                    pending_items.append((cid, cslot, item))
+            if not pending_items:
                 continue
-            try:
-                frame_bgr, f_idx, track_on = item
-                if f_idx == 0 or cam_slot["t0"] is None:
-                    cam_slot["t0"] = time.perf_counter()
-                    if f_idx == 0:
-                        cam_slot["processed"] = 0
-                        with runtime._infer_lock:
-                            runtime.ensure_pipeline().reset_tracking()
-                cam_slot["processed"] += 1
-                proc_cnt = cam_slot["processed"]
-                elapsed_cam = max(1e-6, time.perf_counter() - cam_slot["t0"])
-                cam_fps = proc_cnt / elapsed_cam if proc_cnt >= 2 else None
-                state = await asyncio.to_thread(
-                    runtime.run_frame_and_update,
-                    frame_bgr,
-                    "camera",
-                    "Cam Live - Browser Webcam",
-                    "LIVE",
-                    f_idx,
-                    0,
-                    track_on,
-                    None,
-                    proc_cnt,
-                    0,
-                    cam_slot["dropped"],
-                    cam_slot["received"],
-                    cam_fps,
-                )
-                state["dropped_camera_frames"] = cam_slot["dropped"]
-                await websocket.send_json({"type": "frame", "state": state})
-            except Exception as exc:
+            for cid, cslot, item in pending_items:
                 try:
-                    await websocket.send_json({"type": "error", "detail": str(exc)})
-                except Exception:
-                    break
+                    frame_bgr, f_idx, track_on = item
+                    prev_idx = cslot["last_frame_idx"]
+                    backward_jump = (prev_idx is not None and f_idx < prev_idx)
+                    if cslot["processed"] == 0 or cslot["t0"] is None or f_idx == 0 or backward_jump:
+                        cslot["t0"] = time.perf_counter()
+                        if cslot["processed"] == 0 or f_idx == 0 or backward_jump:
+                            cslot["processed"] = 0
+                            await asyncio.to_thread(runtime.reset_camera, cid)
+                    cslot["last_frame_idx"] = f_idx
+                    cslot["processed"] += 1
+                    proc_cnt = cslot["processed"]
+                    elapsed_cam = max(1e-6, time.perf_counter() - cslot["t0"])
+                    cam_fps = proc_cnt / elapsed_cam if proc_cnt >= 2 else None
+                    cam_label = "Cam Live - Browser Webcam" if cid == "default" else f"Cam Live - {cid}"
+                    state = await asyncio.to_thread(
+                        runtime.run_frame_and_update,
+                        frame_bgr,
+                        "camera",
+                        cam_label,
+                        "LIVE",
+                        f_idx,
+                        0,
+                        track_on,
+                        None,
+                        proc_cnt,
+                        0,
+                        cslot["dropped"],
+                        cslot["received"],
+                        cam_fps,
+                        cid,
+                    )
+                    state["camera_id"] = cid
+                    state["dropped_camera_frames"] = cslot["dropped"]
+                    await websocket.send_json({"type": "frame", "camera_id": cid, "state": state})
+                except Exception as exc:
+                    try:
+                        await websocket.send_json({"type": "error", "detail": str(exc)})
+                    except Exception:
+                        break
 
     try:
         while True:
@@ -1400,6 +1822,7 @@ async def ws_stream(websocket: WebSocket):
                 cancel_flag["stop"] = False
                 stream_task = asyncio.create_task(_run_video_stream(msg))
             elif action == "camera_frame":
+                cam_id = str(msg.get("camera_id") or "default")
                 b64_str = msg.get("image_b64", "")
                 if "," in b64_str:
                     b64_str = b64_str.split(",", 1)[1]
@@ -1412,20 +1835,23 @@ async def ws_stream(websocket: WebSocket):
                 if cam_worker is None or cam_worker.done():
                     cancel_flag["stop"] = False
                     cam_worker = asyncio.create_task(_camera_consumer())
-                cam_slot["received"] += 1
-                if cam_slot["latest"] is not None:
-                    cam_slot["dropped"] += 1
-                cam_slot["latest"] = (frame_bgr, f_idx, track_on)
+                cslot = _get_ws_cam_slot(cam_id)
+                cslot["received"] += 1
+                if cslot["latest"] is not None:
+                    cslot["dropped"] += 1
+                cslot["latest"] = (frame_bgr, f_idx, track_on)
                 cam_event.set()
             elif action == "reset_camera":
-                cam_slot["dropped"] = 0
-                cam_slot["received"] = 0
-                cam_slot["processed"] = 0
-                cam_slot["t0"] = None
-                cam_slot["latest"] = None
-                with runtime._infer_lock:
-                    runtime.ensure_pipeline().reset_tracking()
-                await websocket.send_json({"type": "reset_ok"})
+                cam_id = str(msg.get("camera_id") or "default")
+                cslot = _get_ws_cam_slot(cam_id)
+                cslot["dropped"] = 0
+                cslot["received"] = 0
+                cslot["processed"] = 0
+                cslot["t0"] = None
+                cslot["latest"] = None
+                cslot["last_frame_idx"] = None
+                await asyncio.to_thread(runtime.reset_camera, cam_id)
+                await websocket.send_json({"type": "reset_ok", "camera_id": cam_id})
     except WebSocketDisconnect:
         cancel_flag["stop"] = True
         cam_event.set()

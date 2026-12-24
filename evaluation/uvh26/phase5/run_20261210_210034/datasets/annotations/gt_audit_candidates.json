@@ -1,0 +1,3466 @@
+{
+  "V1_urban_gantry__F150": [
+    {
+      "index": 0,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.93018,
+      "bbox_xyxy": [
+        169.78,
+        234.94,
+        233.72,
+        279.56
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.91504,
+      "bbox_xyxy": [
+        0.0,
+        399.94,
+        107.06,
+        480.56
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.90479,
+      "bbox_xyxy": [
+        570.19,
+        240.94,
+        661.31,
+        320.06
+      ]
+    },
+    {
+      "index": 3,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.86133,
+      "bbox_xyxy": [
+        43.9,
+        359.25,
+        76.66,
+        402.0
+      ]
+    },
+    {
+      "index": 4,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.82129,
+      "bbox_xyxy": [
+        526.5,
+        281.62,
+        545.25,
+        317.62
+      ]
+    },
+    {
+      "index": 5,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.80371,
+      "bbox_xyxy": [
+        497.06,
+        278.44,
+        516.94,
+        315.56
+      ]
+    },
+    {
+      "index": 6,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.80371,
+      "bbox_xyxy": [
+        53.25,
+        311.44,
+        82.41,
+        347.06
+      ]
+    },
+    {
+      "index": 7,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.78174,
+      "bbox_xyxy": [
+        289.5,
+        264.56,
+        304.12,
+        291.94
+      ]
+    },
+    {
+      "index": 8,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.74854,
+      "bbox_xyxy": [
+        268.88,
+        264.19,
+        285.0,
+        293.81
+      ]
+    },
+    {
+      "index": 9,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.70605,
+      "bbox_xyxy": [
+        697.69,
+        361.69,
+        730.31,
+        409.31
+      ]
+    },
+    {
+      "index": 10,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.69922,
+      "bbox_xyxy": [
+        545.25,
+        253.69,
+        558.0,
+        278.81
+      ]
+    },
+    {
+      "index": 11,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.69287,
+      "bbox_xyxy": [
+        352.88,
+        289.69,
+        394.12,
+        328.31
+      ]
+    },
+    {
+      "index": 12,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.67285,
+      "bbox_xyxy": [
+        697.88,
+        288.19,
+        751.12,
+        326.81
+      ]
+    },
+    {
+      "index": 13,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.63232,
+      "bbox_xyxy": [
+        190.22,
+        320.25,
+        251.53,
+        367.5
+      ]
+    },
+    {
+      "index": 14,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.62988,
+      "bbox_xyxy": [
+        263.62,
+        249.0,
+        276.75,
+        269.25
+      ]
+    },
+    {
+      "index": 15,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.58984,
+      "bbox_xyxy": [
+        322.5,
+        349.31,
+        392.25,
+        424.69
+      ]
+    },
+    {
+      "index": 16,
+      "class_id": 5,
+      "class_name": "Truck",
+      "confidence": 0.58789,
+      "bbox_xyxy": [
+        742.31,
+        230.44,
+        960.0,
+        428.06
+      ]
+    },
+    {
+      "index": 17,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.58105,
+      "bbox_xyxy": [
+        652.5,
+        264.38,
+        687.75,
+        299.62
+      ]
+    },
+    {
+      "index": 18,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.56396,
+      "bbox_xyxy": [
+        377.16,
+        218.06,
+        407.34,
+        255.94
+      ]
+    },
+    {
+      "index": 19,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.5332,
+      "bbox_xyxy": [
+        531.0,
+        206.44,
+        602.25,
+        249.56
+      ]
+    },
+    {
+      "index": 20,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.49316,
+      "bbox_xyxy": [
+        0.14,
+        486.75,
+        89.67,
+        538.5
+      ]
+    },
+    {
+      "index": 21,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.49146,
+      "bbox_xyxy": [
+        592.5,
+        437.62,
+        711.75,
+        540.0
+      ]
+    },
+    {
+      "index": 22,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.4707,
+      "bbox_xyxy": [
+        544.12,
+        234.19,
+        565.88,
+        256.31
+      ]
+    },
+    {
+      "index": 23,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.46802,
+      "bbox_xyxy": [
+        375.0,
+        249.56,
+        400.5,
+        273.94
+      ]
+    },
+    {
+      "index": 24,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.46289,
+      "bbox_xyxy": [
+        311.34,
+        244.31,
+        341.16,
+        267.19
+      ]
+    },
+    {
+      "index": 25,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.45801,
+      "bbox_xyxy": [
+        468.19,
+        249.94,
+        497.81,
+        278.06
+      ]
+    },
+    {
+      "index": 26,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.43921,
+      "bbox_xyxy": [
+        513.38,
+        267.0,
+        529.12,
+        297.0
+      ]
+    },
+    {
+      "index": 27,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.42871,
+      "bbox_xyxy": [
+        458.44,
+        369.19,
+        536.06,
+        473.81
+      ]
+    },
+    {
+      "index": 28,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.35742,
+      "bbox_xyxy": [
+        415.69,
+        215.81,
+        446.81,
+        255.19
+      ]
+    },
+    {
+      "index": 29,
+      "class_id": 5,
+      "class_name": "Truck",
+      "confidence": 0.32788,
+      "bbox_xyxy": [
+        607.5,
+        257.25,
+        960.0,
+        540.0
+      ]
+    },
+    {
+      "index": 30,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.29639,
+      "bbox_xyxy": [
+        434.06,
+        262.88,
+        474.94,
+        328.88
+      ]
+    },
+    {
+      "index": 31,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.25879,
+      "bbox_xyxy": [
+        488.62,
+        263.25,
+        501.38,
+        293.25
+      ]
+    },
+    {
+      "index": 32,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.2561,
+      "bbox_xyxy": [
+        211.12,
+        225.56,
+        251.25,
+        261.94
+      ]
+    },
+    {
+      "index": 33,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.22473,
+      "bbox_xyxy": [
+        502.69,
+        216.94,
+        538.31,
+        255.56
+      ]
+    },
+    {
+      "index": 34,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.1886,
+      "bbox_xyxy": [
+        299.34,
+        216.56,
+        318.66,
+        236.44
+      ]
+    },
+    {
+      "index": 35,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.18689,
+      "bbox_xyxy": [
+        431.06,
+        248.06,
+        452.44,
+        267.94
+      ]
+    },
+    {
+      "index": 36,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.1842,
+      "bbox_xyxy": [
+        565.88,
+        217.12,
+        604.88,
+        248.62
+      ]
+    },
+    {
+      "index": 37,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.18152,
+      "bbox_xyxy": [
+        471.19,
+        235.31,
+        491.81,
+        253.69
+      ]
+    },
+    {
+      "index": 38,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.17725,
+      "bbox_xyxy": [
+        2.44,
+        274.69,
+        58.59,
+        329.81
+      ]
+    },
+    {
+      "index": 39,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.16809,
+      "bbox_xyxy": [
+        0.0,
+        332.62,
+        25.41,
+        384.38
+      ]
+    },
+    {
+      "index": 40,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.14978,
+      "bbox_xyxy": [
+        231.47,
+        240.19,
+        250.03,
+        263.81
+      ]
+    },
+    {
+      "index": 41,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.14563,
+      "bbox_xyxy": [
+        506.44,
+        314.44,
+        558.56,
+        342.56
+      ]
+    },
+    {
+      "index": 42,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.13269,
+      "bbox_xyxy": [
+        17.65,
+        306.19,
+        37.01,
+        340.31
+      ]
+    },
+    {
+      "index": 43,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.13208,
+      "bbox_xyxy": [
+        495.56,
+        273.56,
+        513.94,
+        303.94
+      ]
+    },
+    {
+      "index": 44,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.11963,
+      "bbox_xyxy": [
+        441.0,
+        311.81,
+        489.0,
+        346.69
+      ]
+    }
+  ],
+  "V1_urban_gantry__F450": [
+    {
+      "index": 0,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.9126,
+      "bbox_xyxy": [
+        551.44,
+        396.75,
+        647.06,
+        489.0
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.91016,
+      "bbox_xyxy": [
+        180.23,
+        248.25,
+        242.39,
+        291.75
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.87354,
+      "bbox_xyxy": [
+        49.69,
+        458.44,
+        99.66,
+        536.06
+      ]
+    },
+    {
+      "index": 3,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.81445,
+      "bbox_xyxy": [
+        343.88,
+        295.88,
+        362.25,
+        331.88
+      ]
+    },
+    {
+      "index": 4,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.79883,
+      "bbox_xyxy": [
+        539.25,
+        297.56,
+        558.75,
+        332.44
+      ]
+    },
+    {
+      "index": 5,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.78369,
+      "bbox_xyxy": [
+        110.67,
+        327.75,
+        210.7,
+        427.5
+      ]
+    },
+    {
+      "index": 6,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.7793,
+      "bbox_xyxy": [
+        590.81,
+        270.75,
+        606.19,
+        300.75
+      ]
+    },
+    {
+      "index": 7,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.75586,
+      "bbox_xyxy": [
+        62.91,
+        323.44,
+        92.25,
+        359.06
+      ]
+    },
+    {
+      "index": 8,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.75244,
+      "bbox_xyxy": [
+        552.75,
+        275.25,
+        588.75,
+        309.0
+      ]
+    },
+    {
+      "index": 9,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.70703,
+      "bbox_xyxy": [
+        196.78,
+        321.0,
+        256.22,
+        365.25
+      ]
+    },
+    {
+      "index": 10,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.69922,
+      "bbox_xyxy": [
+        916.88,
+        429.38,
+        960.0,
+        512.62
+      ]
+    },
+    {
+      "index": 11,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.6875,
+      "bbox_xyxy": [
+        707.62,
+        303.94,
+        760.12,
+        344.06
+      ]
+    },
+    {
+      "index": 12,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.68359,
+      "bbox_xyxy": [
+        0.0,
+        347.25,
+        33.42,
+        396.0
+      ]
+    },
+    {
+      "index": 13,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.64746,
+      "bbox_xyxy": [
+        355.22,
+        283.12,
+        370.78,
+        310.88
+      ]
+    },
+    {
+      "index": 14,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.6377,
+      "bbox_xyxy": [
+        317.62,
+        261.56,
+        347.62,
+        284.44
+      ]
+    },
+    {
+      "index": 15,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.60889,
+      "bbox_xyxy": [
+        376.5,
+        279.19,
+        407.25,
+        310.31
+      ]
+    },
+    {
+      "index": 16,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.60254,
+      "bbox_xyxy": [
+        440.81,
+        277.5,
+        487.69,
+        361.5
+      ]
+    },
+    {
+      "index": 17,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.54297,
+      "bbox_xyxy": [
+        165.84,
+        283.69,
+        185.53,
+        316.31
+      ]
+    },
+    {
+      "index": 18,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.54199,
+      "bbox_xyxy": [
+        619.12,
+        285.94,
+        634.88,
+        314.06
+      ]
+    },
+    {
+      "index": 19,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.53711,
+      "bbox_xyxy": [
+        338.34,
+        345.75,
+        392.91,
+        405.0
+      ]
+    },
+    {
+      "index": 20,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.53223,
+      "bbox_xyxy": [
+        619.5,
+        308.81,
+        669.75,
+        351.19
+      ]
+    },
+    {
+      "index": 21,
+      "class_id": 5,
+      "class_name": "Truck",
+      "confidence": 0.50635,
+      "bbox_xyxy": [
+        756.94,
+        243.94,
+        959.06,
+        450.56
+      ]
+    },
+    {
+      "index": 22,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.47412,
+      "bbox_xyxy": [
+        0.0,
+        398.81,
+        83.39,
+        469.69
+      ]
+    },
+    {
+      "index": 23,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.46558,
+      "bbox_xyxy": [
+        713.25,
+        377.62,
+        798.0,
+        453.38
+      ]
+    },
+    {
+      "index": 24,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.45068,
+      "bbox_xyxy": [
+        222.19,
+        297.38,
+        262.69,
+        329.62
+      ]
+    },
+    {
+      "index": 25,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.44556,
+      "bbox_xyxy": [
+        535.69,
+        258.38,
+        569.81,
+        283.88
+      ]
+    },
+    {
+      "index": 26,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.43604,
+      "bbox_xyxy": [
+        657.19,
+        306.38,
+        677.81,
+        346.12
+      ]
+    },
+    {
+      "index": 27,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.42163,
+      "bbox_xyxy": [
+        259.59,
+        254.44,
+        272.16,
+        275.06
+      ]
+    },
+    {
+      "index": 28,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.41431,
+      "bbox_xyxy": [
+        384.19,
+        252.19,
+        412.31,
+        277.31
+      ]
+    },
+    {
+      "index": 29,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.39697,
+      "bbox_xyxy": [
+        285.47,
+        253.69,
+        310.03,
+        274.31
+      ]
+    },
+    {
+      "index": 30,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.39697,
+      "bbox_xyxy": [
+        474.94,
+        268.5,
+        501.56,
+        295.5
+      ]
+    },
+    {
+      "index": 31,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.37866,
+      "bbox_xyxy": [
+        486.94,
+        474.75,
+        602.06,
+        540.0
+      ]
+    },
+    {
+      "index": 32,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.36694,
+      "bbox_xyxy": [
+        607.69,
+        258.0,
+        635.81,
+        283.5
+      ]
+    },
+    {
+      "index": 33,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.29907,
+      "bbox_xyxy": [
+        486.75,
+        300.19,
+        532.5,
+        350.81
+      ]
+    },
+    {
+      "index": 34,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.24829,
+      "bbox_xyxy": [
+        639.0,
+        274.88,
+        696.75,
+        315.38
+      ]
+    },
+    {
+      "index": 35,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.24243,
+      "bbox_xyxy": [
+        376.12,
+        253.69,
+        385.5,
+        275.81
+      ]
+    },
+    {
+      "index": 36,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.24084,
+      "bbox_xyxy": [
+        221.53,
+        237.19,
+        261.47,
+        275.81
+      ]
+    },
+    {
+      "index": 37,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.23438,
+      "bbox_xyxy": [
+        494.06,
+        286.31,
+        530.44,
+        313.69
+      ]
+    },
+    {
+      "index": 38,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.2262,
+      "bbox_xyxy": [
+        594.19,
+        380.81,
+        623.81,
+        414.19
+      ]
+    },
+    {
+      "index": 39,
+      "class_id": 5,
+      "class_name": "Truck",
+      "confidence": 0.21436,
+      "bbox_xyxy": [
+        607.5,
+        161.06,
+        960.0,
+        540.0
+      ]
+    },
+    {
+      "index": 40,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.21399,
+      "bbox_xyxy": [
+        449.44,
+        380.62,
+        537.56,
+        487.12
+      ]
+    },
+    {
+      "index": 41,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.20557,
+      "bbox_xyxy": [
+        439.69,
+        276.56,
+        485.81,
+        327.94
+      ]
+    },
+    {
+      "index": 42,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.1947,
+      "bbox_xyxy": [
+        345.38,
+        242.06,
+        366.75,
+        263.44
+      ]
+    },
+    {
+      "index": 43,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.15686,
+      "bbox_xyxy": [
+        823.5,
+        379.5,
+        928.5,
+        450.75
+      ]
+    },
+    {
+      "index": 44,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.14673,
+      "bbox_xyxy": [
+        237.09,
+        254.06,
+        258.66,
+        276.94
+      ]
+    },
+    {
+      "index": 45,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.14636,
+      "bbox_xyxy": [
+        655.12,
+        296.62,
+        679.12,
+        328.12
+      ]
+    },
+    {
+      "index": 46,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.13623,
+      "bbox_xyxy": [
+        535.69,
+        221.25,
+        604.31,
+        261.0
+      ]
+    },
+    {
+      "index": 47,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.13501,
+      "bbox_xyxy": [
+        367.41,
+        233.25,
+        384.84,
+        250.5
+      ]
+    },
+    {
+      "index": 48,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.13159,
+      "bbox_xyxy": [
+        498.38,
+        229.5,
+        517.88,
+        249.0
+      ]
+    },
+    {
+      "index": 49,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.1272,
+      "bbox_xyxy": [
+        468.38,
+        232.12,
+        481.12,
+        249.38
+      ]
+    },
+    {
+      "index": 50,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.12463,
+      "bbox_xyxy": [
+        535.69,
+        234.0,
+        554.81,
+        252.0
+      ]
+    }
+  ],
+  "V2_highway_street_60fps__F180": [
+    {
+      "index": 0,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.87012,
+      "bbox_xyxy": [
+        801.38,
+        272.62,
+        890.62,
+        441.38
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.86865,
+      "bbox_xyxy": [
+        374.25,
+        273.19,
+        494.25,
+        485.81
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.82129,
+      "bbox_xyxy": [
+        702.94,
+        274.5,
+        782.06,
+        445.5
+      ]
+    },
+    {
+      "index": 3,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.66992,
+      "bbox_xyxy": [
+        513.75,
+        283.5,
+        660.75,
+        410.25
+      ]
+    },
+    {
+      "index": 4,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.31372,
+      "bbox_xyxy": [
+        796.5,
+        273.19,
+        856.5,
+        386.81
+      ]
+    },
+    {
+      "index": 5,
+      "class_id": 5,
+      "class_name": "Truck",
+      "confidence": 0.30469,
+      "bbox_xyxy": [
+        0.0,
+        257.25,
+        298.5,
+        540.0
+      ]
+    },
+    {
+      "index": 6,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.18445,
+      "bbox_xyxy": [
+        652.31,
+        303.19,
+        714.19,
+        364.31
+      ]
+    },
+    {
+      "index": 7,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.12524,
+      "bbox_xyxy": [
+        349.88,
+        320.44,
+        421.12,
+        440.06
+      ]
+    },
+    {
+      "index": 8,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.11298,
+      "bbox_xyxy": [
+        0.0,
+        381.38,
+        163.5,
+        539.62
+      ]
+    }
+  ],
+  "V2_highway_street_60fps__F560": [
+    {
+      "index": 0,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.85742,
+      "bbox_xyxy": [
+        543.19,
+        276.38,
+        592.31,
+        364.12
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.76367,
+      "bbox_xyxy": [
+        773.25,
+        267.56,
+        825.75,
+        366.94
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.73242,
+      "bbox_xyxy": [
+        127.5,
+        209.25,
+        586.5,
+        540.0
+      ]
+    },
+    {
+      "index": 3,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.73145,
+      "bbox_xyxy": [
+        203.62,
+        246.75,
+        534.75,
+        488.25
+      ]
+    },
+    {
+      "index": 4,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.69336,
+      "bbox_xyxy": [
+        585.75,
+        269.06,
+        672.0,
+        354.94
+      ]
+    },
+    {
+      "index": 5,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.6167,
+      "bbox_xyxy": [
+        2.72,
+        267.38,
+        88.59,
+        363.38
+      ]
+    },
+    {
+      "index": 6,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.42139,
+      "bbox_xyxy": [
+        829.5,
+        233.25,
+        954.0,
+        464.25
+      ]
+    },
+    {
+      "index": 7,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.28369,
+      "bbox_xyxy": [
+        705.75,
+        249.38,
+        778.5,
+        340.88
+      ]
+    },
+    {
+      "index": 8,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.10089,
+      "bbox_xyxy": [
+        900.38,
+        321.56,
+        959.62,
+        540.0
+      ]
+    }
+  ],
+  "V3_dense_auto_junction__F152": [
+    {
+      "index": 0,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.90869,
+      "bbox_xyxy": [
+        78.45,
+        278.06,
+        123.87,
+        354.94
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.8999,
+      "bbox_xyxy": [
+        326.34,
+        329.25,
+        401.91,
+        450.75
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.87988,
+      "bbox_xyxy": [
+        357.38,
+        45.28,
+        409.5,
+        115.22
+      ]
+    },
+    {
+      "index": 3,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.87988,
+      "bbox_xyxy": [
+        408.38,
+        324.19,
+        477.38,
+        451.31
+      ]
+    },
+    {
+      "index": 4,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.875,
+      "bbox_xyxy": [
+        244.03,
+        431.44,
+        304.97,
+        539.06
+      ]
+    },
+    {
+      "index": 5,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.87451,
+      "bbox_xyxy": [
+        367.41,
+        266.62,
+        405.84,
+        336.38
+      ]
+    },
+    {
+      "index": 6,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.87305,
+      "bbox_xyxy": [
+        878.62,
+        221.06,
+        960.0,
+        308.44
+      ]
+    },
+    {
+      "index": 7,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.87158,
+      "bbox_xyxy": [
+        193.97,
+        323.81,
+        283.78,
+        444.19
+      ]
+    },
+    {
+      "index": 8,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.86768,
+      "bbox_xyxy": [
+        611.06,
+        363.38,
+        666.94,
+        468.38
+      ]
+    },
+    {
+      "index": 9,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.86621,
+      "bbox_xyxy": [
+        125.11,
+        182.62,
+        159.14,
+        236.62
+      ]
+    },
+    {
+      "index": 10,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.85889,
+      "bbox_xyxy": [
+        726.75,
+        342.75,
+        903.75,
+        540.0
+      ]
+    },
+    {
+      "index": 11,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.85498,
+      "bbox_xyxy": [
+        522.56,
+        248.44,
+        581.44,
+        345.56
+      ]
+    },
+    {
+      "index": 12,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.85352,
+      "bbox_xyxy": [
+        483.19,
+        142.97,
+        518.81,
+        199.03
+      ]
+    },
+    {
+      "index": 13,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.85205,
+      "bbox_xyxy": [
+        883.12,
+        148.88,
+        928.88,
+        202.12
+      ]
+    },
+    {
+      "index": 14,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.8457,
+      "bbox_xyxy": [
+        455.44,
+        274.69,
+        519.56,
+        382.31
+      ]
+    },
+    {
+      "index": 15,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.83643,
+      "bbox_xyxy": [
+        399.19,
+        195.0,
+        445.31,
+        264.0
+      ]
+    },
+    {
+      "index": 16,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.83252,
+      "bbox_xyxy": [
+        184.22,
+        419.81,
+        244.03,
+        537.19
+      ]
+    },
+    {
+      "index": 17,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.82861,
+      "bbox_xyxy": [
+        417.19,
+        235.69,
+        473.81,
+        323.81
+      ]
+    },
+    {
+      "index": 18,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.81934,
+      "bbox_xyxy": [
+        525.75,
+        124.88,
+        561.0,
+        175.88
+      ]
+    },
+    {
+      "index": 19,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.7915,
+      "bbox_xyxy": [
+        452.06,
+        199.5,
+        494.44,
+        267.0
+      ]
+    },
+    {
+      "index": 20,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.7915,
+      "bbox_xyxy": [
+        435.19,
+        399.94,
+        553.31,
+        518.06
+      ]
+    },
+    {
+      "index": 21,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.74854,
+      "bbox_xyxy": [
+        259.5,
+        217.5,
+        291.75,
+        290.25
+      ]
+    },
+    {
+      "index": 22,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.74658,
+      "bbox_xyxy": [
+        514.69,
+        205.12,
+        562.31,
+        275.62
+      ]
+    },
+    {
+      "index": 23,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.74561,
+      "bbox_xyxy": [
+        511.88,
+        170.62,
+        557.62,
+        233.62
+      ]
+    },
+    {
+      "index": 24,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.7334,
+      "bbox_xyxy": [
+        328.22,
+        441.56,
+        421.78,
+        539.44
+      ]
+    },
+    {
+      "index": 25,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.73047,
+      "bbox_xyxy": [
+        460.88,
+        82.03,
+        486.38,
+        118.22
+      ]
+    },
+    {
+      "index": 26,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.71729,
+      "bbox_xyxy": [
+        352.22,
+        131.72,
+        385.03,
+        175.03
+      ]
+    },
+    {
+      "index": 27,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.71436,
+      "bbox_xyxy": [
+        266.62,
+        75.94,
+        300.75,
+        108.94
+      ]
+    },
+    {
+      "index": 28,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.70752,
+      "bbox_xyxy": [
+        799.5,
+        162.19,
+        903.0,
+        244.31
+      ]
+    },
+    {
+      "index": 29,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.69922,
+      "bbox_xyxy": [
+        427.12,
+        134.91,
+        457.12,
+        177.84
+      ]
+    },
+    {
+      "index": 30,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.64307,
+      "bbox_xyxy": [
+        705.94,
+        115.31,
+        755.06,
+        168.19
+      ]
+    },
+    {
+      "index": 31,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.6001,
+      "bbox_xyxy": [
+        342.28,
+        152.53,
+        376.97,
+        193.22
+      ]
+    },
+    {
+      "index": 32,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.59668,
+      "bbox_xyxy": [
+        390.75,
+        129.28,
+        425.25,
+        173.72
+      ]
+    },
+    {
+      "index": 33,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.57666,
+      "bbox_xyxy": [
+        408.0,
+        89.91,
+        423.75,
+        120.84
+      ]
+    },
+    {
+      "index": 34,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.56787,
+      "bbox_xyxy": [
+        492.19,
+        118.69,
+        523.31,
+        155.81
+      ]
+    },
+    {
+      "index": 35,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.56152,
+      "bbox_xyxy": [
+        445.5,
+        147.47,
+        484.5,
+        202.03
+      ]
+    },
+    {
+      "index": 36,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.5166,
+      "bbox_xyxy": [
+        432.0,
+        109.69,
+        465.0,
+        144.94
+      ]
+    },
+    {
+      "index": 37,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.49707,
+      "bbox_xyxy": [
+        443.44,
+        173.44,
+        486.56,
+        228.56
+      ]
+    },
+    {
+      "index": 38,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.49463,
+      "bbox_xyxy": [
+        435.38,
+        91.31,
+        463.12,
+        117.56
+      ]
+    },
+    {
+      "index": 39,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.44165,
+      "bbox_xyxy": [
+        328.5,
+        181.12,
+        381.0,
+        261.38
+      ]
+    },
+    {
+      "index": 40,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.43506,
+      "bbox_xyxy": [
+        220.69,
+        143.25,
+        239.81,
+        187.12
+      ]
+    },
+    {
+      "index": 41,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.39624,
+      "bbox_xyxy": [
+        589.88,
+        469.88,
+        718.88,
+        538.88
+      ]
+    },
+    {
+      "index": 42,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.37915,
+      "bbox_xyxy": [
+        379.22,
+        163.88,
+        436.03,
+        229.12
+      ]
+    },
+    {
+      "index": 43,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.37158,
+      "bbox_xyxy": [
+        382.12,
+        114.38,
+        399.38,
+        150.38
+      ]
+    },
+    {
+      "index": 44,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.33423,
+      "bbox_xyxy": [
+        423.38,
+        19.31,
+        440.62,
+        45.19
+      ]
+    },
+    {
+      "index": 45,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.33154,
+      "bbox_xyxy": [
+        278.72,
+        225.56,
+        359.53,
+        341.44
+      ]
+    },
+    {
+      "index": 46,
+      "class_id": 10,
+      "class_name": "tempo-traveller",
+      "confidence": 0.33032,
+      "bbox_xyxy": [
+        331.12,
+        102.09,
+        377.25,
+        158.16
+      ]
+    },
+    {
+      "index": 47,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.29614,
+      "bbox_xyxy": [
+        383.16,
+        18.56,
+        425.34,
+        71.06
+      ]
+    },
+    {
+      "index": 48,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.27515,
+      "bbox_xyxy": [
+        346.41,
+        141.28,
+        381.84,
+        185.72
+      ]
+    },
+    {
+      "index": 49,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.26782,
+      "bbox_xyxy": [
+        428.81,
+        117.47,
+        462.19,
+        166.78
+      ]
+    },
+    {
+      "index": 50,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.24683,
+      "bbox_xyxy": [
+        676.88,
+        84.47,
+        764.62,
+        127.78
+      ]
+    },
+    {
+      "index": 51,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.23901,
+      "bbox_xyxy": [
+        453.0,
+        489.94,
+        584.25,
+        540.0
+      ]
+    },
+    {
+      "index": 52,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.22375,
+      "bbox_xyxy": [
+        822.38,
+        132.56,
+        848.62,
+        165.56
+      ]
+    },
+    {
+      "index": 53,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.15503,
+      "bbox_xyxy": [
+        510.0,
+        85.31,
+        536.25,
+        114.19
+      ]
+    },
+    {
+      "index": 54,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.14465,
+      "bbox_xyxy": [
+        0.21,
+        327.75,
+        28.95,
+        449.25
+      ]
+    },
+    {
+      "index": 55,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.13965,
+      "bbox_xyxy": [
+        489.0,
+        75.28,
+        514.5,
+        101.72
+      ]
+    },
+    {
+      "index": 56,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.12067,
+      "bbox_xyxy": [
+        416.06,
+        89.72,
+        432.94,
+        122.53
+      ]
+    },
+    {
+      "index": 57,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.11963,
+      "bbox_xyxy": [
+        462.38,
+        124.59,
+        477.38,
+        146.91
+      ]
+    },
+    {
+      "index": 58,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.11023,
+      "bbox_xyxy": [
+        637.69,
+        112.97,
+        689.81,
+        156.28
+      ]
+    },
+    {
+      "index": 59,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.10669,
+      "bbox_xyxy": [
+        434.44,
+        102.19,
+        462.56,
+        130.31
+      ]
+    }
+  ],
+  "V3_dense_auto_junction__F456": [
+    {
+      "index": 0,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.90723,
+      "bbox_xyxy": [
+        304.12,
+        447.19,
+        402.38,
+        539.81
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.90283,
+      "bbox_xyxy": [
+        508.88,
+        367.69,
+        603.38,
+        518.81
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.90234,
+      "bbox_xyxy": [
+        15.19,
+        351.94,
+        80.34,
+        446.06
+      ]
+    },
+    {
+      "index": 3,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.89746,
+      "bbox_xyxy": [
+        203.34,
+        330.75,
+        250.41,
+        429.75
+      ]
+    },
+    {
+      "index": 4,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.88135,
+      "bbox_xyxy": [
+        420.19,
+        285.19,
+        493.31,
+        370.31
+      ]
+    },
+    {
+      "index": 5,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.88135,
+      "bbox_xyxy": [
+        526.31,
+        271.31,
+        585.19,
+        367.69
+      ]
+    },
+    {
+      "index": 6,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.86768,
+      "bbox_xyxy": [
+        882.75,
+        150.56,
+        927.75,
+        203.44
+      ]
+    },
+    {
+      "index": 7,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.86621,
+      "bbox_xyxy": [
+        877.5,
+        222.56,
+        960.0,
+        309.94
+      ]
+    },
+    {
+      "index": 8,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.86133,
+      "bbox_xyxy": [
+        435.75,
+        124.5,
+        471.75,
+        174.38
+      ]
+    },
+    {
+      "index": 9,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.86035,
+      "bbox_xyxy": [
+        423.19,
+        362.06,
+        515.81,
+        503.44
+      ]
+    },
+    {
+      "index": 10,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.85986,
+      "bbox_xyxy": [
+        263.91,
+        305.81,
+        369.84,
+        483.19
+      ]
+    },
+    {
+      "index": 11,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.85107,
+      "bbox_xyxy": [
+        344.25,
+        64.03,
+        405.75,
+        156.47
+      ]
+    },
+    {
+      "index": 12,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.84326,
+      "bbox_xyxy": [
+        518.44,
+        217.5,
+        570.56,
+        290.25
+      ]
+    },
+    {
+      "index": 13,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.83105,
+      "bbox_xyxy": [
+        525.38,
+        123.66,
+        561.38,
+        177.84
+      ]
+    },
+    {
+      "index": 14,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.82373,
+      "bbox_xyxy": [
+        711.0,
+        131.91,
+        779.25,
+        180.84
+      ]
+    },
+    {
+      "index": 15,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.82373,
+      "bbox_xyxy": [
+        726.19,
+        343.88,
+        902.81,
+        538.12
+      ]
+    },
+    {
+      "index": 16,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.81201,
+      "bbox_xyxy": [
+        214.5,
+        451.5,
+        278.62,
+        539.25
+      ]
+    },
+    {
+      "index": 17,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.80957,
+      "bbox_xyxy": [
+        514.12,
+        179.25,
+        558.38,
+        235.5
+      ]
+    },
+    {
+      "index": 18,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.80908,
+      "bbox_xyxy": [
+        336.0,
+        171.56,
+        378.0,
+        234.94
+      ]
+    },
+    {
+      "index": 19,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.80762,
+      "bbox_xyxy": [
+        464.25,
+        138.0,
+        504.75,
+        183.0
+      ]
+    },
+    {
+      "index": 20,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.80273,
+      "bbox_xyxy": [
+        463.69,
+        169.69,
+        508.31,
+        230.81
+      ]
+    },
+    {
+      "index": 21,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.79395,
+      "bbox_xyxy": [
+        446.62,
+        211.12,
+        493.12,
+        279.38
+      ]
+    },
+    {
+      "index": 22,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.77686,
+      "bbox_xyxy": [
+        313.22,
+        204.75,
+        362.53,
+        276.0
+      ]
+    },
+    {
+      "index": 23,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.75732,
+      "bbox_xyxy": [
+        465.0,
+        246.75,
+        518.25,
+        337.5
+      ]
+    },
+    {
+      "index": 24,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.74414,
+      "bbox_xyxy": [
+        390.56,
+        158.34,
+        426.94,
+        201.66
+      ]
+    },
+    {
+      "index": 25,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.72266,
+      "bbox_xyxy": [
+        410.81,
+        142.5,
+        441.19,
+        192.75
+      ]
+    },
+    {
+      "index": 26,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.66602,
+      "bbox_xyxy": [
+        379.41,
+        195.56,
+        444.09,
+        273.94
+      ]
+    },
+    {
+      "index": 27,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.6626,
+      "bbox_xyxy": [
+        435.75,
+        92.34,
+        462.75,
+        124.41
+      ]
+    },
+    {
+      "index": 28,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.64648,
+      "bbox_xyxy": [
+        461.25,
+        83.62,
+        486.75,
+        113.62
+      ]
+    },
+    {
+      "index": 29,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.60156,
+      "bbox_xyxy": [
+        456.38,
+        114.84,
+        484.12,
+        148.41
+      ]
+    },
+    {
+      "index": 30,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.59521,
+      "bbox_xyxy": [
+        375.0,
+        44.06,
+        427.5,
+        104.06
+      ]
+    },
+    {
+      "index": 31,
+      "class_id": 12,
+      "class_name": "Van",
+      "confidence": 0.58496,
+      "bbox_xyxy": [
+        798.75,
+        162.84,
+        903.75,
+        245.91
+      ]
+    },
+    {
+      "index": 32,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.57568,
+      "bbox_xyxy": [
+        410.44,
+        98.06,
+        429.56,
+        133.31
+      ]
+    },
+    {
+      "index": 33,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.56348,
+      "bbox_xyxy": [
+        485.44,
+        77.91,
+        513.56,
+        105.84
+      ]
+    },
+    {
+      "index": 34,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.51221,
+      "bbox_xyxy": [
+        494.81,
+        120.75,
+        522.19,
+        163.5
+      ]
+    },
+    {
+      "index": 35,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.47534,
+      "bbox_xyxy": [
+        323.62,
+        238.88,
+        392.62,
+        349.12
+      ]
+    },
+    {
+      "index": 36,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.44946,
+      "bbox_xyxy": [
+        396.38,
+        456.0,
+        495.38,
+        539.25
+      ]
+    },
+    {
+      "index": 37,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.43384,
+      "bbox_xyxy": [
+        510.56,
+        86.06,
+        536.44,
+        119.06
+      ]
+    },
+    {
+      "index": 38,
+      "class_id": 10,
+      "class_name": "tempo-traveller",
+      "confidence": 0.39697,
+      "bbox_xyxy": [
+        317.72,
+        135.0,
+        374.53,
+        204.75
+      ]
+    },
+    {
+      "index": 39,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.37695,
+      "bbox_xyxy": [
+        503.81,
+        139.88,
+        522.19,
+        181.12
+      ]
+    },
+    {
+      "index": 40,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.36987,
+      "bbox_xyxy": [
+        824.62,
+        112.12,
+        858.38,
+        160.12
+      ]
+    },
+    {
+      "index": 41,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.35864,
+      "bbox_xyxy": [
+        898.5,
+        500.62,
+        958.5,
+        540.0
+      ]
+    },
+    {
+      "index": 42,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.34937,
+      "bbox_xyxy": [
+        415.31,
+        100.31,
+        432.19,
+        135.94
+      ]
+    },
+    {
+      "index": 43,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.30859,
+      "bbox_xyxy": [
+        486.38,
+        104.16,
+        521.62,
+        140.34
+      ]
+    },
+    {
+      "index": 44,
+      "class_id": 3,
+      "class_name": "MUV",
+      "confidence": 0.26465,
+      "bbox_xyxy": [
+        670.12,
+        85.5,
+        764.62,
+        130.12
+      ]
+    },
+    {
+      "index": 45,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.19849,
+      "bbox_xyxy": [
+        395.62,
+        132.19,
+        413.62,
+        159.19
+      ]
+    },
+    {
+      "index": 46,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.1908,
+      "bbox_xyxy": [
+        703.31,
+        117.09,
+        751.69,
+        156.66
+      ]
+    },
+    {
+      "index": 47,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.16663,
+      "bbox_xyxy": [
+        458.81,
+        85.22,
+        478.69,
+        117.28
+      ]
+    },
+    {
+      "index": 48,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.13489,
+      "bbox_xyxy": [
+        603.94,
+        85.41,
+        654.56,
+        127.59
+      ]
+    }
+  ],
+  "V4_portrait_highway__F190": [
+    {
+      "index": 0,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.96582,
+      "bbox_xyxy": [
+        387.56,
+        351.38,
+        455.44,
+        409.12
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.86621,
+      "bbox_xyxy": [
+        281.44,
+        421.69,
+        381.56,
+        554.81
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.85498,
+      "bbox_xyxy": [
+        380.44,
+        465.19,
+        441.56,
+        514.31
+      ]
+    },
+    {
+      "index": 3,
+      "class_id": 10,
+      "class_name": "tempo-traveller",
+      "confidence": 0.85059,
+      "bbox_xyxy": [
+        180.0,
+        411.94,
+        261.75,
+        542.06
+      ]
+    },
+    {
+      "index": 4,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.81934,
+      "bbox_xyxy": [
+        267.19,
+        398.25,
+        283.31,
+        428.25
+      ]
+    },
+    {
+      "index": 5,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.76855,
+      "bbox_xyxy": [
+        111.0,
+        402.75,
+        139.5,
+        439.5
+      ]
+    },
+    {
+      "index": 6,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.75781,
+      "bbox_xyxy": [
+        222.75,
+        352.88,
+        257.25,
+        397.12
+      ]
+    },
+    {
+      "index": 7,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.70166,
+      "bbox_xyxy": [
+        204.19,
+        367.12,
+        218.81,
+        397.12
+      ]
+    },
+    {
+      "index": 8,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.68359,
+      "bbox_xyxy": [
+        183.0,
+        346.12,
+        204.75,
+        369.0
+      ]
+    },
+    {
+      "index": 9,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.64307,
+      "bbox_xyxy": [
+        297.0,
+        401.44,
+        315.0,
+        423.56
+      ]
+    },
+    {
+      "index": 10,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.625,
+      "bbox_xyxy": [
+        142.59,
+        366.47,
+        154.41,
+        391.78
+      ]
+    },
+    {
+      "index": 11,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.60205,
+      "bbox_xyxy": [
+        302.06,
+        378.66,
+        330.94,
+        403.59
+      ]
+    },
+    {
+      "index": 12,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.57715,
+      "bbox_xyxy": [
+        156.47,
+        369.0,
+        181.78,
+        399.75
+      ]
+    },
+    {
+      "index": 13,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.52344,
+      "bbox_xyxy": [
+        133.78,
+        431.62,
+        180.47,
+        471.38
+      ]
+    },
+    {
+      "index": 14,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.51514,
+      "bbox_xyxy": [
+        513.75,
+        407.25,
+        540.0,
+        441.75
+      ]
+    },
+    {
+      "index": 15,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.49268,
+      "bbox_xyxy": [
+        141.84,
+        350.25,
+        163.41,
+        368.62
+      ]
+    },
+    {
+      "index": 16,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.47949,
+      "bbox_xyxy": [
+        74.91,
+        421.31,
+        95.34,
+        454.69
+      ]
+    },
+    {
+      "index": 17,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.47363,
+      "bbox_xyxy": [
+        282.56,
+        359.06,
+        293.44,
+        380.06
+      ]
+    },
+    {
+      "index": 18,
+      "class_id": 8,
+      "class_name": "LCV",
+      "confidence": 0.4646,
+      "bbox_xyxy": [
+        405.94,
+        533.81,
+        501.56,
+        639.19
+      ]
+    },
+    {
+      "index": 19,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.42627,
+      "bbox_xyxy": [
+        201.38,
+        322.12,
+        225.38,
+        351.38
+      ]
+    },
+    {
+      "index": 20,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.42456,
+      "bbox_xyxy": [
+        486.75,
+        441.19,
+        540.0,
+        494.81
+      ]
+    },
+    {
+      "index": 21,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.37622,
+      "bbox_xyxy": [
+        253.88,
+        355.69,
+        271.88,
+        383.44
+      ]
+    },
+    {
+      "index": 22,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.3103,
+      "bbox_xyxy": [
+        502.5,
+        374.91,
+        536.25,
+        397.59
+      ]
+    },
+    {
+      "index": 23,
+      "class_id": 4,
+      "class_name": "Bus",
+      "confidence": 0.12305,
+      "bbox_xyxy": [
+        284.44,
+        339.84,
+        309.56,
+        371.16
+      ]
+    },
+    {
+      "index": 24,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.10651,
+      "bbox_xyxy": [
+        496.12,
+        371.34,
+        514.88,
+        393.66
+      ]
+    },
+    {
+      "index": 25,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.10431,
+      "bbox_xyxy": [
+        264.38,
+        331.31,
+        282.38,
+        353.06
+      ]
+    }
+  ],
+  "V5_portrait_dense_market__F106": [
+    {
+      "index": 0,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.89209,
+      "bbox_xyxy": [
+        28.03,
+        549.19,
+        89.72,
+        662.81
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.88184,
+      "bbox_xyxy": [
+        173.16,
+        432.19,
+        222.84,
+        530.81
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.87305,
+      "bbox_xyxy": [
+        335.06,
+        302.06,
+        372.94,
+        369.94
+      ]
+    },
+    {
+      "index": 3,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.84766,
+      "bbox_xyxy": [
+        78.75,
+        749.81,
+        163.88,
+        916.69
+      ]
+    },
+    {
+      "index": 4,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.81934,
+      "bbox_xyxy": [
+        112.12,
+        827.62,
+        193.5,
+        957.38
+      ]
+    },
+    {
+      "index": 5,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.81738,
+      "bbox_xyxy": [
+        279.19,
+        332.62,
+        320.81,
+        416.25
+      ]
+    },
+    {
+      "index": 6,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.77588,
+      "bbox_xyxy": [
+        402.38,
+        446.25,
+        449.62,
+        545.25
+      ]
+    },
+    {
+      "index": 7,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.76807,
+      "bbox_xyxy": [
+        317.62,
+        796.12,
+        400.88,
+        958.88
+      ]
+    },
+    {
+      "index": 8,
+      "class_id": 11,
+      "class_name": "bicycle",
+      "confidence": 0.75146,
+      "bbox_xyxy": [
+        224.25,
+        633.0,
+        278.25,
+        794.25
+      ]
+    },
+    {
+      "index": 9,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.7002,
+      "bbox_xyxy": [
+        296.62,
+        488.44,
+        349.88,
+        602.06
+      ]
+    },
+    {
+      "index": 10,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.68164,
+      "bbox_xyxy": [
+        184.5,
+        386.25,
+        237.0,
+        470.25
+      ]
+    },
+    {
+      "index": 11,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.63037,
+      "bbox_xyxy": [
+        195.75,
+        597.75,
+        260.25,
+        736.5
+      ]
+    },
+    {
+      "index": 12,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.48657,
+      "bbox_xyxy": [
+        339.19,
+        396.19,
+        457.31,
+        506.81
+      ]
+    },
+    {
+      "index": 13,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.37012,
+      "bbox_xyxy": [
+        278.62,
+        299.44,
+        316.88,
+        353.81
+      ]
+    },
+    {
+      "index": 14,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.33862,
+      "bbox_xyxy": [
+        228.56,
+        556.69,
+        294.94,
+        661.31
+      ]
+    },
+    {
+      "index": 15,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.33032,
+      "bbox_xyxy": [
+        339.94,
+        373.12,
+        378.56,
+        444.38
+      ]
+    },
+    {
+      "index": 16,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.30518,
+      "bbox_xyxy": [
+        342.38,
+        493.12,
+        429.38,
+        674.62
+      ]
+    },
+    {
+      "index": 17,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.23022,
+      "bbox_xyxy": [
+        0.84,
+        407.25,
+        86.91,
+        481.5
+      ]
+    },
+    {
+      "index": 18,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.22815,
+      "bbox_xyxy": [
+        339.38,
+        279.0,
+        423.38,
+        352.5
+      ]
+    },
+    {
+      "index": 19,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.20679,
+      "bbox_xyxy": [
+        41.81,
+        382.69,
+        122.44,
+        454.31
+      ]
+    },
+    {
+      "index": 20,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.19861,
+      "bbox_xyxy": [
+        393.94,
+        356.44,
+        492.56,
+        452.06
+      ]
+    },
+    {
+      "index": 21,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.19495,
+      "bbox_xyxy": [
+        77.81,
+        380.16,
+        124.69,
+        453.09
+      ]
+    },
+    {
+      "index": 22,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.13184,
+      "bbox_xyxy": [
+        0.28,
+        421.69,
+        36.47,
+        484.31
+      ]
+    },
+    {
+      "index": 23,
+      "class_id": 6,
+      "class_name": "Three-wheeler",
+      "confidence": 0.12262,
+      "bbox_xyxy": [
+        471.38,
+        379.5,
+        540.0,
+        488.25
+      ]
+    },
+    {
+      "index": 24,
+      "class_id": 7,
+      "class_name": "Two-wheeler",
+      "confidence": 0.1084,
+      "bbox_xyxy": [
+        84.0,
+        355.69,
+        145.5,
+        415.31
+      ]
+    }
+  ],
+  "V6_indian_street_closeup__F36": [
+    {
+      "index": 0,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.48584,
+      "bbox_xyxy": [
+        0.0,
+        2.25,
+        126.94,
+        112.5
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 5,
+      "class_name": "Truck",
+      "confidence": 0.46558,
+      "bbox_xyxy": [
+        271.69,
+        0.0,
+        730.31,
+        323.62
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.42212,
+      "bbox_xyxy": [
+        655.69,
+        227.25,
+        960.0,
+        576.0
+      ]
+    },
+    {
+      "index": 3,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.31519,
+      "bbox_xyxy": [
+        784.5,
+        182.81,
+        960.0,
+        576.0
+      ]
+    },
+    {
+      "index": 4,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.28833,
+      "bbox_xyxy": [
+        511.69,
+        0.0,
+        960.0,
+        371.62
+      ]
+    },
+    {
+      "index": 5,
+      "class_id": 5,
+      "class_name": "Truck",
+      "confidence": 0.21716,
+      "bbox_xyxy": [
+        31.5,
+        0.0,
+        490.5,
+        323.62
+      ]
+    },
+    {
+      "index": 6,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.19434,
+      "bbox_xyxy": [
+        415.69,
+        0.0,
+        874.31,
+        323.62
+      ]
+    },
+    {
+      "index": 7,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.16125,
+      "bbox_xyxy": [
+        887.62,
+        0.75,
+        960.0,
+        201.75
+      ]
+    },
+    {
+      "index": 8,
+      "class_id": 1,
+      "class_name": "Sedan",
+      "confidence": 0.15662,
+      "bbox_xyxy": [
+        582.0,
+        2.62,
+        933.75,
+        245.25
+      ]
+    },
+    {
+      "index": 9,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.10895,
+      "bbox_xyxy": [
+        655.5,
+        130.69,
+        960.0,
+        515.81
+      ]
+    }
+  ],
+  "V7_overhead_sparse_road__F214": [
+    {
+      "index": 0,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.64697,
+      "bbox_xyxy": [
+        217.2,
+        13.8,
+        584.4,
+        321.6
+      ]
+    },
+    {
+      "index": 1,
+      "class_id": 0,
+      "class_name": "Hatchback",
+      "confidence": 0.56934,
+      "bbox_xyxy": [
+        307.05,
+        61.35,
+        469.35,
+        310.65
+      ]
+    },
+    {
+      "index": 2,
+      "class_id": 2,
+      "class_name": "SUV",
+      "confidence": 0.54102,
+      "bbox_xyxy": [
+        0.0,
+        167.4,
+        354.0,
+        432.0
+      ]
+    }
+  ]
+}

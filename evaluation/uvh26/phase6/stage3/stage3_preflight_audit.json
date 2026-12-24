@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-12-12T21:48:36+0530",
+  "integrity_verification": {
+    "stage0": {
+      "checked": 277,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage1": {
+      "checked": 60,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "stage2": {
+      "checked": 65,
+      "mismatches": [],
+      "missing": [],
+      "ok": true
+    },
+    "anchors_ok": true,
+    "anchors": {
+      "requirements.txt": {
+        "expected": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+        "actual": "ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602",
+        "match": true
+      },
+      "src/pipeline.py": {
+        "expected": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+        "actual": "92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9",
+        "match": true
+      },
+      "src/object_detector.py": {
+        "expected": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+        "actual": "FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93",
+        "match": true
+      },
+      "src/object_tracker.py": {
+        "expected": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+        "actual": "645510B568B82034C23A8416E5554ADEF25C789BD16A76ED9850D0D421F3B652",
+        "match": true
+      },
+      "backend/server.py": {
+        "expected": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+        "actual": "06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2",
+        "match": true
+      },
+      "models/object_detection/yolo26n.pt": {
+        "expected": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+        "actual": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+        "match": true
+      },
+      "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+        "expected": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+        "actual": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+        "match": true
+      }
+    },
+    "git_ok": true
+  },
+  "artifact_inventory": {
+    "stage1": {
+      "annotations/phase6_detection_gt_v1.json": true,
+      "annotations/phase6_detection_gt_v1_coco.json": true,
+      "annotations/annotation_guidelines.md": true,
+      "annotations/annotation_quality_report.md": true,
+      "annotations/annotation_ambiguity_log.json": true,
+      "annotations/dataset_statistics_and_class_distribution.json": true,
+      "manifests/stage1_integrity_manifest.json": true
+    },
+    "stage2": {
+      "stage2_evaluation_report.md": true,
+      "stage2_visual_qa_report.md": true,
+      "stage2_baseline_metrics.json": true,
+      "stage2_per_class_metrics.json": true,
+      "stage2_coarse_group_metrics.json": true,
+      "stage2_confusion_matrix.json": true,
+      "stage2_error_analysis.json": true,
+      "stage2_threshold_experiments.json": true,
+      "stage2_frame_level_results.json": true,
+      "stage2_hardware_benchmarks.json": true,
+      "stage2_integrity_manifest.json": true,
+      "detection_metrics.json": true,
+      "per_class_metrics.json": true,
+      "coarse_group_metrics.json": true,
+      "difficulty_analysis.json": true,
+      "confidence_threshold_analysis.json": true,
+      "confusion_matrix.json": true,
+      "performance_benchmark.json": true,
+      "uvh26_predictions.json": true,
+      "yolo26n_predictions.json": true,
+      "model_configuration_audit.json": true,
+      "predictions/baseline_uvh26_ov_fp16_gpu_conf010_iou060.json": true,
+      "predictions/raw_ov_fp16_gpu_candidates_gt001.npz": true
+    }
+  },
+  "cross_check_passed": true,
+  "gt_frames": 44,
+  "gt_annotations": 1285,
+  "gt_ignores": 58,
+  "gt_confounders": 97,
+  "all_44_source_bmps_present": true,
+  "stage1_manifest_location_note": "Stored at evaluation/uvh26/phase6/manifests/stage1_integrity_manifest.json (not annotations/stage1_integrity_manifest.json)."
+}

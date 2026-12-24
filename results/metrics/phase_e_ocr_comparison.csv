@@ -1,0 +1,21 @@
+Metric,Before Phase E,After Phase E
+Exact-match OCR accuracy (25 GT Clean),21/25 (84.0%),23/25 (92.0%)
+Character accuracy (25 GT Clean),95.24%,96.10%
+Character Error Rate (25 GT Clean),0.0476,0.0390
+Exact-match OCR accuracy (Low-Light 25),18/25 (72.0%),20/25 (80.0%)
+Exact-match OCR accuracy (Motion-Blur 25),18/25 (72.0%),20/25 (80.0%)
+Average OCR latency (25 GT Clean Balanced),1288.81 ms,94.4 ms
+P50 OCR latency (25 GT Clean Balanced),1095.43 ms,77.59 ms
+P95 OCR latency (25 GT Clean Balanced),2865.3 ms,161.84 ms
+Average OCR latency (5 Multi-Plate Images),2691.89 ms,133.42 ms
+Average OCR latency (75f Video Balanced),675.76 ms/frame,28.81 ms/frame
+OCR calls per frame (75f Video Balanced),0.64,0.653
+OCR calls per unique track (75f Balanced),5.33,5.44
+Complete pipeline FPS (5 Multi-Plate Balanced),0.31 FPS,3.17 FPS
+Complete pipeline FPS (75f Video Balanced),0.92 FPS,5.79 FPS
+Complete pipeline FPS (75f Video Real-Time),1.33 FPS,8.5 FPS
+Complete pipeline FPS (Live Camera WS 20f),0.46 FPS,2.83 FPS
+Peak RAM (Balanced 5-Img + 75f Vid),958.5 MB,1286.2 MB
+CPU Utilization (Balanced 5-Img + 75f Vid),14.9%,6.1%
+Real Scene Plate-to-Vehicle Association (5-img / 75f),11/11 (100.0% on 5-img),11/11 (100.0% 5-img / 96.8% 75f)
+Adversarial Overlap/Degenerate Association Suite,4/6 (66.7%),6/6 (100.0%)

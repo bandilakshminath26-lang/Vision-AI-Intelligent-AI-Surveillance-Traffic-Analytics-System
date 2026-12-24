@@ -1,0 +1,105 @@
+{
+  "visualizations": [
+    {
+      "file": "visual_01_worst_distant_small_miss.png",
+      "frame_key": "V1_urban_gantry__F0240",
+      "category": "4A_small_and_distant",
+      "counts": {
+        "tp_exact": 21,
+        "cls_err": 7,
+        "fn": 48,
+        "fp": 14,
+        "fp_conf": 1,
+        "fp_ign": 0
+      }
+    },
+    {
+      "file": "visual_02_dense_traffic_and_duplicates.png",
+      "frame_key": "V1_urban_gantry__F0240",
+      "category": "4B_dense_and_duplicates",
+      "ca_counts": {
+        "tp_exact": 21,
+        "cls_err": 7,
+        "fn": 48,
+        "fp": 23,
+        "fp_conf": 1,
+        "fp_ign": 0
+      },
+      "agnostic_counts": {
+        "tp_exact": 21,
+        "cls_err": 7,
+        "fn": 48,
+        "fp": 14,
+        "fp_conf": 1,
+        "fp_ign": 0
+      }
+    },
+    {
+      "file": "visual_03_occlusion_failures.png",
+      "frame_key": "V1_urban_gantry__F0240",
+      "category": "4C_occlusion",
+      "counts": {
+        "tp_exact": 21,
+        "cls_err": 7,
+        "fn": 48,
+        "fp": 14,
+        "fp_conf": 1,
+        "fp_ign": 0
+      }
+    },
+    {
+      "file": "visual_04_truncated_edge_clipping.png",
+      "category": "4D_truncation",
+      "crop_count": 9
+    },
+    {
+      "file": "visual_05_class_confusion_hotspots.png",
+      "category": "4E_class_confusion",
+      "crop_count": 9
+    },
+    {
+      "file": "visual_06_confounder_fps.png",
+      "category": "4F_confounders",
+      "crop_count": 9
+    },
+    {
+      "file": "visual_07_low_iou_localization.png",
+      "category": "4E_localization_quality",
+      "crop_count": 9
+    },
+    {
+      "file": "visual_08_negative_frame_V7_F0140.png",
+      "frame_key": "V7_overhead_sparse_road__F0140",
+      "category": "4F_negative_frame",
+      "conf010": {
+        "tp_exact": 0,
+        "cls_err": 0,
+        "fn": 0,
+        "fp": 0,
+        "fp_conf": 0,
+        "fp_ign": 0
+      },
+      "conf025": {
+        "tp_exact": 0,
+        "cls_err": 0,
+        "fn": 0,
+        "fp": 0,
+        "fp_conf": 0,
+        "fp_ign": 0
+      }
+    },
+    {
+      "file": "visual_09_portrait_dense_market_audit.png",
+      "frame_key": "V4_portrait_highway__F0020",
+      "category": "portrait_scene_qa",
+      "counts": {
+        "tp_exact": 9,
+        "cls_err": 7,
+        "fn": 29,
+        "fp": 23,
+        "fp_conf": 1,
+        "fp_ign": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1528 @@
+{
+  "conf010": {
+    "per_video": {
+      "V1_urban_gantry": {
+        "unique_track_ids": 216,
+        "total_tracked_observations": 22098,
+        "duration_frames": {
+          "mean": 102.31,
+          "median": 83.5,
+          "min": 3,
+          "max": 625,
+          "p95": 253.5
+        },
+        "short_tracks_lt_3f": 0,
+        "stable_tracks_ge_10f": 195,
+        "very_stable_tracks_ge_100f": 91,
+        "fragmented_tracks": 63,
+        "fragmented_pct": 29.17,
+        "total_gap_events": 99,
+        "total_missing_gap_frames": 808,
+        "reactivated_tracks_count": 63,
+        "handoff_candidates_count": 10,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 518,
+            "ended_cls": "Sedan",
+            "ended_f": 517,
+            "started_id": 632,
+            "started_cls": "Hatchback",
+            "started_f": 528,
+            "gap": 11,
+            "iou": 0.433,
+            "dist": 17.78,
+            "ended_bbox": [
+              901.5,
+              413.62,
+              960.0,
+              535.88
+            ],
+            "started_bbox": [
+              916.5,
+              423.0,
+              960.0,
+              494.25
+            ]
+          },
+          {
+            "ended_id": 611,
+            "ended_cls": "Three-wheeler",
+            "ended_f": 538,
+            "started_id": 650,
+            "started_cls": "Three-wheeler",
+            "started_f": 545,
+            "gap": 7,
+            "iou": 0.409,
+            "dist": 12.77,
+            "ended_bbox": [
+              430.88,
+              261.0,
+              460.12,
+              291.0
+            ],
+            "started_bbox": [
+              432.19,
+              272.25,
+              460.31,
+              305.25
+            ]
+          },
+          {
+            "ended_id": 46,
+            "ended_cls": "LCV",
+            "ended_f": 521,
+            "started_id": 634,
+            "started_cls": "LCV",
+            "started_f": 529,
+            "gap": 8,
+            "iou": 0.404,
+            "dist": 27.99,
+            "ended_bbox": [
+              443.62,
+              299.62,
+              505.88,
+              367.88
+            ],
+            "started_bbox": [
+              440.62,
+              302.25,
+              526.12,
+              418.5
+            ]
+          },
+          {
+            "ended_id": 180,
+            "ended_cls": "Three-wheeler",
+            "ended_f": 356,
+            "started_id": 383,
+            "started_cls": "Hatchback",
+            "started_f": 368,
+            "gap": 12,
+            "iou": 0.367,
+            "dist": 14.93,
+            "ended_bbox": [
+              451.88,
+              303.94,
+              491.62,
+              330.56
+            ],
+            "started_bbox": [
+              452.06,
+              309.75,
+              497.44,
+              354.0
+            ]
+          },
+          {
+            "ended_id": 67,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 73,
+            "started_id": 104,
+            "started_cls": "Two-wheeler",
+            "started_f": 86,
+            "gap": 13,
+            "iou": 0.255,
+            "dist": 8.25,
+            "ended_bbox": [
+              481.88,
+              241.31,
+              495.38,
+              262.69
+            ],
+            "started_bbox": [
+              488.44,
+              244.31,
+              501.56,
+              270.19
+            ]
+          },
+          {
+            "ended_id": 627,
+            "ended_cls": "Three-wheeler",
+            "ended_f": 539,
+            "started_id": 650,
+            "started_cls": "Three-wheeler",
+            "started_f": 545,
+            "gap": 6,
+            "iou": 0.131,
+            "dist": 24.96,
+            "ended_bbox": [
+              446.81,
+              285.56,
+              487.69,
+              318.94
+            ],
+            "started_bbox": [
+              432.19,
+              272.25,
+              460.31,
+              305.25
+            ]
+          },
+          {
+            "ended_id": 477,
+            "ended_cls": "Hatchback",
+            "ended_f": 513,
+            "started_id": 632,
+            "started_cls": "Hatchback",
+            "started_f": 528,
+            "gap": 15,
+            "iou": 0.095,
+            "dist": 50.68,
+            "ended_bbox": [
+              934.5,
+              478.5,
+              960.0,
+              538.5
+            ],
+            "started_bbox": [
+              916.5,
+              423.0,
+              960.0,
+              494.25
+            ]
+          },
+          {
+            "ended_id": 44,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 73,
+            "started_id": 99,
+            "started_cls": "Two-wheeler",
+            "started_f": 84,
+            "gap": 11,
+            "iou": 0.072,
+            "dist": 17.44,
+            "ended_bbox": [
+              549.75,
+              271.12,
+              571.5,
+              299.62
+            ],
+            "started_bbox": [
+              568.12,
+              276.75,
+              584.62,
+              309.0
+            ]
+          },
+          {
+            "ended_id": 130,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 169,
+            "started_id": 205,
+            "started_cls": "Two-wheeler",
+            "started_f": 176,
+            "gap": 7,
+            "iou": 0.041,
+            "dist": 15.91,
+            "ended_bbox": [
+              558.94,
+              264.19,
+              573.56,
+              289.31
+            ],
+            "started_bbox": [
+              572.06,
+              264.94,
+              591.94,
+              293.06
+            ]
+          },
+          {
+            "ended_id": 23,
+            "ended_cls": "Truck",
+            "ended_f": 219,
+            "started_id": 267,
+            "started_cls": "Bus",
+            "started_f": 232,
+            "gap": 13,
+            "iou": 0.017,
+            "dist": 184.84,
+            "ended_bbox": [
+              597.0,
+              313.5,
+              856.5,
+              469.5
+            ],
+            "started_bbox": [
+              847.5,
+              360.56,
+              960.0,
+              528.94
+            ]
+          }
+        ],
+        "raw_class_switches": 1315
+      },
+      "V2_highway_street_60fps": {
+        "unique_track_ids": 54,
+        "total_tracked_observations": 5661,
+        "duration_frames": {
+          "mean": 104.83,
+          "median": 51.0,
+          "min": 1,
+          "max": 517,
+          "p95": 362.9
+        },
+        "short_tracks_lt_3f": 5,
+        "stable_tracks_ge_10f": 42,
+        "very_stable_tracks_ge_100f": 19,
+        "fragmented_tracks": 26,
+        "fragmented_pct": 48.15,
+        "total_gap_events": 79,
+        "total_missing_gap_frames": 391,
+        "reactivated_tracks_count": 26,
+        "handoff_candidates_count": 3,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 106,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 601,
+            "started_id": 118,
+            "started_cls": "Two-wheeler",
+            "started_f": 616,
+            "gap": 15,
+            "iou": 0.732,
+            "dist": 7.83,
+            "ended_bbox": [
+              126.75,
+              267.38,
+              192.19,
+              354.38
+            ],
+            "started_bbox": [
+              138.0,
+              265.5,
+              194.25,
+              348.0
+            ]
+          },
+          {
+            "ended_id": 9,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 6,
+            "started_id": 11,
+            "started_cls": "Two-wheeler",
+            "started_f": 18,
+            "gap": 12,
+            "iou": 0.288,
+            "dist": 50.27,
+            "ended_bbox": [
+              518.62,
+              276.75,
+              605.62,
+              389.25
+            ],
+            "started_bbox": [
+              564.38,
+              276.19,
+              660.38,
+              388.31
+            ]
+          },
+          {
+            "ended_id": 4,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 546,
+            "started_id": 112,
+            "started_cls": "Two-wheeler",
+            "started_f": 547,
+            "gap": 1,
+            "iou": 0.251,
+            "dist": 95.09,
+            "ended_bbox": [
+              878.62,
+              326.06,
+              960.0,
+              539.44
+            ],
+            "started_bbox": [
+              822.38,
+              235.69,
+              950.62,
+              451.31
+            ]
+          }
+        ],
+        "raw_class_switches": 151
+      },
+      "V3_dense_auto_junction": {
+        "unique_track_ids": 137,
+        "total_tracked_observations": 28748,
+        "duration_frames": {
+          "mean": 209.84,
+          "median": 103.0,
+          "min": 1,
+          "max": 610,
+          "p95": 610.0
+        },
+        "short_tracks_lt_3f": 9,
+        "stable_tracks_ge_10f": 115,
+        "very_stable_tracks_ge_100f": 70,
+        "fragmented_tracks": 39,
+        "fragmented_pct": 28.47,
+        "total_gap_events": 80,
+        "total_missing_gap_frames": 758,
+        "reactivated_tracks_count": 39,
+        "handoff_candidates_count": 9,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 96,
+            "ended_cls": "Three-wheeler",
+            "ended_f": 196,
+            "started_id": 185,
+            "started_cls": "Three-wheeler",
+            "started_f": 206,
+            "gap": 10,
+            "iou": 0.749,
+            "dist": 1.36,
+            "ended_bbox": [
+              459.38,
+              93.66,
+              483.38,
+              119.34
+            ],
+            "started_bbox": [
+              455.81,
+              91.5,
+              484.69,
+              120.0
+            ]
+          },
+          {
+            "ended_id": 186,
+            "ended_cls": "Three-wheeler",
+            "ended_f": 216,
+            "started_id": 188,
+            "started_cls": "Three-wheeler",
+            "started_f": 218,
+            "gap": 2,
+            "iou": 0.68,
+            "dist": 17.22,
+            "ended_bbox": [
+              0.0,
+              339.75,
+              69.19,
+              475.5
+            ],
+            "started_bbox": [
+              0.0,
+              326.44,
+              81.28,
+              456.56
+            ]
+          },
+          {
+            "ended_id": 23,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 443,
+            "started_id": 320,
+            "started_cls": "Two-wheeler",
+            "started_f": 451,
+            "gap": 8,
+            "iou": 0.442,
+            "dist": 19.12,
+            "ended_bbox": [
+              864.75,
+              484.88,
+              957.75,
+              539.62
+            ],
+            "started_bbox": [
+              898.88,
+              501.19,
+              958.12,
+              539.81
+            ]
+          },
+          {
+            "ended_id": 261,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 457,
+            "started_id": 339,
+            "started_cls": "Two-wheeler",
+            "started_f": 468,
+            "gap": 11,
+            "iou": 0.22,
+            "dist": 21.12,
+            "ended_bbox": [
+              823.88,
+              112.59,
+              859.12,
+              160.41
+            ],
+            "started_bbox": [
+              842.25,
+              127.5,
+              875.25,
+              169.88
+            ]
+          },
+          {
+            "ended_id": 94,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 64,
+            "started_id": 102,
+            "started_cls": "Two-wheeler",
+            "started_f": 68,
+            "gap": 4,
+            "iou": 0.205,
+            "dist": 15.04,
+            "ended_bbox": [
+              751.5,
+              118.59,
+              774.0,
+              159.66
+            ],
+            "started_bbox": [
+              765.94,
+              117.47,
+              789.56,
+              158.53
+            ]
+          },
+          {
+            "ended_id": 355,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 515,
+            "started_id": 372,
+            "started_cls": "Two-wheeler",
+            "started_f": 530,
+            "gap": 15,
+            "iou": 0.173,
+            "dist": 25.52,
+            "ended_bbox": [
+              414.19,
+              116.81,
+              434.81,
+              156.19
+            ],
+            "started_bbox": [
+              419.81,
+              140.62,
+              438.19,
+              182.62
+            ]
+          },
+          {
+            "ended_id": 328,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 494,
+            "started_id": 355,
+            "started_cls": "Two-wheeler",
+            "started_f": 495,
+            "gap": 1,
+            "iou": 0.112,
+            "dist": 25.4,
+            "ended_bbox": [
+              418.31,
+              100.22,
+              436.69,
+              133.03
+            ],
+            "started_bbox": [
+              414.38,
+              124.5,
+              433.12,
+              159.0
+            ]
+          },
+          {
+            "ended_id": 286,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 445,
+            "started_id": 328,
+            "started_cls": "Two-wheeler",
+            "started_f": 457,
+            "gap": 12,
+            "iou": 0.092,
+            "dist": 22.31,
+            "ended_bbox": [
+              426.0,
+              120.66,
+              441.75,
+              155.34
+            ],
+            "started_bbox": [
+              415.12,
+              100.22,
+              432.38,
+              136.03
+            ]
+          },
+          {
+            "ended_id": 205,
+            "ended_cls": "Three-wheeler",
+            "ended_f": 248,
+            "started_id": 222,
+            "started_cls": "Three-wheeler",
+            "started_f": 253,
+            "gap": 5,
+            "iou": 0.0,
+            "dist": 38.26,
+            "ended_bbox": [
+              429.38,
+              109.88,
+              463.88,
+              162.38
+            ],
+            "started_bbox": [
+              466.69,
+              132.84,
+              496.31,
+              170.91
+            ]
+          }
+        ],
+        "raw_class_switches": 449
+      },
+      "V4_portrait_highway": {
+        "unique_track_ids": 120,
+        "total_tracked_observations": 11733,
+        "duration_frames": {
+          "mean": 97.78,
+          "median": 79.5,
+          "min": 3,
+          "max": 383,
+          "p95": 284.2
+        },
+        "short_tracks_lt_3f": 0,
+        "stable_tracks_ge_10f": 110,
+        "very_stable_tracks_ge_100f": 49,
+        "fragmented_tracks": 34,
+        "fragmented_pct": 28.33,
+        "total_gap_events": 56,
+        "total_missing_gap_frames": 332,
+        "reactivated_tracks_count": 34,
+        "handoff_candidates_count": 2,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 30,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 6,
+            "started_id": 53,
+            "started_cls": "Hatchback",
+            "started_f": 12,
+            "gap": 6,
+            "iou": 0.154,
+            "dist": 12.93,
+            "ended_bbox": [
+              301.12,
+              379.5,
+              316.88,
+              396.0
+            ],
+            "started_bbox": [
+              291.75,
+              388.5,
+              318.75,
+              411.75
+            ]
+          },
+          {
+            "ended_id": 15,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 9,
+            "started_id": 56,
+            "started_cls": "Two-wheeler",
+            "started_f": 13,
+            "gap": 4,
+            "iou": 0.0,
+            "dist": 15.4,
+            "ended_bbox": [
+              439.31,
+              398.81,
+              456.19,
+              423.19
+            ],
+            "started_bbox": [
+              456.38,
+              398.06,
+              469.88,
+              422.44
+            ]
+          }
+        ],
+        "raw_class_switches": 583
+      },
+      "V5_portrait_dense_market": {
+        "unique_track_ids": 45,
+        "total_tracked_observations": 4241,
+        "duration_frames": {
+          "mean": 94.24,
+          "median": 102.0,
+          "min": 6,
+          "max": 215,
+          "p95": 210.4
+        },
+        "short_tracks_lt_3f": 0,
+        "stable_tracks_ge_10f": 43,
+        "very_stable_tracks_ge_100f": 24,
+        "fragmented_tracks": 17,
+        "fragmented_pct": 37.78,
+        "total_gap_events": 31,
+        "total_missing_gap_frames": 297,
+        "reactivated_tracks_count": 17,
+        "handoff_candidates_count": 2,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 16,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 108,
+            "started_id": 80,
+            "started_cls": "Two-wheeler",
+            "started_f": 110,
+            "gap": 2,
+            "iou": 0.549,
+            "dist": 15.1,
+            "ended_bbox": [
+              52.12,
+              385.69,
+              121.88,
+              454.31
+            ],
+            "started_bbox": [
+              79.5,
+              379.69,
+              123.75,
+              452.81
+            ]
+          },
+          {
+            "ended_id": 21,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 77,
+            "started_id": 70,
+            "started_cls": "Two-wheeler",
+            "started_f": 87,
+            "gap": 10,
+            "iou": 0.144,
+            "dist": 51.13,
+            "ended_bbox": [
+              403.69,
+              484.69,
+              452.81,
+              572.81
+            ],
+            "started_bbox": [
+              429.94,
+              433.5,
+              479.06,
+              536.25
+            ]
+          }
+        ],
+        "raw_class_switches": 129
+      },
+      "V6_indian_street_closeup": {
+        "unique_track_ids": 11,
+        "total_tracked_observations": 374,
+        "duration_frames": {
+          "mean": 34.0,
+          "median": 30.0,
+          "min": 2,
+          "max": 74,
+          "p95": 62.5
+        },
+        "short_tracks_lt_3f": 1,
+        "stable_tracks_ge_10f": 10,
+        "very_stable_tracks_ge_100f": 0,
+        "fragmented_tracks": 7,
+        "fragmented_pct": 63.64,
+        "total_gap_events": 30,
+        "total_missing_gap_frames": 114,
+        "reactivated_tracks_count": 7,
+        "handoff_candidates_count": 0,
+        "handoff_candidates_top": [],
+        "raw_class_switches": 31
+      },
+      "V7_overhead_sparse_road": {
+        "unique_track_ids": 10,
+        "total_tracked_observations": 184,
+        "duration_frames": {
+          "mean": 18.4,
+          "median": 19.5,
+          "min": 2,
+          "max": 33,
+          "p95": 30.75
+        },
+        "short_tracks_lt_3f": 1,
+        "stable_tracks_ge_10f": 9,
+        "very_stable_tracks_ge_100f": 0,
+        "fragmented_tracks": 5,
+        "fragmented_pct": 50.0,
+        "total_gap_events": 7,
+        "total_missing_gap_frames": 27,
+        "reactivated_tracks_count": 5,
+        "handoff_candidates_count": 1,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 9,
+            "ended_cls": "Hatchback",
+            "ended_f": 201,
+            "started_id": 16,
+            "started_cls": "Hatchback",
+            "started_f": 211,
+            "gap": 10,
+            "iou": 0.296,
+            "dist": 86.3,
+            "ended_bbox": [
+              255.75,
+              167.4,
+              622.65,
+              432.0
+            ],
+            "started_bbox": [
+              309.3,
+              91.88,
+              476.7,
+              361.73
+            ]
+          }
+        ],
+        "raw_class_switches": 36
+      }
+    },
+    "totals_indian_v1_v6": {
+      "unique_track_ids": 583,
+      "total_tracked_observations": 72855,
+      "mean_track_duration": 124.97,
+      "short_tracks_lt_3f": 15,
+      "stable_tracks_ge_10f": 515,
+      "very_stable_ge_100f": 253,
+      "fragmented_tracks": 186,
+      "total_gap_events": 375,
+      "total_missing_gap_frames": 2700,
+      "handoff_candidates": 26
+    },
+    "totals_all_v1_v7": {
+      "unique_track_ids": 593,
+      "total_tracked_observations": 73039,
+      "mean_track_duration": 123.17,
+      "short_tracks_lt_3f": 16,
+      "stable_tracks_ge_10f": 524,
+      "very_stable_ge_100f": 253,
+      "fragmented_tracks": 191,
+      "total_gap_events": 382,
+      "total_missing_gap_frames": 2727,
+      "handoff_candidates": 27
+    }
+  },
+  "conf015": {
+    "per_video": {
+      "V1_urban_gantry": {
+        "unique_track_ids": 210,
+        "total_tracked_observations": 21496,
+        "duration_frames": {
+          "mean": 102.36,
+          "median": 84.0,
+          "min": 2,
+          "max": 625,
+          "p95": 239.35
+        },
+        "short_tracks_lt_3f": 1,
+        "stable_tracks_ge_10f": 184,
+        "very_stable_tracks_ge_100f": 91,
+        "fragmented_tracks": 72,
+        "fragmented_pct": 34.29,
+        "total_gap_events": 146,
+        "total_missing_gap_frames": 1239,
+        "reactivated_tracks_count": 72,
+        "handoff_candidates_count": 7,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 484,
+            "ended_cls": "Sedan",
+            "ended_f": 517,
+            "started_id": 558,
+            "started_cls": "Hatchback",
+            "started_f": 528,
+            "gap": 11,
+            "iou": 0.433,
+            "dist": 17.78,
+            "ended_bbox": [
+              901.5,
+              413.62,
+              960.0,
+              535.88
+            ],
+            "started_bbox": [
+              916.5,
+              423.0,
+              960.0,
+              494.25
+            ]
+          },
+          {
+            "ended_id": 46,
+            "ended_cls": "LCV",
+            "ended_f": 521,
+            "started_id": 560,
+            "started_cls": "LCV",
+            "started_f": 529,
+            "gap": 8,
+            "iou": 0.404,
+            "dist": 27.99,
+            "ended_bbox": [
+              443.62,
+              299.62,
+              505.88,
+              367.88
+            ],
+            "started_bbox": [
+              440.62,
+              302.25,
+              526.12,
+              418.5
+            ]
+          },
+          {
+            "ended_id": 71,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 71,
+            "started_id": 110,
+            "started_cls": "Two-wheeler",
+            "started_f": 86,
+            "gap": 15,
+            "iou": 0.255,
+            "dist": 8.49,
+            "ended_bbox": [
+              482.44,
+              240.38,
+              495.56,
+              262.12
+            ],
+            "started_bbox": [
+              488.44,
+              244.31,
+              501.56,
+              270.19
+            ]
+          },
+          {
+            "ended_id": 454,
+            "ended_cls": "Hatchback",
+            "ended_f": 513,
+            "started_id": 558,
+            "started_cls": "Hatchback",
+            "started_f": 528,
+            "gap": 15,
+            "iou": 0.095,
+            "dist": 50.68,
+            "ended_bbox": [
+              934.5,
+              478.5,
+              960.0,
+              538.5
+            ],
+            "started_bbox": [
+              916.5,
+              423.0,
+              960.0,
+              494.25
+            ]
+          },
+          {
+            "ended_id": 44,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 72,
+            "started_id": 105,
+            "started_cls": "Two-wheeler",
+            "started_f": 84,
+            "gap": 12,
+            "iou": 0.052,
+            "dist": 17.94,
+            "ended_bbox": [
+              549.94,
+              270.38,
+              570.56,
+              299.62
+            ],
+            "started_bbox": [
+              568.12,
+              276.75,
+              584.62,
+              309.0
+            ]
+          },
+          {
+            "ended_id": 132,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 169,
+            "started_id": 190,
+            "started_cls": "Two-wheeler",
+            "started_f": 176,
+            "gap": 7,
+            "iou": 0.041,
+            "dist": 15.91,
+            "ended_bbox": [
+              558.94,
+              264.19,
+              573.56,
+              289.31
+            ],
+            "started_bbox": [
+              572.06,
+              264.94,
+              591.94,
+              293.06
+            ]
+          },
+          {
+            "ended_id": 23,
+            "ended_cls": "Truck",
+            "ended_f": 219,
+            "started_id": 250,
+            "started_cls": "Bus",
+            "started_f": 232,
+            "gap": 13,
+            "iou": 0.017,
+            "dist": 184.84,
+            "ended_bbox": [
+              597.0,
+              313.5,
+              856.5,
+              469.5
+            ],
+            "started_bbox": [
+              847.5,
+              360.56,
+              960.0,
+              528.94
+            ]
+          }
+        ],
+        "raw_class_switches": 1274
+      },
+      "V2_highway_street_60fps": {
+        "unique_track_ids": 52,
+        "total_tracked_observations": 5482,
+        "duration_frames": {
+          "mean": 105.42,
+          "median": 50.5,
+          "min": 1,
+          "max": 510,
+          "p95": 363.6
+        },
+        "short_tracks_lt_3f": 5,
+        "stable_tracks_ge_10f": 41,
+        "very_stable_tracks_ge_100f": 17,
+        "fragmented_tracks": 32,
+        "fragmented_pct": 61.54,
+        "total_gap_events": 100,
+        "total_missing_gap_frames": 610,
+        "reactivated_tracks_count": 32,
+        "handoff_candidates_count": 3,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 9,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 5,
+            "started_id": 11,
+            "started_cls": "Two-wheeler",
+            "started_f": 18,
+            "gap": 13,
+            "iou": 0.281,
+            "dist": 51.03,
+            "ended_bbox": [
+              517.5,
+              276.94,
+              605.25,
+              390.56
+            ],
+            "started_bbox": [
+              564.38,
+              276.19,
+              660.38,
+              388.31
+            ]
+          },
+          {
+            "ended_id": 4,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 544,
+            "started_id": 108,
+            "started_cls": "Two-wheeler",
+            "started_f": 547,
+            "gap": 3,
+            "iou": 0.257,
+            "dist": 94.65,
+            "ended_bbox": [
+              876.0,
+              326.44,
+              960.0,
+              539.06
+            ],
+            "started_bbox": [
+              822.38,
+              235.69,
+              950.62,
+              451.31
+            ]
+          },
+          {
+            "ended_id": 43,
+            "ended_cls": "Truck",
+            "ended_f": 392,
+            "started_id": 68,
+            "started_cls": "Two-wheeler",
+            "started_f": 395,
+            "gap": 3,
+            "iou": 0.094,
+            "dist": 328.64,
+            "ended_bbox": [
+              271.69,
+              160.88,
+              730.31,
+              540.0
+            ],
+            "started_bbox": [
+              0.0,
+              209.25,
+              346.5,
+              540.0
+            ]
+          }
+        ],
+        "raw_class_switches": 149
+      },
+      "V3_dense_auto_junction": {
+        "unique_track_ids": 138,
+        "total_tracked_observations": 28271,
+        "duration_frames": {
+          "mean": 204.86,
+          "median": 92.5,
+          "min": 1,
+          "max": 610,
+          "p95": 610.0
+        },
+        "short_tracks_lt_3f": 10,
+        "stable_tracks_ge_10f": 111,
+        "very_stable_tracks_ge_100f": 67,
+        "fragmented_tracks": 45,
+        "fragmented_pct": 32.61,
+        "total_gap_events": 107,
+        "total_missing_gap_frames": 927,
+        "reactivated_tracks_count": 45,
+        "handoff_candidates_count": 7,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 97,
+            "ended_cls": "Three-wheeler",
+            "ended_f": 196,
+            "started_id": 190,
+            "started_cls": "Three-wheeler",
+            "started_f": 206,
+            "gap": 10,
+            "iou": 0.749,
+            "dist": 1.36,
+            "ended_bbox": [
+              459.38,
+              93.66,
+              483.38,
+              119.34
+            ],
+            "started_bbox": [
+              455.81,
+              91.5,
+              484.69,
+              120.0
+            ]
+          },
+          {
+            "ended_id": 191,
+            "ended_cls": "Three-wheeler",
+            "ended_f": 216,
+            "started_id": 193,
+            "started_cls": "Three-wheeler",
+            "started_f": 218,
+            "gap": 2,
+            "iou": 0.68,
+            "dist": 17.22,
+            "ended_bbox": [
+              0.0,
+              339.75,
+              69.19,
+              475.5
+            ],
+            "started_bbox": [
+              0.0,
+              326.44,
+              81.28,
+              456.56
+            ]
+          },
+          {
+            "ended_id": 23,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 443,
+            "started_id": 333,
+            "started_cls": "Two-wheeler",
+            "started_f": 451,
+            "gap": 8,
+            "iou": 0.442,
+            "dist": 19.12,
+            "ended_bbox": [
+              864.75,
+              484.88,
+              957.75,
+              539.62
+            ],
+            "started_bbox": [
+              898.88,
+              501.19,
+              958.12,
+              539.81
+            ]
+          },
+          {
+            "ended_id": 279,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 457,
+            "started_id": 346,
+            "started_cls": "Two-wheeler",
+            "started_f": 468,
+            "gap": 11,
+            "iou": 0.22,
+            "dist": 21.12,
+            "ended_bbox": [
+              823.88,
+              112.59,
+              859.12,
+              160.41
+            ],
+            "started_bbox": [
+              842.25,
+              127.5,
+              875.25,
+              169.88
+            ]
+          },
+          {
+            "ended_id": 367,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 515,
+            "started_id": 383,
+            "started_cls": "Two-wheeler",
+            "started_f": 530,
+            "gap": 15,
+            "iou": 0.173,
+            "dist": 25.52,
+            "ended_bbox": [
+              414.19,
+              116.81,
+              434.81,
+              156.19
+            ],
+            "started_bbox": [
+              419.81,
+              140.62,
+              438.19,
+              182.62
+            ]
+          },
+          {
+            "ended_id": 57,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 56,
+            "started_id": 97,
+            "started_cls": "Three-wheeler",
+            "started_f": 57,
+            "gap": 1,
+            "iou": 0.116,
+            "dist": 24.42,
+            "ended_bbox": [
+              459.38,
+              104.34,
+              476.62,
+              138.66
+            ],
+            "started_bbox": [
+              459.56,
+              82.22,
+              485.44,
+              112.78
+            ]
+          },
+          {
+            "ended_id": 210,
+            "ended_cls": "Three-wheeler",
+            "ended_f": 248,
+            "started_id": 227,
+            "started_cls": "Three-wheeler",
+            "started_f": 253,
+            "gap": 5,
+            "iou": 0.0,
+            "dist": 38.26,
+            "ended_bbox": [
+              429.38,
+              109.88,
+              463.88,
+              162.38
+            ],
+            "started_bbox": [
+              466.69,
+              132.84,
+              496.31,
+              170.91
+            ]
+          }
+        ],
+        "raw_class_switches": 439
+      },
+      "V4_portrait_highway": {
+        "unique_track_ids": 121,
+        "total_tracked_observations": 11501,
+        "duration_frames": {
+          "mean": 95.05,
+          "median": 77.0,
+          "min": 2,
+          "max": 383,
+          "p95": 278.0
+        },
+        "short_tracks_lt_3f": 1,
+        "stable_tracks_ge_10f": 109,
+        "very_stable_tracks_ge_100f": 48,
+        "fragmented_tracks": 42,
+        "fragmented_pct": 34.71,
+        "total_gap_events": 81,
+        "total_missing_gap_frames": 490,
+        "reactivated_tracks_count": 42,
+        "handoff_candidates_count": 3,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 30,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 6,
+            "started_id": 53,
+            "started_cls": "Hatchback",
+            "started_f": 12,
+            "gap": 6,
+            "iou": 0.154,
+            "dist": 12.93,
+            "ended_bbox": [
+              301.12,
+              379.5,
+              316.88,
+              396.0
+            ],
+            "started_bbox": [
+              291.75,
+              388.5,
+              318.75,
+              411.75
+            ]
+          },
+          {
+            "ended_id": 11,
+            "ended_cls": "LCV",
+            "ended_f": 27,
+            "started_id": 100,
+            "started_cls": "Hatchback",
+            "started_f": 29,
+            "gap": 2,
+            "iou": 0.072,
+            "dist": 30.67,
+            "ended_bbox": [
+              518.25,
+              405.38,
+              540.0,
+              454.88
+            ],
+            "started_bbox": [
+              507.56,
+              388.88,
+              537.94,
+              411.38
+            ]
+          },
+          {
+            "ended_id": 15,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 9,
+            "started_id": 56,
+            "started_cls": "Two-wheeler",
+            "started_f": 13,
+            "gap": 4,
+            "iou": 0.0,
+            "dist": 15.4,
+            "ended_bbox": [
+              439.31,
+              398.81,
+              456.19,
+              423.19
+            ],
+            "started_bbox": [
+              456.38,
+              398.06,
+              469.88,
+              422.44
+            ]
+          }
+        ],
+        "raw_class_switches": 558
+      },
+      "V5_portrait_dense_market": {
+        "unique_track_ids": 46,
+        "total_tracked_observations": 4009,
+        "duration_frames": {
+          "mean": 87.15,
+          "median": 88.0,
+          "min": 4,
+          "max": 215,
+          "p95": 181.5
+        },
+        "short_tracks_lt_3f": 0,
+        "stable_tracks_ge_10f": 43,
+        "very_stable_tracks_ge_100f": 22,
+        "fragmented_tracks": 25,
+        "fragmented_pct": 54.35,
+        "total_gap_events": 61,
+        "total_missing_gap_frames": 461,
+        "reactivated_tracks_count": 25,
+        "handoff_candidates_count": 2,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 16,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 108,
+            "started_id": 84,
+            "started_cls": "Two-wheeler",
+            "started_f": 110,
+            "gap": 2,
+            "iou": 0.549,
+            "dist": 15.1,
+            "ended_bbox": [
+              52.12,
+              385.69,
+              121.88,
+              454.31
+            ],
+            "started_bbox": [
+              79.5,
+              379.69,
+              123.75,
+              452.81
+            ]
+          },
+          {
+            "ended_id": 21,
+            "ended_cls": "Two-wheeler",
+            "ended_f": 75,
+            "started_id": 73,
+            "started_cls": "Two-wheeler",
+            "started_f": 87,
+            "gap": 12,
+            "iou": 0.144,
+            "dist": 50.49,
+            "ended_bbox": [
+              404.06,
+              484.31,
+              452.44,
+              571.69
+            ],
+            "started_bbox": [
+              429.94,
+              433.5,
+              479.06,
+              536.25
+            ]
+          }
+        ],
+        "raw_class_switches": 122
+      },
+      "V6_indian_street_closeup": {
+        "unique_track_ids": 11,
+        "total_tracked_observations": 369,
+        "duration_frames": {
+          "mean": 33.55,
+          "median": 30.0,
+          "min": 2,
+          "max": 73,
+          "p95": 60.5
+        },
+        "short_tracks_lt_3f": 1,
+        "stable_tracks_ge_10f": 10,
+        "very_stable_tracks_ge_100f": 0,
+        "fragmented_tracks": 7,
+        "fragmented_pct": 63.64,
+        "total_gap_events": 33,
+        "total_missing_gap_frames": 119,
+        "reactivated_tracks_count": 7,
+        "handoff_candidates_count": 0,
+        "handoff_candidates_top": [],
+        "raw_class_switches": 29
+      },
+      "V7_overhead_sparse_road": {
+        "unique_track_ids": 10,
+        "total_tracked_observations": 184,
+        "duration_frames": {
+          "mean": 18.4,
+          "median": 19.5,
+          "min": 2,
+          "max": 33,
+          "p95": 30.75
+        },
+        "short_tracks_lt_3f": 1,
+        "stable_tracks_ge_10f": 9,
+        "very_stable_tracks_ge_100f": 0,
+        "fragmented_tracks": 5,
+        "fragmented_pct": 50.0,
+        "total_gap_events": 7,
+        "total_missing_gap_frames": 27,
+        "reactivated_tracks_count": 5,
+        "handoff_candidates_count": 1,
+        "handoff_candidates_top": [
+          {
+            "ended_id": 9,
+            "ended_cls": "Hatchback",
+            "ended_f": 201,
+            "started_id": 16,
+            "started_cls": "Hatchback",
+            "started_f": 211,
+            "gap": 10,
+            "iou": 0.296,
+            "dist": 86.3,
+            "ended_bbox": [
+              255.75,
+              167.4,
+              622.65,
+              432.0
+            ],
+            "started_bbox": [
+              309.3,
+              91.88,
+              476.7,
+              361.73
+            ]
+          }
+        ],
+        "raw_class_switches": 36
+      }
+    },
+    "totals_indian_v1_v6": {
+      "unique_track_ids": 578,
+      "total_tracked_observations": 71128,
+      "mean_track_duration": 123.06,
+      "short_tracks_lt_3f": 18,
+      "stable_tracks_ge_10f": 498,
+      "very_stable_ge_100f": 245,
+      "fragmented_tracks": 223,
+      "total_gap_events": 528,
+      "total_missing_gap_frames": 3846,
+      "handoff_candidates": 22
+    },
+    "totals_all_v1_v7": {
+      "unique_track_ids": 588,
+      "total_tracked_observations": 71312,
+      "mean_track_duration": 121.28,
+      "short_tracks_lt_3f": 19,
+      "stable_tracks_ge_10f": 507,
+      "very_stable_ge_100f": 245,
+      "fragmented_tracks": 228,
+      "total_gap_events": 535,
+      "total_missing_gap_frames": 3873,
+      "handoff_candidates": 23
+    }
+  }
+}

@@ -1,0 +1,1173 @@
+{
+  "group": "B_Input_Resolution_Experiments",
+  "battery_start": {
+    "BatteryStatus": 2,
+    "EstimatedChargeRemaining": 34
+  },
+  "battery_end": {
+    "BatteryStatus": 2,
+    "EstimatedChargeRemaining": 43
+  },
+  "experiments": {
+    "EXP-B0_640x640_BASE": {
+      "experiment_id": "EXP-B0_640x640_BASE",
+      "config": {
+        "exp_id": "EXP-B0_640x640_BASE",
+        "xml_landscape": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\intel_gpu\\UVH-26-MV-YOLOv11-S_openvino_model\\UVH-26-MV-YOLOv11-S.xml",
+        "hw_landscape": [
+          640,
+          640
+        ],
+        "xml_portrait": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\intel_gpu\\UVH-26-MV-YOLOv11-S_openvino_model\\UVH-26-MV-YOLOv11-S.xml",
+        "hw_portrait": [
+          640,
+          640
+        ],
+        "dual_aspect": false
+      },
+      "accuracy": {
+        "pred_count_total": 1251,
+        "exact_14_class": {
+          "tp": 470,
+          "fp": 775,
+          "fp_ignored": 6,
+          "fn": 815,
+          "precision": 0.3775,
+          "recall": 0.3658,
+          "f1": 0.3715,
+          "map50_12supp": 0.187,
+          "map75_12supp": 0.0346,
+          "map50_95_12supp": 0.0644,
+          "mean_matched_iou": 0.6856,
+          "per_class_ap50": {
+            "Hatchback": 0.106,
+            "Sedan": 0.117,
+            "SUV": 0.0591,
+            "MUV": 0.2897,
+            "Bus": 0.2696,
+            "Truck": 0.1273,
+            "Three-wheeler": 0.3687,
+            "Two-wheeler": 0.3672,
+            "LCV": 0.1459,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.354,
+            "Van": 0.0396,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 609,
+          "fp": 636,
+          "fn": 676,
+          "precision": 0.4892,
+          "recall": 0.4739,
+          "f1": 0.4814
+        },
+        "class_agnostic_geom_recall": 0.5113,
+        "subsets": {
+          "distant_exact_recall": 0.1684,
+          "distant_geom_recall": 0.2357,
+          "near_exact_recall": 0.575,
+          "near_geom_recall": 0.8286,
+          "heavy_occ_exact_recall": 0.2025,
+          "truncated_exact_recall": 0.4762,
+          "negative_frame_V7_F0140_fps": 0
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 52,
+          "cross_class_overlap_pairs_iou45": 18,
+          "total_overlap_pairs_iou45": 70,
+          "gts_with_ge2_preds_iou45": 30,
+          "duplicate_fp_count": 85,
+          "confounder_fp_count": 26
+        }
+      },
+      "benchmarks_ac_power": {
+        "GPU.0": {
+          "exp_id": "EXP-B0_640x640_BASE",
+          "requested_device": "GPU",
+          "execution_devices_landscape": [
+            "GPU.0"
+          ],
+          "execution_devices_portrait": [
+            "GPU.0"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "<Type: 'float16'>",
+          "loaded_from_cache": "False",
+          "load_compile_ms": 5668.29,
+          "cold_first_infer_ms": 44.73,
+          "hw_landscape": [
+            640,
+            640
+          ],
+          "hw_portrait": [
+            640,
+            640
+          ],
+          "input_pixels_landscape": 409600,
+          "preprocess_ms": {
+            "count": 132,
+            "mean": 24.045,
+            "median": 16.915,
+            "p95": 68.124,
+            "min": 11.666,
+            "max": 150.827
+          },
+          "inference_ms": {
+            "count": 132,
+            "mean": 31.863,
+            "median": 25.099,
+            "p95": 54.918,
+            "min": 22.537,
+            "max": 367.772
+          },
+          "postprocess_ms": {
+            "count": 132,
+            "mean": 1.927,
+            "median": 1.484,
+            "p95": 5.278,
+            "min": 0.687,
+            "max": 12.416
+          },
+          "end_to_end_ms": {
+            "count": 132,
+            "mean": 57.835,
+            "median": 43.405,
+            "p95": 129.182,
+            "min": 37.027,
+            "max": 454.581
+          },
+          "pure_infer_fps": 31.385,
+          "end_to_end_fps": 17.291,
+          "memory": {
+            "rss_before_mb": 295.4,
+            "rss_after_mb": 533.39,
+            "peak_wset_mb": 554.93,
+            "avail_system_ram_mb": 968.5,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 69551232,
+              "usm_host": 5600858,
+              "usm_shared": 0
+            }
+          }
+        },
+        "CPU": {
+          "exp_id": "EXP-B0_640x640_BASE",
+          "requested_device": "CPU",
+          "execution_devices_landscape": [
+            "CPU"
+          ],
+          "execution_devices_portrait": [
+            "CPU"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "<Type: 'float32'>",
+          "loaded_from_cache": "False",
+          "load_compile_ms": 1932.8,
+          "cold_first_infer_ms": 138.1,
+          "hw_landscape": [
+            640,
+            640
+          ],
+          "hw_portrait": [
+            640,
+            640
+          ],
+          "input_pixels_landscape": 409600,
+          "preprocess_ms": {
+            "count": 44,
+            "mean": 35.584,
+            "median": 22.151,
+            "p95": 110.232,
+            "min": 14.925,
+            "max": 151.373
+          },
+          "inference_ms": {
+            "count": 44,
+            "mean": 143.426,
+            "median": 133.04,
+            "p95": 237.764,
+            "min": 84.811,
+            "max": 260.569
+          },
+          "postprocess_ms": {
+            "count": 44,
+            "mean": 3.421,
+            "median": 1.452,
+            "p95": 10.71,
+            "min": 0.495,
+            "max": 30.688
+          },
+          "end_to_end_ms": {
+            "count": 44,
+            "mean": 182.431,
+            "median": 159.122,
+            "p95": 321.069,
+            "min": 101.906,
+            "max": 382.168
+          },
+          "pure_infer_fps": 6.972,
+          "end_to_end_fps": 5.482,
+          "memory": {
+            "rss_before_mb": 294.75,
+            "rss_after_mb": 443.16,
+            "peak_wset_mb": 453.71,
+            "avail_system_ram_mb": 951.2,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 0,
+              "usm_host": 0,
+              "usm_shared": 0
+            }
+          }
+        },
+        "AUTO": {
+          "exp_id": "EXP-B0_640x640_BASE",
+          "requested_device": "AUTO",
+          "execution_devices_landscape": [
+            "GPU.0"
+          ],
+          "execution_devices_portrait": [
+            "GPU.0"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "unknown",
+          "loaded_from_cache": "True",
+          "load_compile_ms": 2889.62,
+          "cold_first_infer_ms": 99.16,
+          "hw_landscape": [
+            640,
+            640
+          ],
+          "hw_portrait": [
+            640,
+            640
+          ],
+          "input_pixels_landscape": 409600,
+          "preprocess_ms": {
+            "count": 132,
+            "mean": 24.445,
+            "median": 18.017,
+            "p95": 68.402,
+            "min": 12.623,
+            "max": 118.545
+          },
+          "inference_ms": {
+            "count": 132,
+            "mean": 35.533,
+            "median": 30.661,
+            "p95": 69.346,
+            "min": 25.131,
+            "max": 125.655
+          },
+          "postprocess_ms": {
+            "count": 132,
+            "mean": 1.492,
+            "median": 1.417,
+            "p95": 2.151,
+            "min": 0.718,
+            "max": 3.406
+          },
+          "end_to_end_ms": {
+            "count": 132,
+            "mean": 61.47,
+            "median": 50.46,
+            "p95": 130.748,
+            "min": 40.596,
+            "max": 245.724
+          },
+          "pure_infer_fps": 28.143,
+          "end_to_end_fps": 16.268,
+          "memory": {
+            "rss_before_mb": 294.87,
+            "rss_after_mb": 592.39,
+            "peak_wset_mb": 603.57,
+            "avail_system_ram_mb": 705.8,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 75071232,
+              "usm_host": 80858,
+              "usm_shared": 0
+            }
+          }
+        }
+      }
+    },
+    "EXP-B1_800x800": {
+      "experiment_id": "EXP-B1_800x800",
+      "config": {
+        "exp_id": "EXP-B1_800x800",
+        "xml_landscape": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_800x800\\UVH-26-MV-YOLOv11-S.xml",
+        "hw_landscape": [
+          800,
+          800
+        ],
+        "xml_portrait": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_800x800\\UVH-26-MV-YOLOv11-S.xml",
+        "hw_portrait": [
+          800,
+          800
+        ],
+        "dual_aspect": false
+      },
+      "accuracy": {
+        "pred_count_total": 1417,
+        "exact_14_class": {
+          "tp": 497,
+          "fp": 904,
+          "fp_ignored": 16,
+          "fn": 788,
+          "precision": 0.3547,
+          "recall": 0.3868,
+          "f1": 0.3701,
+          "map50_12supp": 0.2139,
+          "map75_12supp": 0.0418,
+          "map50_95_12supp": 0.0793,
+          "mean_matched_iou": 0.6834,
+          "per_class_ap50": {
+            "Hatchback": 0.1133,
+            "Sedan": 0.1499,
+            "SUV": 0.0996,
+            "MUV": 0.3437,
+            "Bus": 0.2351,
+            "Truck": 0.1705,
+            "Three-wheeler": 0.3488,
+            "Two-wheeler": 0.3718,
+            "LCV": 0.1771,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.3891,
+            "Van": 0.1683,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 625,
+          "fp": 776,
+          "fn": 660,
+          "precision": 0.4461,
+          "recall": 0.4864,
+          "f1": 0.4654
+        },
+        "class_agnostic_geom_recall": 0.5307,
+        "subsets": {
+          "distant_exact_recall": 0.1886,
+          "distant_geom_recall": 0.2761,
+          "near_exact_recall": 0.5964,
+          "near_geom_recall": 0.8143,
+          "heavy_occ_exact_recall": 0.2025,
+          "truncated_exact_recall": 0.4702,
+          "negative_frame_V7_F0140_fps": 0
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 76,
+          "cross_class_overlap_pairs_iou45": 15,
+          "total_overlap_pairs_iou45": 91,
+          "gts_with_ge2_preds_iou45": 42,
+          "duplicate_fp_count": 94,
+          "confounder_fp_count": 24
+        }
+      },
+      "benchmarks_ac_power": {
+        "GPU.0": {
+          "exp_id": "EXP-B1_800x800",
+          "requested_device": "GPU",
+          "execution_devices_landscape": [
+            "GPU.0"
+          ],
+          "execution_devices_portrait": [
+            "GPU.0"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "<Type: 'float16'>",
+          "loaded_from_cache": "False",
+          "load_compile_ms": 20798.0,
+          "cold_first_infer_ms": 50.44,
+          "hw_landscape": [
+            800,
+            800
+          ],
+          "hw_portrait": [
+            800,
+            800
+          ],
+          "input_pixels_landscape": 640000,
+          "preprocess_ms": {
+            "count": 132,
+            "mean": 32.955,
+            "median": 27.648,
+            "p95": 67.74,
+            "min": 20.193,
+            "max": 252.679
+          },
+          "inference_ms": {
+            "count": 132,
+            "mean": 39.86,
+            "median": 37.971,
+            "p95": 48.81,
+            "min": 35.093,
+            "max": 110.658
+          },
+          "postprocess_ms": {
+            "count": 132,
+            "mean": 2.429,
+            "median": 2.136,
+            "p95": 4.213,
+            "min": 0.98,
+            "max": 11.38
+          },
+          "end_to_end_ms": {
+            "count": 132,
+            "mean": 75.244,
+            "median": 68.052,
+            "p95": 116.445,
+            "min": 57.833,
+            "max": 364.857
+          },
+          "pure_infer_fps": 25.088,
+          "end_to_end_fps": 13.29,
+          "memory": {
+            "rss_before_mb": 295.2,
+            "rss_after_mb": 692.95,
+            "peak_wset_mb": 722.35,
+            "avail_system_ram_mb": 1016.8,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 97786652,
+              "usm_host": 8734208,
+              "usm_shared": 0
+            }
+          }
+        },
+        "CPU": {
+          "exp_id": "EXP-B1_800x800",
+          "requested_device": "CPU",
+          "execution_devices_landscape": [
+            "CPU"
+          ],
+          "execution_devices_portrait": [
+            "CPU"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "<Type: 'float32'>",
+          "loaded_from_cache": "False",
+          "load_compile_ms": 1191.3,
+          "cold_first_infer_ms": 203.74,
+          "hw_landscape": [
+            800,
+            800
+          ],
+          "hw_portrait": [
+            800,
+            800
+          ],
+          "input_pixels_landscape": 640000,
+          "preprocess_ms": {
+            "count": 44,
+            "mean": 40.824,
+            "median": 35.821,
+            "p95": 61.256,
+            "min": 29.071,
+            "max": 174.683
+          },
+          "inference_ms": {
+            "count": 44,
+            "mean": 169.323,
+            "median": 165.464,
+            "p95": 212.336,
+            "min": 140.932,
+            "max": 290.938
+          },
+          "postprocess_ms": {
+            "count": 44,
+            "mean": 1.909,
+            "median": 1.577,
+            "p95": 3.796,
+            "min": 0.732,
+            "max": 6.567
+          },
+          "end_to_end_ms": {
+            "count": 44,
+            "mean": 212.056,
+            "median": 202.336,
+            "p95": 275.229,
+            "min": 176.113,
+            "max": 466.957
+          },
+          "pure_infer_fps": 5.906,
+          "end_to_end_fps": 4.716,
+          "memory": {
+            "rss_before_mb": 294.57,
+            "rss_after_mb": 466.92,
+            "peak_wset_mb": 484.51,
+            "avail_system_ram_mb": 1053.8,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 0,
+              "usm_host": 0,
+              "usm_shared": 0
+            }
+          }
+        },
+        "AUTO": {
+          "exp_id": "EXP-B1_800x800",
+          "requested_device": "AUTO",
+          "execution_devices_landscape": [
+            "GPU.0"
+          ],
+          "execution_devices_portrait": [
+            "GPU.0"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "unknown",
+          "loaded_from_cache": "True",
+          "load_compile_ms": 1398.43,
+          "cold_first_infer_ms": 54.98,
+          "hw_landscape": [
+            800,
+            800
+          ],
+          "hw_portrait": [
+            800,
+            800
+          ],
+          "input_pixels_landscape": 640000,
+          "preprocess_ms": {
+            "count": 132,
+            "mean": 34.851,
+            "median": 29.074,
+            "p95": 65.377,
+            "min": 22.348,
+            "max": 120.252
+          },
+          "inference_ms": {
+            "count": 132,
+            "mean": 46.662,
+            "median": 43.339,
+            "p95": 64.751,
+            "min": 38.681,
+            "max": 138.58
+          },
+          "postprocess_ms": {
+            "count": 132,
+            "mean": 2.415,
+            "median": 2.034,
+            "p95": 3.921,
+            "min": 1.051,
+            "max": 30.367
+          },
+          "end_to_end_ms": {
+            "count": 132,
+            "mean": 83.929,
+            "median": 75.567,
+            "p95": 125.666,
+            "min": 64.298,
+            "max": 216.391
+          },
+          "pure_infer_fps": 21.431,
+          "end_to_end_fps": 11.915,
+          "memory": {
+            "rss_before_mb": 295.27,
+            "rss_after_mb": 590.62,
+            "peak_wset_mb": 639.36,
+            "avail_system_ram_mb": 1225.4,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 106411652,
+              "usm_host": 109208,
+              "usm_shared": 0
+            }
+          }
+        }
+      }
+    },
+    "EXP-B2_960x544_LAND": {
+      "experiment_id": "EXP-B2_960x544_LAND",
+      "config": {
+        "exp_id": "EXP-B2_960x544_LAND",
+        "xml_landscape": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_h544_w960\\UVH-26-MV-YOLOv11-S.xml",
+        "hw_landscape": [
+          544,
+          960
+        ],
+        "xml_portrait": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_h544_w960\\UVH-26-MV-YOLOv11-S.xml",
+        "hw_portrait": [
+          544,
+          960
+        ],
+        "dual_aspect": false
+      },
+      "accuracy": {
+        "pred_count_total": 1348,
+        "exact_14_class": {
+          "tp": 484,
+          "fp": 851,
+          "fp_ignored": 13,
+          "fn": 801,
+          "precision": 0.3625,
+          "recall": 0.3767,
+          "f1": 0.3695,
+          "map50_12supp": 0.1998,
+          "map75_12supp": 0.0335,
+          "map50_95_12supp": 0.0714,
+          "mean_matched_iou": 0.6818,
+          "per_class_ap50": {
+            "Hatchback": 0.1056,
+            "Sedan": 0.1713,
+            "SUV": 0.1612,
+            "MUV": 0.3473,
+            "Bus": 0.3386,
+            "Truck": 0.242,
+            "Three-wheeler": 0.357,
+            "Two-wheeler": 0.3548,
+            "LCV": 0.1079,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.2112,
+            "Van": 0.0,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 614,
+          "fp": 721,
+          "fn": 671,
+          "precision": 0.4599,
+          "recall": 0.4778,
+          "f1": 0.4687
+        },
+        "class_agnostic_geom_recall": 0.5082,
+        "subsets": {
+          "distant_exact_recall": 0.1717,
+          "distant_geom_recall": 0.2357,
+          "near_exact_recall": 0.5679,
+          "near_geom_recall": 0.8071,
+          "heavy_occ_exact_recall": 0.1519,
+          "truncated_exact_recall": 0.4345,
+          "negative_frame_V7_F0140_fps": 0
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 71,
+          "cross_class_overlap_pairs_iou45": 14,
+          "total_overlap_pairs_iou45": 85,
+          "gts_with_ge2_preds_iou45": 45,
+          "duplicate_fp_count": 99,
+          "confounder_fp_count": 27
+        }
+      },
+      "benchmarks_ac_power": {
+        "GPU.0": {
+          "exp_id": "EXP-B2_960x544_LAND",
+          "requested_device": "GPU",
+          "execution_devices_landscape": [
+            "GPU.0"
+          ],
+          "execution_devices_portrait": [
+            "GPU.0"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "<Type: 'float16'>",
+          "loaded_from_cache": "False",
+          "load_compile_ms": 16432.12,
+          "cold_first_infer_ms": 46.37,
+          "hw_landscape": [
+            544,
+            960
+          ],
+          "hw_portrait": [
+            544,
+            960
+          ],
+          "input_pixels_landscape": 522240,
+          "preprocess_ms": {
+            "count": 132,
+            "mean": 27.573,
+            "median": 22.001,
+            "p95": 66.374,
+            "min": 15.835,
+            "max": 125.537
+          },
+          "inference_ms": {
+            "count": 132,
+            "mean": 34.165,
+            "median": 31.598,
+            "p95": 45.671,
+            "min": 27.986,
+            "max": 149.163
+          },
+          "postprocess_ms": {
+            "count": 132,
+            "mean": 2.332,
+            "median": 1.893,
+            "p95": 5.266,
+            "min": 0.893,
+            "max": 14.824
+          },
+          "end_to_end_ms": {
+            "count": 132,
+            "mean": 64.07,
+            "median": 55.608,
+            "p95": 107.586,
+            "min": 49.029,
+            "max": 276.112
+          },
+          "pure_infer_fps": 29.27,
+          "end_to_end_fps": 15.608,
+          "memory": {
+            "rss_before_mb": 294.71,
+            "rss_after_mb": 664.95,
+            "peak_wset_mb": 688.63,
+            "avail_system_ram_mb": 1108.3,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 83404936,
+              "usm_host": 7132718,
+              "usm_shared": 0
+            }
+          }
+        },
+        "CPU": {
+          "exp_id": "EXP-B2_960x544_LAND",
+          "requested_device": "CPU",
+          "execution_devices_landscape": [
+            "CPU"
+          ],
+          "execution_devices_portrait": [
+            "CPU"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "<Type: 'float32'>",
+          "loaded_from_cache": "False",
+          "load_compile_ms": 1104.69,
+          "cold_first_infer_ms": 195.65,
+          "hw_landscape": [
+            544,
+            960
+          ],
+          "hw_portrait": [
+            544,
+            960
+          ],
+          "input_pixels_landscape": 522240,
+          "preprocess_ms": {
+            "count": 44,
+            "mean": 35.27,
+            "median": 23.804,
+            "p95": 92.986,
+            "min": 18.718,
+            "max": 148.643
+          },
+          "inference_ms": {
+            "count": 44,
+            "mean": 193.534,
+            "median": 185.207,
+            "p95": 239.931,
+            "min": 161.758,
+            "max": 271.95
+          },
+          "postprocess_ms": {
+            "count": 44,
+            "mean": 2.719,
+            "median": 1.356,
+            "p95": 9.571,
+            "min": 0.573,
+            "max": 21.693
+          },
+          "end_to_end_ms": {
+            "count": 44,
+            "mean": 231.523,
+            "median": 214.512,
+            "p95": 328.614,
+            "min": 183.147,
+            "max": 419.541
+          },
+          "pure_infer_fps": 5.167,
+          "end_to_end_fps": 4.319,
+          "memory": {
+            "rss_before_mb": 295.26,
+            "rss_after_mb": 451.46,
+            "peak_wset_mb": 466.4,
+            "avail_system_ram_mb": 1309.8,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 0,
+              "usm_host": 0,
+              "usm_shared": 0
+            }
+          }
+        },
+        "AUTO": {
+          "exp_id": "EXP-B2_960x544_LAND",
+          "requested_device": "AUTO",
+          "execution_devices_landscape": [
+            "GPU.0"
+          ],
+          "execution_devices_portrait": [
+            "GPU.0"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "unknown",
+          "loaded_from_cache": "True",
+          "load_compile_ms": 1218.09,
+          "cold_first_infer_ms": 49.72,
+          "hw_landscape": [
+            544,
+            960
+          ],
+          "hw_portrait": [
+            544,
+            960
+          ],
+          "input_pixels_landscape": 522240,
+          "preprocess_ms": {
+            "count": 132,
+            "mean": 23.235,
+            "median": 20.277,
+            "p95": 37.788,
+            "min": 16.01,
+            "max": 94.612
+          },
+          "inference_ms": {
+            "count": 132,
+            "mean": 37.604,
+            "median": 34.283,
+            "p95": 52.834,
+            "min": 30.201,
+            "max": 132.866
+          },
+          "postprocess_ms": {
+            "count": 132,
+            "mean": 1.93,
+            "median": 1.736,
+            "p95": 2.985,
+            "min": 0.917,
+            "max": 6.77
+          },
+          "end_to_end_ms": {
+            "count": 132,
+            "mean": 62.769,
+            "median": 56.988,
+            "p95": 98.218,
+            "min": 49.457,
+            "max": 172.145
+          },
+          "pure_infer_fps": 26.593,
+          "end_to_end_fps": 15.931,
+          "memory": {
+            "rss_before_mb": 294.5,
+            "rss_after_mb": 569.3,
+            "peak_wset_mb": 614.63,
+            "avail_system_ram_mb": 1250.8,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 90442936,
+              "usm_host": 94718,
+              "usm_shared": 0
+            }
+          }
+        }
+      }
+    },
+    "EXP-B3_DUAL_ASPECT_960x544_544x960": {
+      "experiment_id": "EXP-B3_DUAL_ASPECT_960x544_544x960",
+      "config": {
+        "exp_id": "EXP-B3_DUAL_ASPECT_960x544_544x960",
+        "xml_landscape": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_h544_w960\\UVH-26-MV-YOLOv11-S.xml",
+        "hw_landscape": [
+          544,
+          960
+        ],
+        "xml_portrait": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase6\\stage4\\experimental_models\\ov_fp16_h960_w544\\UVH-26-MV-YOLOv11-S.xml",
+        "hw_portrait": [
+          960,
+          544
+        ],
+        "dual_aspect": true
+      },
+      "accuracy": {
+        "pred_count_total": 1395,
+        "exact_14_class": {
+          "tp": 495,
+          "fp": 883,
+          "fp_ignored": 17,
+          "fn": 790,
+          "precision": 0.3592,
+          "recall": 0.3852,
+          "f1": 0.3718,
+          "map50_12supp": 0.2121,
+          "map75_12supp": 0.0293,
+          "map50_95_12supp": 0.0726,
+          "mean_matched_iou": 0.6802,
+          "per_class_ap50": {
+            "Hatchback": 0.102,
+            "Sedan": 0.2257,
+            "SUV": 0.2182,
+            "MUV": 0.3209,
+            "Bus": 0.2437,
+            "Truck": 0.2716,
+            "Three-wheeler": 0.3554,
+            "Two-wheeler": 0.3449,
+            "LCV": 0.144,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.3194,
+            "Van": 0.0,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 628,
+          "fp": 750,
+          "fn": 657,
+          "precision": 0.4557,
+          "recall": 0.4887,
+          "f1": 0.4716
+        },
+        "class_agnostic_geom_recall": 0.5152,
+        "subsets": {
+          "distant_exact_recall": 0.1886,
+          "distant_geom_recall": 0.2727,
+          "near_exact_recall": 0.5964,
+          "near_geom_recall": 0.8143,
+          "heavy_occ_exact_recall": 0.1392,
+          "truncated_exact_recall": 0.4524,
+          "negative_frame_V7_F0140_fps": 0
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 64,
+          "cross_class_overlap_pairs_iou45": 19,
+          "total_overlap_pairs_iou45": 83,
+          "gts_with_ge2_preds_iou45": 50,
+          "duplicate_fp_count": 95,
+          "confounder_fp_count": 22
+        }
+      },
+      "benchmarks_ac_power": {
+        "GPU.0": {
+          "exp_id": "EXP-B3_DUAL_ASPECT_960x544_544x960",
+          "requested_device": "GPU",
+          "execution_devices_landscape": [
+            "GPU.0"
+          ],
+          "execution_devices_portrait": [
+            "GPU.0"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "<Type: 'float16'>",
+          "loaded_from_cache": "True",
+          "load_compile_ms": 16843.69,
+          "cold_first_infer_ms": 51.37,
+          "hw_landscape": [
+            544,
+            960
+          ],
+          "hw_portrait": [
+            960,
+            544
+          ],
+          "input_pixels_landscape": 522240,
+          "preprocess_ms": {
+            "count": 132,
+            "mean": 31.326,
+            "median": 21.88,
+            "p95": 81.145,
+            "min": 16.798,
+            "max": 129.497
+          },
+          "inference_ms": {
+            "count": 132,
+            "mean": 36.486,
+            "median": 31.428,
+            "p95": 56.454,
+            "min": 27.503,
+            "max": 147.108
+          },
+          "postprocess_ms": {
+            "count": 132,
+            "mean": 2.408,
+            "median": 1.792,
+            "p95": 6.183,
+            "min": 0.826,
+            "max": 16.944
+          },
+          "end_to_end_ms": {
+            "count": 132,
+            "mean": 70.22,
+            "median": 54.914,
+            "p95": 142.242,
+            "min": 45.974,
+            "max": 259.039
+          },
+          "pure_infer_fps": 27.408,
+          "end_to_end_fps": 14.241,
+          "memory": {
+            "rss_before_mb": 294.27,
+            "rss_after_mb": 820.38,
+            "peak_wset_mb": 844.0,
+            "avail_system_ram_mb": 925.8,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 166809872,
+              "usm_host": 14265436,
+              "usm_shared": 0
+            }
+          }
+        },
+        "CPU": {
+          "exp_id": "EXP-B3_DUAL_ASPECT_960x544_544x960",
+          "requested_device": "CPU",
+          "execution_devices_landscape": [
+            "CPU"
+          ],
+          "execution_devices_portrait": [
+            "CPU"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "<Type: 'float32'>",
+          "loaded_from_cache": "True",
+          "load_compile_ms": 3108.59,
+          "cold_first_infer_ms": 161.6,
+          "hw_landscape": [
+            544,
+            960
+          ],
+          "hw_portrait": [
+            960,
+            544
+          ],
+          "input_pixels_landscape": 522240,
+          "preprocess_ms": {
+            "count": 44,
+            "mean": 36.434,
+            "median": 23.055,
+            "p95": 106.858,
+            "min": 18.923,
+            "max": 131.22
+          },
+          "inference_ms": {
+            "count": 44,
+            "mean": 169.52,
+            "median": 152.139,
+            "p95": 268.667,
+            "min": 121.265,
+            "max": 310.33
+          },
+          "postprocess_ms": {
+            "count": 44,
+            "mean": 3.354,
+            "median": 1.618,
+            "p95": 8.029,
+            "min": 0.555,
+            "max": 26.657
+          },
+          "end_to_end_ms": {
+            "count": 44,
+            "mean": 209.308,
+            "median": 179.093,
+            "p95": 355.706,
+            "min": 149.279,
+            "max": 453.409
+          },
+          "pure_infer_fps": 5.899,
+          "end_to_end_fps": 4.778,
+          "memory": {
+            "rss_before_mb": 295.14,
+            "rss_after_mb": 597.46,
+            "peak_wset_mb": 612.4,
+            "avail_system_ram_mb": 1186.9,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 0,
+              "usm_host": 0,
+              "usm_shared": 0
+            }
+          }
+        },
+        "AUTO": {
+          "exp_id": "EXP-B3_DUAL_ASPECT_960x544_544x960",
+          "requested_device": "AUTO",
+          "execution_devices_landscape": [
+            "GPU.0"
+          ],
+          "execution_devices_portrait": [
+            "GPU.0"
+          ],
+          "cpu_fallback": false,
+          "precision_hint": "unknown",
+          "loaded_from_cache": "True",
+          "load_compile_ms": 1959.49,
+          "cold_first_infer_ms": 61.23,
+          "hw_landscape": [
+            544,
+            960
+          ],
+          "hw_portrait": [
+            960,
+            544
+          ],
+          "input_pixels_landscape": 522240,
+          "preprocess_ms": {
+            "count": 132,
+            "mean": 26.738,
+            "median": 23.274,
+            "p95": 45.933,
+            "min": 14.618,
+            "max": 121.948
+          },
+          "inference_ms": {
+            "count": 132,
+            "mean": 39.577,
+            "median": 34.938,
+            "p95": 53.969,
+            "min": 30.61,
+            "max": 228.456
+          },
+          "postprocess_ms": {
+            "count": 132,
+            "mean": 2.006,
+            "median": 1.704,
+            "p95": 3.828,
+            "min": 0.748,
+            "max": 9.864
+          },
+          "end_to_end_ms": {
+            "count": 132,
+            "mean": 68.32,
+            "median": 59.492,
+            "p95": 104.827,
+            "min": 49.999,
+            "max": 256.703
+          },
+          "pure_infer_fps": 25.267,
+          "end_to_end_fps": 14.637,
+          "memory": {
+            "rss_before_mb": 293.86,
+            "rss_after_mb": 735.87,
+            "peak_wset_mb": 759.91,
+            "avail_system_ram_mb": 1228.9,
+            "gpu_memory_stats": {
+              "cl_mem": 0,
+              "unknown": 0,
+              "usm_device": 180885872,
+              "usm_host": 189436,
+              "usm_shared": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

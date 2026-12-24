@@ -1,0 +1,35 @@
+{
+  "stage": "Phase 6 Stage 1B Pilot",
+  "frame_count": 3,
+  "disjoint_from_phase5_10frames": true,
+  "detector_predictions_consulted": false,
+  "frames": [
+    {
+      "video_id": "V1_urban_gantry",
+      "frame_index": 240,
+      "image_width": 960,
+      "image_height": 540,
+      "selection_reason": "Disjoint mid-clip urban arterial frame capturing BEST city bus behind gantry, container truck, Mumbai Kaali-Peeli taxis, white sedan, box LCV, motorcycles, bicycle, and multi-lane distant traffic.",
+      "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V1_urban_gantry/frame_0240.bmp",
+      "source_bmp_sha256": "FE9810F8AC815EE1D1E86E7BBF0E69FC8247063D208DA3387379AB5E31B68D7F"
+    },
+    {
+      "video_id": "V3_dense_auto_junction",
+      "frame_index": 260,
+      "image_width": 960,
+      "image_height": 540,
+      "selection_reason": "Disjoint mid-clip dense intersection frame with tightly stacked black-yellow Three-wheelers, Ertiga MUV, Maruti Eeco Van, BEST buses, service-road ambulance van, and crossing pedestrians.",
+      "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V3_dense_auto_junction/frame_0260.bmp",
+      "source_bmp_sha256": "667895E7716942F264BA74A2508F4151E0B64C01222EB549FC681C3D8C2AAF97"
+    },
+    {
+      "video_id": "V5_portrait_dense_market",
+      "frame_index": 145,
+      "image_width": 540,
+      "image_height": 960,
+      "selection_reason": "Disjoint 9:16 portrait market-street frame featuring cyclists (bicycle), numerous Two-wheelers, E-rickshaws (Three-wheeler), Creta SUV, blue LCV pickup, and heavy pedestrian/pushcart clutter.",
+      "source_bmp_path": "evaluation/uvh26/phase5/run_20261210_210034/datasets/validation_splits/frames/V5_portrait_dense_market/frame_0145.bmp",
+      "source_bmp_sha256": "EDCB5F1AF0CE84750687426395E2CE9DCB60DADBA49E5FCA6CFE4A31EC32CCE4"
+    }
+  ]
+}

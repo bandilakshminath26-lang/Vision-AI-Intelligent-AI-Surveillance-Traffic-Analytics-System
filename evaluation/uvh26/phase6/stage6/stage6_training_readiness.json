@@ -1,0 +1,50 @@
+{
+  "stage": "Phase 6 - Stage 6 Section 6 Training & Environment Readiness Audit",
+  "timestamp": "2026-12-23T21:42:52+05:30",
+  "full_retraining_executed": false,
+  "global_packages_installed": false,
+  "environment": {
+    "python_executable": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\.venv-uvh-test\\Scripts\\python.exe",
+    "torch_version": "2.15.0+cpu",
+    "torch_cuda_available": false,
+    "ultralytics_version": "8.4.231",
+    "pyyaml_installed_in_uvh_venv": false
+  },
+  "assets_and_blockers": {
+    "v8_plus_dataset_dirs_found": [],
+    "v8_plus_dataset_present": false,
+    "yolo11l_teacher_paths_found": [],
+    "yolo11l_teacher_present": false,
+    "native_nwd_in_ultralytics": false,
+    "native_seesaw_in_ultralytics": false,
+    "native_distill_in_ultralytics": false,
+    "requires_custom_trainer_subclasses": [
+      "CustomDetectionLoss (CIoU + NWD bbox term)",
+      "CustomHierarchicalSeesawLoss (14-fine + 4-coarse logits)",
+      "CustomDistillationTrainer (YOLOv11-L -> YOLOv11-S)",
+      "Repeat-factor dataset sampler + PyYAML (or ultralytics.utils.YAML) config"
+    ]
+  },
+  "cpu_math_unit_checks": {
+    "nwd_zero_iou_gradient_check": {
+      "far_zero_iou_nwd_loss": 0.8466,
+      "near_overlap_nwd_loss": 0.2684,
+      "far_grad_norm_nonzero": 0.008472,
+      "monotonic_decrease": true,
+      "near_grad_finite": true
+    },
+    "hierarchical_14to4_projection_check": {
+      "coarse_prob_sum_mean": 1.0,
+      "loss_val": 1.9787,
+      "grad_finite": true
+    },
+    "repeat_factor_sample_check": {
+      "Hatchback": 1.0,
+      "Sedan": 1.082,
+      "SUV": 1.187,
+      "Mini-bus": 2.784,
+      "Van": 1.414
+    },
+    "all_cpu_math_checks_passed": true
+  }
+}

@@ -1,0 +1,1037 @@
+[
+  {
+    "pair_id": 1,
+    "idx_a": 2,
+    "class_a": "Sedan",
+    "conf_a": 0.84809,
+    "bbox_a": [
+      763.12,
+      263.93,
+      825.63,
+      316.11
+    ],
+    "idx_b": 79,
+    "class_b": "Sedan",
+    "conf_b": 0.25579,
+    "bbox_b": [
+      744.48,
+      251.05,
+      817.91,
+      310.51
+    ],
+    "iou": 0.5028,
+    "same_class": true
+  },
+  {
+    "pair_id": 2,
+    "idx_a": 12,
+    "class_a": "Hatchback",
+    "conf_a": 0.76609,
+    "bbox_a": [
+      407.38,
+      213.45,
+      444.8,
+      248.72
+    ],
+    "idx_b": 105,
+    "class_b": "Hatchback",
+    "conf_b": 0.14808,
+    "bbox_b": [
+      409.16,
+      214.35,
+      444.42,
+      271.02
+    ],
+    "iou": 0.5754,
+    "same_class": true
+  },
+  {
+    "pair_id": 3,
+    "idx_a": 18,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.68388,
+    "bbox_a": [
+      584.34,
+      376.88,
+      696.91,
+      498.48
+    ],
+    "idx_b": 72,
+    "class_b": "Sedan",
+    "conf_b": 0.27778,
+    "bbox_b": [
+      583.19,
+      376.76,
+      698.11,
+      497.49
+    ],
+    "iou": 0.9708,
+    "same_class": false
+  },
+  {
+    "pair_id": 4,
+    "idx_a": 18,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.68388,
+    "bbox_a": [
+      584.34,
+      376.88,
+      696.91,
+      498.48
+    ],
+    "idx_b": 81,
+    "class_b": "Hatchback",
+    "conf_b": 0.24334,
+    "bbox_b": [
+      584.1,
+      376.87,
+      698.89,
+      494.89
+    ],
+    "iou": 0.9522,
+    "same_class": false
+  },
+  {
+    "pair_id": 5,
+    "idx_a": 23,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.6391,
+    "bbox_a": [
+      365.4,
+      192.38,
+      396.57,
+      225.84
+    ],
+    "idx_b": 76,
+    "class_b": "Hatchback",
+    "conf_b": 0.2655,
+    "bbox_b": [
+      366.15,
+      192.79,
+      397.67,
+      225.9
+    ],
+    "iou": 0.9299,
+    "same_class": false
+  },
+  {
+    "pair_id": 6,
+    "idx_a": 23,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.6391,
+    "bbox_a": [
+      365.4,
+      192.38,
+      396.57,
+      225.84
+    ],
+    "idx_b": 78,
+    "class_b": "Two-wheeler",
+    "conf_b": 0.25966,
+    "bbox_b": [
+      364.57,
+      191.85,
+      397.72,
+      225.96
+    ],
+    "iou": 0.9224,
+    "same_class": false
+  },
+  {
+    "pair_id": 7,
+    "idx_a": 25,
+    "class_a": "Hatchback",
+    "conf_a": 0.63484,
+    "bbox_a": [
+      800.34,
+      204.64,
+      853.25,
+      248.48
+    ],
+    "idx_b": 54,
+    "class_b": "Sedan",
+    "conf_b": 0.38171,
+    "bbox_b": [
+      800.63,
+      205.83,
+      853.29,
+      248.64
+    ],
+    "iou": 0.9633,
+    "same_class": false
+  },
+  {
+    "pair_id": 8,
+    "idx_a": 29,
+    "class_a": "Sedan",
+    "conf_a": 0.57944,
+    "bbox_a": [
+      882.85,
+      377.08,
+      960.0,
+      455.06
+    ],
+    "idx_b": 45,
+    "class_b": "Hatchback",
+    "conf_b": 0.45562,
+    "bbox_b": [
+      888.77,
+      380.12,
+      960.0,
+      467.41
+    ],
+    "iou": 0.7741,
+    "same_class": false
+  },
+  {
+    "pair_id": 9,
+    "idx_a": 29,
+    "class_a": "Sedan",
+    "conf_a": 0.57944,
+    "bbox_a": [
+      882.85,
+      377.08,
+      960.0,
+      455.06
+    ],
+    "idx_b": 67,
+    "class_b": "SUV",
+    "conf_b": 0.31108,
+    "bbox_b": [
+      892.14,
+      379.16,
+      960.0,
+      472.13
+    ],
+    "iou": 0.7179,
+    "same_class": false
+  },
+  {
+    "pair_id": 10,
+    "idx_a": 35,
+    "class_a": "SUV",
+    "conf_a": 0.54114,
+    "bbox_a": [
+      893.14,
+      210.81,
+      948.78,
+      259.49
+    ],
+    "idx_b": 49,
+    "class_b": "Hatchback",
+    "conf_b": 0.41609,
+    "bbox_b": [
+      893.07,
+      211.45,
+      950.01,
+      259.57
+    ],
+    "iou": 0.963,
+    "same_class": false
+  },
+  {
+    "pair_id": 11,
+    "idx_a": 37,
+    "class_a": "Hatchback",
+    "conf_a": 0.52814,
+    "bbox_a": [
+      832.29,
+      186.77,
+      875.8,
+      223.05
+    ],
+    "idx_b": 86,
+    "class_b": "Sedan",
+    "conf_b": 0.22162,
+    "bbox_b": [
+      832.43,
+      187.63,
+      875.23,
+      223.42
+    ],
+    "iou": 0.9508,
+    "same_class": false
+  },
+  {
+    "pair_id": 12,
+    "idx_a": 38,
+    "class_a": "Hatchback",
+    "conf_a": 0.52581,
+    "bbox_a": [
+      251.59,
+      240.91,
+      303.85,
+      286.69
+    ],
+    "idx_b": 74,
+    "class_b": "Sedan",
+    "conf_b": 0.27116,
+    "bbox_b": [
+      252.14,
+      240.94,
+      303.12,
+      285.8
+    ],
+    "iou": 0.9559,
+    "same_class": false
+  },
+  {
+    "pair_id": 13,
+    "idx_a": 39,
+    "class_a": "LCV",
+    "conf_a": 0.51826,
+    "bbox_a": [
+      925.1,
+      260.24,
+      959.89,
+      383.57
+    ],
+    "idx_b": 44,
+    "class_b": "tempo-traveller",
+    "conf_b": 0.4775,
+    "bbox_b": [
+      925.49,
+      260.33,
+      959.66,
+      336.06
+    ],
+    "iou": 0.6031,
+    "same_class": false
+  },
+  {
+    "pair_id": 14,
+    "idx_a": 39,
+    "class_a": "LCV",
+    "conf_a": 0.51826,
+    "bbox_a": [
+      925.1,
+      260.24,
+      959.89,
+      383.57
+    ],
+    "idx_b": 80,
+    "class_b": "Hatchback",
+    "conf_b": 0.25215,
+    "bbox_b": [
+      925.09,
+      260.39,
+      959.01,
+      328.9
+    ],
+    "iou": 0.5414,
+    "same_class": false
+  },
+  {
+    "pair_id": 15,
+    "idx_a": 40,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.50458,
+    "bbox_a": [
+      802.56,
+      164.75,
+      839.88,
+      200.71
+    ],
+    "idx_b": 70,
+    "class_b": "Hatchback",
+    "conf_b": 0.29117,
+    "bbox_b": [
+      801.71,
+      164.22,
+      839.0,
+      199.55
+    ],
+    "iou": 0.9114,
+    "same_class": false
+  },
+  {
+    "pair_id": 16,
+    "idx_a": 41,
+    "class_a": "LCV",
+    "conf_a": 0.49511,
+    "bbox_a": [
+      529.55,
+      178.24,
+      600.67,
+      258.01
+    ],
+    "idx_b": 110,
+    "class_b": "LCV",
+    "conf_b": 0.1262,
+    "bbox_b": [
+      529.92,
+      178.71,
+      583.33,
+      231.2
+    ],
+    "iou": 0.4942,
+    "same_class": true
+  },
+  {
+    "pair_id": 17,
+    "idx_a": 42,
+    "class_a": "Hatchback",
+    "conf_a": 0.49209,
+    "bbox_a": [
+      81.16,
+      272.51,
+      139.49,
+      321.39
+    ],
+    "idx_b": 62,
+    "class_b": "MUV",
+    "conf_b": 0.34177,
+    "bbox_b": [
+      80.38,
+      271.89,
+      139.71,
+      320.87
+    ],
+    "iou": 0.9607,
+    "same_class": false
+  },
+  {
+    "pair_id": 18,
+    "idx_a": 44,
+    "class_a": "tempo-traveller",
+    "conf_a": 0.4775,
+    "bbox_a": [
+      925.49,
+      260.33,
+      959.66,
+      336.06
+    ],
+    "idx_b": 80,
+    "class_b": "Hatchback",
+    "conf_b": 0.25215,
+    "bbox_b": [
+      925.09,
+      260.39,
+      959.01,
+      328.9
+    ],
+    "iou": 0.8782,
+    "same_class": false
+  },
+  {
+    "pair_id": 19,
+    "idx_a": 45,
+    "class_a": "Hatchback",
+    "conf_a": 0.45562,
+    "bbox_a": [
+      888.77,
+      380.12,
+      960.0,
+      467.41
+    ],
+    "idx_b": 67,
+    "class_b": "SUV",
+    "conf_b": 0.31108,
+    "bbox_b": [
+      892.14,
+      379.16,
+      960.0,
+      472.13
+    ],
+    "iou": 0.8971,
+    "same_class": false
+  },
+  {
+    "pair_id": 20,
+    "idx_a": 46,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.44167,
+    "bbox_a": [
+      551.34,
+      311.36,
+      615.43,
+      385.95
+    ],
+    "idx_b": 68,
+    "class_b": "Three-wheeler",
+    "conf_b": 0.30232,
+    "bbox_b": [
+      553.18,
+      301.97,
+      625.18,
+      367.65
+    ],
+    "iou": 0.5835,
+    "same_class": true
+  },
+  {
+    "pair_id": 21,
+    "idx_a": 46,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.44167,
+    "bbox_a": [
+      551.34,
+      311.36,
+      615.43,
+      385.95
+    ],
+    "idx_b": 99,
+    "class_b": "Hatchback",
+    "conf_b": 0.16541,
+    "bbox_b": [
+      551.55,
+      310.73,
+      619.47,
+      383.01
+    ],
+    "iou": 0.8952,
+    "same_class": false
+  },
+  {
+    "pair_id": 22,
+    "idx_a": 47,
+    "class_a": "SUV",
+    "conf_a": 0.42389,
+    "bbox_a": [
+      694.37,
+      295.28,
+      779.67,
+      378.22
+    ],
+    "idx_b": 66,
+    "class_b": "Hatchback",
+    "conf_b": 0.32109,
+    "bbox_b": [
+      694.11,
+      296.15,
+      778.48,
+      378.98
+    ],
+    "iou": 0.9641,
+    "same_class": false
+  },
+  {
+    "pair_id": 23,
+    "idx_a": 47,
+    "class_a": "SUV",
+    "conf_a": 0.42389,
+    "bbox_a": [
+      694.37,
+      295.28,
+      779.67,
+      378.22
+    ],
+    "idx_b": 94,
+    "class_b": "Sedan",
+    "conf_b": 0.19534,
+    "bbox_b": [
+      695.64,
+      301.39,
+      778.57,
+      378.6
+    ],
+    "iou": 0.8966,
+    "same_class": false
+  },
+  {
+    "pair_id": 24,
+    "idx_a": 48,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.42252,
+    "bbox_a": [
+      794.52,
+      357.35,
+      867.91,
+      449.42
+    ],
+    "idx_b": 90,
+    "class_b": "Three-wheeler",
+    "conf_b": 0.20417,
+    "bbox_b": [
+      825.0,
+      359.19,
+      868.3,
+      449.09
+    ],
+    "iou": 0.568,
+    "same_class": true
+  },
+  {
+    "pair_id": 25,
+    "idx_a": 52,
+    "class_a": "Hatchback",
+    "conf_a": 0.3974,
+    "bbox_a": [
+      115.77,
+      255.69,
+      170.43,
+      301.48
+    ],
+    "idx_b": 92,
+    "class_b": "SUV",
+    "conf_b": 0.19781,
+    "bbox_b": [
+      116.87,
+      255.86,
+      170.96,
+      301.34
+    ],
+    "iou": 0.964,
+    "same_class": false
+  },
+  {
+    "pair_id": 26,
+    "idx_a": 53,
+    "class_a": "Truck",
+    "conf_a": 0.38674,
+    "bbox_a": [
+      755.79,
+      108.61,
+      806.01,
+      152.59
+    ],
+    "idx_b": 91,
+    "class_b": "LCV",
+    "conf_b": 0.19867,
+    "bbox_b": [
+      755.42,
+      108.15,
+      804.98,
+      154.52
+    ],
+    "iou": 0.9232,
+    "same_class": false
+  },
+  {
+    "pair_id": 27,
+    "idx_a": 55,
+    "class_a": "Hatchback",
+    "conf_a": 0.37709,
+    "bbox_a": [
+      23.68,
+      322.08,
+      110.97,
+      386.03
+    ],
+    "idx_b": 60,
+    "class_b": "MUV",
+    "conf_b": 0.35134,
+    "bbox_b": [
+      23.48,
+      322.8,
+      107.49,
+      390.18
+    ],
+    "iou": 0.8916,
+    "same_class": false
+  },
+  {
+    "pair_id": 28,
+    "idx_a": 56,
+    "class_a": "Hatchback",
+    "conf_a": 0.36671,
+    "bbox_a": [
+      401.51,
+      199.43,
+      440.26,
+      234.47
+    ],
+    "idx_b": 88,
+    "class_b": "Two-wheeler",
+    "conf_b": 0.20963,
+    "bbox_b": [
+      400.4,
+      197.82,
+      435.69,
+      229.41
+    ],
+    "iou": 0.7077,
+    "same_class": false
+  },
+  {
+    "pair_id": 29,
+    "idx_a": 59,
+    "class_a": "Hatchback",
+    "conf_a": 0.35452,
+    "bbox_a": [
+      584.7,
+      270.79,
+      645.74,
+      330.59
+    ],
+    "idx_b": 71,
+    "class_b": "Sedan",
+    "conf_b": 0.27926,
+    "bbox_b": [
+      583.51,
+      270.64,
+      644.13,
+      329.79
+    ],
+    "iou": 0.9402,
+    "same_class": false
+  },
+  {
+    "pair_id": 30,
+    "idx_a": 61,
+    "class_a": "Hatchback",
+    "conf_a": 0.34291,
+    "bbox_a": [
+      671.39,
+      251.68,
+      744.43,
+      301.5
+    ],
+    "idx_b": 98,
+    "class_b": "Sedan",
+    "conf_b": 0.17662,
+    "bbox_b": [
+      672.29,
+      250.58,
+      747.5,
+      300.08
+    ],
+    "iou": 0.9022,
+    "same_class": false
+  },
+  {
+    "pair_id": 31,
+    "idx_a": 65,
+    "class_a": "Hatchback",
+    "conf_a": 0.32133,
+    "bbox_a": [
+      929.86,
+      417.14,
+      960.0,
+      527.35
+    ],
+    "idx_b": 102,
+    "class_b": "SUV",
+    "conf_b": 0.15513,
+    "bbox_b": [
+      929.36,
+      418.08,
+      960.0,
+      526.96
+    ],
+    "iou": 0.972,
+    "same_class": false
+  },
+  {
+    "pair_id": 32,
+    "idx_a": 66,
+    "class_a": "Hatchback",
+    "conf_a": 0.32109,
+    "bbox_a": [
+      694.11,
+      296.15,
+      778.48,
+      378.98
+    ],
+    "idx_b": 94,
+    "class_b": "Sedan",
+    "conf_b": 0.19534,
+    "bbox_b": [
+      695.64,
+      301.39,
+      778.57,
+      378.6
+    ],
+    "iou": 0.9143,
+    "same_class": false
+  },
+  {
+    "pair_id": 33,
+    "idx_a": 68,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.30232,
+    "bbox_a": [
+      553.18,
+      301.97,
+      625.18,
+      367.65
+    ],
+    "idx_b": 99,
+    "class_b": "Hatchback",
+    "conf_b": 0.16541,
+    "bbox_b": [
+      551.55,
+      310.73,
+      619.47,
+      383.01
+    ],
+    "iou": 0.6433,
+    "same_class": false
+  },
+  {
+    "pair_id": 34,
+    "idx_a": 72,
+    "class_a": "Sedan",
+    "conf_a": 0.27778,
+    "bbox_a": [
+      583.19,
+      376.76,
+      698.11,
+      497.49
+    ],
+    "idx_b": 81,
+    "class_b": "Hatchback",
+    "conf_b": 0.24334,
+    "bbox_b": [
+      584.1,
+      376.87,
+      698.89,
+      494.89
+    ],
+    "iou": 0.9634,
+    "same_class": false
+  },
+  {
+    "pair_id": 35,
+    "idx_a": 73,
+    "class_a": "SUV",
+    "conf_a": 0.27303,
+    "bbox_a": [
+      685.67,
+      279.45,
+      766.7,
+      339.52
+    ],
+    "idx_b": 83,
+    "class_b": "Hatchback",
+    "conf_b": 0.2402,
+    "bbox_b": [
+      683.83,
+      277.19,
+      772.56,
+      338.06
+    ],
+    "iou": 0.8605,
+    "same_class": false
+  },
+  {
+    "pair_id": 36,
+    "idx_a": 73,
+    "class_a": "SUV",
+    "conf_a": 0.27303,
+    "bbox_a": [
+      685.67,
+      279.45,
+      766.7,
+      339.52
+    ],
+    "idx_b": 119,
+    "class_b": "Sedan",
+    "conf_b": 0.10227,
+    "bbox_b": [
+      685.42,
+      276.84,
+      768.45,
+      338.4
+    ],
+    "iou": 0.9182,
+    "same_class": false
+  },
+  {
+    "pair_id": 37,
+    "idx_a": 76,
+    "class_a": "Hatchback",
+    "conf_a": 0.2655,
+    "bbox_a": [
+      366.15,
+      192.79,
+      397.67,
+      225.9
+    ],
+    "idx_b": 78,
+    "class_b": "Two-wheeler",
+    "conf_b": 0.25966,
+    "bbox_b": [
+      364.57,
+      191.85,
+      397.72,
+      225.96
+    ],
+    "iou": 0.923,
+    "same_class": false
+  },
+  {
+    "pair_id": 38,
+    "idx_a": 79,
+    "class_a": "Sedan",
+    "conf_a": 0.25579,
+    "bbox_a": [
+      744.48,
+      251.05,
+      817.91,
+      310.51
+    ],
+    "idx_b": 96,
+    "class_b": "Hatchback",
+    "conf_b": 0.18209,
+    "bbox_b": [
+      744.84,
+      246.41,
+      802.19,
+      294.55
+    ],
+    "iou": 0.5386,
+    "same_class": false
+  },
+  {
+    "pair_id": 39,
+    "idx_a": 79,
+    "class_a": "Sedan",
+    "conf_a": 0.25579,
+    "bbox_a": [
+      744.48,
+      251.05,
+      817.91,
+      310.51
+    ],
+    "idx_b": 104,
+    "class_b": "Sedan",
+    "conf_b": 0.15164,
+    "bbox_b": [
+      744.89,
+      245.5,
+      803.62,
+      294.84
+    ],
+    "iou": 0.5481,
+    "same_class": true
+  },
+  {
+    "pair_id": 40,
+    "idx_a": 83,
+    "class_a": "Hatchback",
+    "conf_a": 0.2402,
+    "bbox_a": [
+      683.83,
+      277.19,
+      772.56,
+      338.06
+    ],
+    "idx_b": 119,
+    "class_b": "Sedan",
+    "conf_b": 0.10227,
+    "bbox_b": [
+      685.42,
+      276.84,
+      768.45,
+      338.4
+    ],
+    "iou": 0.9259,
+    "same_class": false
+  },
+  {
+    "pair_id": 41,
+    "idx_a": 95,
+    "class_a": "Hatchback",
+    "conf_a": 0.19384,
+    "bbox_a": [
+      702.09,
+      208.93,
+      757.75,
+      253.57
+    ],
+    "idx_b": 112,
+    "class_b": "Sedan",
+    "conf_b": 0.12603,
+    "bbox_b": [
+      702.11,
+      208.77,
+      758.79,
+      253.13
+    ],
+    "iou": 0.9683,
+    "same_class": false
+  },
+  {
+    "pair_id": 42,
+    "idx_a": 96,
+    "class_a": "Hatchback",
+    "conf_a": 0.18209,
+    "bbox_a": [
+      744.84,
+      246.41,
+      802.19,
+      294.55
+    ],
+    "idx_b": 104,
+    "class_b": "Sedan",
+    "conf_b": 0.15164,
+    "bbox_b": [
+      744.89,
+      245.5,
+      803.62,
+      294.84
+    ],
+    "iou": 0.9511,
+    "same_class": false
+  },
+  {
+    "pair_id": 43,
+    "idx_a": 100,
+    "class_a": "Three-wheeler",
+    "conf_a": 0.1652,
+    "bbox_a": [
+      148.83,
+      214.13,
+      183.05,
+      251.41
+    ],
+    "idx_b": 115,
+    "class_b": "LCV",
+    "conf_b": 0.11601,
+    "bbox_b": [
+      149.55,
+      214.65,
+      181.44,
+      249.66
+    ],
+    "iou": 0.8752,
+    "same_class": false
+  },
+  {
+    "pair_id": 44,
+    "idx_a": 106,
+    "class_a": "Sedan",
+    "conf_a": 0.14295,
+    "bbox_a": [
+      434.47,
+      506.84,
+      565.95,
+      539.02
+    ],
+    "idx_b": 111,
+    "class_b": "Hatchback",
+    "conf_b": 0.1262,
+    "bbox_b": [
+      433.96,
+      506.62,
+      563.17,
+      539.24
+    ],
+    "iou": 0.9622,
+    "same_class": false
+  },
+  {
+    "pair_id": 45,
+    "idx_a": 109,
+    "class_a": "Sedan",
+    "conf_a": 0.13194,
+    "bbox_a": [
+      716.1,
+      341.47,
+      800.45,
+      400.19
+    ],
+    "idx_b": 114,
+    "class_b": "Hatchback",
+    "conf_b": 0.11616,
+    "bbox_b": [
+      716.66,
+      341.24,
+      798.14,
+      400.61
+    ],
+    "iou": 0.9558,
+    "same_class": false
+  }
+]

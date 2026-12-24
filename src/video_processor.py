@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 import time
+import weakref
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -94,7 +95,19 @@ class VideoProcessor:
     """Processes uploaded MP4/AVI/MOV videos through detection, tracking, and ANPR."""
 
     def __init__(self, pipeline) -> None:
-        self.pipeline = pipeline
+        self._pipeline_ref = weakref.ref(pipeline) if pipeline is not None else None
+
+    @property
+    def pipeline(self):
+        """Return parent AIVisionPipeline via non-owning weak reference."""
+        if self._pipeline_ref is None:
+            raise RuntimeError("VideoProcessor has no parent AIVisionPipeline.")
+        pipe = self._pipeline_ref()
+        if pipe is None:
+            raise RuntimeError("Parent AIVisionPipeline has been garbage-collected.")
+        if getattr(pipe, "is_closed", False):
+            raise RuntimeError("Parent AIVisionPipeline has been closed.")
+        return pipe
 
     @staticmethod
     def validate_video_path(path: Union[str, Path]) -> Path:
@@ -139,8 +152,8 @@ class VideoProcessor:
         plate_latencies: List[float] = []
         ocr_latencies: List[float] = []
         track_classes: Dict[int, str] = {}
-        vehicle_plate_hits = 0
         ocr_calls_actual = 0
+        ocr_cache_hits_actual = 0
 
         frame_idx = 0
         processed = 0
@@ -165,7 +178,7 @@ class VideoProcessor:
                 plate_latencies.append(res.plate_det_ms)
                 ocr_latencies.append(res.ocr_ms)
                 ocr_calls_actual += res.ocr_calls_made
-                vehicle_plate_hits += len(res.plates)
+                ocr_cache_hits_actual += int(res.ocr_cache_hits)
 
                 for obj in res.objects:
                     if obj.track_id is not None:
@@ -191,7 +204,7 @@ class VideoProcessor:
 
         class_counts = dict(Counter(track_classes.values()))
         tracker_summary = self.pipeline.tracker.get_summary()
-        saved_calls = max(0, vehicle_plate_hits - ocr_calls_actual)
+        saved_calls = ocr_cache_hits_actual
 
         result = VideoProcessingResult(
             input_video=str(in_path),

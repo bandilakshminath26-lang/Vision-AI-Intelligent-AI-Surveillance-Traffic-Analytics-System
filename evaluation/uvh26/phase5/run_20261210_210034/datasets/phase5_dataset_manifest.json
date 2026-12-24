@@ -1,0 +1,434 @@
+{
+  "generated_at": "2026-12-10T21:11:23+0530",
+  "phase3_4_reference_count": 1,
+  "heldout_indian_traffic_count": 6,
+  "heldout_total_count_with_control": 7,
+  "heldout_indian_traffic_frames": 2658,
+  "heldout_indian_traffic_duration_s": 78.6,
+  "heldout_all_frames": 3035,
+  "heldout_all_duration_s": 108.76,
+  "unavailable_scenarios": {
+    "Scenario D \u2014 Night traffic": "NOT AVAILABLE in project datasets (all available videos are daytime lighting, mean luma 96.6-136.8).",
+    "Scenario E \u2014 Rain / difficult visibility": "NOT AVAILABLE in project datasets (V2 is overcast with dry/damp patches, no active rain, fog, headlight glare, or water droplets).",
+    "Clip duration >=30-60s": "Partially met: V7 sparse control is 30.16s, whereas Indian traffic clips V1..V6 are 5.00s-20.83s."
+  },
+  "videos": [
+    {
+      "video_id": "REF_P34_highway",
+      "split": "phase3_4_reference_baseline",
+      "used_in_phase3_4": true,
+      "filename": "1796829077_13269027_3840_2160_30fps.mp4",
+      "source_path": "datasets\\uploaded_media\\videos\\1796829077_13269027_3840_2160_30fps.mp4",
+      "duplicate_paths_in_datasets": [
+        "datasets/uploaded_media/videos/1796828791_13269027_3840_2160_30fps.mp4"
+      ],
+      "sha256": "9D87C61E8334C7205CDDEFE4C280BE2D74B70592C7586E6588B0C725B795B6A7",
+      "orig_width": 3840,
+      "orig_height": 2160,
+      "original_fps": 30.0,
+      "header_frame_count": 299,
+      "decoded_frame_count": 299,
+      "duration_seconds": 9.97,
+      "processed_width": 960,
+      "processed_height": 540,
+      "resize_method": "cv2.INTER_AREA",
+      "letterbox_params": {
+        "scale_ratio": 0.666667,
+        "unpadded_wh": [
+          640,
+          360
+        ],
+        "pad_lr_tb": [
+          0.0,
+          0.0,
+          140.0,
+          140.0
+        ],
+        "input_wh": [
+          640,
+          640
+        ]
+      },
+      "extraction_and_resize_seconds": 0.0,
+      "mean_decode_plus_resize_ms": 0.0,
+      "sample_frame_sha256": {},
+      "traffic_scenario": "Reference Daytime Highway (Phase 3/4 Anchor)",
+      "scenarios_covered": [
+        "Highway",
+        "Distant"
+      ],
+      "lighting_condition": "Daylight (clear)",
+      "weather_condition": "Dry/clear",
+      "camera_viewpoint": "Elevated overpass looking down multi-lane highway",
+      "frames_dir": null
+    },
+    {
+      "video_id": "V1_urban_gantry",
+      "split": "phase5_heldout_validation",
+      "used_in_phase3_4": false,
+      "filename": "1796475786_13654799_1920_1080_30fps.mp4",
+      "source_path": "datasets\\uploaded_media\\videos\\1796475786_13654799_1920_1080_30fps.mp4",
+      "duplicate_paths_in_datasets": [
+        "datasets/uploaded_media/videos/1796564971_13654799_1920_1080_30fps.mp4",
+        "datasets/uploaded_media/videos/1796823284_13654799_1920_1080_30fps.mp4"
+      ],
+      "sha256": "BB0DAFBA7C4B99E73BC3154998FCAD4ABE637059915D6AD89B19220DC19F6312",
+      "orig_width": 1920,
+      "orig_height": 1080,
+      "original_fps": 30.0,
+      "header_frame_count": 625,
+      "decoded_frame_count": 625,
+      "duration_seconds": 20.83,
+      "processed_width": 960,
+      "processed_height": 540,
+      "resize_method": "cv2.INTER_AREA",
+      "letterbox_params": {
+        "scale_ratio": 0.666667,
+        "unpadded_wh": [
+          640,
+          360
+        ],
+        "pad_lr_tb": [
+          0.0,
+          0.0,
+          140.0,
+          140.0
+        ],
+        "input_wh": [
+          640,
+          640
+        ]
+      },
+      "extraction_and_resize_seconds": 67.884,
+      "mean_decode_plus_resize_ms": 3.64,
+      "sample_frame_sha256": {
+        "0": "96c6f83285a8fa87382b69aa6cbb0983a32d67de0a964da2e4ea969f6b42ae5c",
+        "10": "045e6eb3f5755d7233ffdf1e2d895e8c2964b210519f0c2ae05d7f76617aed6c",
+        "50": "aab774cccca48f622a0e7bee41b303ac44c8d7e23f5b648528b89a261dab5dc1",
+        "100": "17dc9370a23fbb35d06698da8416548778510682f0e55e242e9f973911f91f84"
+      },
+      "traffic_scenario": "Scenario A (Urban arterial traffic) + Scenario F (Distant vehicles)",
+      "scenarios_covered": [
+        "Urban",
+        "Distant"
+      ],
+      "lighting_condition": "Daylight (sunlit + tree/building shadows)",
+      "weather_condition": "Dry/clear",
+      "camera_viewpoint": "Elevated pedestrian bridge / flyover looking down urban arterial with yellow height gantry",
+      "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase5\\run_20261210_210034\\datasets\\validation_splits\\frames\\V1_urban_gantry"
+    },
+    {
+      "video_id": "V2_highway_street_60fps",
+      "split": "phase5_heldout_validation",
+      "used_in_phase3_4": false,
+      "filename": "1796823420_14571103_3840_2160_60fps.mp4",
+      "source_path": "datasets\\uploaded_media\\videos\\1796823420_14571103_3840_2160_60fps.mp4",
+      "duplicate_paths_in_datasets": [],
+      "sha256": "211207F2E3D1AA6DC0219259F2B720D230CF60D000CAB0BB3B6ACDF60B1C61B7",
+      "orig_width": 3840,
+      "orig_height": 2160,
+      "original_fps": 60.0,
+      "header_frame_count": 750,
+      "decoded_frame_count": 750,
+      "duration_seconds": 12.5,
+      "processed_width": 960,
+      "processed_height": 540,
+      "resize_method": "cv2.INTER_AREA",
+      "letterbox_params": {
+        "scale_ratio": 0.666667,
+        "unpadded_wh": [
+          640,
+          360
+        ],
+        "pad_lr_tb": [
+          0.0,
+          0.0,
+          140.0,
+          140.0
+        ],
+        "input_wh": [
+          640,
+          640
+        ]
+      },
+      "extraction_and_resize_seconds": 65.272,
+      "mean_decode_plus_resize_ms": 29.921,
+      "sample_frame_sha256": {
+        "0": "4301bac6999569161ad9927799740abfa03689eeaccffc60aa8d65120ae66544",
+        "10": "9b1f35497e0822aad65969ee7a56a90b8c4a583401be48e1ea92451976c98c07",
+        "50": "f69b0f1c52b52c6a15e9cbffca78508ef0f0d602e081817f73495a09572e2f33",
+        "100": "3008c1a4719de548d3f2d154df1f3a4b2df42f1d001a4e1c7c93cfaf0b0d07ba"
+      },
+      "traffic_scenario": "Scenario B (Highway / multi-lane fast road) + high-frame-rate motion",
+      "scenarios_covered": [
+        "Highway",
+        "Distant"
+      ],
+      "lighting_condition": "Daylight (overcast)",
+      "weather_condition": "Overcast, minor damp road shoulder patches (no active rain)",
+      "camera_viewpoint": "Street-level eye-height view of fast-moving LCV, heavy truck, cars, and 2-wheelers",
+      "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase5\\run_20261210_210034\\datasets\\validation_splits\\frames\\V2_highway_street_60fps"
+    },
+    {
+      "video_id": "V3_dense_auto_junction",
+      "split": "phase5_heldout_validation",
+      "used_in_phase3_4": false,
+      "filename": "1796828468_13275503_3840_2160_30fps.mp4",
+      "source_path": "datasets\\uploaded_media\\videos\\1796828468_13275503_3840_2160_30fps.mp4",
+      "duplicate_paths_in_datasets": [
+        "datasets/uploaded_media/videos/1796913707_13275503_3840_2160_30fps.mp4"
+      ],
+      "sha256": "6C739296AE47B9A260E190E3CACEAB782F7F2EBF3DD7ECAA9E3F6E59F259C618",
+      "orig_width": 3840,
+      "orig_height": 2160,
+      "original_fps": 30.0,
+      "header_frame_count": 610,
+      "decoded_frame_count": 610,
+      "duration_seconds": 20.33,
+      "processed_width": 960,
+      "processed_height": 540,
+      "resize_method": "cv2.INTER_AREA",
+      "letterbox_params": {
+        "scale_ratio": 0.666667,
+        "unpadded_wh": [
+          640,
+          360
+        ],
+        "pad_lr_tb": [
+          0.0,
+          0.0,
+          140.0,
+          140.0
+        ],
+        "input_wh": [
+          640,
+          640
+        ]
+      },
+      "extraction_and_resize_seconds": 50.998,
+      "mean_decode_plus_resize_ms": 28.762,
+      "sample_frame_sha256": {
+        "0": "d9aff376e661d4dc3a81cb83a76fe5c623c792e33cf886d8982bf87097a7ea44",
+        "10": "4da0653655fb9d2c78b5aae76de40ba03de6c2113519dbe9d4c07a066229150b",
+        "50": "a7d4b3f694d9ab4b7c78864e1f2effacfe2b01daba74a79057aba074fd24ae4b",
+        "100": "4e8fc86ddc9a538541f986c66fbf7dfc81a4712a4c2149fd8493d7d23d6ae35b"
+      },
+      "traffic_scenario": "Scenario C (Dense intersection / auto-rickshaw bottleneck) + Scenario A (Urban)",
+      "scenarios_covered": [
+        "Dense_Intersection",
+        "Urban"
+      ],
+      "lighting_condition": "Daylight (bright sunlight, bridge shadow band)",
+      "weather_condition": "Dry/clear",
+      "camera_viewpoint": "Elevated foot-overbridge view packed with tandem auto-rickshaws, taxis, SUVs, 2W, pedestrians",
+      "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase5\\run_20261210_210034\\datasets\\validation_splits\\frames\\V3_dense_auto_junction"
+    },
+    {
+      "video_id": "V4_portrait_highway",
+      "split": "phase5_heldout_validation",
+      "used_in_phase3_4": false,
+      "filename": "1796823548_15035729_2160_3840_30fps.mp4",
+      "source_path": "datasets\\uploaded_media\\videos\\1796823548_15035729_2160_3840_30fps.mp4",
+      "duplicate_paths_in_datasets": [
+        "datasets/uploaded_media/videos/1796823640_15035729_2160_3840_30fps.mp4"
+      ],
+      "sha256": "5C458DD5BA0715DF36CE69B046CE90F8CFBA9D958AE135EC3DA1C888F4F05F71",
+      "orig_width": 2160,
+      "orig_height": 3840,
+      "original_fps": 30.0,
+      "header_frame_count": 383,
+      "decoded_frame_count": 383,
+      "duration_seconds": 12.77,
+      "processed_width": 540,
+      "processed_height": 960,
+      "resize_method": "cv2.INTER_AREA",
+      "letterbox_params": {
+        "scale_ratio": 0.666667,
+        "unpadded_wh": [
+          360,
+          640
+        ],
+        "pad_lr_tb": [
+          140.0,
+          140.0,
+          0.0,
+          0.0
+        ],
+        "input_wh": [
+          640,
+          640
+        ]
+      },
+      "extraction_and_resize_seconds": 31.854,
+      "mean_decode_plus_resize_ms": 27.654,
+      "sample_frame_sha256": {
+        "0": "cc7390d3ae913591fa3a129eb97bc071873a72596780e230b73836acee245477",
+        "10": "7a77c380f8352fe4abd61e8fb3b3bf957ecb98c0060bc3159b0637f2ad2cb71b",
+        "50": "e6635306ee9ea5f029dfbe325dfad556cb67971d32c89082b06a6c63bf509d4e",
+        "100": "3dc7b5ae6a564c9c0a415e9cc96d3e5fecf65dbab1237908607f93abb2d424f4"
+      },
+      "traffic_scenario": "Scenario B (Highway / multi-lane elevated road) + Scenario F (Distant vehicles, 9:16 portrait)",
+      "scenarios_covered": [
+        "Highway",
+        "Distant"
+      ],
+      "lighting_condition": "Daylight (hazy bright sky)",
+      "weather_condition": "Dry/hazy",
+      "camera_viewpoint": "Portrait 9:16 elevated flyover view with buses, LCVs, trucks, taxis, motorcycles, distant horizon",
+      "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase5\\run_20261210_210034\\datasets\\validation_splits\\frames\\V4_portrait_highway"
+    },
+    {
+      "video_id": "V5_portrait_dense_market",
+      "split": "phase5_heldout_validation",
+      "used_in_phase3_4": false,
+      "filename": "1796828350_14386292_2160_3840_30fps.mp4",
+      "source_path": "datasets\\uploaded_media\\videos\\1796828350_14386292_2160_3840_30fps.mp4",
+      "duplicate_paths_in_datasets": [],
+      "sha256": "DDEA6F5567EA8D0AC705748B175C536BDC775B4D32410F84D3C0A71A0749F14D",
+      "orig_width": 2160,
+      "orig_height": 3840,
+      "original_fps": 30.0,
+      "header_frame_count": 215,
+      "decoded_frame_count": 215,
+      "duration_seconds": 7.17,
+      "processed_width": 540,
+      "processed_height": 960,
+      "resize_method": "cv2.INTER_AREA",
+      "letterbox_params": {
+        "scale_ratio": 0.666667,
+        "unpadded_wh": [
+          360,
+          640
+        ],
+        "pad_lr_tb": [
+          140.0,
+          140.0,
+          0.0,
+          0.0
+        ],
+        "input_wh": [
+          640,
+          640
+        ]
+      },
+      "extraction_and_resize_seconds": 20.345,
+      "mean_decode_plus_resize_ms": 32.642,
+      "sample_frame_sha256": {
+        "0": "391cec300d1e34f7b6c9b1156027de2a717d676176f2397980daf72c26d73f97",
+        "10": "398577e2086b4738864d169717754e2add304dbf400002ffd6ec06f5fbe4799a",
+        "50": "0f2cac319c7a448c362777fb33dce3663afaf1a240597d27736557941c9926b3",
+        "100": "e3503acfcef7c168094cb64241fdf20314e15e69faf7f39322b55ea398bdf264"
+      },
+      "traffic_scenario": "Scenario C (Dense market street intersection) + Scenario A (Urban + heavy pedestrian mix, 9:16)",
+      "scenarios_covered": [
+        "Dense_Intersection",
+        "Urban"
+      ],
+      "lighting_condition": "Daylight (partly shaded market street)",
+      "weather_condition": "Dry/clear",
+      "camera_viewpoint": "Portrait 9:16 elevated view looking down congested street packed with pedestrians, autos, 2W, cars",
+      "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase5\\run_20261210_210034\\datasets\\validation_splits\\frames\\V5_portrait_dense_market"
+    },
+    {
+      "video_id": "V6_indian_street_closeup",
+      "split": "phase5_heldout_validation",
+      "used_in_phase3_4": false,
+      "filename": "multi_vehicle_indian_street_gt.mp4",
+      "source_path": "datasets\\sample_videos\\multi_vehicle_indian_street_gt.mp4",
+      "duplicate_paths_in_datasets": [],
+      "sha256": "5E3383DFBD3C25B501CB8A5E78C7B7D46A85DAA8C3270F1327C8F4525D040ADC",
+      "orig_width": 960,
+      "orig_height": 576,
+      "original_fps": 15.0,
+      "header_frame_count": 75,
+      "decoded_frame_count": 75,
+      "duration_seconds": 5.0,
+      "processed_width": 960,
+      "processed_height": 576,
+      "resize_method": "native_no_resize",
+      "letterbox_params": {
+        "scale_ratio": 0.666667,
+        "unpadded_wh": [
+          640,
+          384
+        ],
+        "pad_lr_tb": [
+          0.0,
+          0.0,
+          128.0,
+          128.0
+        ],
+        "input_wh": [
+          640,
+          640
+        ]
+      },
+      "extraction_and_resize_seconds": 0.847,
+      "mean_decode_plus_resize_ms": 0.239,
+      "sample_frame_sha256": {
+        "0": "251b608f004c7b7383a0e7bf3c00c45645566124ffd5dabcd1c68528b280c5bd",
+        "10": "324680e2df57aa5e325ca4faae87b225e9154ebb77abf505c3f7f59a70e88943",
+        "50": "07004d39aa94c8b3ad0fadc4f6df9788ff9aa6efb832a46671bd5d824d27f8be"
+      },
+      "traffic_scenario": "Scenario A (Urban street close-up, cargo 3W + passenger auto + MPV/cars)",
+      "scenarios_covered": [
+        "Urban"
+      ],
+      "lighting_condition": "Daylight (bright sun)",
+      "weather_condition": "Dry/clear",
+      "camera_viewpoint": "Street-level close rear-quarter view showing cargo three-wheeler, passenger auto, MPV/SUV, cars",
+      "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase5\\run_20261210_210034\\datasets\\validation_splits\\frames\\V6_indian_street_closeup"
+    },
+    {
+      "video_id": "V7_overhead_sparse_road",
+      "split": "phase5_heldout_validation_control",
+      "used_in_phase3_4": false,
+      "filename": "real_traffic_sample.mp4",
+      "source_path": "datasets\\sample_videos\\real_traffic_sample.mp4",
+      "duplicate_paths_in_datasets": [],
+      "sha256": "D31E0EBF194CC16E50EEA784E7C3B0B1BB7976A4FB9B3FEC26CB92A6704CCA34",
+      "orig_width": 768,
+      "orig_height": 432,
+      "original_fps": 12.5,
+      "header_frame_count": 377,
+      "decoded_frame_count": 377,
+      "duration_seconds": 30.16,
+      "processed_width": 768,
+      "processed_height": 432,
+      "resize_method": "native_no_resize",
+      "letterbox_params": {
+        "scale_ratio": 0.833333,
+        "unpadded_wh": [
+          640,
+          360
+        ],
+        "pad_lr_tb": [
+          0.0,
+          0.0,
+          140.0,
+          140.0
+        ],
+        "input_wh": [
+          640,
+          640
+        ]
+      },
+      "extraction_and_resize_seconds": 1.795,
+      "mean_decode_plus_resize_ms": 0.013,
+      "sample_frame_sha256": {
+        "0": "27715086210fa1bc96172e2c025e74093185c90b9a9c1942210f456c63b26fa3",
+        "10": "3b871261e38f500939f5373d94e2ef3743b7f414b0e891bdb12cf3c973d953de",
+        "50": "5c81481d81bf0490719c3ac87a36414d5eb4e3a798712e26546da3d73127af13",
+        "100": "fb559fda82d361d2161613db1e3922592665433b5b919799d4d7314d3919d19e"
+      },
+      "traffic_scenario": "Sparse Overhead Road / Empty-Frame False-Positive Control",
+      "scenarios_covered": [
+        "Sparse_Control"
+      ],
+      "lighting_condition": "Daylight / Diffuse",
+      "weather_condition": "Dry",
+      "camera_viewpoint": "Top-down vertical camera facing empty road asphalt with occasional isolated passing sedans",
+      "frames_dir": "C:\\Users\\Lakshminath Bandi\\OneDrive\\Desktop\\IMAGE AND VIDEO RECOGNIZATION-PROJ\\AI-VISION-SYSTEM\\evaluation\\uvh26\\phase5\\run_20261210_210034\\datasets\\validation_splits\\frames\\V7_overhead_sparse_road"
+    }
+  ]
+}

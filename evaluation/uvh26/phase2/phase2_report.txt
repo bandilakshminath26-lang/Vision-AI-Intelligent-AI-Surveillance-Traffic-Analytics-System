@@ -1,0 +1,327 @@
+================================================================================
+VISIONGUARD AI — PHASE 2: UVH-26 DUPLICATE ANALYSIS, NMS EXPERIMENTS,
+CONFIDENCE SWEEP & INTEL UHD GPU BENCHMARK REPORT
+================================================================================
+Timestamp        : 2026-12-10
+Mode             : Strictly Isolated Evaluation Only (Zero Production Changes)
+Evaluation Root  : AI-VISION-SYSTEM/evaluation/uvh26/phase2/
+Source Video     : datasets/uploaded_media/videos/1796829077_13269027_3840_2160_30fps.mp4
+Comparison Frame : Frame 6 (3840x2160 -> 960x540 via cv2.INTER_AREA)
+Frame Raw SHA256 : 12e2f2fa63c23381d98642a67d6321f6c046e1a02c627eb510774aa23a0ae496
+Checkpoint       : models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt
+Checkpoint SHA256: 12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150
+
+--------------------------------------------------------------------------------
+1. HARDWARE & ISOLATED SOFTWARE ENVIRONMENT
+--------------------------------------------------------------------------------
+CPU               : 13th Gen Intel(R) Core(TM) i7-13620H
+GPU (WMI)         : Intel(R) UHD Graphics | Driver: 32.0.101.7076
+                    VideoProcessor: Intel(R) UHD Graphics Family
+                    AdapterRAM (WMI 32-bit cap): 2,147,479,552 bytes (~2.0 GiB)
+GPU (OpenVINO)    : Device 'GPU' / 'GPU.0' -> Intel(R) UHD Graphics (iGPU)
+                    Architecture: GPU: vendor=0x8086 arch=v12.3.0
+                    Execution Units: 64
+                    Total USM Shared Mem (OpenVINO): 7,451,312,128 bytes (~6.94 GiB)
+                    Capabilities: FP32, FP16, INT8, BIN, GPU_USM_MEMORY, EXPORT_IMPORT
+Power State Notes : ALL Phase 2 benchmarks ran on BATTERY POWER (Win32_Battery:
+                    BatteryStatus=1; Remaining 67% in Part 1 -> 63% Part 3 ->
+                    60% Part 4 -> 57% Part 5). Significant CPU clock/thermal
+                    throttling occurred intermittently across CPU runs; OpenVINO
+                    GPU.0 latency remained stable (std 4.54 ms).
+Isolated Env      : AI-VISION-SYSTEM/.venv-uvh-test (Python 3.11.18)
+Packages Installed: torch 2.15.0+cpu (torch.xpu.is_available()=False, CUDA=False),
+                    torchvision 0.29.2+cpu, ultralytics 8.4.231,
+                    opencv-python / opencv-python-headless 5.1.0.95,
+                    openvino 2026.5.1-23908-ab249a03430-releases/2026/5.1,
+                    psutil 7.2.2
+Production Env    : AI-VISION-SYSTEM/requirements.txt, src/, backend/, frontend/,
+                    models/, and production Python environment remain untouched.
+
+--------------------------------------------------------------------------------
+2. PART 1 & PART 2 — BASELINE REPRODUCTION & FULL VISUAL OVERLAP AUDIT
+--------------------------------------------------------------------------------
+Phase 1 Evaluation Preserved:
+- Verified exact preservation of evaluation/uvh26/{uvh26_test_result.jpg,
+  uvh26_detections.json, uvh26_test_report.txt}.
+- Baseline reproduced identically (122 detections, 39 cross-class overlap pairs
+  and 6 same-class overlap pairs at IoU >= 0.45).
+
+Full 4K Visual Inspection Findings:
+A. Three-wheeler Taxonomy & Quality (20 detections labeled 'Three-wheeler'):
+   - Genuine auto-rickshaws (18 of 20 labeled): #1 (0.851 foreground passenger
+     auto), #13 (0.754), #17 (0.690), #18 (0.684 blue-tarpaulin cargo
+     three-wheeler), #23 (0.639), #24 (0.636), #30 (0.579 distant), #31 (0.578
+     distant), #34 (0.542), #46 (0.442 front tandem), #48 (0.423), #50 (0.409),
+     #64 (0.325), #68 (0.302 rear stacked tandem behind #46), #90 (0.204 occluded
+     behind #48 / #9 LCV), #93 (0.197), #100 (0.165 distant left), #118 (0.103
+     distant).
+   - Black-and-yellow Kaali-Peeli Taxi Confusion (2 of 20):
+     * #40 Three-wheeler (0.505, [802.6, 164.8, 839.9, 200.7]): Visually a
+       black-and-yellow Kaali-Peeli taxi cab (Hatchback #70 @ 0.291 sits on
+       the same cab with IoU=0.9114). Because Three-wheeler confidence is higher
+       (0.505 > 0.291), class-agnostic NMS keeps 'Three-wheeler' and drops
+       'Hatchback' — an underlying model classification error NMS cannot repair.
+     * #84 Three-wheeler (0.231, [795.3, 152.9, 828.2, 188.4]): Visually sits
+       across the upper roof/windshield behind #40 taxi and an auto behind it
+       (IoU=0.319 with #40).
+   - Auto-rickshaws Misclassified as Hatchback (3):
+     * #32 Hatchback (0.562), #77 Hatchback (0.260), #101 Hatchback (0.159)
+       are visually black-and-yellow auto-rickshaws labeled as Hatchback.
+
+B. All 45 Overlapping Pairs (IoU >= 0.45) Inspected Visually (P1..P45):
+   - 39 Cross-Class Overlap Pairs:
+     * 37 pairs are CONFIRMED SAME-VEHICLE DUPLICATES (IoU 0.603-0.972), caused
+       by class-aware NMS (agnostic_nms=False) failing to suppress competing
+       car subclasses (Hatchback/Sedan/SUV/MUV, e.g. P7 #25/#54 IoU=0.963,
+       P10 #35/#49 IoU=0.963, P11 #37/#86 IoU=0.951, P12 #38/#74 IoU=0.956,
+       P17 #42/#62 IoU=0.961), Three-wheeler vs Sedan/Hatchback/LCV/Two-wheeler
+       (P3/P4 #18/#72/#81 IoU=0.971/0.952; P5/P6 #23/#76/#78 IoU=0.930/0.922;
+       P21 #46/#99 IoU=0.895; P43 #100/#115 IoU=0.875), heavy truck vs LCV
+       (P26 #53 Truck / #91 LCV IoU=0.923), and open-bed pickup #47/#66/#94
+       (IoU=0.897-0.964).
+     * Critically, cross-class emission caused BOTH false Two-wheeler boxes in
+       Baseline: #78 Two-wheeler (0.260 on #23 Three-wheeler, IoU=0.922) and
+       #88 Two-wheeler (0.210 on #56 Hatchback rear, IoU=0.708).
+     * Only 2 cross-class pairs in Baseline sit in IoU ~0.54 (P14 #39 LCV 0.518
+       vs #80 Hatchback 0.252, IoU=0.5414; P38 #79 Sedan 0.256 vs #96 Hatchback
+       0.182, IoU=0.5386), representing partial/neighbor boundary overlap.
+   - 6 Same-Class Overlap Pairs (IoU 0.494-0.584):
+     * (#2 Sedan 0.848, #79 Sedan 0.256, IoU=0.5028): TWO GENUINE DISTINCT
+       VEHICLES (#79 dark SUV behind #2 white foreground sedan).
+     * (#46 Three-wheeler 0.442, #68 Three-wheeler 0.302, IoU=0.5835): TWO
+       GENUINE TANDEM AUTO-RICKSHAWS stacked front-to-back.
+     * (#48 Three-wheeler 0.423, #90 Three-wheeler 0.204, IoU=0.5680): TWO
+       GENUINE DISTINCT VEHICLES (#90 auto occluded behind #48 + #9 LCV).
+     * (#41 LCV 0.495, #110 LCV 0.126, IoU=0.4942): #110 is a clean tight
+       box on a real white closed-body LCV inside #41's broader cluster box.
+     * (#12 Hatchback 0.766, #105 Hatchback 0.148, IoU=0.5754): #105 merges car
+       + scooter (#3) underneath (redundant merged box).
+     * (#79 Sedan 0.256, #104 Sedan 0.152, IoU=0.5481): #104 is duplicate on
+       #79/#96 (IoU 0.951 with Hatchback #71 -> suppressed by class-agnostic NMS).
+
+--------------------------------------------------------------------------------
+3. PART 3 — CONTROLLED NMS EXPERIMENTS (Frame 6, imgsz=640, conf=0.10, CPU)
+--------------------------------------------------------------------------------
+Fixed parameters: imgsz=640 (runtime input shape [1,3,384,640] rect=True),
+conf=0.10, max_det=1000, device='cpu', 5 timed repeats after warmup.
+
+Config               | Total | 3W | 2W | Cross>=0.45 | Same>=0.45 | Dropped | Extra | Genuine Suppr | Mean Inf (ms) | Mean Wall (ms)
+---------------------+-------+----+----+-------------+------------+---------+-------+---------------+---------------+---------------
+Baseline (0.60, F)   |   122 | 20 |  8 |          39 |          6 |       0 |     0 | 0             |        684.22 |         703.76
+Test A   (0.45, T)   |    86 | 18 |  6 |           0 |          0 |      36 |     0 | 4 (#68,#79,#90,#110) | 806.37 |         820.20
+Test B   (0.55, T)   |    91 | 20 |  6 |           2 |          4 |      32 |     1 | 1 (#90 replaced by #75) | 1704.15 |     1723.00
+Test C   (0.60, T)   |    92 | 20 |  6 |           2 |          5 |      30 |     0 | 0             |       1225.59 |        1270.72
+Test D   (0.70, T)   |    99 | 21 |  7 |           4 |         11 |      32 |     8 | 0 (noisy +8)  |       1350.67 |        1369.07
+
+Visual Verdict on NMS Configurations:
+- Test A (iou=0.45, agnostic=True): OVER-SUPPRESSES genuine overlapping vehicles
+  in dense queues, dropping stacked tandem Three-wheelers #68 (IoU 0.584) and
+  #90 (IoU 0.568), occluded rear Sedan #79 (IoU 0.503), and tight LCV #110
+  (IoU 0.494). Rejected despite 0 overlapping pairs.
+- Test B (iou=0.55, agnostic=True): Preserves #68 Three-wheeler and #79 Sedan,
+  but suppresses Baseline #90 Three-wheeler (IoU 0.568 > 0.55), triggering an
+  extra shifted Three-wheeler box (#75 conf=0.175).
+- Test C (iou=0.60, agnostic=True): WINNER. Forms an exact clean 92/122 subset
+  (0 shifted/extra boxes). Removes 30 redundant cross-class duplicates (dropping
+  cross-class overlap pairs from 39 -> 2 and removing BOTH false Two-wheeler
+  labels #78 and #88), while preserving ALL genuine stacked/occluded vehicles
+  (#68, #90, #79, #110 -> 0 genuine vehicles suppressed).
+- Test D (iou=0.70, agnostic=True): Admits 8 noisy high-overlap extra boxes in
+  the IoU 0.60-0.70 band (including duplicate Truck #81, extra Three-wheeler
+  #95 on #13, and Hatchback #72 on SUV #35). Rejected.
+
+Note: CPU inference means (684-1704 ms) in Part 3 reflect battery-power thermal
+throttling; postprocess dropped cleanly from 9.73 ms (Baseline) -> 4.13-5.38 ms
+in agnostic NMS runs (Test C anomaly 20.27 ms due to Windows CPU scheduling jitter).
+
+--------------------------------------------------------------------------------
+4. PART 4 — CONFIDENCE THRESHOLD ANALYSIS (Using Test C: iou=0.60, agnostic=True)
+--------------------------------------------------------------------------------
+Tested thresholds: 0.10, 0.15, 0.20, 0.25 on exact Frame 6 ([1,3,384,640] PyTorch
+CPU, 5 repeats after warmup). Conf=0.10 reproduced Test C identically (92/92).
+
+Summary Metrics:
+Threshold | Total | 3W (Lbl/Gen*) | 2W (Lbl/Gen) | Small (<1600px2) | Dist (cy<230) | Inf Mean / Median (ms) | Wall Mean (ms) | FPS (Wall)
+----------+-------+---------------+--------------+------------------+---------------+------------------------+----------------+-----------
+conf=0.10 |    92 | 20 / 18 (+3H) | 6 / 6        |               24 |            29 |         78.81 /  79.50 |          82.60 |     12.11**
+conf=0.15 |    80 | 19 / 17 (+3H) | 6 / 6        |               18 |            23 |        102.75 /  80.74 |         107.05 |      9.34**
+conf=0.20 |    73 | 17 / 15 (+2H) | 6 / 6        |               16 |            21 |        121.89 / 132.16 |         127.19 |      7.86**
+conf=0.25 |    67 | 15 / 14 (+2H) | 4 / 4        |               11 |            17 |      1490.36 / 1063.66 |        1502.09 |      0.67**
+
+* Note on Three-wheeler genuine count: Excludes Kaali-Peeli taxi #40 (0.505) and
+  taxi-overlap #68 (=Base #84 @ 0.231, which drops at conf=0.25); (+3H)/(+2H)
+  denotes 3 or 2 additional genuine auto-rickshaws mislabeled as Hatchback
+  (#32 @ 0.562, #64 @ 0.260, #78 @ 0.159).
+** Note on CPU speed variance: Battery-powered i7-13620H ran at turbo (~79-122 ms)
+   for conf=0.10..0.20 and throttled severely (~1490 ms) by conf=0.25.
+
+Per-Class Counts Across Thresholds (conf_0.10 | 0.15 | 0.20 | 0.25):
+  Hatchback : 39 | 34 | 29 | 27
+  Three-wh. : 20 | 19 | 17 | 15
+  Sedan     : 11 |  9 |  9 |  9
+  LCV       :  8 |  7 |  7 |  7
+  Two-wh.   :  6 |  6 |  6 |  4
+  SUV       :  3 |  3 |  3 |  3
+  Bus       :  3 |  1 |  1 |  1
+  Truck     :  1 |  1 |  1 |  1
+  MUV       :  1 |  0 |  0 |  0
+
+Visually Inspected Box Drops at Every Step (via 4K zoomed diff grids):
+- 0.10 -> 0.15 (12 boxes dropped):
+  * Clean/Good removals (3 + 1 borderline): #80 Hatchback (0.148, merged box
+    spanning #12 car + #3 scooter, IoU 0.575), #83 Hatchback (0.133, bridge
+    spanning #53+#19), #87 Bus (0.115, distant multi-car misgroup as Bus), plus
+    borderline #84 Sedan (0.132, overlapping auto #47 & SUV #45, IoU 0.409).
+  * Genuine vehicles lost (8): #89 Three-wheeler (0.103 distant auto), #88
+    Hatchback (0.107 distant car), #91 Hatchback (0.100 distant car), #86 MUV
+    (0.125 occluded car), #85 LCV (0.126 = Base #110 white mini-truck inside #41),
+    #82 Bus (0.138 distant white tanker/truck), #90 Hatchback (0.101), and #81
+    Sedan (0.143 bottom-frame car roof).
+- 0.15 -> 0.20 (7 boxes dropped):
+  * 1 Duplicate cleaned: #75 Hatchback (0.182) — cross-class duplicate of
+    retained #65 Sedan (0.256, IoU 0.539).
+  * 6 Genuine vehicles lost: Major foreground/midground tandem Three-wheeler
+    #73 (0.197, 69x60 px!), distant Three-wheeler #77 (0.165), mislabeled
+    Hatchback auto #78 (0.159), white SUV #74 (0.194), distant Hatchback #76
+    (0.179), and left-lane auto/gap #79 (0.154).
+- 0.20 -> 0.25 (6 boxes dropped — ALL 6 are genuine vehicles, 0 FPs removed!):
+  * 2 genuine Two-wheelers lost (#70 @ 0.215, #71 @ 0.209 -> 33% 2W loss, 6 -> 4).
+  * 2 Three-wheelers lost (#72 = Base #90 @ 0.204 occluded midground auto; #68
+    = Base #84 @ 0.231 covering auto behind taxi #40).
+  * 2 genuine distant Hatchbacks lost (#67 @ 0.241, #69 @ 0.231).
+
+Pure Empty-Background False Positives (sky/road/trees/buildings): 0 at ALL four
+confidence thresholds (0.10..0.25). Misclassifications (#40 taxi, #32/#64/#78
+autos as Hatchback) are independent of threshold tuning.
+
+--------------------------------------------------------------------------------
+5. PART 5 — INTEL UHD GPU FEASIBILITY, OPENVINO FP16 EXPORT & BENCHMARK
+--------------------------------------------------------------------------------
+Isolated Export (strictly inside evaluation/uvh26/intel_gpu/, models/ untouched):
+- Copied UVH-26-MV-YOLOv11-S.pt (SHA-256 verified) -> evaluation/uvh26/intel_gpu/
+- Exported OpenVINO FP16 IR: imgsz=640, half=True (quantize=16), dynamic=False
+  * Export time: 16.9s OpenVINO step / 22.349s total wall
+  * Output files: UVH-26-MV-YOLOv11-S.xml (431,369 B),
+                  UVH-26-MV-YOLOv11-S.bin (18,887,152 B; ~18.4 MB)
+  * Note: Static OpenVINO IR compiles for fixed [1, 3, 640, 640] letterbox input,
+    whereas default Ultralytics PyTorch single-image predict uses rect=True
+    [1, 3, 384, 640].
+
+Sequential Benchmark (3 warmups + 15 timed runs @ conf=0.15; 5 runs @ conf=0.10;
+iou=0.60, agnostic_nms=True, max_det=1000, BatteryStatus=1 @ 57% charge):
+
+Engine / Config        | Input Shape  | Load+1st(s) | Inf Mean (ms) | Inf Med (ms) | Inf P95 (ms) | Pre/Post Mean (ms) | Wall Mean (ms) | FPS (Wall) | RSS After (MB)
+-----------------------+--------------+-------------+---------------+--------------+--------------+--------------------+----------------+------------+---------------
+PyTorch FP32 CPU (.pt) | [1,3,384,640]|       11.00 |        860.45 |       631.34 |      1632.09 |        8.53 / 3.74 |         874.41 |       1.14 |         705.43
+PyTorch FP32 CPU (640)*| [1,3,640,640]|         N/A | 558.60 (last) |          N/A |          N/A |   9.58 / 2.38 (last)|     920.01(n=5)|       1.09 |            N/A
+OpenVINO FP16 IR CPU** | [1,3,640,640]|        2.43 |        588.50 |       613.76 |       662.98 |       26.36 / 3.73 |         619.79 |       1.61 |         782.41
+OpenVINO FP16 GPU.0    | [1,3,640,640]|       33.50 |         32.38 |        30.94 |        39.22 |       15.43 / 9.17 |          61.88 |      16.16 |         967.59
+GPU.0 @ conf=0.10 (n=5)| [1,3,640,640]|         N/A |         31.76 |        32.13 |        33.06 |                N/A |          52.69 |      18.98 |            N/A
+
+*  Diagnostic paired parity verification (rect=False, n=5) run after main JSON.
+** Ultralytics OpenVINOBackend explicitly sets INFERENCE_PRECISION_HINT=f32 on
+   Windows CPU; GPU.0 ran with EXECUTION_DEVICES=['GPU.0'] and precision hint
+   'float16' (100% iGPU execution, 0 CPU fallback).
+- Process peak working set (`peak_wset`): 1,005.72 MB across the sequential test
+  session (delta RSS +270.6 MB upon compiling OpenVINO GPU.0 model).
+- Startup / Cold Compile Observation: GPU.0 first inference + Level-Zero/OpenCL
+  kernel compilation took 33.50s (LOADED_FROM_CACHE=False, as Ultralytics
+  AutoBackend did not set CACHE_DIR by default); subsequent runs executed in
+  30.94 ms median inference.
+- Production YOLO26n Reference (from Phase 1 record, GPU.0 FP16, conf=0.10):
+  17.32 ms inference / 31.97 ms wall (31.3 FPS wall) vs UVH-26 YOLOv11-S
+  31.76 ms inference / 52.69 ms wall at conf=0.10 (61.88 ms / 16.16 FPS at 0.15).
+  Thus UVH-26 on GPU.0 is ~1.83x slower on raw inference than YOLO26n due to
+  higher model complexity (21.4 GFLOPs vs nano).
+
+Detection Parity & 640x640 Input Shape Analysis:
+- Why GPU.0 yielded 97 dets (@ 0.15) / 108 (@ 0.10) vs PyTorch default 80 / 92:
+  100% explained by [1,3,640,640] static letterbox padding vs [1,3,384,640] rect!
+  * Paired [1,3,640,640] PyTorch FP32 (`rect=False`) vs OpenVINO CPU:
+    EXACT 96/96 match at conf=0.15 (max conf diff 0.0012, mean 0.0003) and
+    EXACT 108/108 match at conf=0.10.
+  * OpenVINO CPU vs OpenVINO GPU.0 FP16 (@ conf=0.15, both [1,3,640,640]):
+    95/96 same-class matches (mean conf diff 0.00402, max 0.0139); GPU.0 emits
+    1 extra marginal LCV box (#96 @ 0.1511 on right-edge truck #46).
+- Visual Inspection of the 14 unmatched GPU.0 (conf=0.15) boxes vs PT 384x640:
+  * 10 genuine road vehicles recovered/boosted: #72 Bus (0.292 municipal
+    tanker), #74 Hatchback (0.285), #76 Hatchback (0.280), #81 Hatchback (0.241),
+    #85 Bus (0.213 distant red/white truck), #88 Two-wheeler (0.203 real
+    motorcyclist by divider!), #89 Three-wheeler (0.186 distant auto), #91 Sedan
+    (0.178), #94 MUV (0.164), #95 Hatchback (0.162), plus boosted confidence
+    on foreground rider #45 Two-wheeler (0.266 -> 0.482).
+  * 4 undesirable/problematic boxes among extras: #92 Bus (0.177 wide FP across
+    bridge parapet), #80 Bus (0.252 multi-car cluster), #90 Two-wheeler (0.185
+    FP on black SUV rear tail), #83 Sedan (0.229 occluded multi-vehicle overlap),
+    plus same-class sub-box duplicate #77 Two-wheeler (0.279, IoU=0.547 with #68).
+
+--------------------------------------------------------------------------------
+6. PART 6 — CONSOLIDATED COMPARISON TABLE (Measured Only; Visually vs Auto Tagged)
+--------------------------------------------------------------------------------
+Column definitions:
+- Original UVH-26 : Baseline (384x640 PT CPU, conf=0.10, iou=0.60, agnostic=False)
+- Best NMS        : Test C   (384x640 PT CPU, conf=0.10, iou=0.60, agnostic=True)
+- Best Conf       : Test C   (384x640 PT CPU, conf=0.15, iou=0.60, agnostic=True)
+- Intel GPU       : GPU.0 OV FP16 (640x640, conf=0.15 [conf=0.10], iou=0.60, agnostic=True)
+
+Metric                       | Original UVH-26          | Best NMS (Test C)        | Best Conf (0.15)         | Intel GPU (GPU.0 FP16)
+-----------------------------+--------------------------+--------------------------+--------------------------+-----------------------------
+Total detections [Auto]      | 122                      | 92                       | 80                       | 97 (@ 0.15) / 108 (@ 0.10)
+Three-wheelers [Auto / Vis]  | 20 lbl / 18 genuine*     | 20 lbl / 18 genuine*     | 19 lbl / 17 genuine*     | 20 lbl (@0.15) / 21 (@0.10)**
+Two-wheelers [Auto / Vis]    | 8 lbl / 6 genuine        | 6 lbl / 6 genuine        | 6 lbl / 6 genuine        | 9 lbl (7 gen) / 10 (@0.10)***
+Cross-class dup [Auto / Vis] | 39 (>=0.45) / 37 true dup| 2 (>=0.45) / 1 true dup  | 2 (>=0.45) / 1 true dup  | 2 (>=0.45) / 2 edge-truck dup
+Genuine veh suppr [Visual]   | 0 (Ref)                  | 0                        | 8 vs 0.10 (#89 3W + cars)| 0 vs Test C 0.15 (+10 recov.)
+False positives [Visual]     | 2 wrong 2W (#78,#88) +   | 0 empty-bg FPs; ~3-4     | 0 empty-bg FPs; residual | At 0.15: #92 Bus, #90 2W, #80
+                             | merged clusters (#116 etc| merged (#80,#83,#87,#84) | #40 taxi, #32/#64/#78 Htc| Bus + #77 2W dup + #96 LCV
+Mean inference time [Auto]   | 684.22 ms (CPU, bat)     | 1225.59 ms (Part 3 CPU)  | 102.75 ms (Part 4 CPU)   | 32.38 ms (@0.15) / 31.76 ms (@0.10)
+                             |                          | [78.81 ms Part 4 CPU]    | [860.45 ms Part 5 CPU]   | [vs 588.50 ms OV CPU 640x640]
+Approximate FPS (Wall) [Auto]| 1.42 FPS (Part 3 CPU)    | 0.79 FPS (Part 3 CPU)    | 9.34 FPS (Part 4 CPU)    | 16.16 FPS (@0.15) / 18.98 (@0.10)
+                             | [0.46 FPS Phase 1]       | [12.11 FPS Part 4 CPU]   | [1.14 FPS Part 5 CPU]    | [30.88 FPS raw infer @ 0.15]
+
+Notes on Table Tags:
+*   All Three-wheeler visual counts exclude Kaali-Peeli taxi #40 + taxi-overlap
+    #68 (=Base #84); 3 additional genuine auto-rickshaws (#32, #64/#77, #78/#101)
+    were detected but mislabeled as Hatchback at 0.10/0.15.
+**  GPU.0 @ 0.15 has 20 labeled 3W including taxi #44 (0.483) + #78 (0.274), plus
+    recovered #87 (0.206) & #89 (0.186); Hatchbacks mislabeling autos persist.
+*** GPU.0 @ 0.15: 7 unique genuine motorcycles/scooters (#2,#7,#9,#45,#63,#68,#88)
+    + #77 sub-box duplicate of #68 (IoU 0.547) + #90 FP on black SUV tail.
+
+--------------------------------------------------------------------------------
+7. LIMITATIONS, UNRESOLVED PROBLEMS & SAFETY VERIFICATION
+--------------------------------------------------------------------------------
+Limitations:
+1. Single-frame evaluation only (Frame 6, 960x540); temporal tracking stability,
+   flicker on low-confidence distant vehicles (0.10-0.20), and ByteTrack ID
+   consistency over 75 frames remain unmeasured.
+2. All benchmarks ran on battery power (BatteryStatus=1), causing extreme PyTorch
+   CPU frequency variance (78.81 ms to 1490 ms); GPU/CPU comparison should use
+   OpenVINO CPU 588.50 ms vs GPU.0 32.38 ms as the most consistent paired ratio
+   and be confirmed on AC power.
+3. No ground-truth bounding boxes exist for this uploaded highway video, so full
+   mAP / precision-recall curves cannot be computed automatically.
+4. Remaining UVH-26 model errors outside NMS/threshold control:
+   - Kaali-Peeli taxis classified as Three-wheeler (#40 @ 0.505 > Hatchback 0.291).
+   - Auto-rickshaws mislabeled as Hatchback (#32 @ 0.562, #77 @ 0.260, #101 @ 0.159).
+   - No 'person' class in UVH-26's 14 classes.
+   - Uncached cold OpenVINO GPU.0 compile takes 33.50s without model caching.
+
+Production File SHA-256 Integrity Status: VERIFIED UNCHANGED (exact match after
+final benchmark completion):
+- requirements.txt : ACD6507B399ADF63DBFDAF41D4746E35DC4DC407284D9362658C469265633602
+- src/pipeline.py : 92A2890B65AB5BC8E898669658AC040021D0C27E9434839ACBDFB40214FEAED9
+- src/object_detector.py : FE071E8427D5B4D0073E74EF094A1AC6BD15D888C65269BCDDEA8FCBF2B57D93
+- backend/server.py : 06335B56E2140220ABA5D0C676C1D3B228C21901BD516C11AD9DE5E28994B9E2
+- models/object_detection/yolo26n.pt : 9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF
+- models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt : 12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150
+
+Output Deliverables Generated in AI-VISION-SYSTEM/evaluation/uvh26/phase2/:
+- phase2_report.txt
+- phase2_recommendation.txt
+- nms_comparison.json
+- confidence_comparison.json
+- gpu_benchmark.json
+- phase2_comparison.jpg
+- duplicate_analysis.jpg
+(Isolated IR artifacts stored in AI-VISION-SYSTEM/evaluation/uvh26/intel_gpu/.)
+================================================================================

@@ -1,0 +1,884 @@
+{
+  "gt_summary": {
+    "annotated_frames": 10,
+    "total_objects": 314,
+    "per_class_counts": {
+      "Bus": 14,
+      "Sedan": 13,
+      "Two-wheeler": 81,
+      "Hatchback": 78,
+      "MUV": 13,
+      "Truck": 8,
+      "LCV": 9,
+      "Three-wheeler": 87,
+      "SUV": 5,
+      "Van": 4,
+      "tempo-traveller": 1,
+      "bicycle": 1
+    }
+  },
+  "conf010_raw_exact": {
+    "mode": "exact",
+    "use_d4": false,
+    "annotated_frames": 10,
+    "total_gt_objects": 314,
+    "overall_micro": {
+      "tp": 225,
+      "fp": 62,
+      "fn": 89,
+      "precision": 0.784,
+      "recall": 0.7166,
+      "f1": 0.7488,
+      "mAP50": 0.5325,
+      "mAP50_95": 0.5319
+    },
+    "class_agnostic_localization_iou50": {
+      "tp": 257,
+      "fp": 30,
+      "fn": 57,
+      "precision": 0.8955,
+      "recall": 0.8185
+    },
+    "distant_vehicles_lt_32sq_iou45": {
+      "total_distant_gt": 107,
+      "class_matched_recalled": 70,
+      "class_matched_recall": 0.6542,
+      "any_vehicle_localized": 76,
+      "any_vehicle_recall": 0.7103
+    },
+    "per_class": {
+      "Bus": {
+        "gt_count": 14,
+        "pred_count": 17,
+        "tp_50": 12,
+        "fp_50": 5,
+        "fn_50": 2,
+        "precision": 0.7059,
+        "recall": 0.8571,
+        "f1": 0.7742,
+        "ap50": 0.8002,
+        "ap50_95": 0.8002
+      },
+      "Hatchback": {
+        "gt_count": 78,
+        "pred_count": 53,
+        "tp_50": 40,
+        "fp_50": 13,
+        "fn_50": 38,
+        "precision": 0.7547,
+        "recall": 0.5128,
+        "f1": 0.6107,
+        "ap50": 0.4045,
+        "ap50_95": 0.4045
+      },
+      "LCV": {
+        "gt_count": 9,
+        "pred_count": 11,
+        "tp_50": 8,
+        "fp_50": 3,
+        "fn_50": 1,
+        "precision": 0.7273,
+        "recall": 0.8889,
+        "f1": 0.8,
+        "ap50": 0.7901,
+        "ap50_95": 0.7901
+      },
+      "MUV": {
+        "gt_count": 13,
+        "pred_count": 7,
+        "tp_50": 5,
+        "fp_50": 2,
+        "fn_50": 8,
+        "precision": 0.7143,
+        "recall": 0.3846,
+        "f1": 0.5,
+        "ap50": 0.3846,
+        "ap50_95": 0.3846
+      },
+      "SUV": {
+        "gt_count": 5,
+        "pred_count": 8,
+        "tp_50": 1,
+        "fp_50": 7,
+        "fn_50": 4,
+        "precision": 0.125,
+        "recall": 0.2,
+        "f1": 0.1538,
+        "ap50": 0.0286,
+        "ap50_95": 0.0286
+      },
+      "Sedan": {
+        "gt_count": 13,
+        "pred_count": 10,
+        "tp_50": 6,
+        "fp_50": 4,
+        "fn_50": 7,
+        "precision": 0.6,
+        "recall": 0.4615,
+        "f1": 0.5217,
+        "ap50": 0.4231,
+        "ap50_95": 0.4231
+      },
+      "Three-wheeler": {
+        "gt_count": 87,
+        "pred_count": 79,
+        "tp_50": 72,
+        "fp_50": 7,
+        "fn_50": 15,
+        "precision": 0.9114,
+        "recall": 0.8276,
+        "f1": 0.8675,
+        "ap50": 0.8144,
+        "ap50_95": 0.8144
+      },
+      "Truck": {
+        "gt_count": 8,
+        "pred_count": 7,
+        "tp_50": 2,
+        "fp_50": 5,
+        "fn_50": 6,
+        "precision": 0.2857,
+        "recall": 0.25,
+        "f1": 0.2667,
+        "ap50": 0.25,
+        "ap50_95": 0.25
+      },
+      "Two-wheeler": {
+        "gt_count": 81,
+        "pred_count": 90,
+        "tp_50": 76,
+        "fp_50": 14,
+        "fn_50": 5,
+        "precision": 0.8444,
+        "recall": 0.9383,
+        "f1": 0.8889,
+        "ap50": 0.9115,
+        "ap50_95": 0.904
+      },
+      "Van": {
+        "gt_count": 4,
+        "pred_count": 1,
+        "tp_50": 1,
+        "fp_50": 0,
+        "fn_50": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "ap50": 0.25,
+        "ap50_95": 0.25
+      },
+      "bicycle": {
+        "gt_count": 1,
+        "pred_count": 1,
+        "tp_50": 1,
+        "fp_50": 0,
+        "fn_50": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "ap50": 1.0,
+        "ap50_95": 1.0
+      },
+      "tempo-traveller": {
+        "gt_count": 1,
+        "pred_count": 3,
+        "tp_50": 1,
+        "fp_50": 2,
+        "fn_50": 0,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "ap50": 0.3333,
+        "ap50_95": 0.3333
+      }
+    }
+  },
+  "conf010_d4_exact": {
+    "mode": "exact",
+    "use_d4": true,
+    "annotated_frames": 10,
+    "total_gt_objects": 314,
+    "overall_micro": {
+      "tp": 225,
+      "fp": 58,
+      "fn": 89,
+      "precision": 0.7951,
+      "recall": 0.7166,
+      "f1": 0.7538,
+      "mAP50": 0.5332,
+      "mAP50_95": 0.5326
+    },
+    "class_agnostic_localization_iou50": {
+      "tp": 257,
+      "fp": 26,
+      "fn": 57,
+      "precision": 0.9081,
+      "recall": 0.8185
+    },
+    "distant_vehicles_lt_32sq_iou45": {
+      "total_distant_gt": 107,
+      "class_matched_recalled": 70,
+      "class_matched_recall": 0.6542,
+      "any_vehicle_localized": 76,
+      "any_vehicle_recall": 0.7103
+    },
+    "per_class": {
+      "Bus": {
+        "gt_count": 14,
+        "pred_count": 17,
+        "tp_50": 12,
+        "fp_50": 5,
+        "fn_50": 2,
+        "precision": 0.7059,
+        "recall": 0.8571,
+        "f1": 0.7742,
+        "ap50": 0.8002,
+        "ap50_95": 0.8002
+      },
+      "Hatchback": {
+        "gt_count": 78,
+        "pred_count": 52,
+        "tp_50": 40,
+        "fp_50": 12,
+        "fn_50": 38,
+        "precision": 0.7692,
+        "recall": 0.5128,
+        "f1": 0.6154,
+        "ap50": 0.4076,
+        "ap50_95": 0.4076
+      },
+      "LCV": {
+        "gt_count": 9,
+        "pred_count": 10,
+        "tp_50": 8,
+        "fp_50": 2,
+        "fn_50": 1,
+        "precision": 0.8,
+        "recall": 0.8889,
+        "f1": 0.8421,
+        "ap50": 0.7901,
+        "ap50_95": 0.7901
+      },
+      "MUV": {
+        "gt_count": 13,
+        "pred_count": 7,
+        "tp_50": 5,
+        "fp_50": 2,
+        "fn_50": 8,
+        "precision": 0.7143,
+        "recall": 0.3846,
+        "f1": 0.5,
+        "ap50": 0.3846,
+        "ap50_95": 0.3846
+      },
+      "SUV": {
+        "gt_count": 5,
+        "pred_count": 7,
+        "tp_50": 1,
+        "fp_50": 6,
+        "fn_50": 4,
+        "precision": 0.1429,
+        "recall": 0.2,
+        "f1": 0.1667,
+        "ap50": 0.0333,
+        "ap50_95": 0.0333
+      },
+      "Sedan": {
+        "gt_count": 13,
+        "pred_count": 9,
+        "tp_50": 6,
+        "fp_50": 3,
+        "fn_50": 7,
+        "precision": 0.6667,
+        "recall": 0.4615,
+        "f1": 0.5455,
+        "ap50": 0.4231,
+        "ap50_95": 0.4231
+      },
+      "Three-wheeler": {
+        "gt_count": 87,
+        "pred_count": 79,
+        "tp_50": 72,
+        "fp_50": 7,
+        "fn_50": 15,
+        "precision": 0.9114,
+        "recall": 0.8276,
+        "f1": 0.8675,
+        "ap50": 0.8144,
+        "ap50_95": 0.8144
+      },
+      "Truck": {
+        "gt_count": 8,
+        "pred_count": 7,
+        "tp_50": 2,
+        "fp_50": 5,
+        "fn_50": 6,
+        "precision": 0.2857,
+        "recall": 0.25,
+        "f1": 0.2667,
+        "ap50": 0.25,
+        "ap50_95": 0.25
+      },
+      "Two-wheeler": {
+        "gt_count": 81,
+        "pred_count": 90,
+        "tp_50": 76,
+        "fp_50": 14,
+        "fn_50": 5,
+        "precision": 0.8444,
+        "recall": 0.9383,
+        "f1": 0.8889,
+        "ap50": 0.9115,
+        "ap50_95": 0.904
+      },
+      "Van": {
+        "gt_count": 4,
+        "pred_count": 1,
+        "tp_50": 1,
+        "fp_50": 0,
+        "fn_50": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "ap50": 0.25,
+        "ap50_95": 0.25
+      },
+      "bicycle": {
+        "gt_count": 1,
+        "pred_count": 1,
+        "tp_50": 1,
+        "fp_50": 0,
+        "fn_50": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "ap50": 1.0,
+        "ap50_95": 1.0
+      },
+      "tempo-traveller": {
+        "gt_count": 1,
+        "pred_count": 3,
+        "tp_50": 1,
+        "fp_50": 2,
+        "fn_50": 0,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "ap50": 0.3333,
+        "ap50_95": 0.3333
+      }
+    }
+  },
+  "conf015_raw_exact": {
+    "mode": "exact",
+    "use_d4": false,
+    "annotated_frames": 10,
+    "total_gt_objects": 314,
+    "overall_micro": {
+      "tp": 205,
+      "fp": 53,
+      "fn": 109,
+      "precision": 0.7946,
+      "recall": 0.6529,
+      "f1": 0.7168,
+      "mAP50": 0.5116,
+      "mAP50_95": 0.5116
+    },
+    "class_agnostic_localization_iou50": {
+      "tp": 234,
+      "fp": 24,
+      "fn": 80,
+      "precision": 0.907,
+      "recall": 0.7452
+    },
+    "distant_vehicles_lt_32sq_iou45": {
+      "total_distant_gt": 107,
+      "class_matched_recalled": 59,
+      "class_matched_recall": 0.5514,
+      "any_vehicle_localized": 63,
+      "any_vehicle_recall": 0.5888
+    },
+    "per_class": {
+      "Bus": {
+        "gt_count": 14,
+        "pred_count": 15,
+        "tp_50": 11,
+        "fp_50": 4,
+        "fn_50": 3,
+        "precision": 0.7333,
+        "recall": 0.7857,
+        "f1": 0.7586,
+        "ap50": 0.7466,
+        "ap50_95": 0.7466
+      },
+      "Hatchback": {
+        "gt_count": 78,
+        "pred_count": 46,
+        "tp_50": 34,
+        "fp_50": 12,
+        "fn_50": 44,
+        "precision": 0.7391,
+        "recall": 0.4359,
+        "f1": 0.5484,
+        "ap50": 0.3451,
+        "ap50_95": 0.3451
+      },
+      "LCV": {
+        "gt_count": 9,
+        "pred_count": 10,
+        "tp_50": 8,
+        "fp_50": 2,
+        "fn_50": 1,
+        "precision": 0.8,
+        "recall": 0.8889,
+        "f1": 0.8421,
+        "ap50": 0.7901,
+        "ap50_95": 0.7901
+      },
+      "MUV": {
+        "gt_count": 13,
+        "pred_count": 7,
+        "tp_50": 5,
+        "fp_50": 2,
+        "fn_50": 8,
+        "precision": 0.7143,
+        "recall": 0.3846,
+        "f1": 0.5,
+        "ap50": 0.3846,
+        "ap50_95": 0.3846
+      },
+      "SUV": {
+        "gt_count": 5,
+        "pred_count": 8,
+        "tp_50": 1,
+        "fp_50": 7,
+        "fn_50": 4,
+        "precision": 0.125,
+        "recall": 0.2,
+        "f1": 0.1538,
+        "ap50": 0.0286,
+        "ap50_95": 0.0286
+      },
+      "Sedan": {
+        "gt_count": 13,
+        "pred_count": 10,
+        "tp_50": 6,
+        "fp_50": 4,
+        "fn_50": 7,
+        "precision": 0.6,
+        "recall": 0.4615,
+        "f1": 0.5217,
+        "ap50": 0.4231,
+        "ap50_95": 0.4231
+      },
+      "Three-wheeler": {
+        "gt_count": 87,
+        "pred_count": 69,
+        "tp_50": 64,
+        "fp_50": 5,
+        "fn_50": 23,
+        "precision": 0.9275,
+        "recall": 0.7356,
+        "f1": 0.8205,
+        "ap50": 0.7294,
+        "ap50_95": 0.7294
+      },
+      "Truck": {
+        "gt_count": 8,
+        "pred_count": 7,
+        "tp_50": 2,
+        "fp_50": 5,
+        "fn_50": 6,
+        "precision": 0.2857,
+        "recall": 0.25,
+        "f1": 0.2667,
+        "ap50": 0.25,
+        "ap50_95": 0.25
+      },
+      "Two-wheeler": {
+        "gt_count": 81,
+        "pred_count": 81,
+        "tp_50": 71,
+        "fp_50": 10,
+        "fn_50": 10,
+        "precision": 0.8765,
+        "recall": 0.8765,
+        "f1": 0.8765,
+        "ap50": 0.8587,
+        "ap50_95": 0.8587
+      },
+      "Van": {
+        "gt_count": 4,
+        "pred_count": 1,
+        "tp_50": 1,
+        "fp_50": 0,
+        "fn_50": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "ap50": 0.25,
+        "ap50_95": 0.25
+      },
+      "bicycle": {
+        "gt_count": 1,
+        "pred_count": 1,
+        "tp_50": 1,
+        "fp_50": 0,
+        "fn_50": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "ap50": 1.0,
+        "ap50_95": 1.0
+      },
+      "tempo-traveller": {
+        "gt_count": 1,
+        "pred_count": 3,
+        "tp_50": 1,
+        "fp_50": 2,
+        "fn_50": 0,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "ap50": 0.3333,
+        "ap50_95": 0.3333
+      }
+    }
+  },
+  "conf015_d4_exact": {
+    "mode": "exact",
+    "use_d4": true,
+    "annotated_frames": 10,
+    "total_gt_objects": 314,
+    "overall_micro": {
+      "tp": 205,
+      "fp": 50,
+      "fn": 109,
+      "precision": 0.8039,
+      "recall": 0.6529,
+      "f1": 0.7206,
+      "mAP50": 0.512,
+      "mAP50_95": 0.512
+    },
+    "class_agnostic_localization_iou50": {
+      "tp": 234,
+      "fp": 21,
+      "fn": 80,
+      "precision": 0.9176,
+      "recall": 0.7452
+    },
+    "distant_vehicles_lt_32sq_iou45": {
+      "total_distant_gt": 107,
+      "class_matched_recalled": 59,
+      "class_matched_recall": 0.5514,
+      "any_vehicle_localized": 63,
+      "any_vehicle_recall": 0.5888
+    },
+    "per_class": {
+      "Bus": {
+        "gt_count": 14,
+        "pred_count": 15,
+        "tp_50": 11,
+        "fp_50": 4,
+        "fn_50": 3,
+        "precision": 0.7333,
+        "recall": 0.7857,
+        "f1": 0.7586,
+        "ap50": 0.7466,
+        "ap50_95": 0.7466
+      },
+      "Hatchback": {
+        "gt_count": 78,
+        "pred_count": 46,
+        "tp_50": 34,
+        "fp_50": 12,
+        "fn_50": 44,
+        "precision": 0.7391,
+        "recall": 0.4359,
+        "f1": 0.5484,
+        "ap50": 0.3451,
+        "ap50_95": 0.3451
+      },
+      "LCV": {
+        "gt_count": 9,
+        "pred_count": 9,
+        "tp_50": 8,
+        "fp_50": 1,
+        "fn_50": 1,
+        "precision": 0.8889,
+        "recall": 0.8889,
+        "f1": 0.8889,
+        "ap50": 0.7901,
+        "ap50_95": 0.7901
+      },
+      "MUV": {
+        "gt_count": 13,
+        "pred_count": 7,
+        "tp_50": 5,
+        "fp_50": 2,
+        "fn_50": 8,
+        "precision": 0.7143,
+        "recall": 0.3846,
+        "f1": 0.5,
+        "ap50": 0.3846,
+        "ap50_95": 0.3846
+      },
+      "SUV": {
+        "gt_count": 5,
+        "pred_count": 7,
+        "tp_50": 1,
+        "fp_50": 6,
+        "fn_50": 4,
+        "precision": 0.1429,
+        "recall": 0.2,
+        "f1": 0.1667,
+        "ap50": 0.0333,
+        "ap50_95": 0.0333
+      },
+      "Sedan": {
+        "gt_count": 13,
+        "pred_count": 9,
+        "tp_50": 6,
+        "fp_50": 3,
+        "fn_50": 7,
+        "precision": 0.6667,
+        "recall": 0.4615,
+        "f1": 0.5455,
+        "ap50": 0.4231,
+        "ap50_95": 0.4231
+      },
+      "Three-wheeler": {
+        "gt_count": 87,
+        "pred_count": 69,
+        "tp_50": 64,
+        "fp_50": 5,
+        "fn_50": 23,
+        "precision": 0.9275,
+        "recall": 0.7356,
+        "f1": 0.8205,
+        "ap50": 0.7294,
+        "ap50_95": 0.7294
+      },
+      "Truck": {
+        "gt_count": 8,
+        "pred_count": 7,
+        "tp_50": 2,
+        "fp_50": 5,
+        "fn_50": 6,
+        "precision": 0.2857,
+        "recall": 0.25,
+        "f1": 0.2667,
+        "ap50": 0.25,
+        "ap50_95": 0.25
+      },
+      "Two-wheeler": {
+        "gt_count": 81,
+        "pred_count": 81,
+        "tp_50": 71,
+        "fp_50": 10,
+        "fn_50": 10,
+        "precision": 0.8765,
+        "recall": 0.8765,
+        "f1": 0.8765,
+        "ap50": 0.8587,
+        "ap50_95": 0.8587
+      },
+      "Van": {
+        "gt_count": 4,
+        "pred_count": 1,
+        "tp_50": 1,
+        "fp_50": 0,
+        "fn_50": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "ap50": 0.25,
+        "ap50_95": 0.25
+      },
+      "bicycle": {
+        "gt_count": 1,
+        "pred_count": 1,
+        "tp_50": 1,
+        "fp_50": 0,
+        "fn_50": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "ap50": 1.0,
+        "ap50_95": 1.0
+      },
+      "tempo-traveller": {
+        "gt_count": 1,
+        "pred_count": 3,
+        "tp_50": 1,
+        "fp_50": 2,
+        "fn_50": 0,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "ap50": 0.3333,
+        "ap50_95": 0.3333
+      }
+    }
+  },
+  "conf010_d4_coarse": {
+    "mode": "coarse",
+    "use_d4": true,
+    "annotated_frames": 10,
+    "total_gt_objects": 314,
+    "overall_micro": {
+      "tp": 249,
+      "fp": 34,
+      "fn": 65,
+      "precision": 0.8799,
+      "recall": 0.793,
+      "f1": 0.8342,
+      "mAP50": 0.7929,
+      "mAP50_95": 0.7838
+    },
+    "class_agnostic_localization_iou50": {
+      "tp": 257,
+      "fp": 26,
+      "fn": 57,
+      "precision": 0.9081,
+      "recall": 0.8185
+    },
+    "distant_vehicles_lt_32sq_iou45": {
+      "total_distant_gt": 107,
+      "class_matched_recalled": 73,
+      "class_matched_recall": 0.6822,
+      "any_vehicle_localized": 76,
+      "any_vehicle_recall": 0.7103
+    },
+    "per_class": {
+      "4W_Car": {
+        "gt_count": 113,
+        "pred_count": 76,
+        "tp_50": 72,
+        "fp_50": 4,
+        "fn_50": 41,
+        "precision": 0.9474,
+        "recall": 0.6372,
+        "f1": 0.7619,
+        "ap50": 0.6153,
+        "ap50_95": 0.5861
+      },
+      "Heavy_Commercial": {
+        "gt_count": 32,
+        "pred_count": 37,
+        "tp_50": 28,
+        "fp_50": 9,
+        "fn_50": 4,
+        "precision": 0.7568,
+        "recall": 0.875,
+        "f1": 0.8116,
+        "ap50": 0.8291,
+        "ap50_95": 0.8291
+      },
+      "Three-wheeler": {
+        "gt_count": 87,
+        "pred_count": 79,
+        "tp_50": 72,
+        "fp_50": 7,
+        "fn_50": 15,
+        "precision": 0.9114,
+        "recall": 0.8276,
+        "f1": 0.8675,
+        "ap50": 0.8144,
+        "ap50_95": 0.8144
+      },
+      "Two-wheeler": {
+        "gt_count": 82,
+        "pred_count": 91,
+        "tp_50": 77,
+        "fp_50": 14,
+        "fn_50": 5,
+        "precision": 0.8462,
+        "recall": 0.939,
+        "f1": 0.8902,
+        "ap50": 0.9129,
+        "ap50_95": 0.9056
+      }
+    }
+  },
+  "conf015_d4_coarse": {
+    "mode": "coarse",
+    "use_d4": true,
+    "annotated_frames": 10,
+    "total_gt_objects": 314,
+    "overall_micro": {
+      "tp": 229,
+      "fp": 26,
+      "fn": 85,
+      "precision": 0.898,
+      "recall": 0.7293,
+      "f1": 0.8049,
+      "mAP50": 0.7398,
+      "mAP50_95": 0.7328
+    },
+    "class_agnostic_localization_iou50": {
+      "tp": 234,
+      "fp": 21,
+      "fn": 80,
+      "precision": 0.9176,
+      "recall": 0.7452
+    },
+    "distant_vehicles_lt_32sq_iou45": {
+      "total_distant_gt": 107,
+      "class_matched_recalled": 62,
+      "class_matched_recall": 0.5794,
+      "any_vehicle_localized": 63,
+      "any_vehicle_recall": 0.5888
+    },
+    "per_class": {
+      "4W_Car": {
+        "gt_count": 113,
+        "pred_count": 70,
+        "tp_50": 66,
+        "fp_50": 4,
+        "fn_50": 47,
+        "precision": 0.9429,
+        "recall": 0.5841,
+        "f1": 0.7213,
+        "ap50": 0.5649,
+        "ap50_95": 0.537
+      },
+      "Heavy_Commercial": {
+        "gt_count": 32,
+        "pred_count": 34,
+        "tp_50": 27,
+        "fp_50": 7,
+        "fn_50": 5,
+        "precision": 0.7941,
+        "recall": 0.8438,
+        "f1": 0.8182,
+        "ap50": 0.8041,
+        "ap50_95": 0.8041
+      },
+      "Three-wheeler": {
+        "gt_count": 87,
+        "pred_count": 69,
+        "tp_50": 64,
+        "fp_50": 5,
+        "fn_50": 23,
+        "precision": 0.9275,
+        "recall": 0.7356,
+        "f1": 0.8205,
+        "ap50": 0.7294,
+        "ap50_95": 0.7294
+      },
+      "Two-wheeler": {
+        "gt_count": 82,
+        "pred_count": 82,
+        "tp_50": 72,
+        "fp_50": 10,
+        "fn_50": 10,
+        "precision": 0.878,
+        "recall": 0.878,
+        "f1": 0.878,
+        "ap50": 0.8607,
+        "ap50_95": 0.8607
+      }
+    }
+  }
+}

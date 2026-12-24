@@ -1,0 +1,54 @@
+{
+  "power": {
+    "battery_status": 2,
+    "charge_pct": 62
+  },
+  "ocr_75_paired": {
+    "c0_rounds_ms": [
+      4700.44,
+      4566.89,
+      4948.53,
+      4813.05
+    ],
+    "c1_rounds_ms": [
+      3440.56,
+      3572.93,
+      3608.36,
+      3504.73
+    ],
+    "c0_median_ms": 4756.74,
+    "c1_median_ms": 3538.83,
+    "c0_mean_ms": 4757.23,
+    "c1_mean_ms": 3531.64
+  },
+  "video_paired": {
+    "c0_runs": [
+      {
+        "fps": 5.22,
+        "frame_ms": 180.9,
+        "ocr_ms": 29.24,
+        "ocr_calls": 49
+      },
+      {
+        "fps": 6.44,
+        "frame_ms": 143.35,
+        "ocr_ms": 25.42,
+        "ocr_calls": 49
+      }
+    ],
+    "c1_runs": [
+      {
+        "fps": 5.85,
+        "frame_ms": 158.74,
+        "ocr_ms": 15.8,
+        "ocr_calls": 31
+      },
+      {
+        "fps": 6.35,
+        "frame_ms": 146.96,
+        "ocr_ms": 16.98,
+        "ocr_calls": 31
+      }
+    ]
+  }
+}

@@ -1,0 +1,6057 @@
+{
+  "baseline_conf010_iou060": {
+    "iou_threshold_geometry": 0.5,
+    "class_names": [
+      "Hatchback",
+      "Sedan",
+      "SUV",
+      "MUV",
+      "Bus",
+      "Truck",
+      "Three-wheeler",
+      "Two-wheeler",
+      "LCV",
+      "Mini-bus",
+      "tempo-traveller",
+      "bicycle",
+      "Van",
+      "Others"
+    ],
+    "matrix_14x14_rows_true_cols_pred": [
+      [
+        60,
+        17,
+        2,
+        2,
+        1,
+        1,
+        6,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        14,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        10,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        5,
+        5,
+        19,
+        0,
+        1,
+        2,
+        0,
+        2,
+        0,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        17,
+        1,
+        0,
+        0,
+        4,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        12,
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        1,
+        6,
+        149,
+        7,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        168,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      [
+        15,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "missed_fn_per_true_class": {
+      "Hatchback": 152,
+      "Sedan": 22,
+      "SUV": 17,
+      "MUV": 10,
+      "Bus": 7,
+      "Truck": 16,
+      "Three-wheeler": 145,
+      "Two-wheeler": 177,
+      "LCV": 55,
+      "Mini-bus": 3,
+      "tempo-traveller": 0,
+      "bicycle": 15,
+      "Van": 9,
+      "Others": 0
+    },
+    "unmatched_fp_breakdown_per_pred_class": {
+      "Hatchback": {
+        "total_unmatched": 98,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 45,
+        "confounder_overlap": 0,
+        "background_other": 53
+      },
+      "Sedan": {
+        "total_unmatched": 18,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 15,
+        "confounder_overlap": 0,
+        "background_other": 3
+      },
+      "SUV": {
+        "total_unmatched": 15,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 15,
+        "confounder_overlap": 0,
+        "background_other": 0
+      },
+      "MUV": {
+        "total_unmatched": 5,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 3,
+        "confounder_overlap": 0,
+        "background_other": 2
+      },
+      "Bus": {
+        "total_unmatched": 34,
+        "ignored_region": 1,
+        "duplicate_on_matched_gt_iou_ge_030": 18,
+        "confounder_overlap": 0,
+        "background_other": 15
+      },
+      "Truck": {
+        "total_unmatched": 35,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 30,
+        "confounder_overlap": 0,
+        "background_other": 5
+      },
+      "Three-wheeler": {
+        "total_unmatched": 164,
+        "ignored_region": 2,
+        "duplicate_on_matched_gt_iou_ge_030": 95,
+        "confounder_overlap": 6,
+        "background_other": 61
+      },
+      "Two-wheeler": {
+        "total_unmatched": 203,
+        "ignored_region": 3,
+        "duplicate_on_matched_gt_iou_ge_030": 73,
+        "confounder_overlap": 19,
+        "background_other": 108
+      },
+      "LCV": {
+        "total_unmatched": 33,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 22,
+        "confounder_overlap": 0,
+        "background_other": 11
+      },
+      "Mini-bus": {
+        "total_unmatched": 0,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 0,
+        "confounder_overlap": 0,
+        "background_other": 0
+      },
+      "tempo-traveller": {
+        "total_unmatched": 1,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 1,
+        "confounder_overlap": 0,
+        "background_other": 0
+      },
+      "bicycle": {
+        "total_unmatched": 0,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 0,
+        "confounder_overlap": 0,
+        "background_other": 0
+      },
+      "Van": {
+        "total_unmatched": 2,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 2,
+        "confounder_overlap": 0,
+        "background_other": 0
+      },
+      "Others": {
+        "total_unmatched": 0,
+        "ignored_region": 0,
+        "duplicate_on_matched_gt_iou_ge_030": 0,
+        "confounder_overlap": 0,
+        "background_other": 0
+      }
+    },
+    "summary": {
+      "total_geometry_matched_gts": 657,
+      "exact_class_correct": 469,
+      "class_confused_on_matched_geometry": 188,
+      "classification_accuracy_given_localized": 0.7139,
+      "coarse_accuracy_given_localized": 0.9224,
+      "cross_group_class_errors": 51,
+      "within_group_class_errors": 137,
+      "total_completely_missed_fn": 628
+    },
+    "top_confusion_pairs": [
+      {
+        "true_class": "Hatchback",
+        "predicted_class": "Sedan",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 17,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0030",
+            "annotation_id": "V1_F0030_A024",
+            "confidence": 0.846191,
+            "iou": 0.6851,
+            "gt_bbox": [
+              558.0,
+              428.0,
+              666.0,
+              528.0
+            ],
+            "pred_bbox": [
+              556.69,
+              405.75,
+              664.31,
+              513.75
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0120",
+            "annotation_id": "V1_F0120_A024",
+            "confidence": 0.443604,
+            "iou": 0.5564,
+            "gt_bbox": [
+              546.0,
+              404.0,
+              626.0,
+              492.0
+            ],
+            "pred_bbox": [
+              556.12,
+              391.31,
+              649.88,
+              499.69
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0195",
+            "annotation_id": "V1_F0195_A011",
+            "confidence": 0.785645,
+            "iou": 0.6775,
+            "gt_bbox": [
+              128.0,
+              324.0,
+              188.0,
+              376.0
+            ],
+            "pred_bbox": [
+              133.88,
+              325.5,
+              199.69,
+              371.25
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0300",
+            "annotation_id": "V1_F0300_A021",
+            "confidence": 0.776855,
+            "iou": 0.5333,
+            "gt_bbox": [
+              346.0,
+              310.0,
+              384.0,
+              360.0
+            ],
+            "pred_bbox": [
+              352.88,
+              315.19,
+              398.62,
+              361.31
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0360",
+            "annotation_id": "V1_F0360_A020",
+            "confidence": 0.669434,
+            "iou": 0.7629,
+            "gt_bbox": [
+              292.0,
+              424.0,
+              382.0,
+              536.0
+            ],
+            "pred_bbox": [
+              298.5,
+              422.81,
+              389.25,
+              523.69
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0360",
+            "annotation_id": "V1_F0360_A009",
+            "confidence": 0.55957,
+            "iou": 0.6527,
+            "gt_bbox": [
+              14.0,
+              420.0,
+              106.0,
+              498.0
+            ],
+            "pred_bbox": [
+              12.75,
+              407.44,
+              118.03,
+              486.56
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0360",
+            "annotation_id": "V1_F0360_A027",
+            "confidence": 0.365723,
+            "iou": 0.5692,
+            "gt_bbox": [
+              546.0,
+              382.0,
+              604.0,
+              446.0
+            ],
+            "pred_bbox": [
+              551.81,
+              375.94,
+              630.19,
+              446.06
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0500",
+            "annotation_id": "V1_F0500_A020",
+            "confidence": 0.82373,
+            "iou": 0.7163,
+            "gt_bbox": [
+              344.0,
+              350.0,
+              396.0,
+              418.0
+            ],
+            "pred_bbox": [
+              346.97,
+              349.5,
+              403.78,
+              408.75
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Sedan",
+        "predicted_class": "Hatchback",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 16,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0030",
+            "annotation_id": "V1_F0030_A033",
+            "confidence": 0.541992,
+            "iou": 0.5576,
+            "gt_bbox": [
+              470.0,
+              250.0,
+              502.0,
+              286.0
+            ],
+            "pred_bbox": [
+              461.62,
+              249.75,
+              495.38,
+              281.25
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0240",
+            "annotation_id": "V1_F0240_A010",
+            "confidence": 0.53418,
+            "iou": 0.7959,
+            "gt_bbox": [
+              210.0,
+              286.0,
+              250.0,
+              321.0
+            ],
+            "pred_bbox": [
+              208.97,
+              284.62,
+              253.03,
+              317.62
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0240",
+            "annotation_id": "V1_F0240_A043",
+            "confidence": 0.42627,
+            "iou": 0.5405,
+            "gt_bbox": [
+              464.0,
+              272.0,
+              497.0,
+              309.0
+            ],
+            "pred_bbox": [
+              461.44,
+              267.19,
+              495.56,
+              296.81
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0035",
+            "annotation_id": "V3_F0035_A028",
+            "confidence": 0.30835,
+            "iou": 0.7349,
+            "gt_bbox": [
+              384.0,
+              154.0,
+              440.0,
+              234.0
+            ],
+            "pred_bbox": [
+              379.5,
+              161.16,
+              436.5,
+              228.09
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0195",
+            "annotation_id": "V3_F0195_A028",
+            "confidence": 0.418945,
+            "iou": 0.7072,
+            "gt_bbox": [
+              380.0,
+              152.0,
+              440.0,
+              236.0
+            ],
+            "pred_bbox": [
+              379.41,
+              165.94,
+              437.34,
+              228.56
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0315",
+            "annotation_id": "V3_F0315_A024",
+            "confidence": 0.642578,
+            "iou": 0.5588,
+            "gt_bbox": [
+              382.0,
+              152.0,
+              442.0,
+              238.0
+            ],
+            "pred_bbox": [
+              377.34,
+              178.31,
+              439.41,
+              249.19
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0370",
+            "annotation_id": "V3_F0370_A023",
+            "confidence": 0.545898,
+            "iou": 0.8013,
+            "gt_bbox": [
+              380.0,
+              174.0,
+              442.0,
+              260.0
+            ],
+            "pred_bbox": [
+              378.28,
+              185.25,
+              440.72,
+              257.25
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0415",
+            "annotation_id": "V3_F0415_A022",
+            "confidence": 0.714844,
+            "iou": 0.7788,
+            "gt_bbox": [
+              376.0,
+              190.0,
+              438.0,
+              278.0
+            ],
+            "pred_bbox": [
+              378.38,
+              190.69,
+              442.88,
+              266.81
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "Van",
+        "predicted_class": "Hatchback",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 15,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0035",
+            "annotation_id": "V3_F0035_A012",
+            "confidence": 0.516113,
+            "iou": 0.8411,
+            "gt_bbox": [
+              800.0,
+              162.0,
+              906.0,
+              234.0
+            ],
+            "pred_bbox": [
+              799.88,
+              163.12,
+              904.12,
+              244.88
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0195",
+            "annotation_id": "V3_F0195_A010",
+            "confidence": 0.64502,
+            "iou": 0.8547,
+            "gt_bbox": [
+              800.0,
+              162.0,
+              906.0,
+              234.0
+            ],
+            "pred_bbox": [
+              799.5,
+              162.0,
+              903.0,
+              243.75
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0195",
+            "annotation_id": "V3_F0195_A027",
+            "confidence": 0.375732,
+            "iou": 0.7134,
+            "gt_bbox": [
+              324.0,
+              174.0,
+              388.0,
+              262.0
+            ],
+            "pred_bbox": [
+              325.41,
+              186.56,
+              381.84,
+              267.94
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0260",
+            "annotation_id": "V3_F0260_A046",
+            "confidence": 0.604004,
+            "iou": 0.9478,
+            "gt_bbox": [
+              799.0,
+              166.0,
+              901.0,
+              244.0
+            ],
+            "pred_bbox": [
+              799.12,
+              162.56,
+              901.88,
+              243.94
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0315",
+            "annotation_id": "V3_F0315_A007",
+            "confidence": 0.642578,
+            "iou": 0.8412,
+            "gt_bbox": [
+              800.0,
+              162.0,
+              906.0,
+              234.0
+            ],
+            "pred_bbox": [
+              799.88,
+              163.03,
+              904.12,
+              244.97
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0370",
+            "annotation_id": "V3_F0370_A006",
+            "confidence": 0.640137,
+            "iou": 0.8306,
+            "gt_bbox": [
+              800.0,
+              162.0,
+              906.0,
+              234.0
+            ],
+            "pred_bbox": [
+              799.5,
+              162.94,
+              903.0,
+              245.06
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0415",
+            "annotation_id": "V3_F0415_A020",
+            "confidence": 0.504883,
+            "iou": 0.6521,
+            "gt_bbox": [
+              306.0,
+              236.0,
+              382.0,
+              336.0
+            ],
+            "pred_bbox": [
+              323.62,
+              229.69,
+              391.12,
+              335.81
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0535",
+            "annotation_id": "V3_F0535_A005",
+            "confidence": 0.586426,
+            "iou": 0.7909,
+            "gt_bbox": [
+              800.0,
+              162.0,
+              906.0,
+              234.0
+            ],
+            "pred_bbox": [
+              799.5,
+              165.0,
+              903.0,
+              246.75
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Truck",
+        "predicted_class": "LCV",
+        "true_group": "heavy_commercial",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": true,
+        "count": 12,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0030",
+            "annotation_id": "V1_F0030_A012",
+            "confidence": 0.39209,
+            "iou": 0.6786,
+            "gt_bbox": [
+              244.0,
+              232.0,
+              302.0,
+              294.0
+            ],
+            "pred_bbox": [
+              237.47,
+              235.31,
+              305.53,
+              306.19
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V2_highway_street_60fps__F0030",
+            "annotation_id": "V2_F0030_A006",
+            "confidence": 0.305176,
+            "iou": 0.762,
+            "gt_bbox": [
+              586.0,
+              214.0,
+              704.0,
+              366.0
+            ],
+            "pred_bbox": [
+              572.81,
+              210.75,
+              720.19,
+              360.75
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V2_highway_street_60fps__F0095",
+            "annotation_id": "V2_F0095_A005",
+            "confidence": 0.200928,
+            "iou": 0.6831,
+            "gt_bbox": [
+              636.0,
+              218.0,
+              742.0,
+              350.0
+            ],
+            "pred_bbox": [
+              617.25,
+              234.19,
+              739.5,
+              361.31
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0110",
+            "annotation_id": "V4_F0110_A010",
+            "confidence": 0.806152,
+            "iou": 0.605,
+            "gt_bbox": [
+              241.0,
+              405.0,
+              294.0,
+              481.0
+            ],
+            "pred_bbox": [
+              240.38,
+              392.25,
+              296.62,
+              461.25
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0150",
+            "annotation_id": "V4_F0150_A014",
+            "confidence": 0.745117,
+            "iou": 0.7054,
+            "gt_bbox": [
+              232.0,
+              372.0,
+              276.0,
+              437.0
+            ],
+            "pred_bbox": [
+              232.12,
+              367.12,
+              274.88,
+              422.62
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0265",
+            "annotation_id": "V4_F0265_A007",
+            "confidence": 0.819824,
+            "iou": 0.5967,
+            "gt_bbox": [
+              256.0,
+              375.0,
+              300.0,
+              446.0
+            ],
+            "pred_bbox": [
+              253.88,
+              364.12,
+              304.88,
+              430.12
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0265",
+            "annotation_id": "V4_F0265_A014",
+            "confidence": 0.492188,
+            "iou": 0.5847,
+            "gt_bbox": [
+              220.0,
+              336.0,
+              248.0,
+              378.0
+            ],
+            "pred_bbox": [
+              218.62,
+              331.69,
+              244.88,
+              367.31
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0305",
+            "annotation_id": "V4_F0305_A011",
+            "confidence": 0.842285,
+            "iou": 0.605,
+            "gt_bbox": [
+              247.0,
+              362.0,
+              286.0,
+              422.0
+            ],
+            "pred_bbox": [
+              246.56,
+              351.0,
+              285.94,
+              405.38
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "MUV",
+        "predicted_class": "Hatchback",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 11,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0030",
+            "annotation_id": "V1_F0030_A007",
+            "confidence": 0.457031,
+            "iou": 0.5277,
+            "gt_bbox": [
+              640.0,
+              265.0,
+              682.0,
+              305.0
+            ],
+            "pred_bbox": [
+              629.06,
+              260.25,
+              678.94,
+              295.5
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0120",
+            "annotation_id": "V1_F0120_A007",
+            "confidence": 0.334229,
+            "iou": 0.8011,
+            "gt_bbox": [
+              640.0,
+              265.0,
+              682.0,
+              305.0
+            ],
+            "pred_bbox": [
+              641.06,
+              266.25,
+              686.44,
+              302.25
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0195",
+            "annotation_id": "V1_F0195_A020",
+            "confidence": 0.425293,
+            "iou": 0.5437,
+            "gt_bbox": [
+              346.0,
+              282.0,
+              384.0,
+              332.0
+            ],
+            "pred_bbox": [
+              352.88,
+              289.5,
+              396.0,
+              331.5
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0240",
+            "annotation_id": "V1_F0240_A008",
+            "confidence": 0.616699,
+            "iou": 0.8719,
+            "gt_bbox": [
+              216.0,
+              308.0,
+              274.0,
+              357.0
+            ],
+            "pred_bbox": [
+              215.25,
+              307.31,
+              275.25,
+              352.69
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0240",
+            "annotation_id": "V1_F0240_A066",
+            "confidence": 0.348877,
+            "iou": 0.817,
+            "gt_bbox": [
+              641.0,
+              265.0,
+              683.0,
+              305.0
+            ],
+            "pred_bbox": [
+              638.62,
+              269.62,
+              684.38,
+              304.88
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0500",
+            "annotation_id": "V1_F0500_A009",
+            "confidence": 0.439209,
+            "iou": 0.5515,
+            "gt_bbox": [
+              56.0,
+              404.0,
+              146.0,
+              490.0
+            ],
+            "pred_bbox": [
+              59.2,
+              392.44,
+              136.55,
+              465.56
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0600",
+            "annotation_id": "V1_F0600_A023",
+            "confidence": 0.566406,
+            "iou": 0.7165,
+            "gt_bbox": [
+              546.0,
+              420.0,
+              646.0,
+              536.0
+            ],
+            "pred_bbox": [
+              561.0,
+              420.19,
+              663.75,
+              536.81
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V2_highway_street_60fps__F0290",
+            "annotation_id": "V2_F0290_A005",
+            "confidence": 0.276367,
+            "iou": 0.8151,
+            "gt_bbox": [
+              586.0,
+              266.0,
+              658.0,
+              342.0
+            ],
+            "pred_bbox": [
+              574.69,
+              269.25,
+              659.81,
+              342.0
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "SUV",
+        "predicted_class": "Sedan",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 10,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0360",
+            "annotation_id": "V1_F0360_A022",
+            "confidence": 0.433838,
+            "iou": 0.5965,
+            "gt_bbox": [
+              346.0,
+              294.0,
+              394.0,
+              352.0
+            ],
+            "pred_bbox": [
+              353.34,
+              301.88,
+              398.16,
+              345.38
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0035",
+            "annotation_id": "V3_F0035_A010",
+            "confidence": 0.312012,
+            "iou": 0.9113,
+            "gt_bbox": [
+              682.0,
+              82.0,
+              764.0,
+              128.0
+            ],
+            "pred_bbox": [
+              681.75,
+              85.22,
+              763.5,
+              128.53
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0035",
+            "annotation_id": "V3_F0035_A004",
+            "confidence": 0.151245,
+            "iou": 0.9008,
+            "gt_bbox": [
+              148.0,
+              444.0,
+              282.0,
+              540.0
+            ],
+            "pred_bbox": [
+              143.77,
+              449.44,
+              282.98,
+              539.06
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0260",
+            "annotation_id": "V3_F0260_A049",
+            "confidence": 0.291992,
+            "iou": 0.6043,
+            "gt_bbox": [
+              672.0,
+              82.0,
+              758.0,
+              131.0
+            ],
+            "pred_bbox": [
+              694.5,
+              84.56,
+              762.75,
+              126.56
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0535",
+            "annotation_id": "V3_F0535_A003",
+            "confidence": 0.262451,
+            "iou": 0.7645,
+            "gt_bbox": [
+              682.0,
+              82.0,
+              764.0,
+              128.0
+            ],
+            "pred_bbox": [
+              671.25,
+              86.06,
+              763.5,
+              130.69
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0370",
+            "annotation_id": "V4_F0370_A009",
+            "confidence": 0.458252,
+            "iou": 0.5867,
+            "gt_bbox": [
+              405.0,
+              520.0,
+              492.0,
+              608.0
+            ],
+            "pred_bbox": [
+              407.62,
+              512.25,
+              494.62,
+              579.0
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V5_portrait_dense_market__F0015",
+            "annotation_id": "V5_F0015_A013",
+            "confidence": 0.724121,
+            "iou": 0.6705,
+            "gt_bbox": [
+              380.0,
+              396.0,
+              494.0,
+              502.0
+            ],
+            "pred_bbox": [
+              370.5,
+              388.5,
+              489.0,
+              480.75
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V5_portrait_dense_market__F0125",
+            "annotation_id": "V5_F0125_A014",
+            "confidence": 0.61377,
+            "iou": 0.7861,
+            "gt_bbox": [
+              328.0,
+              408.0,
+              448.0,
+              526.0
+            ],
+            "pred_bbox": [
+              333.0,
+              399.94,
+              453.0,
+              515.06
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "SUV",
+        "predicted_class": "Hatchback",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 9,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0120",
+            "annotation_id": "V1_F0120_A015",
+            "confidence": 0.367432,
+            "iou": 0.5278,
+            "gt_bbox": [
+              294.0,
+              244.0,
+              330.0,
+              284.0
+            ],
+            "pred_bbox": [
+              289.41,
+              256.12,
+              324.09,
+              284.62
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0500",
+            "annotation_id": "V1_F0500_A032",
+            "confidence": 0.601562,
+            "iou": 0.5029,
+            "gt_bbox": [
+              598.0,
+              292.0,
+              654.0,
+              344.0
+            ],
+            "pred_bbox": [
+              590.81,
+              306.56,
+              646.69,
+              351.94
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0020",
+            "annotation_id": "V4_F0020_A004",
+            "confidence": 0.505371,
+            "iou": 0.5094,
+            "gt_bbox": [
+              354.0,
+              488.0,
+              414.0,
+              548.0
+            ],
+            "pred_bbox": [
+              354.19,
+              476.06,
+              416.81,
+              525.94
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0110",
+            "annotation_id": "V4_F0110_A031",
+            "confidence": 0.595215,
+            "iou": 0.6347,
+            "gt_bbox": [
+              414.0,
+              362.0,
+              444.0,
+              396.0
+            ],
+            "pred_bbox": [
+              414.75,
+              363.38,
+              444.75,
+              385.88
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0265",
+            "annotation_id": "V4_F0265_A024",
+            "confidence": 0.618652,
+            "iou": 0.5658,
+            "gt_bbox": [
+              392.0,
+              376.0,
+              420.0,
+              410.0
+            ],
+            "pred_bbox": [
+              394.12,
+              373.88,
+              421.12,
+              398.62
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0370",
+            "annotation_id": "V4_F0370_A032",
+            "confidence": 0.513672,
+            "iou": 0.5001,
+            "gt_bbox": [
+              364.0,
+              380.0,
+              398.0,
+              414.0
+            ],
+            "pred_bbox": [
+              366.56,
+              375.94,
+              396.94,
+              401.06
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0370",
+            "annotation_id": "V4_F0370_A030",
+            "confidence": 0.47583,
+            "iou": 0.605,
+            "gt_bbox": [
+              432.0,
+              378.0,
+              468.0,
+              420.0
+            ],
+            "pred_bbox": [
+              433.69,
+              379.97,
+              467.81,
+              406.78
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V5_portrait_dense_market__F0065",
+            "annotation_id": "V5_F0065_A014",
+            "confidence": 0.418213,
+            "iou": 0.582,
+            "gt_bbox": [
+              346.0,
+              404.0,
+              466.0,
+              524.0
+            ],
+            "pred_bbox": [
+              366.0,
+              395.81,
+              482.25,
+              502.69
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "LCV",
+        "predicted_class": "Three-wheeler",
+        "true_group": "heavy_commercial",
+        "pred_group": "three_wheeler",
+        "same_coarse_group": false,
+        "count": 8,
+        "examples": [
+          {
+            "frame_key": "V2_highway_street_60fps__F0355",
+            "annotation_id": "V2_F0355_A010",
+            "confidence": 0.292236,
+            "iou": 0.5714,
+            "gt_bbox": [
+              676.0,
+              246.0,
+              744.0,
+              338.0
+            ],
+            "pred_bbox": [
+              688.88,
+              254.25,
+              757.88,
+              330.0
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V2_highway_street_60fps__F0610",
+            "annotation_id": "V2_F0610_A008",
+            "confidence": 0.526855,
+            "iou": 0.8335,
+            "gt_bbox": [
+              714.0,
+              248.0,
+              790.0,
+              340.0
+            ],
+            "pred_bbox": [
+              715.31,
+              249.38,
+              784.69,
+              333.38
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V2_highway_street_60fps__F0725",
+            "annotation_id": "V2_F0725_A008",
+            "confidence": 0.435303,
+            "iou": 0.7211,
+            "gt_bbox": [
+              738.0,
+              240.0,
+              814.0,
+              340.0
+            ],
+            "pred_bbox": [
+              737.06,
+              254.44,
+              807.94,
+              333.56
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0035",
+            "annotation_id": "V3_F0035_A017",
+            "confidence": 0.867188,
+            "iou": 0.757,
+            "gt_bbox": [
+              486.0,
+              430.0,
+              650.0,
+              540.0
+            ],
+            "pred_bbox": [
+              469.31,
+              434.25,
+              628.69,
+              539.25
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0110",
+            "annotation_id": "V4_F0110_A012",
+            "confidence": 0.525391,
+            "iou": 0.5264,
+            "gt_bbox": [
+              104.0,
+              421.0,
+              144.0,
+              473.0
+            ],
+            "pred_bbox": [
+              104.16,
+              409.31,
+              144.09,
+              454.69
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0265",
+            "annotation_id": "V4_F0265_A006",
+            "confidence": 0.65918,
+            "iou": 0.542,
+            "gt_bbox": [
+              308.0,
+              412.0,
+              346.0,
+              470.0
+            ],
+            "pred_bbox": [
+              308.25,
+              400.31,
+              345.75,
+              450.19
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0265",
+            "annotation_id": "V4_F0265_A013",
+            "confidence": 0.295898,
+            "iou": 0.5535,
+            "gt_bbox": [
+              181.0,
+              348.0,
+              202.0,
+              382.0
+            ],
+            "pred_bbox": [
+              181.31,
+              344.62,
+              201.19,
+              369.75
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0305",
+            "annotation_id": "V4_F0305_A018",
+            "confidence": 0.211182,
+            "iou": 0.6561,
+            "gt_bbox": [
+              190.0,
+              338.0,
+              209.0,
+              369.0
+            ],
+            "pred_bbox": [
+              191.62,
+              337.88,
+              208.12,
+              361.5
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "MUV",
+        "predicted_class": "tempo-traveller",
+        "true_group": "passenger_vehicle",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": false,
+        "count": 7,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0035",
+            "annotation_id": "V3_F0035_A039",
+            "confidence": 0.281494,
+            "iou": 0.8565,
+            "gt_bbox": [
+              334.0,
+              102.0,
+              376.0,
+              160.0
+            ],
+            "pred_bbox": [
+              330.94,
+              101.06,
+              378.94,
+              160.31
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0260",
+            "annotation_id": "V3_F0260_A026",
+            "confidence": 0.388428,
+            "iou": 0.8997,
+            "gt_bbox": [
+              329.0,
+              108.0,
+              376.0,
+              170.0
+            ],
+            "pred_bbox": [
+              328.78,
+              106.59,
+              376.97,
+              166.41
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0315",
+            "annotation_id": "V3_F0315_A029",
+            "confidence": 0.581055,
+            "iou": 0.8447,
+            "gt_bbox": [
+              322.0,
+              114.0,
+              374.0,
+              176.0
+            ],
+            "pred_bbox": [
+              325.03,
+              115.88,
+              376.22,
+              178.5
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0370",
+            "annotation_id": "V3_F0370_A028",
+            "confidence": 0.553711,
+            "iou": 0.8516,
+            "gt_bbox": [
+              320.0,
+              126.0,
+              376.0,
+              188.0
+            ],
+            "pred_bbox": [
+              319.88,
+              127.59,
+              375.0,
+              195.66
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0415",
+            "annotation_id": "V3_F0415_A029",
+            "confidence": 0.402588,
+            "iou": 0.6578,
+            "gt_bbox": [
+              310.0,
+              126.0,
+              368.0,
+              192.0
+            ],
+            "pred_bbox": [
+              318.75,
+              129.38,
+              375.0,
+              199.5
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0535",
+            "annotation_id": "V3_F0535_A024",
+            "confidence": 0.327637,
+            "iou": 0.5326,
+            "gt_bbox": [
+              302.0,
+              138.0,
+              360.0,
+              206.0
+            ],
+            "pred_bbox": [
+              312.09,
+              144.28,
+              373.41,
+              218.72
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0595",
+            "annotation_id": "V3_F0595_A026",
+            "confidence": 0.478516,
+            "iou": 0.5357,
+            "gt_bbox": [
+              298.0,
+              146.0,
+              356.0,
+              212.0
+            ],
+            "pred_bbox": [
+              311.81,
+              145.5,
+              371.06,
+              222.0
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Three-wheeler",
+        "predicted_class": "Two-wheeler",
+        "true_group": "three_wheeler",
+        "pred_group": "two_wheeler",
+        "same_coarse_group": false,
+        "count": 7,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0260",
+            "annotation_id": "V3_F0260_A001",
+            "confidence": 0.671875,
+            "iou": 0.5715,
+            "gt_bbox": [
+              0.0,
+              243.0,
+              47.0,
+              289.0
+            ],
+            "pred_bbox": [
+              0.0,
+              243.75,
+              48.66,
+              319.5
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0260",
+            "annotation_id": "V3_F0260_A002",
+            "confidence": 0.543945,
+            "iou": 0.9025,
+            "gt_bbox": [
+              76.0,
+              179.0,
+              128.0,
+              226.0
+            ],
+            "pred_bbox": [
+              76.12,
+              175.69,
+              129.38,
+              226.31
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0315",
+            "annotation_id": "V3_F0315_A002",
+            "confidence": 0.633789,
+            "iou": 0.8625,
+            "gt_bbox": [
+              46.0,
+              196.0,
+              106.0,
+              254.0
+            ],
+            "pred_bbox": [
+              45.09,
+              192.38,
+              110.44,
+              253.88
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0315",
+            "annotation_id": "V3_F0315_A001",
+            "confidence": 0.161621,
+            "iou": 0.6381,
+            "gt_bbox": [
+              134.0,
+              148.0,
+              168.0,
+              182.0
+            ],
+            "pred_bbox": [
+              140.2,
+              142.12,
+              169.55,
+              179.62
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0370",
+            "annotation_id": "V3_F0370_A002",
+            "confidence": 0.521484,
+            "iou": 0.8522,
+            "gt_bbox": [
+              104.0,
+              158.0,
+              148.0,
+              206.0
+            ],
+            "pred_bbox": [
+              104.72,
+              157.78,
+              151.59,
+              202.97
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V5_portrait_dense_market__F0145",
+            "annotation_id": "V5_F0145_A011",
+            "confidence": 0.569336,
+            "iou": 0.6331,
+            "gt_bbox": [
+              322.0,
+              558.0,
+              405.0,
+              722.0
+            ],
+            "pred_bbox": [
+              318.38,
+              512.25,
+              406.12,
+              697.5
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V5_portrait_dense_market__F0205",
+            "annotation_id": "V5_F0205_A022",
+            "confidence": 0.648926,
+            "iou": 0.5405,
+            "gt_bbox": [
+              274.0,
+              344.0,
+              358.0,
+              444.0
+            ],
+            "pred_bbox": [
+              270.94,
+              339.75,
+              341.06,
+              415.88
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Hatchback",
+        "predicted_class": "Three-wheeler",
+        "true_group": "passenger_vehicle",
+        "pred_group": "three_wheeler",
+        "same_coarse_group": false,
+        "count": 6,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0120",
+            "annotation_id": "V1_F0120_A041",
+            "confidence": 0.865723,
+            "iou": 0.6909,
+            "gt_bbox": [
+              662.0,
+              302.0,
+              708.0,
+              344.0
+            ],
+            "pred_bbox": [
+              662.44,
+              304.31,
+              716.06,
+              337.69
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0120",
+            "annotation_id": "V1_F0120_A042",
+            "confidence": 0.478027,
+            "iou": 0.5763,
+            "gt_bbox": [
+              694.0,
+              293.0,
+              744.0,
+              343.0
+            ],
+            "pred_bbox": [
+              698.06,
+              289.88,
+              750.94,
+              329.62
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0195",
+            "annotation_id": "V1_F0195_A040",
+            "confidence": 0.239014,
+            "iou": 0.791,
+            "gt_bbox": [
+              596.0,
+              244.0,
+              624.0,
+              276.0
+            ],
+            "pred_bbox": [
+              597.0,
+              245.25,
+              624.0,
+              271.5
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0360",
+            "annotation_id": "V1_F0360_A038",
+            "confidence": 0.660645,
+            "iou": 0.6035,
+            "gt_bbox": [
+              580.0,
+              268.0,
+              616.0,
+              314.0
+            ],
+            "pred_bbox": [
+              580.88,
+              282.38,
+              616.12,
+              319.12
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0360",
+            "annotation_id": "V1_F0360_A039",
+            "confidence": 0.549316,
+            "iou": 0.612,
+            "gt_bbox": [
+              608.0,
+              266.0,
+              642.0,
+              306.0
+            ],
+            "pred_bbox": [
+              608.62,
+              277.88,
+              643.12,
+              310.12
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0500",
+            "annotation_id": "V1_F0500_A047",
+            "confidence": 0.451416,
+            "iou": 0.5237,
+            "gt_bbox": [
+              884.0,
+              414.0,
+              960.0,
+              526.0
+            ],
+            "pred_bbox": [
+              883.5,
+              403.69,
+              960.0,
+              478.31
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "Three-wheeler",
+        "predicted_class": "Truck",
+        "true_group": "three_wheeler",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": false,
+        "count": 6,
+        "examples": [
+          {
+            "frame_key": "V6_indian_street_closeup__F0005",
+            "annotation_id": "V6_F0005_A003",
+            "confidence": 0.722168,
+            "iou": 0.711,
+            "gt_bbox": [
+              300.0,
+              0.0,
+              688.0,
+              342.0
+            ],
+            "pred_bbox": [
+              319.5,
+              0.0,
+              778.5,
+              371.62
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V6_indian_street_closeup__F0005",
+            "annotation_id": "V6_F0005_A001",
+            "confidence": 0.645508,
+            "iou": 0.5193,
+            "gt_bbox": [
+              0.0,
+              0.0,
+              192.0,
+              300.0
+            ],
+            "pred_bbox": [
+              0.0,
+              0.0,
+              298.5,
+              371.62
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V6_indian_street_closeup__F0018",
+            "annotation_id": "V6_F0018_A001",
+            "confidence": 0.652832,
+            "iou": 0.8639,
+            "gt_bbox": [
+              0.0,
+              0.0,
+              112.0,
+              245.0
+            ],
+            "pred_bbox": [
+              0.0,
+              3.0,
+              118.41,
+              265.12
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V6_indian_street_closeup__F0018",
+            "annotation_id": "V6_F0018_A003",
+            "confidence": 0.428711,
+            "iou": 0.6818,
+            "gt_bbox": [
+              224.0,
+              0.0,
+              606.0,
+              290.0
+            ],
+            "pred_bbox": [
+              127.5,
+              0.0,
+              586.5,
+              323.62
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V6_indian_street_closeup__F0048",
+            "annotation_id": "V6_F0048_A002",
+            "confidence": 0.680664,
+            "iou": 0.6149,
+            "gt_bbox": [
+              34.0,
+              0.0,
+              420.0,
+              272.0
+            ],
+            "pred_bbox": [
+              31.5,
+              0.0,
+              490.5,
+              372.0
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V6_indian_street_closeup__F0070",
+            "annotation_id": "V6_F0070_A001",
+            "confidence": 0.768066,
+            "iou": 0.684,
+            "gt_bbox": [
+              0.0,
+              0.0,
+              282.0,
+              344.0
+            ],
+            "pred_bbox": [
+              0.0,
+              0.0,
+              394.88,
+              324.0
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Van",
+        "predicted_class": "MUV",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 6,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0035",
+            "annotation_id": "V3_F0035_A025",
+            "confidence": 0.376465,
+            "iou": 0.5705,
+            "gt_bbox": [
+              332.0,
+              156.0,
+              394.0,
+              248.0
+            ],
+            "pred_bbox": [
+              328.5,
+              160.59,
+              378.38,
+              233.91
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0260",
+            "annotation_id": "V3_F0260_A015",
+            "confidence": 0.62207,
+            "iou": 0.8102,
+            "gt_bbox": [
+              330.0,
+              207.0,
+              384.0,
+              294.0
+            ],
+            "pred_bbox": [
+              324.75,
+              203.25,
+              388.12,
+              294.75
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0315",
+            "annotation_id": "V3_F0315_A022",
+            "confidence": 0.484863,
+            "iou": 0.7961,
+            "gt_bbox": [
+              316.0,
+              206.0,
+              388.0,
+              304.0
+            ],
+            "pred_bbox": [
+              324.09,
+              212.25,
+              387.66,
+              308.25
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0370",
+            "annotation_id": "V3_F0370_A021",
+            "confidence": 0.446045,
+            "iou": 0.7833,
+            "gt_bbox": [
+              316.0,
+              222.0,
+              390.0,
+              316.0
+            ],
+            "pred_bbox": [
+              324.47,
+              225.38,
+              390.28,
+              325.12
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0535",
+            "annotation_id": "V3_F0535_A017",
+            "confidence": 0.51123,
+            "iou": 0.6425,
+            "gt_bbox": [
+              306.0,
+              246.0,
+              384.0,
+              346.0
+            ],
+            "pred_bbox": [
+              322.88,
+              243.38,
+              393.38,
+              354.38
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0595",
+            "annotation_id": "V3_F0595_A019",
+            "confidence": 0.47583,
+            "iou": 0.6173,
+            "gt_bbox": [
+              304.0,
+              248.0,
+              382.0,
+              348.0
+            ],
+            "pred_bbox": [
+              322.88,
+              245.25,
+              392.62,
+              355.5
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "MUV",
+        "predicted_class": "Sedan",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 5,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0195",
+            "annotation_id": "V1_F0195_A010",
+            "confidence": 0.55957,
+            "iou": 0.7246,
+            "gt_bbox": [
+              112.0,
+              372.0,
+              196.0,
+              444.0
+            ],
+            "pred_bbox": [
+              114.19,
+              364.88,
+              210.75,
+              440.62
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V2_highway_street_60fps__F0420",
+            "annotation_id": "V2_F0420_A006",
+            "confidence": 0.400635,
+            "iou": 0.7727,
+            "gt_bbox": [
+              624.0,
+              270.0,
+              680.0,
+              332.0
+            ],
+            "pred_bbox": [
+              626.62,
+              280.5,
+              680.62,
+              333.0
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0150",
+            "annotation_id": "V4_F0150_A026",
+            "confidence": 0.642578,
+            "iou": 0.542,
+            "gt_bbox": [
+              416.0,
+              386.0,
+              452.0,
+              434.0
+            ],
+            "pred_bbox": [
+              415.5,
+              401.25,
+              459.75,
+              438.0
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V5_portrait_dense_market__F0145",
+            "annotation_id": "V5_F0145_A025",
+            "confidence": 0.561523,
+            "iou": 0.7449,
+            "gt_bbox": [
+              352.0,
+              262.0,
+              432.0,
+              338.0
+            ],
+            "pred_bbox": [
+              345.94,
+              258.66,
+              447.56,
+              336.84
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V5_portrait_dense_market__F0205",
+            "annotation_id": "V5_F0205_A024",
+            "confidence": 0.138184,
+            "iou": 0.5299,
+            "gt_bbox": [
+              356.0,
+              262.0,
+              440.0,
+              338.0
+            ],
+            "pred_bbox": [
+              352.31,
+              246.94,
+              454.69,
+              318.56
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "MUV",
+        "predicted_class": "SUV",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 5,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0240",
+            "annotation_id": "V1_F0240_A017",
+            "confidence": 0.40625,
+            "iou": 0.8202,
+            "gt_bbox": [
+              368.0,
+              257.0,
+              396.0,
+              292.0
+            ],
+            "pred_bbox": [
+              366.0,
+              256.5,
+              397.5,
+              289.5
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V2_highway_street_60fps__F0145",
+            "annotation_id": "V2_F0145_A003",
+            "confidence": 0.671875,
+            "iou": 0.7835,
+            "gt_bbox": [
+              460.0,
+              232.0,
+              646.0,
+              424.0
+            ],
+            "pred_bbox": [
+              455.06,
+              265.12,
+              648.94,
+              427.88
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V6_indian_street_closeup__F0005",
+            "annotation_id": "V6_F0005_A004",
+            "confidence": 0.272705,
+            "iou": 0.6143,
+            "gt_bbox": [
+              650.0,
+              22.0,
+              960.0,
+              348.0
+            ],
+            "pred_bbox": [
+              559.69,
+              35.06,
+              960.0,
+              419.44
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V6_indian_street_closeup__F0018",
+            "annotation_id": "V6_F0018_A004",
+            "confidence": 0.261719,
+            "iou": 0.5648,
+            "gt_bbox": [
+              578.0,
+              0.0,
+              960.0,
+              298.0
+            ],
+            "pred_bbox": [
+              463.69,
+              0.0,
+              922.31,
+              371.62
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V6_indian_street_closeup__F0048",
+            "annotation_id": "V6_F0048_A003",
+            "confidence": 0.334229,
+            "iou": 0.6756,
+            "gt_bbox": [
+              380.0,
+              0.0,
+              854.0,
+              278.0
+            ],
+            "pred_bbox": [
+              415.69,
+              0.0,
+              874.31,
+              371.62
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Mini-bus",
+        "predicted_class": "Bus",
+        "true_group": "heavy_commercial",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": true,
+        "count": 5,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0120",
+            "annotation_id": "V1_F0120_A003",
+            "confidence": 0.932617,
+            "iou": 0.6034,
+            "gt_bbox": [
+              184.0,
+              236.0,
+              244.0,
+              278.0
+            ],
+            "pred_bbox": [
+              168.56,
+              235.5,
+              231.56,
+              279.75
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0195",
+            "annotation_id": "V1_F0195_A003",
+            "confidence": 0.944824,
+            "iou": 0.5324,
+            "gt_bbox": [
+              184.0,
+              236.0,
+              244.0,
+              278.0
+            ],
+            "pred_bbox": [
+              167.58,
+              238.31,
+              231.42,
+              283.69
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0240",
+            "annotation_id": "V1_F0240_A013",
+            "confidence": 0.942871,
+            "iou": 0.6319,
+            "gt_bbox": [
+              168.0,
+              232.0,
+              226.0,
+              275.0
+            ],
+            "pred_bbox": [
+              167.34,
+              239.25,
+              230.91,
+              284.25
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0300",
+            "annotation_id": "V1_F0300_A003",
+            "confidence": 0.912598,
+            "iou": 0.5574,
+            "gt_bbox": [
+              184.0,
+              236.0,
+              244.0,
+              278.0
+            ],
+            "pred_bbox": [
+              175.59,
+              242.25,
+              237.66,
+              288.0
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0360",
+            "annotation_id": "V1_F0360_A003",
+            "confidence": 0.914062,
+            "iou": 0.5836,
+            "gt_bbox": [
+              184.0,
+              236.0,
+              244.0,
+              278.0
+            ],
+            "pred_bbox": [
+              178.41,
+              243.38,
+              241.59,
+              289.12
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "bicycle",
+        "predicted_class": "Two-wheeler",
+        "true_group": "two_wheeler",
+        "pred_group": "two_wheeler",
+        "same_coarse_group": true,
+        "count": 5,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0195",
+            "annotation_id": "V1_F0195_A012",
+            "confidence": 0.705078,
+            "iou": 0.751,
+            "gt_bbox": [
+              22.0,
+              342.0,
+              44.0,
+              392.0
+            ],
+            "pred_bbox": [
+              21.47,
+              341.25,
+              48.28,
+              387.75
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0240",
+            "annotation_id": "V1_F0240_A007",
+            "confidence": 0.268799,
+            "iou": 0.72,
+            "gt_bbox": [
+              92.0,
+              317.0,
+              111.0,
+              360.0
+            ],
+            "pred_bbox": [
+              90.16,
+              316.5,
+              111.21,
+              351.0
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0020",
+            "annotation_id": "V4_F0020_A020",
+            "confidence": 0.739258,
+            "iou": 0.7832,
+            "gt_bbox": [
+              145.0,
+              392.0,
+              158.0,
+              424.0
+            ],
+            "pred_bbox": [
+              145.41,
+              394.12,
+              159.09,
+              421.88
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0150",
+            "annotation_id": "V4_F0150_A018",
+            "confidence": 0.168335,
+            "iou": 0.6126,
+            "gt_bbox": [
+              164.0,
+              355.0,
+              176.0,
+              386.0
+            ],
+            "pred_bbox": [
+              163.88,
+              356.81,
+              175.12,
+              377.44
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V5_portrait_dense_market__F0205",
+            "annotation_id": "V5_F0205_A001",
+            "confidence": 0.130127,
+            "iou": 0.8937,
+            "gt_bbox": [
+              16.0,
+              866.0,
+              80.0,
+              960.0
+            ],
+            "pred_bbox": [
+              15.0,
+              874.5,
+              80.25,
+              960.0
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "SUV",
+        "predicted_class": "MUV",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 4,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0315",
+            "annotation_id": "V3_F0315_A005",
+            "confidence": 0.361572,
+            "iou": 0.8618,
+            "gt_bbox": [
+              682.0,
+              82.0,
+              764.0,
+              128.0
+            ],
+            "pred_bbox": [
+              676.5,
+              85.78,
+              764.25,
+              127.97
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0370",
+            "annotation_id": "V3_F0370_A004",
+            "confidence": 0.344971,
+            "iou": 0.825,
+            "gt_bbox": [
+              682.0,
+              82.0,
+              764.0,
+              128.0
+            ],
+            "pred_bbox": [
+              672.75,
+              84.47,
+              762.75,
+              127.03
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0415",
+            "annotation_id": "V3_F0415_A004",
+            "confidence": 0.305664,
+            "iou": 0.8069,
+            "gt_bbox": [
+              682.0,
+              82.0,
+              764.0,
+              128.0
+            ],
+            "pred_bbox": [
+              672.56,
+              85.12,
+              762.94,
+              129.38
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0595",
+            "annotation_id": "V3_F0595_A004",
+            "confidence": 0.328613,
+            "iou": 0.6898,
+            "gt_bbox": [
+              682.0,
+              82.0,
+              764.0,
+              128.0
+            ],
+            "pred_bbox": [
+              670.12,
+              88.31,
+              763.12,
+              132.56
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Bus",
+        "predicted_class": "LCV",
+        "true_group": "heavy_commercial",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": true,
+        "count": 4,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0595",
+            "annotation_id": "V3_F0595_A030",
+            "confidence": 0.337402,
+            "iou": 0.5998,
+            "gt_bbox": [
+              350.0,
+              72.0,
+              408.0,
+              158.0
+            ],
+            "pred_bbox": [
+              342.0,
+              78.75,
+              405.0,
+              184.12
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0265",
+            "annotation_id": "V4_F0265_A008",
+            "confidence": 0.407227,
+            "iou": 0.68,
+            "gt_bbox": [
+              190.0,
+              384.0,
+              244.0,
+              472.0
+            ],
+            "pred_bbox": [
+              189.0,
+              370.97,
+              243.75,
+              454.03
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0305",
+            "annotation_id": "V4_F0305_A012",
+            "confidence": 0.554199,
+            "iou": 0.7654,
+            "gt_bbox": [
+              193.0,
+              370.0,
+              240.0,
+              442.0
+            ],
+            "pred_bbox": [
+              193.69,
+              365.06,
+              239.81,
+              429.94
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0370",
+            "annotation_id": "V4_F0370_A019",
+            "confidence": 0.670898,
+            "iou": 0.7141,
+            "gt_bbox": [
+              194.0,
+              350.0,
+              232.0,
+              400.0
+            ],
+            "pred_bbox": [
+              197.62,
+              349.97,
+              234.38,
+              410.53
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Truck",
+        "predicted_class": "Bus",
+        "true_group": "heavy_commercial",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": true,
+        "count": 4,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0030",
+            "annotation_id": "V1_F0030_A019",
+            "confidence": 0.574707,
+            "iou": 0.7111,
+            "gt_bbox": [
+              346.0,
+              268.0,
+              402.0,
+              336.0
+            ],
+            "pred_bbox": [
+              342.09,
+              254.06,
+              399.66,
+              332.44
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0120",
+            "annotation_id": "V1_F0120_A019",
+            "confidence": 0.618652,
+            "iou": 0.5545,
+            "gt_bbox": [
+              370.0,
+              214.0,
+              410.0,
+              274.0
+            ],
+            "pred_bbox": [
+              373.12,
+              225.0,
+              405.38,
+              266.25
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0265",
+            "annotation_id": "V4_F0265_A001",
+            "confidence": 0.386719,
+            "iou": 0.9342,
+            "gt_bbox": [
+              228.0,
+              610.0,
+              424.0,
+              922.0
+            ],
+            "pred_bbox": [
+              227.25,
+              601.5,
+              426.0,
+              913.5
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V4_portrait_highway__F0370",
+            "annotation_id": "V4_F0370_A014",
+            "confidence": 0.372314,
+            "iou": 0.8134,
+            "gt_bbox": [
+              220.0,
+              410.0,
+              276.0,
+              498.0
+            ],
+            "pred_bbox": [
+              218.25,
+              410.06,
+              279.0,
+              486.94
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Hatchback",
+        "predicted_class": "SUV",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 2,
+        "examples": [
+          {
+            "frame_key": "V6_indian_street_closeup__F0048",
+            "annotation_id": "V6_F0048_A005",
+            "confidence": 0.551758,
+            "iou": 0.5694,
+            "gt_bbox": [
+              714.0,
+              114.0,
+              960.0,
+              576.0
+            ],
+            "pred_bbox": [
+              607.88,
+              227.25,
+              960.0,
+              576.0
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V6_indian_street_closeup__F0070",
+            "annotation_id": "V6_F0070_A005",
+            "confidence": 0.405029,
+            "iou": 0.6962,
+            "gt_bbox": [
+              574.0,
+              88.0,
+              960.0,
+              576.0
+            ],
+            "pred_bbox": [
+              559.69,
+              227.25,
+              960.0,
+              576.0
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Hatchback",
+        "predicted_class": "MUV",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 2,
+        "examples": [
+          {
+            "frame_key": "V7_overhead_sparse_road__F0080",
+            "annotation_id": "V7_F0080_A001",
+            "confidence": 0.241943,
+            "iou": 0.82,
+            "gt_bbox": [
+              267.0,
+              72.0,
+              416.0,
+              332.0
+            ],
+            "pred_bbox": [
+              266.25,
+              67.88,
+              440.55,
+              338.93
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V7_overhead_sparse_road__F0200",
+            "annotation_id": "V7_F0200_A001",
+            "confidence": 0.55957,
+            "iou": 0.8803,
+            "gt_bbox": [
+              110.0,
+              0.0,
+              260.0,
+              256.0
+            ],
+            "pred_bbox": [
+              106.12,
+              0.3,
+              264.68,
+              274.8
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "MUV",
+        "predicted_class": "Three-wheeler",
+        "true_group": "passenger_vehicle",
+        "pred_group": "three_wheeler",
+        "same_coarse_group": false,
+        "count": 2,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0195",
+            "annotation_id": "V1_F0195_A025",
+            "confidence": 0.520508,
+            "iou": 0.7045,
+            "gt_bbox": [
+              470.0,
+              456.0,
+              564.0,
+              540.0
+            ],
+            "pred_bbox": [
+              473.62,
+              443.25,
+              580.12,
+              538.5
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V1_urban_gantry__F0500",
+            "annotation_id": "V1_F0500_A025",
+            "confidence": 0.847656,
+            "iou": 0.881,
+            "gt_bbox": [
+              470.0,
+              456.0,
+              566.0,
+              540.0
+            ],
+            "pred_bbox": [
+              472.69,
+              451.12,
+              569.81,
+              539.62
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "MUV",
+        "predicted_class": "LCV",
+        "true_group": "passenger_vehicle",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": false,
+        "count": 2,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0500",
+            "annotation_id": "V1_F0500_A007",
+            "confidence": 0.282227,
+            "iou": 0.5138,
+            "gt_bbox": [
+              640.0,
+              265.0,
+              682.0,
+              305.0
+            ],
+            "pred_bbox": [
+              638.62,
+              253.31,
+              685.88,
+              294.19
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          },
+          {
+            "frame_key": "V2_highway_street_60fps__F0290",
+            "annotation_id": "V2_F0290_A001",
+            "confidence": 0.516602,
+            "iou": 0.5749,
+            "gt_bbox": [
+              0.0,
+              50.0,
+              348.0,
+              540.0
+            ],
+            "pred_bbox": [
+              0.0,
+              257.25,
+              346.69,
+              540.0
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "Three-wheeler",
+        "predicted_class": "Hatchback",
+        "true_group": "three_wheeler",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": false,
+        "count": 2,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0415",
+            "annotation_id": "V3_F0415_A015",
+            "confidence": 0.238525,
+            "iou": 0.7529,
+            "gt_bbox": [
+              592.0,
+              478.0,
+              690.0,
+              540.0
+            ],
+            "pred_bbox": [
+              593.06,
+              489.56,
+              696.94,
+              539.44
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0535",
+            "annotation_id": "V3_F0535_A012",
+            "confidence": 0.284912,
+            "iou": 0.788,
+            "gt_bbox": [
+              532.0,
+              476.0,
+              632.0,
+              540.0
+            ],
+            "pred_bbox": [
+              536.06,
+              467.06,
+              638.44,
+              539.44
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Three-wheeler",
+        "predicted_class": "LCV",
+        "true_group": "three_wheeler",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": false,
+        "count": 2,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0035",
+            "annotation_id": "V3_F0035_A016",
+            "confidence": 0.414795,
+            "iou": 0.6684,
+            "gt_bbox": [
+              702.0,
+              112.0,
+              752.0,
+              160.0
+            ],
+            "pred_bbox": [
+              705.0,
+              117.38,
+              755.25,
+              169.12
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          },
+          {
+            "frame_key": "V3_dense_auto_junction__F0195",
+            "annotation_id": "V3_F0195_A004",
+            "confidence": 0.291016,
+            "iou": 0.8693,
+            "gt_bbox": [
+              6.0,
+              224.0,
+              70.0,
+              306.0
+            ],
+            "pred_bbox": [
+              0.0,
+              224.62,
+              72.14,
+              307.12
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Hatchback",
+        "predicted_class": "Bus",
+        "true_group": "passenger_vehicle",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": false,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0500",
+            "annotation_id": "V1_F0500_A037",
+            "confidence": 0.248535,
+            "iou": 0.5948,
+            "gt_bbox": [
+              446.0,
+              238.0,
+              474.0,
+              270.0
+            ],
+            "pred_bbox": [
+              452.06,
+              234.19,
+              479.44,
+              269.81
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Hatchback",
+        "predicted_class": "Truck",
+        "true_group": "passenger_vehicle",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": false,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V2_highway_street_60fps__F0355",
+            "annotation_id": "V2_F0355_A001",
+            "confidence": 0.405029,
+            "iou": 0.799,
+            "gt_bbox": [
+              0.0,
+              140.0,
+              466.0,
+              540.0
+            ],
+            "pred_bbox": [
+              0.0,
+              112.69,
+              443.25,
+              497.81
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Hatchback",
+        "predicted_class": "Two-wheeler",
+        "true_group": "passenger_vehicle",
+        "pred_group": "two_wheeler",
+        "same_coarse_group": false,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V2_highway_street_60fps__F0030",
+            "annotation_id": "V2_F0030_A005",
+            "confidence": 0.264648,
+            "iou": 0.649,
+            "gt_bbox": [
+              558.0,
+              290.0,
+              672.0,
+              372.0
+            ],
+            "pred_bbox": [
+              552.75,
+              278.25,
+              650.25,
+              379.5
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Sedan",
+        "predicted_class": "SUV",
+        "true_group": "passenger_vehicle",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": true,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0500",
+            "annotation_id": "V1_F0500_A028",
+            "confidence": 0.326416,
+            "iou": 0.8547,
+            "gt_bbox": [
+              612.0,
+              486.0,
+              728.0,
+              540.0
+            ],
+            "pred_bbox": [
+              608.25,
+              491.62,
+              730.5,
+              540.0
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "MUV",
+        "predicted_class": "Truck",
+        "true_group": "passenger_vehicle",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": false,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V2_highway_street_60fps__F0095",
+            "annotation_id": "V2_F0095_A001",
+            "confidence": 0.490479,
+            "iou": 0.5743,
+            "gt_bbox": [
+              224.0,
+              212.0,
+              574.0,
+              496.0
+            ],
+            "pred_bbox": [
+              223.69,
+              257.25,
+              682.31,
+              540.0
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Bus",
+        "predicted_class": "Truck",
+        "true_group": "heavy_commercial",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": true,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V4_portrait_highway__F0110",
+            "annotation_id": "V4_F0110_A002",
+            "confidence": 0.265137,
+            "iou": 0.855,
+            "gt_bbox": [
+              168.0,
+              530.0,
+              339.0,
+              892.0
+            ],
+            "pred_bbox": [
+              162.56,
+              534.75,
+              342.94,
+              859.5
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Bus",
+        "predicted_class": "tempo-traveller",
+        "true_group": "heavy_commercial",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": true,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V4_portrait_highway__F0150",
+            "annotation_id": "V4_F0150_A002",
+            "confidence": 0.65918,
+            "iou": 0.7833,
+            "gt_bbox": [
+              176.0,
+              466.0,
+              286.0,
+              666.0
+            ],
+            "pred_bbox": [
+              174.19,
+              448.12,
+              284.81,
+              640.88
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Three-wheeler",
+        "predicted_class": "Bus",
+        "true_group": "three_wheeler",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": false,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0260",
+            "annotation_id": "V3_F0260_A039",
+            "confidence": 0.299072,
+            "iou": 0.5858,
+            "gt_bbox": [
+              432.0,
+              60.0,
+              466.0,
+              94.0
+            ],
+            "pred_bbox": [
+              431.81,
+              64.5,
+              463.69,
+              107.62
+            ],
+            "gt_distance_bin": "mid",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Two-wheeler",
+        "predicted_class": "Hatchback",
+        "true_group": "two_wheeler",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": false,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V1_urban_gantry__F0500",
+            "annotation_id": "V1_F0500_A039",
+            "confidence": 0.325928,
+            "iou": 0.631,
+            "gt_bbox": [
+              538.0,
+              260.0,
+              558.0,
+              298.0
+            ],
+            "pred_bbox": [
+              532.5,
+              259.5,
+              558.0,
+              289.5
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Two-wheeler",
+        "predicted_class": "Three-wheeler",
+        "true_group": "two_wheeler",
+        "pred_group": "three_wheeler",
+        "same_coarse_group": false,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V3_dense_auto_junction__F0370",
+            "annotation_id": "V3_F0370_A038",
+            "confidence": 0.579102,
+            "iou": 0.573,
+            "gt_bbox": [
+              400.0,
+              126.0,
+              426.0,
+              162.0
+            ],
+            "pred_bbox": [
+              392.44,
+              128.81,
+              426.56,
+              170.81
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": true
+          }
+        ]
+      },
+      {
+        "true_class": "Two-wheeler",
+        "predicted_class": "LCV",
+        "true_group": "two_wheeler",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": false,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V2_highway_street_60fps__F0145",
+            "annotation_id": "V2_F0145_A001",
+            "confidence": 0.28418,
+            "iou": 0.6731,
+            "gt_bbox": [
+              26.0,
+              224.0,
+              304.0,
+              540.0
+            ],
+            "pred_bbox": [
+              0.0,
+              209.25,
+              394.59,
+              540.0
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "Two-wheeler",
+        "predicted_class": "bicycle",
+        "true_group": "two_wheeler",
+        "pred_group": "two_wheeler",
+        "same_coarse_group": true,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V5_portrait_dense_market__F0125",
+            "annotation_id": "V5_F0125_A004",
+            "confidence": 0.688477,
+            "iou": 0.6324,
+            "gt_bbox": [
+              184.0,
+              650.0,
+              248.0,
+              782.0
+            ],
+            "pred_bbox": [
+              188.81,
+              647.81,
+              250.69,
+              837.19
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "LCV",
+        "predicted_class": "Hatchback",
+        "true_group": "heavy_commercial",
+        "pred_group": "passenger_vehicle",
+        "same_coarse_group": false,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V4_portrait_highway__F0020",
+            "annotation_id": "V4_F0020_A022",
+            "confidence": 0.29834,
+            "iou": 0.5159,
+            "gt_bbox": [
+              224.0,
+              362.0,
+              242.0,
+              388.0
+            ],
+            "pred_bbox": [
+              227.81,
+              357.38,
+              244.69,
+              384.0
+            ],
+            "gt_distance_bin": "distant",
+            "gt_ambiguous": false
+          }
+        ]
+      },
+      {
+        "true_class": "LCV",
+        "predicted_class": "Truck",
+        "true_group": "heavy_commercial",
+        "pred_group": "heavy_commercial",
+        "same_coarse_group": true,
+        "count": 1,
+        "examples": [
+          {
+            "frame_key": "V2_highway_street_60fps__F0030",
+            "annotation_id": "V2_F0030_A002",
+            "confidence": 0.539062,
+            "iou": 0.5545,
+            "gt_bbox": [
+              232.0,
+              200.0,
+              480.0,
+              466.0
+            ],
+            "pred_bbox": [
+              233.25,
+              310.5,
+              480.75,
+              459.0
+            ],
+            "gt_distance_bin": "near",
+            "gt_ambiguous": true
+          }
+        ]
+      }
+    ]
+  },
+  "conf025_iou045_summary": {
+    "total_geometry_matched_gts": 600,
+    "exact_class_correct": 432,
+    "class_confused_on_matched_geometry": 168,
+    "classification_accuracy_given_localized": 0.72,
+    "coarse_accuracy_given_localized": 0.925,
+    "cross_group_class_errors": 45,
+    "within_group_class_errors": 123,
+    "total_completely_missed_fn": 685
+  },
+  "conf025_top_confusion_pairs": [
+    {
+      "true_class": "Hatchback",
+      "predicted_class": "Sedan",
+      "true_group": "passenger_vehicle",
+      "pred_group": "passenger_vehicle",
+      "same_coarse_group": true,
+      "count": 15,
+      "examples": [
+        {
+          "frame_key": "V1_urban_gantry__F0030",
+          "annotation_id": "V1_F0030_A024",
+          "confidence": 0.846191,
+          "iou": 0.6851,
+          "gt_bbox": [
+            558.0,
+            428.0,
+            666.0,
+            528.0
+          ],
+          "pred_bbox": [
+            556.69,
+            405.75,
+            664.31,
+            513.75
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0120",
+          "annotation_id": "V1_F0120_A024",
+          "confidence": 0.443604,
+          "iou": 0.5564,
+          "gt_bbox": [
+            546.0,
+            404.0,
+            626.0,
+            492.0
+          ],
+          "pred_bbox": [
+            556.12,
+            391.31,
+            649.88,
+            499.69
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0195",
+          "annotation_id": "V1_F0195_A011",
+          "confidence": 0.785645,
+          "iou": 0.6775,
+          "gt_bbox": [
+            128.0,
+            324.0,
+            188.0,
+            376.0
+          ],
+          "pred_bbox": [
+            133.88,
+            325.5,
+            199.69,
+            371.25
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0300",
+          "annotation_id": "V1_F0300_A021",
+          "confidence": 0.776855,
+          "iou": 0.5333,
+          "gt_bbox": [
+            346.0,
+            310.0,
+            384.0,
+            360.0
+          ],
+          "pred_bbox": [
+            352.88,
+            315.19,
+            398.62,
+            361.31
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0360",
+          "annotation_id": "V1_F0360_A020",
+          "confidence": 0.669434,
+          "iou": 0.7629,
+          "gt_bbox": [
+            292.0,
+            424.0,
+            382.0,
+            536.0
+          ],
+          "pred_bbox": [
+            298.5,
+            422.81,
+            389.25,
+            523.69
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0360",
+          "annotation_id": "V1_F0360_A009",
+          "confidence": 0.55957,
+          "iou": 0.6527,
+          "gt_bbox": [
+            14.0,
+            420.0,
+            106.0,
+            498.0
+          ],
+          "pred_bbox": [
+            12.75,
+            407.44,
+            118.03,
+            486.56
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0360",
+          "annotation_id": "V1_F0360_A027",
+          "confidence": 0.365723,
+          "iou": 0.5692,
+          "gt_bbox": [
+            546.0,
+            382.0,
+            604.0,
+            446.0
+          ],
+          "pred_bbox": [
+            551.81,
+            375.94,
+            630.19,
+            446.06
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0500",
+          "annotation_id": "V1_F0500_A020",
+          "confidence": 0.82373,
+          "iou": 0.7163,
+          "gt_bbox": [
+            344.0,
+            350.0,
+            396.0,
+            418.0
+          ],
+          "pred_bbox": [
+            346.97,
+            349.5,
+            403.78,
+            408.75
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "Sedan",
+      "predicted_class": "Hatchback",
+      "true_group": "passenger_vehicle",
+      "pred_group": "passenger_vehicle",
+      "same_coarse_group": true,
+      "count": 14,
+      "examples": [
+        {
+          "frame_key": "V1_urban_gantry__F0030",
+          "annotation_id": "V1_F0030_A033",
+          "confidence": 0.541992,
+          "iou": 0.5576,
+          "gt_bbox": [
+            470.0,
+            250.0,
+            502.0,
+            286.0
+          ],
+          "pred_bbox": [
+            461.62,
+            249.75,
+            495.38,
+            281.25
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0240",
+          "annotation_id": "V1_F0240_A010",
+          "confidence": 0.53418,
+          "iou": 0.7959,
+          "gt_bbox": [
+            210.0,
+            286.0,
+            250.0,
+            321.0
+          ],
+          "pred_bbox": [
+            208.97,
+            284.62,
+            253.03,
+            317.62
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0240",
+          "annotation_id": "V1_F0240_A043",
+          "confidence": 0.42627,
+          "iou": 0.5405,
+          "gt_bbox": [
+            464.0,
+            272.0,
+            497.0,
+            309.0
+          ],
+          "pred_bbox": [
+            461.44,
+            267.19,
+            495.56,
+            296.81
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0035",
+          "annotation_id": "V3_F0035_A028",
+          "confidence": 0.30835,
+          "iou": 0.7349,
+          "gt_bbox": [
+            384.0,
+            154.0,
+            440.0,
+            234.0
+          ],
+          "pred_bbox": [
+            379.5,
+            161.16,
+            436.5,
+            228.09
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0195",
+          "annotation_id": "V3_F0195_A028",
+          "confidence": 0.418945,
+          "iou": 0.7072,
+          "gt_bbox": [
+            380.0,
+            152.0,
+            440.0,
+            236.0
+          ],
+          "pred_bbox": [
+            379.41,
+            165.94,
+            437.34,
+            228.56
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0315",
+          "annotation_id": "V3_F0315_A024",
+          "confidence": 0.642578,
+          "iou": 0.5588,
+          "gt_bbox": [
+            382.0,
+            152.0,
+            442.0,
+            238.0
+          ],
+          "pred_bbox": [
+            377.34,
+            178.31,
+            439.41,
+            249.19
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0370",
+          "annotation_id": "V3_F0370_A023",
+          "confidence": 0.545898,
+          "iou": 0.8013,
+          "gt_bbox": [
+            380.0,
+            174.0,
+            442.0,
+            260.0
+          ],
+          "pred_bbox": [
+            378.28,
+            185.25,
+            440.72,
+            257.25
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0415",
+          "annotation_id": "V3_F0415_A022",
+          "confidence": 0.714844,
+          "iou": 0.7788,
+          "gt_bbox": [
+            376.0,
+            190.0,
+            438.0,
+            278.0
+          ],
+          "pred_bbox": [
+            378.38,
+            190.69,
+            442.88,
+            266.81
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        }
+      ]
+    },
+    {
+      "true_class": "Van",
+      "predicted_class": "Hatchback",
+      "true_group": "passenger_vehicle",
+      "pred_group": "passenger_vehicle",
+      "same_coarse_group": true,
+      "count": 14,
+      "examples": [
+        {
+          "frame_key": "V3_dense_auto_junction__F0035",
+          "annotation_id": "V3_F0035_A012",
+          "confidence": 0.516113,
+          "iou": 0.8411,
+          "gt_bbox": [
+            800.0,
+            162.0,
+            906.0,
+            234.0
+          ],
+          "pred_bbox": [
+            799.88,
+            163.12,
+            904.12,
+            244.88
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0195",
+          "annotation_id": "V3_F0195_A010",
+          "confidence": 0.64502,
+          "iou": 0.8547,
+          "gt_bbox": [
+            800.0,
+            162.0,
+            906.0,
+            234.0
+          ],
+          "pred_bbox": [
+            799.5,
+            162.0,
+            903.0,
+            243.75
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0195",
+          "annotation_id": "V3_F0195_A027",
+          "confidence": 0.375732,
+          "iou": 0.7134,
+          "gt_bbox": [
+            324.0,
+            174.0,
+            388.0,
+            262.0
+          ],
+          "pred_bbox": [
+            325.41,
+            186.56,
+            381.84,
+            267.94
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0260",
+          "annotation_id": "V3_F0260_A046",
+          "confidence": 0.604004,
+          "iou": 0.9478,
+          "gt_bbox": [
+            799.0,
+            166.0,
+            901.0,
+            244.0
+          ],
+          "pred_bbox": [
+            799.12,
+            162.56,
+            901.88,
+            243.94
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0315",
+          "annotation_id": "V3_F0315_A007",
+          "confidence": 0.642578,
+          "iou": 0.8412,
+          "gt_bbox": [
+            800.0,
+            162.0,
+            906.0,
+            234.0
+          ],
+          "pred_bbox": [
+            799.88,
+            163.03,
+            904.12,
+            244.97
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0370",
+          "annotation_id": "V3_F0370_A006",
+          "confidence": 0.640137,
+          "iou": 0.8306,
+          "gt_bbox": [
+            800.0,
+            162.0,
+            906.0,
+            234.0
+          ],
+          "pred_bbox": [
+            799.5,
+            162.94,
+            903.0,
+            245.06
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0415",
+          "annotation_id": "V3_F0415_A020",
+          "confidence": 0.504883,
+          "iou": 0.6521,
+          "gt_bbox": [
+            306.0,
+            236.0,
+            382.0,
+            336.0
+          ],
+          "pred_bbox": [
+            323.62,
+            229.69,
+            391.12,
+            335.81
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0535",
+          "annotation_id": "V3_F0535_A005",
+          "confidence": 0.586426,
+          "iou": 0.7909,
+          "gt_bbox": [
+            800.0,
+            162.0,
+            906.0,
+            234.0
+          ],
+          "pred_bbox": [
+            799.5,
+            165.0,
+            903.0,
+            246.75
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "MUV",
+      "predicted_class": "Hatchback",
+      "true_group": "passenger_vehicle",
+      "pred_group": "passenger_vehicle",
+      "same_coarse_group": true,
+      "count": 10,
+      "examples": [
+        {
+          "frame_key": "V1_urban_gantry__F0030",
+          "annotation_id": "V1_F0030_A007",
+          "confidence": 0.457031,
+          "iou": 0.5277,
+          "gt_bbox": [
+            640.0,
+            265.0,
+            682.0,
+            305.0
+          ],
+          "pred_bbox": [
+            629.06,
+            260.25,
+            678.94,
+            295.5
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0120",
+          "annotation_id": "V1_F0120_A007",
+          "confidence": 0.334229,
+          "iou": 0.8011,
+          "gt_bbox": [
+            640.0,
+            265.0,
+            682.0,
+            305.0
+          ],
+          "pred_bbox": [
+            641.06,
+            266.25,
+            686.44,
+            302.25
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0195",
+          "annotation_id": "V1_F0195_A020",
+          "confidence": 0.425293,
+          "iou": 0.5437,
+          "gt_bbox": [
+            346.0,
+            282.0,
+            384.0,
+            332.0
+          ],
+          "pred_bbox": [
+            352.88,
+            289.5,
+            396.0,
+            331.5
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0240",
+          "annotation_id": "V1_F0240_A008",
+          "confidence": 0.616699,
+          "iou": 0.8719,
+          "gt_bbox": [
+            216.0,
+            308.0,
+            274.0,
+            357.0
+          ],
+          "pred_bbox": [
+            215.25,
+            307.31,
+            275.25,
+            352.69
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0240",
+          "annotation_id": "V1_F0240_A066",
+          "confidence": 0.348877,
+          "iou": 0.817,
+          "gt_bbox": [
+            641.0,
+            265.0,
+            683.0,
+            305.0
+          ],
+          "pred_bbox": [
+            638.62,
+            269.62,
+            684.38,
+            304.88
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0500",
+          "annotation_id": "V1_F0500_A009",
+          "confidence": 0.439209,
+          "iou": 0.5515,
+          "gt_bbox": [
+            56.0,
+            404.0,
+            146.0,
+            490.0
+          ],
+          "pred_bbox": [
+            59.2,
+            392.44,
+            136.55,
+            465.56
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0600",
+          "annotation_id": "V1_F0600_A023",
+          "confidence": 0.566406,
+          "iou": 0.7165,
+          "gt_bbox": [
+            546.0,
+            420.0,
+            646.0,
+            536.0
+          ],
+          "pred_bbox": [
+            561.0,
+            420.19,
+            663.75,
+            536.81
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V2_highway_street_60fps__F0290",
+          "annotation_id": "V2_F0290_A005",
+          "confidence": 0.276367,
+          "iou": 0.8151,
+          "gt_bbox": [
+            586.0,
+            266.0,
+            658.0,
+            342.0
+          ],
+          "pred_bbox": [
+            574.69,
+            269.25,
+            659.81,
+            342.0
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "Truck",
+      "predicted_class": "LCV",
+      "true_group": "heavy_commercial",
+      "pred_group": "heavy_commercial",
+      "same_coarse_group": true,
+      "count": 10,
+      "examples": [
+        {
+          "frame_key": "V1_urban_gantry__F0030",
+          "annotation_id": "V1_F0030_A012",
+          "confidence": 0.39209,
+          "iou": 0.6786,
+          "gt_bbox": [
+            244.0,
+            232.0,
+            302.0,
+            294.0
+          ],
+          "pred_bbox": [
+            237.47,
+            235.31,
+            305.53,
+            306.19
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V2_highway_street_60fps__F0030",
+          "annotation_id": "V2_F0030_A006",
+          "confidence": 0.305176,
+          "iou": 0.762,
+          "gt_bbox": [
+            586.0,
+            214.0,
+            704.0,
+            366.0
+          ],
+          "pred_bbox": [
+            572.81,
+            210.75,
+            720.19,
+            360.75
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0110",
+          "annotation_id": "V4_F0110_A010",
+          "confidence": 0.806152,
+          "iou": 0.605,
+          "gt_bbox": [
+            241.0,
+            405.0,
+            294.0,
+            481.0
+          ],
+          "pred_bbox": [
+            240.38,
+            392.25,
+            296.62,
+            461.25
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0150",
+          "annotation_id": "V4_F0150_A014",
+          "confidence": 0.745117,
+          "iou": 0.7054,
+          "gt_bbox": [
+            232.0,
+            372.0,
+            276.0,
+            437.0
+          ],
+          "pred_bbox": [
+            232.12,
+            367.12,
+            274.88,
+            422.62
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0265",
+          "annotation_id": "V4_F0265_A007",
+          "confidence": 0.819824,
+          "iou": 0.5967,
+          "gt_bbox": [
+            256.0,
+            375.0,
+            300.0,
+            446.0
+          ],
+          "pred_bbox": [
+            253.88,
+            364.12,
+            304.88,
+            430.12
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0265",
+          "annotation_id": "V4_F0265_A014",
+          "confidence": 0.492188,
+          "iou": 0.5847,
+          "gt_bbox": [
+            220.0,
+            336.0,
+            248.0,
+            378.0
+          ],
+          "pred_bbox": [
+            218.62,
+            331.69,
+            244.88,
+            367.31
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0305",
+          "annotation_id": "V4_F0305_A011",
+          "confidence": 0.842285,
+          "iou": 0.605,
+          "gt_bbox": [
+            247.0,
+            362.0,
+            286.0,
+            422.0
+          ],
+          "pred_bbox": [
+            246.56,
+            351.0,
+            285.94,
+            405.38
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0305",
+          "annotation_id": "V4_F0305_A003",
+          "confidence": 0.568848,
+          "iou": 0.7232,
+          "gt_bbox": [
+            222.0,
+            498.0,
+            322.0,
+            646.0
+          ],
+          "pred_bbox": [
+            222.94,
+            480.38,
+            323.06,
+            619.88
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "SUV",
+      "predicted_class": "Hatchback",
+      "true_group": "passenger_vehicle",
+      "pred_group": "passenger_vehicle",
+      "same_coarse_group": true,
+      "count": 9,
+      "examples": [
+        {
+          "frame_key": "V1_urban_gantry__F0120",
+          "annotation_id": "V1_F0120_A015",
+          "confidence": 0.367432,
+          "iou": 0.5278,
+          "gt_bbox": [
+            294.0,
+            244.0,
+            330.0,
+            284.0
+          ],
+          "pred_bbox": [
+            289.41,
+            256.12,
+            324.09,
+            284.62
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0500",
+          "annotation_id": "V1_F0500_A032",
+          "confidence": 0.601562,
+          "iou": 0.5029,
+          "gt_bbox": [
+            598.0,
+            292.0,
+            654.0,
+            344.0
+          ],
+          "pred_bbox": [
+            590.81,
+            306.56,
+            646.69,
+            351.94
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0020",
+          "annotation_id": "V4_F0020_A004",
+          "confidence": 0.505371,
+          "iou": 0.5094,
+          "gt_bbox": [
+            354.0,
+            488.0,
+            414.0,
+            548.0
+          ],
+          "pred_bbox": [
+            354.19,
+            476.06,
+            416.81,
+            525.94
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0110",
+          "annotation_id": "V4_F0110_A031",
+          "confidence": 0.595215,
+          "iou": 0.6347,
+          "gt_bbox": [
+            414.0,
+            362.0,
+            444.0,
+            396.0
+          ],
+          "pred_bbox": [
+            414.75,
+            363.38,
+            444.75,
+            385.88
+          ],
+          "gt_distance_bin": "distant",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0265",
+          "annotation_id": "V4_F0265_A024",
+          "confidence": 0.618652,
+          "iou": 0.5658,
+          "gt_bbox": [
+            392.0,
+            376.0,
+            420.0,
+            410.0
+          ],
+          "pred_bbox": [
+            394.12,
+            373.88,
+            421.12,
+            398.62
+          ],
+          "gt_distance_bin": "distant",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0370",
+          "annotation_id": "V4_F0370_A032",
+          "confidence": 0.513672,
+          "iou": 0.5001,
+          "gt_bbox": [
+            364.0,
+            380.0,
+            398.0,
+            414.0
+          ],
+          "pred_bbox": [
+            366.56,
+            375.94,
+            396.94,
+            401.06
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0370",
+          "annotation_id": "V4_F0370_A030",
+          "confidence": 0.47583,
+          "iou": 0.605,
+          "gt_bbox": [
+            432.0,
+            378.0,
+            468.0,
+            420.0
+          ],
+          "pred_bbox": [
+            433.69,
+            379.97,
+            467.81,
+            406.78
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V5_portrait_dense_market__F0065",
+          "annotation_id": "V5_F0065_A014",
+          "confidence": 0.418213,
+          "iou": 0.582,
+          "gt_bbox": [
+            346.0,
+            404.0,
+            466.0,
+            524.0
+          ],
+          "pred_bbox": [
+            366.0,
+            395.81,
+            482.25,
+            502.69
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "SUV",
+      "predicted_class": "Sedan",
+      "true_group": "passenger_vehicle",
+      "pred_group": "passenger_vehicle",
+      "same_coarse_group": true,
+      "count": 9,
+      "examples": [
+        {
+          "frame_key": "V1_urban_gantry__F0360",
+          "annotation_id": "V1_F0360_A022",
+          "confidence": 0.433838,
+          "iou": 0.5965,
+          "gt_bbox": [
+            346.0,
+            294.0,
+            394.0,
+            352.0
+          ],
+          "pred_bbox": [
+            353.34,
+            301.88,
+            398.16,
+            345.38
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0035",
+          "annotation_id": "V3_F0035_A010",
+          "confidence": 0.312012,
+          "iou": 0.9113,
+          "gt_bbox": [
+            682.0,
+            82.0,
+            764.0,
+            128.0
+          ],
+          "pred_bbox": [
+            681.75,
+            85.22,
+            763.5,
+            128.53
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0260",
+          "annotation_id": "V3_F0260_A049",
+          "confidence": 0.291992,
+          "iou": 0.6043,
+          "gt_bbox": [
+            672.0,
+            82.0,
+            758.0,
+            131.0
+          ],
+          "pred_bbox": [
+            694.5,
+            84.56,
+            762.75,
+            126.56
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0535",
+          "annotation_id": "V3_F0535_A003",
+          "confidence": 0.262451,
+          "iou": 0.7645,
+          "gt_bbox": [
+            682.0,
+            82.0,
+            764.0,
+            128.0
+          ],
+          "pred_bbox": [
+            671.25,
+            86.06,
+            763.5,
+            130.69
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0370",
+          "annotation_id": "V4_F0370_A009",
+          "confidence": 0.458252,
+          "iou": 0.5867,
+          "gt_bbox": [
+            405.0,
+            520.0,
+            492.0,
+            608.0
+          ],
+          "pred_bbox": [
+            407.62,
+            512.25,
+            494.62,
+            579.0
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V5_portrait_dense_market__F0015",
+          "annotation_id": "V5_F0015_A013",
+          "confidence": 0.724121,
+          "iou": 0.6705,
+          "gt_bbox": [
+            380.0,
+            396.0,
+            494.0,
+            502.0
+          ],
+          "pred_bbox": [
+            370.5,
+            388.5,
+            489.0,
+            480.75
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V5_portrait_dense_market__F0125",
+          "annotation_id": "V5_F0125_A014",
+          "confidence": 0.61377,
+          "iou": 0.7861,
+          "gt_bbox": [
+            328.0,
+            408.0,
+            448.0,
+            526.0
+          ],
+          "pred_bbox": [
+            333.0,
+            399.94,
+            453.0,
+            515.06
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V5_portrait_dense_market__F0145",
+          "annotation_id": "V5_F0145_A016",
+          "confidence": 0.558105,
+          "iou": 0.8106,
+          "gt_bbox": [
+            319.0,
+            414.0,
+            438.0,
+            535.0
+          ],
+          "pred_bbox": [
+            316.5,
+            406.12,
+            439.5,
+            521.62
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "MUV",
+      "predicted_class": "tempo-traveller",
+      "true_group": "passenger_vehicle",
+      "pred_group": "heavy_commercial",
+      "same_coarse_group": false,
+      "count": 7,
+      "examples": [
+        {
+          "frame_key": "V3_dense_auto_junction__F0035",
+          "annotation_id": "V3_F0035_A039",
+          "confidence": 0.281494,
+          "iou": 0.8565,
+          "gt_bbox": [
+            334.0,
+            102.0,
+            376.0,
+            160.0
+          ],
+          "pred_bbox": [
+            330.94,
+            101.06,
+            378.94,
+            160.31
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0260",
+          "annotation_id": "V3_F0260_A026",
+          "confidence": 0.388428,
+          "iou": 0.8997,
+          "gt_bbox": [
+            329.0,
+            108.0,
+            376.0,
+            170.0
+          ],
+          "pred_bbox": [
+            328.78,
+            106.59,
+            376.97,
+            166.41
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0315",
+          "annotation_id": "V3_F0315_A029",
+          "confidence": 0.581055,
+          "iou": 0.8447,
+          "gt_bbox": [
+            322.0,
+            114.0,
+            374.0,
+            176.0
+          ],
+          "pred_bbox": [
+            325.03,
+            115.88,
+            376.22,
+            178.5
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0370",
+          "annotation_id": "V3_F0370_A028",
+          "confidence": 0.553711,
+          "iou": 0.8516,
+          "gt_bbox": [
+            320.0,
+            126.0,
+            376.0,
+            188.0
+          ],
+          "pred_bbox": [
+            319.88,
+            127.59,
+            375.0,
+            195.66
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0415",
+          "annotation_id": "V3_F0415_A029",
+          "confidence": 0.402588,
+          "iou": 0.6578,
+          "gt_bbox": [
+            310.0,
+            126.0,
+            368.0,
+            192.0
+          ],
+          "pred_bbox": [
+            318.75,
+            129.38,
+            375.0,
+            199.5
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0535",
+          "annotation_id": "V3_F0535_A024",
+          "confidence": 0.327637,
+          "iou": 0.5326,
+          "gt_bbox": [
+            302.0,
+            138.0,
+            360.0,
+            206.0
+          ],
+          "pred_bbox": [
+            312.09,
+            144.28,
+            373.41,
+            218.72
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0595",
+          "annotation_id": "V3_F0595_A026",
+          "confidence": 0.478516,
+          "iou": 0.5357,
+          "gt_bbox": [
+            298.0,
+            146.0,
+            356.0,
+            212.0
+          ],
+          "pred_bbox": [
+            311.81,
+            145.5,
+            371.06,
+            222.0
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "LCV",
+      "predicted_class": "Three-wheeler",
+      "true_group": "heavy_commercial",
+      "pred_group": "three_wheeler",
+      "same_coarse_group": false,
+      "count": 7,
+      "examples": [
+        {
+          "frame_key": "V2_highway_street_60fps__F0355",
+          "annotation_id": "V2_F0355_A010",
+          "confidence": 0.292236,
+          "iou": 0.5714,
+          "gt_bbox": [
+            676.0,
+            246.0,
+            744.0,
+            338.0
+          ],
+          "pred_bbox": [
+            688.88,
+            254.25,
+            757.88,
+            330.0
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V2_highway_street_60fps__F0610",
+          "annotation_id": "V2_F0610_A008",
+          "confidence": 0.526855,
+          "iou": 0.8335,
+          "gt_bbox": [
+            714.0,
+            248.0,
+            790.0,
+            340.0
+          ],
+          "pred_bbox": [
+            715.31,
+            249.38,
+            784.69,
+            333.38
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V2_highway_street_60fps__F0725",
+          "annotation_id": "V2_F0725_A008",
+          "confidence": 0.435303,
+          "iou": 0.7211,
+          "gt_bbox": [
+            738.0,
+            240.0,
+            814.0,
+            340.0
+          ],
+          "pred_bbox": [
+            737.06,
+            254.44,
+            807.94,
+            333.56
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0035",
+          "annotation_id": "V3_F0035_A017",
+          "confidence": 0.867188,
+          "iou": 0.757,
+          "gt_bbox": [
+            486.0,
+            430.0,
+            650.0,
+            540.0
+          ],
+          "pred_bbox": [
+            469.31,
+            434.25,
+            628.69,
+            539.25
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0110",
+          "annotation_id": "V4_F0110_A012",
+          "confidence": 0.525391,
+          "iou": 0.5264,
+          "gt_bbox": [
+            104.0,
+            421.0,
+            144.0,
+            473.0
+          ],
+          "pred_bbox": [
+            104.16,
+            409.31,
+            144.09,
+            454.69
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0265",
+          "annotation_id": "V4_F0265_A006",
+          "confidence": 0.65918,
+          "iou": 0.542,
+          "gt_bbox": [
+            308.0,
+            412.0,
+            346.0,
+            470.0
+          ],
+          "pred_bbox": [
+            308.25,
+            400.31,
+            345.75,
+            450.19
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V4_portrait_highway__F0265",
+          "annotation_id": "V4_F0265_A013",
+          "confidence": 0.295898,
+          "iou": 0.5535,
+          "gt_bbox": [
+            181.0,
+            348.0,
+            202.0,
+            382.0
+          ],
+          "pred_bbox": [
+            181.31,
+            344.62,
+            201.19,
+            369.75
+          ],
+          "gt_distance_bin": "distant",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "Three-wheeler",
+      "predicted_class": "Truck",
+      "true_group": "three_wheeler",
+      "pred_group": "heavy_commercial",
+      "same_coarse_group": false,
+      "count": 6,
+      "examples": [
+        {
+          "frame_key": "V6_indian_street_closeup__F0005",
+          "annotation_id": "V6_F0005_A003",
+          "confidence": 0.722168,
+          "iou": 0.711,
+          "gt_bbox": [
+            300.0,
+            0.0,
+            688.0,
+            342.0
+          ],
+          "pred_bbox": [
+            319.5,
+            0.0,
+            778.5,
+            371.62
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V6_indian_street_closeup__F0005",
+          "annotation_id": "V6_F0005_A001",
+          "confidence": 0.645508,
+          "iou": 0.5193,
+          "gt_bbox": [
+            0.0,
+            0.0,
+            192.0,
+            300.0
+          ],
+          "pred_bbox": [
+            0.0,
+            0.0,
+            298.5,
+            371.62
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V6_indian_street_closeup__F0018",
+          "annotation_id": "V6_F0018_A001",
+          "confidence": 0.652832,
+          "iou": 0.8639,
+          "gt_bbox": [
+            0.0,
+            0.0,
+            112.0,
+            245.0
+          ],
+          "pred_bbox": [
+            0.0,
+            3.0,
+            118.41,
+            265.12
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V6_indian_street_closeup__F0018",
+          "annotation_id": "V6_F0018_A003",
+          "confidence": 0.428711,
+          "iou": 0.6818,
+          "gt_bbox": [
+            224.0,
+            0.0,
+            606.0,
+            290.0
+          ],
+          "pred_bbox": [
+            127.5,
+            0.0,
+            586.5,
+            323.62
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V6_indian_street_closeup__F0048",
+          "annotation_id": "V6_F0048_A002",
+          "confidence": 0.680664,
+          "iou": 0.6149,
+          "gt_bbox": [
+            34.0,
+            0.0,
+            420.0,
+            272.0
+          ],
+          "pred_bbox": [
+            31.5,
+            0.0,
+            490.5,
+            372.0
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V6_indian_street_closeup__F0070",
+          "annotation_id": "V6_F0070_A001",
+          "confidence": 0.768066,
+          "iou": 0.684,
+          "gt_bbox": [
+            0.0,
+            0.0,
+            282.0,
+            344.0
+          ],
+          "pred_bbox": [
+            0.0,
+            0.0,
+            394.88,
+            324.0
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "Three-wheeler",
+      "predicted_class": "Two-wheeler",
+      "true_group": "three_wheeler",
+      "pred_group": "two_wheeler",
+      "same_coarse_group": false,
+      "count": 6,
+      "examples": [
+        {
+          "frame_key": "V3_dense_auto_junction__F0260",
+          "annotation_id": "V3_F0260_A001",
+          "confidence": 0.671875,
+          "iou": 0.5715,
+          "gt_bbox": [
+            0.0,
+            243.0,
+            47.0,
+            289.0
+          ],
+          "pred_bbox": [
+            0.0,
+            243.75,
+            48.66,
+            319.5
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0260",
+          "annotation_id": "V3_F0260_A002",
+          "confidence": 0.543945,
+          "iou": 0.9025,
+          "gt_bbox": [
+            76.0,
+            179.0,
+            128.0,
+            226.0
+          ],
+          "pred_bbox": [
+            76.12,
+            175.69,
+            129.38,
+            226.31
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0315",
+          "annotation_id": "V3_F0315_A002",
+          "confidence": 0.633789,
+          "iou": 0.8625,
+          "gt_bbox": [
+            46.0,
+            196.0,
+            106.0,
+            254.0
+          ],
+          "pred_bbox": [
+            45.09,
+            192.38,
+            110.44,
+            253.88
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0370",
+          "annotation_id": "V3_F0370_A002",
+          "confidence": 0.521484,
+          "iou": 0.8522,
+          "gt_bbox": [
+            104.0,
+            158.0,
+            148.0,
+            206.0
+          ],
+          "pred_bbox": [
+            104.72,
+            157.78,
+            151.59,
+            202.97
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V5_portrait_dense_market__F0145",
+          "annotation_id": "V5_F0145_A011",
+          "confidence": 0.569336,
+          "iou": 0.6331,
+          "gt_bbox": [
+            322.0,
+            558.0,
+            405.0,
+            722.0
+          ],
+          "pred_bbox": [
+            318.38,
+            512.25,
+            406.12,
+            697.5
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V5_portrait_dense_market__F0205",
+          "annotation_id": "V5_F0205_A022",
+          "confidence": 0.648926,
+          "iou": 0.5405,
+          "gt_bbox": [
+            274.0,
+            344.0,
+            358.0,
+            444.0
+          ],
+          "pred_bbox": [
+            270.94,
+            339.75,
+            341.06,
+            415.88
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": false
+        }
+      ]
+    },
+    {
+      "true_class": "Van",
+      "predicted_class": "MUV",
+      "true_group": "passenger_vehicle",
+      "pred_group": "passenger_vehicle",
+      "same_coarse_group": true,
+      "count": 6,
+      "examples": [
+        {
+          "frame_key": "V3_dense_auto_junction__F0035",
+          "annotation_id": "V3_F0035_A025",
+          "confidence": 0.376465,
+          "iou": 0.5705,
+          "gt_bbox": [
+            332.0,
+            156.0,
+            394.0,
+            248.0
+          ],
+          "pred_bbox": [
+            328.5,
+            160.59,
+            378.38,
+            233.91
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0260",
+          "annotation_id": "V3_F0260_A015",
+          "confidence": 0.62207,
+          "iou": 0.8102,
+          "gt_bbox": [
+            330.0,
+            207.0,
+            384.0,
+            294.0
+          ],
+          "pred_bbox": [
+            324.75,
+            203.25,
+            388.12,
+            294.75
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0315",
+          "annotation_id": "V3_F0315_A022",
+          "confidence": 0.484863,
+          "iou": 0.7961,
+          "gt_bbox": [
+            316.0,
+            206.0,
+            388.0,
+            304.0
+          ],
+          "pred_bbox": [
+            324.09,
+            212.25,
+            387.66,
+            308.25
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0370",
+          "annotation_id": "V3_F0370_A021",
+          "confidence": 0.446045,
+          "iou": 0.7833,
+          "gt_bbox": [
+            316.0,
+            222.0,
+            390.0,
+            316.0
+          ],
+          "pred_bbox": [
+            324.47,
+            225.38,
+            390.28,
+            325.12
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0535",
+          "annotation_id": "V3_F0535_A017",
+          "confidence": 0.51123,
+          "iou": 0.6425,
+          "gt_bbox": [
+            306.0,
+            246.0,
+            384.0,
+            346.0
+          ],
+          "pred_bbox": [
+            322.88,
+            243.38,
+            393.38,
+            354.38
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0595",
+          "annotation_id": "V3_F0595_A019",
+          "confidence": 0.47583,
+          "iou": 0.6173,
+          "gt_bbox": [
+            304.0,
+            248.0,
+            382.0,
+            348.0
+          ],
+          "pred_bbox": [
+            322.88,
+            245.25,
+            392.62,
+            355.5
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": true
+        }
+      ]
+    },
+    {
+      "true_class": "Hatchback",
+      "predicted_class": "Three-wheeler",
+      "true_group": "passenger_vehicle",
+      "pred_group": "three_wheeler",
+      "same_coarse_group": false,
+      "count": 5,
+      "examples": [
+        {
+          "frame_key": "V1_urban_gantry__F0120",
+          "annotation_id": "V1_F0120_A041",
+          "confidence": 0.865723,
+          "iou": 0.6909,
+          "gt_bbox": [
+            662.0,
+            302.0,
+            708.0,
+            344.0
+          ],
+          "pred_bbox": [
+            662.44,
+            304.31,
+            716.06,
+            337.69
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0120",
+          "annotation_id": "V1_F0120_A042",
+          "confidence": 0.478027,
+          "iou": 0.5763,
+          "gt_bbox": [
+            694.0,
+            293.0,
+            744.0,
+            343.0
+          ],
+          "pred_bbox": [
+            698.06,
+            289.88,
+            750.94,
+            329.62
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0360",
+          "annotation_id": "V1_F0360_A038",
+          "confidence": 0.660645,
+          "iou": 0.6035,
+          "gt_bbox": [
+            580.0,
+            268.0,
+            616.0,
+            314.0
+          ],
+          "pred_bbox": [
+            580.88,
+            282.38,
+            616.12,
+            319.12
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0360",
+          "annotation_id": "V1_F0360_A039",
+          "confidence": 0.549316,
+          "iou": 0.612,
+          "gt_bbox": [
+            608.0,
+            266.0,
+            642.0,
+            306.0
+          ],
+          "pred_bbox": [
+            608.62,
+            277.88,
+            643.12,
+            310.12
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0500",
+          "annotation_id": "V1_F0500_A047",
+          "confidence": 0.451416,
+          "iou": 0.5237,
+          "gt_bbox": [
+            884.0,
+            414.0,
+            960.0,
+            526.0
+          ],
+          "pred_bbox": [
+            883.5,
+            403.69,
+            960.0,
+            478.31
+          ],
+          "gt_distance_bin": "near",
+          "gt_ambiguous": true
+        }
+      ]
+    },
+    {
+      "true_class": "Mini-bus",
+      "predicted_class": "Bus",
+      "true_group": "heavy_commercial",
+      "pred_group": "heavy_commercial",
+      "same_coarse_group": true,
+      "count": 5,
+      "examples": [
+        {
+          "frame_key": "V1_urban_gantry__F0120",
+          "annotation_id": "V1_F0120_A003",
+          "confidence": 0.932617,
+          "iou": 0.6034,
+          "gt_bbox": [
+            184.0,
+            236.0,
+            244.0,
+            278.0
+          ],
+          "pred_bbox": [
+            168.56,
+            235.5,
+            231.56,
+            279.75
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0195",
+          "annotation_id": "V1_F0195_A003",
+          "confidence": 0.944824,
+          "iou": 0.5324,
+          "gt_bbox": [
+            184.0,
+            236.0,
+            244.0,
+            278.0
+          ],
+          "pred_bbox": [
+            167.58,
+            238.31,
+            231.42,
+            283.69
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0240",
+          "annotation_id": "V1_F0240_A013",
+          "confidence": 0.942871,
+          "iou": 0.6319,
+          "gt_bbox": [
+            168.0,
+            232.0,
+            226.0,
+            275.0
+          ],
+          "pred_bbox": [
+            167.34,
+            239.25,
+            230.91,
+            284.25
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0300",
+          "annotation_id": "V1_F0300_A003",
+          "confidence": 0.912598,
+          "iou": 0.5574,
+          "gt_bbox": [
+            184.0,
+            236.0,
+            244.0,
+            278.0
+          ],
+          "pred_bbox": [
+            175.59,
+            242.25,
+            237.66,
+            288.0
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        },
+        {
+          "frame_key": "V1_urban_gantry__F0360",
+          "annotation_id": "V1_F0360_A003",
+          "confidence": 0.914062,
+          "iou": 0.5836,
+          "gt_bbox": [
+            184.0,
+            236.0,
+            244.0,
+            278.0
+          ],
+          "pred_bbox": [
+            178.41,
+            243.38,
+            241.59,
+            289.12
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": true
+        }
+      ]
+    },
+    {
+      "true_class": "SUV",
+      "predicted_class": "MUV",
+      "true_group": "passenger_vehicle",
+      "pred_group": "passenger_vehicle",
+      "same_coarse_group": true,
+      "count": 4,
+      "examples": [
+        {
+          "frame_key": "V3_dense_auto_junction__F0315",
+          "annotation_id": "V3_F0315_A005",
+          "confidence": 0.361572,
+          "iou": 0.8618,
+          "gt_bbox": [
+            682.0,
+            82.0,
+            764.0,
+            128.0
+          ],
+          "pred_bbox": [
+            676.5,
+            85.78,
+            764.25,
+            127.97
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0370",
+          "annotation_id": "V3_F0370_A004",
+          "confidence": 0.344971,
+          "iou": 0.825,
+          "gt_bbox": [
+            682.0,
+            82.0,
+            764.0,
+            128.0
+          ],
+          "pred_bbox": [
+            672.75,
+            84.47,
+            762.75,
+            127.03
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0415",
+          "annotation_id": "V3_F0415_A004",
+          "confidence": 0.305664,
+          "iou": 0.8069,
+          "gt_bbox": [
+            682.0,
+            82.0,
+            764.0,
+            128.0
+          ],
+          "pred_bbox": [
+            672.56,
+            85.12,
+            762.94,
+            129.38
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        },
+        {
+          "frame_key": "V3_dense_auto_junction__F0595",
+          "annotation_id": "V3_F0595_A004",
+          "confidence": 0.328613,
+          "iou": 0.6898,
+          "gt_bbox": [
+            682.0,
+            82.0,
+            764.0,
+            128.0
+          ],
+          "pred_bbox": [
+            670.12,
+            88.31,
+            763.12,
+            132.56
+          ],
+          "gt_distance_bin": "mid",
+          "gt_ambiguous": false
+        }
+      ]
+    }
+  ]
+}

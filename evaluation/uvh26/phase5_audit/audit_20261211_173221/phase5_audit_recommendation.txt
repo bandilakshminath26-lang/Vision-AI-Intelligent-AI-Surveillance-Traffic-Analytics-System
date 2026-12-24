@@ -1,0 +1,28 @@
+================================================================================
+VISIONGUARD AI — PHASE 5 AUDIT RECOMMENDATION
+================================================================================
+Audit Verdict on Original Phase 5 Recommendation:
+ORIGINAL DECISION 'B. NEEDS MORE OPTIMIZATION' IS FULLY JUSTIFIED AND ENDORSED.
+
+Required Qualifications to Original Phase 5 Report (Without Modifying Originals):
+1. Qualify detection evaluation cleanly: treat Precision/Recall/F1/AP50 across 10
+   frames (314 objects) as diagnostic evidence on daytime classes (esp. Two-wheeler
+   93.8% & Three-wheeler 82.8%), and disregard `mAP50-95` due to 80.57% box reuse.
+2. Treat `conf=0.10` (27.342 ms) and the 305s soak (28.188 ms) as representative G4
+   GPU.0 latency; do NOT treat `conf=0.15` (36.554 ms) as threshold runtime cost due
+   to documented 30.09% external GPU / 493 MB free RAM host contention.
+3. Supply missing `conf=0.15` V1..V7 After-D4 total (78,566 from 80,335) alongside
+   existing V1..V6 (78,341 from 80,065).
+
+Mandatory Evidence Gaps to Address Before Phase 6 / Full-Pipeline Evaluation:
+1. Remediate model-level class bias & missing `person` class (Cargo 3W -> Truck,
+   Green LCV / Kaali-Peeli Taxi -> 3W, pedestrian -> Two-wheeler FPs, Bus/LCV).
+2. Remediate close-up large halo boxes (V6, V7) & ByteTrack overlap drift (V2).
+3. Collect and evaluate genuine Night (Scenario D), Rain/Glare (Scenario E), and
+   >=30-60s continuous traffic clips with independent human bounding boxes and
+   multi-frame identity annotations (enabling IDF1/HOTA/MOTA).
+4. Enforce system RAM & external iGPU contention isolation (<5% desktop GPU, >2 GB
+   free RAM) prior to any concurrent Full-Pipeline (Detector + Plate + OCR) test.
+
+AUDIT STOP CONDITION MET — NO FURTHER EXECUTION AUTHORIZED.
+================================================================================

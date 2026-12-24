@@ -1,0 +1,198 @@
+{
+  "group": "A3_Boundary_and_Localization_Correction",
+  "synthetic_geometric_unit_tests": {
+    "truncated_vehicle_preserved": true,
+    "degenerate_sliver_rejected": true,
+    "portrait_540x960_letterbox_inverse_exact": true,
+    "all_unit_tests_passed": true
+  },
+  "pytorch_fp32_reference_vs_ov_fp16": {
+    "pt_fp32_metrics": {
+      "tp": 471,
+      "fp": 782,
+      "fp_ignored": 6,
+      "fn": 814,
+      "precision": 0.3759,
+      "recall": 0.3665,
+      "f1": 0.3712,
+      "map50_12supp": 0.1736,
+      "map75_12supp": 0.0344,
+      "map50_95_12supp": 0.06,
+      "mean_matched_iou": 0.6856,
+      "per_class_ap50": {
+        "Hatchback": 0.0975,
+        "Sedan": 0.1107,
+        "SUV": 0.0582,
+        "MUV": 0.2896,
+        "Bus": 0.2615,
+        "Truck": 0.1033,
+        "Three-wheeler": 0.3392,
+        "Two-wheeler": 0.3423,
+        "LCV": 0.1454,
+        "Mini-bus": 0.0,
+        "tempo-traveller": "N/A",
+        "bicycle": 0.296,
+        "Van": 0.0396,
+        "Others": "N/A"
+      }
+    },
+    "ov_fp16_metrics": {
+      "tp": 470,
+      "fp": 789,
+      "fp_ignored": 6,
+      "fn": 815,
+      "precision": 0.3733,
+      "recall": 0.3658,
+      "f1": 0.3695,
+      "map50_12supp": 0.1865,
+      "map75_12supp": 0.0342,
+      "map50_95_12supp": 0.064,
+      "mean_matched_iou": 0.6856,
+      "per_class_ap50": {
+        "Hatchback": 0.106,
+        "Sedan": 0.117,
+        "SUV": 0.0586,
+        "MUV": 0.2987,
+        "Bus": 0.2693,
+        "Truck": 0.1133,
+        "Three-wheeler": 0.3687,
+        "Two-wheeler": 0.3672,
+        "LCV": 0.1458,
+        "Mini-bus": 0.0,
+        "tempo-traveller": "N/A",
+        "bicycle": 0.354,
+        "Van": 0.0396,
+        "Others": "N/A"
+      }
+    },
+    "note": "Exact scale_boxes float32 inversion matches PyTorch except 3 borderline 0.498-0.500 IoU FP16 shifts documented in Stage 3."
+  },
+  "experiments": {
+    "EXP-A3-1_SLIVER_BORDER_FILTER": {
+      "experiment_id": "EXP-A3-1_SLIVER_BORDER_FILTER",
+      "mode": "sliver_fix",
+      "postproc_44frames_ms": 108.907,
+      "metrics": {
+        "pred_count_total": 1264,
+        "exact_14_class": {
+          "tp": 470,
+          "fp": 788,
+          "fp_ignored": 6,
+          "fn": 815,
+          "precision": 0.3736,
+          "recall": 0.3658,
+          "f1": 0.3696,
+          "map50_12supp": 0.1865,
+          "map75_12supp": 0.0342,
+          "map50_95_12supp": 0.064,
+          "mean_matched_iou": 0.6856,
+          "per_class_ap50": {
+            "Hatchback": 0.1061,
+            "Sedan": 0.117,
+            "SUV": 0.0586,
+            "MUV": 0.2987,
+            "Bus": 0.2693,
+            "Truck": 0.1133,
+            "Three-wheeler": 0.3687,
+            "Two-wheeler": 0.3672,
+            "LCV": 0.1459,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.354,
+            "Van": 0.0396,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 609,
+          "fp": 649,
+          "fn": 676,
+          "precision": 0.4841,
+          "recall": 0.4739,
+          "f1": 0.479
+        },
+        "class_agnostic_geom_recall": 0.5113,
+        "subsets": {
+          "distant_exact_recall": 0.1684,
+          "distant_geom_recall": 0.2357,
+          "near_exact_recall": 0.575,
+          "near_geom_recall": 0.8286,
+          "heavy_occ_exact_recall": 0.2025,
+          "truncated_exact_recall": 0.4762,
+          "negative_frame_V7_F0140_fps": 0
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 68,
+          "cross_class_overlap_pairs_iou45": 28,
+          "total_overlap_pairs_iou45": 96,
+          "gts_with_ge2_preds_iou45": 32,
+          "duplicate_fp_count": 100,
+          "confounder_fp_count": 26
+        }
+      }
+    },
+    "EXP-A3-2_WBF_ANCHOR_BLENDING": {
+      "experiment_id": "EXP-A3-2_WBF_ANCHOR_BLENDING",
+      "mode": "wbf_blend",
+      "postproc_44frames_ms": 277.72,
+      "metrics": {
+        "pred_count_total": 1265,
+        "exact_14_class": {
+          "tp": 471,
+          "fp": 788,
+          "fp_ignored": 6,
+          "fn": 814,
+          "precision": 0.3741,
+          "recall": 0.3665,
+          "f1": 0.3703,
+          "map50_12supp": 0.1852,
+          "map75_12supp": 0.0363,
+          "map50_95_12supp": 0.0648,
+          "mean_matched_iou": 0.6853,
+          "per_class_ap50": {
+            "Hatchback": 0.1045,
+            "Sedan": 0.1024,
+            "SUV": 0.0586,
+            "MUV": 0.2987,
+            "Bus": 0.2583,
+            "Truck": 0.1133,
+            "Three-wheeler": 0.3763,
+            "Two-wheeler": 0.3713,
+            "LCV": 0.1458,
+            "Mini-bus": 0.0,
+            "tempo-traveller": "N/A",
+            "bicycle": 0.354,
+            "Van": 0.0396,
+            "Others": "N/A"
+          }
+        },
+        "coarse_4_group": {
+          "tp": 611,
+          "fp": 648,
+          "fn": 674,
+          "precision": 0.4853,
+          "recall": 0.4755,
+          "f1": 0.4803
+        },
+        "class_agnostic_geom_recall": 0.5136,
+        "subsets": {
+          "distant_exact_recall": 0.1684,
+          "distant_geom_recall": 0.2357,
+          "near_exact_recall": 0.575,
+          "near_geom_recall": 0.8286,
+          "heavy_occ_exact_recall": 0.1899,
+          "truncated_exact_recall": 0.4762,
+          "negative_frame_V7_F0140_fps": 0
+        },
+        "duplicates_and_confounders": {
+          "same_class_overlap_pairs_iou45": 69,
+          "cross_class_overlap_pairs_iou45": 29,
+          "total_overlap_pairs_iou45": 98,
+          "gts_with_ge2_preds_iou45": 32,
+          "duplicate_fp_count": 100,
+          "confounder_fp_count": 26
+        }
+      }
+    }
+  }
+}
