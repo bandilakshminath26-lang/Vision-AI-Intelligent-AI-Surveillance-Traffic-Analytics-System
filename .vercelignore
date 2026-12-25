@@ -5,6 +5,10 @@ __pycache__/
 *.pyc
 models/
 datasets/
+data/
+*.db
+*.db-wal
+*.db-shm
 evaluation/
 results/
 documentation/
@@ -12,6 +16,7 @@ release/
 notebooks/
 scripts/
 tests/
+local_engine/
 frontend/node_modules/
 frontend/dist/
 *.mp4

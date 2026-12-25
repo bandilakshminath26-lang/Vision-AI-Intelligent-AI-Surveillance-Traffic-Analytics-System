@@ -265,8 +265,15 @@ class AIVisionPipeline:
                     fallback_reasons.append(str(gen_sel["fallback_reason"]))
 
         self._fallback_reasons = fallback_reasons
-        self._obj_running_on_gpu = (obj_dev == "xpu") or (resolved_dual_general_path is not None and gen_dev == "xpu")
-        self._plate_running_on_gpu = (pl_dev == "xpu")
+        self._obj_running_on_gpu = (
+            obj_dev == "xpu"
+            or str(obj_dev).startswith("cuda")
+            or (
+                resolved_dual_general_path is not None
+                and (gen_dev == "xpu" or str(gen_dev).startswith("cuda"))
+            )
+        )
+        self._plate_running_on_gpu = (pl_dev == "xpu") or str(pl_dev).startswith("cuda")
         self._obj_exec_label = f"Pending ({obj_dev})"
         self._plate_exec_label = f"Pending ({pl_dev})"
 
@@ -293,11 +300,18 @@ class AIVisionPipeline:
                 conf_threshold=plate_conf,
                 imgsz=pl_size,
             )
-            resolved_ocr_rt = (
-                str(ocr_runtime)
-                if ocr_runtime is not None
-                else ("ort_cpu" if self.requested_backend == "CPU" else ("ov_gpu" if self.requested_backend == "INTEL_GPU" else "auto"))
-            )
+            if ocr_runtime is not None:
+                resolved_ocr_rt = str(ocr_runtime)
+            elif self.requested_backend == "CPU":
+                resolved_ocr_rt = "ort_cpu"
+            elif obj_dev.startswith("cuda") or pl_dev.startswith("cuda"):
+                resolved_ocr_rt = "ort_cuda"
+            elif self.requested_backend == "INTEL_GPU":
+                resolved_ocr_rt = "ov_gpu"
+            else:
+                resolved_ocr_rt = "auto"
+
+            strict_ov_gpu = (self.requested_backend == "INTEL_GPU") or (obj_dev == "xpu")
             self.ocr_engine = NumberPlateOCR(
                 min_confidence=ocr_min_conf,
                 fast_mode=bool(mode_cfg["ocr_fast_mode"]),
@@ -311,7 +325,7 @@ class AIVisionPipeline:
                 backend=ocr_backend,
                 ocr_runtime=resolved_ocr_rt,
                 ov_probe=self._ov_probe,
-                strict_gpu=(self.requested_backend == "INTEL_GPU"),
+                strict_gpu=strict_ov_gpu,
             )
             if self.ocr_engine.fallback_used and self.ocr_engine.fallback_reason:
                 if self.ocr_engine.fallback_reason not in self._fallback_reasons:
@@ -474,8 +488,8 @@ class AIVisionPipeline:
         self._obj_exec_label = obj_lbl
         self._plate_exec_label = pl_lbl
         if self._obj_running_on_gpu and not obj_gpu:
-            msg = f"Expected Intel GPU execution for object_detector, but OpenVINO compiled on {obj_lbl}."
-            if self.requested_backend == "INTEL_GPU":
+            msg = f"Expected GPU execution for object_detector, but runtime compiled on {obj_lbl}."
+            if self.requested_backend in ("INTEL_GPU", "CUDA"):
                 raise RuntimeError(msg)
             self._obj_running_on_gpu = False
             if msg not in self._fallback_reasons:
@@ -483,8 +497,8 @@ class AIVisionPipeline:
         else:
             self._obj_running_on_gpu = obj_gpu
         if self._plate_running_on_gpu and not pl_gpu:
-            msg = f"Expected Intel GPU execution for plate_detector, but OpenVINO compiled on {pl_lbl}."
-            if self.requested_backend == "INTEL_GPU":
+            msg = f"Expected GPU execution for plate_detector, but runtime compiled on {pl_lbl}."
+            if self.requested_backend in ("INTEL_GPU", "CUDA"):
                 raise RuntimeError(msg)
             self._plate_running_on_gpu = False
             if msg not in self._fallback_reasons:
@@ -975,6 +989,8 @@ class AIVisionPipeline:
         """Report hardware device, GPU memory, and configured model artifacts."""
         if self._closed and self._closed_sys_info is not None:
             return dict(self._closed_sys_info)
+        from .hardware_manager import HardwareManager
+
         gpu_name = None
         gpu_mem_gb = None
         if torch.cuda.is_available():
@@ -984,7 +1000,13 @@ class AIVisionPipeline:
             probe = self._ov_probe if self._ov_probe is not None else probe_openvino_devices()
             if probe.get("intel_gpu_available"):
                 gpu_name = str(probe.get("intel_gpu_name"))
-        active_backend = "INTEL_GPU" if (self._obj_running_on_gpu or self._plate_running_on_gpu) else ("CUDA" if torch.cuda.is_available() else "CPU")
+        cuda_active = ("CUDA" in str(self._obj_exec_label).upper()) or ("CUDA" in str(self._plate_exec_label).upper())
+        if cuda_active:
+            active_backend = "CUDA"
+        elif self._obj_running_on_gpu or self._plate_running_on_gpu:
+            active_backend = "INTEL_GPU"
+        else:
+            active_backend = "CPU"
         is_dual = isinstance(self.object_detector, DualObjectDetector)
         is_uvh = bool(getattr(self.object_detector, "is_uvh26", False))
         if is_dual:
@@ -1027,6 +1049,7 @@ class AIVisionPipeline:
             "dual_detector_active": is_dual,
             "gpu_name": gpu_name,
             "gpu_memory_gb": gpu_mem_gb,
+            "gpu_memory": HardwareManager.get_gpu_memory_stats(),
             "object_detector_weights": self.object_detector.model_path,
             "plate_detector_weights": self.plate_detector.model_path,
             "tracker_type": self.tracker.tracker_type,

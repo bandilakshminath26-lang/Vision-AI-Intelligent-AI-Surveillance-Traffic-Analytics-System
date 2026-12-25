@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import {
-  DEFAULT_LOCAL_BACKEND_URL,
   apiUrl,
   getApiBaseUrl,
   getDisplayApiBaseUrl,
-  isRemoteHostedOrigin,
-  setApiBaseUrl,
 } from '../config'
 import {
   Bar,
@@ -331,19 +328,82 @@ export function AlertsView({ alerts }) {
   )
 }
 
-export function RecordingsView({ recordings }) {
+export function RecordingsView({ recordings, videoJobs, onCancelJob, onRetryJob }) {
   return (
-    <div className="flex-1 overflow-y-auto p-5 bg-[#000000] space-y-4">
+    <div className="flex-1 overflow-y-auto p-5 bg-[#000000] space-y-5">
       <div>
-        <h2 className="text-lg font-bold text-[#FFFFFF]">Annotated Video Recordings</h2>
+        <h2 className="text-lg font-bold text-[#FFFFFF]">Private Cloud Video Jobs &amp; Annotated Recordings</h2>
         <p className="text-xs text-[#A3A3A3] mt-1">
-          Exported MP4 videos with bounding boxes, ByteTrack/BoT-SORT IDs, and recognized license plates from results/videos/.
+          Per-user asynchronous video processing jobs and signed private recordings (R2 / private vault).
         </p>
       </div>
+
+      {videoJobs && videoJobs.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#A3A3A3]">Background Processing Queue</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {videoJobs.map((j) => (
+              <div key={j.job_id} className="bg-[#101010] border border-[#292929] rounded-[10px] p-3.5 text-xs space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono font-semibold text-[#F0BD55]">{j.job_id}</span>
+                  <span className={`font-mono text-[10.5px] uppercase px-2 py-0.5 rounded-full border ${
+                    j.status === 'completed'
+                      ? 'text-[#00D68F] border-[#00D68F]/40 bg-[#00D68F]/10'
+                      : j.status === 'failed' || j.status === 'canceled'
+                        ? 'text-[#EF4444] border-[#EF4444]/40 bg-[#EF4444]/10'
+                        : 'text-[#F0BD55] border-[#D9A441]/40 bg-[#D9A441]/10'
+                  }`}>
+                    {j.status} ({j.progress_pct ?? 0}%)
+                  </span>
+                </div>
+                <div className="w-full h-1.5 bg-[#151515] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#D9A441] transition-all" style={{ width: `${j.progress_pct ?? 0}%` }} />
+                </div>
+                <div className="text-[11px] text-[#A3A3A3] flex flex-wrap justify-between gap-1">
+                  <span>{j.object_model} • {j.tracker_type} • {j.processed_frames}/{j.total_frames || '?'} frames</span>
+                  {j.device_used && <span className="font-mono text-[#FFFFFF]">{j.device_used}</span>}
+                </div>
+                {j.error_message && <div className="text-[11px] text-[#EF4444]">{j.error_message}</div>}
+                <div className="flex items-center gap-2 pt-1">
+                  {(j.status === 'queued' || j.status === 'running') && (
+                    <button
+                      type="button"
+                      onClick={() => onCancelJob?.(j.job_id)}
+                      className="px-2.5 py-1 rounded bg-[#EF4444] text-white font-semibold"
+                    >
+                      Cancel
+                    </button>
+                  )}
+                  {(j.status === 'failed' || j.status === 'canceled' || j.status === 'interrupted') && (
+                    <button
+                      type="button"
+                      onClick={() => onRetryJob?.(j.job_id)}
+                      className="px-2.5 py-1 rounded bg-[#D9A441] text-[#000000] font-semibold"
+                    >
+                      Retry
+                    </button>
+                  )}
+                  {j.status === 'completed' && j.output_download_url && (
+                    <a
+                      href={apiUrl(j.output_download_url)}
+                      download
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#00D68F] text-[#000000] font-semibold"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Signed Download
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {(recordings || []).map((r) => (
           <div
-            key={r.filename}
+            key={r.media_id || r.filename}
             className="bg-[#151515] border border-[#292929] hover:border-[#D9A441]/45 rounded-[12px] p-4 flex flex-col justify-between gap-3 transition-colors duration-200"
           >
             <div className="flex items-start gap-3">
@@ -663,12 +723,12 @@ export function ReportsView({ reports, benchmarks }) {
 export function SettingsView({
   settings,
   hardware,
+  healthMeta,
   liveMetrics,
   onSaveSettings,
   onTestBackendConnection,
   backendStatus,
   backendError,
-  lnaPermission,
   backendLatencyMs,
   lastCheckedAt,
   hitlData,
@@ -782,8 +842,9 @@ export function SettingsView({
               onChange={(e) => setForm({ ...form, accel_backend: e.target.value })}
               className="mt-1.5 w-full bg-[#151515] border border-[#292929] focus:border-[#D9A441] rounded-[8px] px-3 py-2 text-[#FFFFFF]"
             >
+              <option value="CUDA">CUDA (Cloud NVIDIA GPU — PyTorch &amp; ONNX Runtime CUDA)</option>
               <option value="INTEL_GPU">INTEL_GPU (Default — Validated OpenVINO iGPU)</option>
-              <option value="AUTO">AUTO (Intel GPU if compatible, explicit CPU fallback)</option>
+              <option value="AUTO">AUTO (NVIDIA CUDA / Intel GPU with explicit CPU fallback)</option>
               <option value="CPU">CPU (Explicit CPU — PyTorch &amp; OpenVINO CPU)</option>
             </select>
           </label>
@@ -854,13 +915,13 @@ export function SettingsView({
           <div className="block sm:col-span-2 space-y-2">
             <label className="block">
               <span className="text-[#A3A3A3] font-medium">
-                Local Inference Backend URL ({isRemoteHostedOrigin() ? 'Required for Vercel Frontend' : 'Optional Override'})
+                Local Engine / Backend URL (Loopback http://127.0.0.1:&lt;port&gt;)
               </span>
               <input
                 type="url"
                 value={backendUrl}
                 onChange={(e) => setBackendUrl(e.target.value)}
-                placeholder={`Leave blank locally, or ${DEFAULT_LOCAL_BACKEND_URL} for hosted UI -> local GPU`}
+                placeholder="http://127.0.0.1:8080"
                 className="mt-1.5 w-full bg-[#151515] border border-[#292929] focus:border-[#D9A441] rounded-[8px] px-3 py-1.5 text-[#FFFFFF] placeholder-[#737373]"
               />
             </label>
@@ -871,17 +932,7 @@ export function SettingsView({
                 onClick={() => handleTestConnection(backendUrl)}
                 className="px-2.5 py-1 rounded-[6px] bg-[#151515] hover:bg-[#202020] border border-[#D9A441]/50 text-[#F0BD55] font-medium transition-colors duration-200 disabled:opacity-50"
               >
-                {connTesting ? 'Testing...' : 'Test Connection'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setBackendUrl(DEFAULT_LOCAL_BACKEND_URL)
-                  handleTestConnection(DEFAULT_LOCAL_BACKEND_URL)
-                }}
-                className="px-2.5 py-1 rounded-[6px] bg-[#151515] hover:bg-[#202020] border border-[#292929] text-[#A3A3A3] hover:text-[#FFFFFF] transition-colors duration-200"
-              >
-                Use Localhost ({DEFAULT_LOCAL_BACKEND_URL})
+                {connTesting ? 'Testing...' : 'Test Local Connection'}
               </button>
               {connResult ? (
                 <span className={connResult.ok ? 'text-[#00D68F] font-mono' : 'text-[#EF4444]'}>
@@ -894,20 +945,16 @@ export function SettingsView({
                   className={
                     backendStatus === 'connected'
                       ? 'text-[#00D68F]'
-                      : backendStatus === 'permission_required'
-                        ? 'text-[#F0BD55]'
-                        : backendStatus === 'disconnected' || backendStatus === 'permission_denied'
-                          ? 'text-[#EF4444]'
-                          : 'text-[#A3A3A3]'
+                      : backendStatus === 'disconnected'
+                        ? 'text-[#EF4444]'
+                        : 'text-[#A3A3A3]'
                   }
                 >
                   {backendStatus === 'connected'
-                    ? 'Backend connected'
-                    : backendStatus === 'permission_required'
-                      ? 'Click Test Connection and Allow Chrome local network access'
-                      : backendStatus === 'permission_denied' || backendStatus === 'disconnected'
-                        ? backendError || 'Local backend offline'
-                        : 'Checking local backend...'}
+                    ? 'Local Engine connected'
+                    : backendStatus === 'disconnected'
+                      ? backendError || 'Local Engine offline'
+                      : 'Checking Local Engine...'}
                 </span>
               )}
             </div>
@@ -920,12 +967,14 @@ export function SettingsView({
             <span className={isBackendOnline ? 'font-mono text-[#00D68F]' : 'font-mono text-[#EF4444]'}>
               {isBackendOnline
                 ? `Backend: ${hardware?.active_backend || 'Pending Verification'} (Requested: ${hardware?.requested_backend || 'AUTO'})`
-                : `Backend: ${backendStatus === 'permission_required' ? 'Permission Required' : backendStatus === 'permission_denied' ? 'Permission Denied' : 'Disconnected (Offline)'}`}
+                : 'Backend: Disconnected (Offline)'}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-[#737373] font-mono border-b border-[#292929]/70 pb-1.5">
-            <span>Target: {getDisplayApiBaseUrl()}</span>
-            <span>Chrome LNA: {lnaPermission || 'unknown'}</span>
+            <span>API: {getDisplayApiBaseUrl()}</span>
+            <span>Deploy: {healthMeta?.deploy_mode || 'cloud'}</span>
+            <span>DB: {healthMeta?.database_backend || '--'}</span>
+            <span>Storage: {healthMeta?.storage_backend || '--'}</span>
             <span>Health RTT: {backendLatencyMs != null ? `${backendLatencyMs}ms` : '--'}</span>
             <span>Last Check: {lastCheckedAt || '--'}</span>
           </div>
@@ -990,24 +1039,28 @@ export function SettingsView({
         </div>
       </form>
 
-      {/* Local GPU Inference Backend Setup Guide */}
+      {/* Visitor-Owned Local Architecture & Privacy Summary */}
       <div className="max-w-2xl bg-[#101010] border border-[#292929] rounded-[12px] p-5 space-y-2.5 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#FFFFFF]">Run Local GPU/CPU Inference Backend (For Vercel Hosted UI)</h3>
-          <span className="text-[10.5px] font-mono bg-[#00D68F]/10 text-[#00D68F] border border-[#00D68F]/30 px-2 py-0.5 rounded-[6px]">
-            100% Local Processing
+          <h3 className="text-sm font-bold text-[#FFFFFF]">Visitor-Owned Local GPU Architecture &amp; Privacy</h3>
+          <span className="text-[10.5px] font-mono bg-[#D9A441]/15 text-[#F0BD55] border border-[#D9A441]/35 px-2 py-0.5 rounded-[6px]">
+            100% Local Inference • 127.0.0.1
           </span>
         </div>
-        <p className="text-[11px] text-[#A3A3A3]">
-          Public web hosting (Vercel) cannot access your computer&apos;s GPU directly. Run the FastAPI backend locally on{' '}
-          <code className="text-[#F0BD55]">127.0.0.1:8080</code> so video streams and AI models run on your own hardware:
-        </p>
-        <pre className="bg-[#080808] border border-[#292929] rounded-[8px] p-3 text-[11px] font-mono text-[#FFFFFF] overflow-x-auto">
-{`git clone https://github.com/bandilakshminath26-lang/Vision-AI-Intelligent-AI-Surveillance-Traffic-Analytics-System.git
-cd Vision-AI-Intelligent-AI-Surveillance-Traffic-Analytics-System
-pip install -r requirements.txt
-python -m uvicorn backend.server:app --host 127.0.0.1 --port 8080`}
-        </pre>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#A3A3A3]">
+          <div>
+            Database Backend: <span className="text-[#FFFFFF] font-mono">{healthMeta?.database_backend || 'sqlite'}</span>
+          </div>
+          <div>
+            Media Storage: <span className="text-[#FFFFFF] font-mono">{healthMeta?.storage_backend || 'local_signed_vault'}</span>
+          </div>
+          <div>
+            Auth / Pairing: <span className="text-[#FFFFFF] font-mono">{healthMeta?.pairing_enabled ? 'Local Pairing JWT' : healthMeta?.auth_required ? 'JWT Required' : 'Local Dev Mode'}</span>
+          </div>
+          <div>
+            CORS Policy: <span className="text-[#FFFFFF] font-mono">{healthMeta?.cors_policy || 'restricted'}</span>
+          </div>
+        </div>
       </div>
 
       {/* Controlled Human-in-the-Loop (HITL) Dataset Curation */}

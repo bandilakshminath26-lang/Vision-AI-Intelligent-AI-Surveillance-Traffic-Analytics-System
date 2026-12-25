@@ -1,0 +1,5 @@
+# Profile 3: Optional Experimental AMD Runtime (DirectML on Windows; YOLO falls back to CPU unless ROCm PyTorch installed)
+-r base.txt
+torch>=2.1.0
+torchvision>=0.16.0
+onnxruntime-directml>=1.17.0; sys_platform == "win32"

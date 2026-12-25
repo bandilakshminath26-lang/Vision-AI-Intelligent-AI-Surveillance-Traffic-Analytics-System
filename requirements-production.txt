@@ -1,0 +1,35 @@
+# VisionGuard AI — Production Cloud GPU Backend Dependencies
+# Install inside CUDA base image (e.g. pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime)
+# For bare-metal CUDA install, first install CUDA-enabled torch & torchvision from:
+#   https://download.pytorch.org/whl/cu124
+
+# Web Framework & Streaming
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+websockets>=13.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+
+# Computer Vision & AI Inference
+ultralytics>=8.3.0
+opencv-python-headless>=4.9.0
+pillow>=10.0.0
+pillow-heif>=0.18.0
+numpy>=1.26.0
+scipy>=1.11.0
+lapx>=0.5.5
+psutil>=5.9.0
+
+# OCR & Multi-Backend GPU Runtimes (NVIDIA CUDA ONNX Runtime + OpenVINO fallback/compat)
+rapidocr-onnxruntime>=1.3.0
+onnxruntime-gpu>=1.18.0
+onnx>=1.15.0,<2.0.0
+onnxslim>=0.1.82
+openvino>=2024.0
+
+# Cloud Database (Supabase PostgreSQL), Private Object Storage (Cloudflare R2 S3), Config
+psycopg[binary]>=3.2.0
+boto3>=1.34.0
+python-dotenv>=1.0.1
+pyyaml>=6.0.1
+requests>=2.31.0

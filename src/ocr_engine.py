@@ -962,6 +962,46 @@ class NumberPlateOCR:
             self.ocr_running_on_gpu = False
             return
 
+        if rt == "ort_cuda":
+            provs = list(ort.get_available_providers()) if ort is not None else []
+            if "CUDAExecutionProvider" in provs:
+                try:
+                    cuda_kwargs = dict(self._ocr_kwargs)
+                    cuda_kwargs.update({"det_use_cuda": True, "rec_use_cuda": True, "cls_use_cuda": bool(self.use_cls)})
+                    eng = RapidOCR(**cuda_kwargs)
+                    det_provs = list(getattr(getattr(getattr(eng, "text_det", None), "infer", None), "session", None).get_providers()) if hasattr(getattr(getattr(getattr(eng, "text_det", None), "infer", None), "session", None), "get_providers") else []
+                    on_cuda = "CUDAExecutionProvider" in det_provs
+                    if not on_cuda and self.strict_gpu:
+                        raise RuntimeError(f"ORT CUDAExecutionProvider requested for OCR, but active providers are {det_provs}.")
+                    self._engine = eng
+                    self.ocr_running_on_gpu = bool(on_cuda)
+                    self.execution_device_label = (
+                        "NVIDIA CUDA (ONNX Runtime CUDAExecutionProvider)"
+                        if on_cuda
+                        else "CPU (ONNX Runtime CPUExecutionProvider)"
+                    )
+                    if not on_cuda:
+                        self.fallback_used = True
+                        self.fallback_count += 1
+                        self.fallback_reason = "ORT CUDAExecutionProvider unavailable at session creation; using ORT CPU."
+                    return
+                except Exception as exc:
+                    if self.strict_gpu:
+                        raise RuntimeError(f"NVIDIA CUDA OCR initialization failed under strict_gpu=True: {exc}") from exc
+                    self.fallback_used = True
+                    self.fallback_count += 1
+                    self.fallback_reason = f"ORT CUDA init failed ({exc}); using ORT CPU."
+            else:
+                if self.strict_gpu:
+                    raise RuntimeError("ORT CUDAExecutionProvider requested for OCR under strict_gpu=True, but provider is unavailable.")
+                self.fallback_used = True
+                self.fallback_count += 1
+                self.fallback_reason = "CUDAExecutionProvider not installed for OCR; using ORT CPU."
+            self._engine = self._build_ort_rapidocr()
+            self.execution_device_label = "CPU (ONNX Runtime CPUExecutionProvider)"
+            self.ocr_running_on_gpu = False
+            return
+
         if ov_probe is None:
             from .accel_backend import probe_openvino_devices
 

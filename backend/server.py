@@ -13,6 +13,8 @@ import asyncio
 import base64
 import csv
 import gc
+import hashlib
+import hmac
 import importlib
 import inspect
 import io
@@ -22,6 +24,7 @@ import platform
 import re
 import shutil
 import sys
+import tempfile
 import threading
 import time
 import uuid
@@ -45,26 +48,114 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.accel_backend import normalize_accel_backend, probe_openvino_devices  # noqa: E402
+from src.accel_backend import configure_ultralytics_offline, normalize_accel_backend, probe_openvino_devices  # noqa: E402
+from src.hardware_manager import HardwareManager  # noqa: E402
 from src.image_processor import SUPPORTED_IMAGE_EXTENSIONS, draw_frame_annotations  # noqa: E402
-from src.object_detector import classify_detection_bucket, load_image_bgr  # noqa: E402
+from src.object_detector import VehicleClassifierCNN, classify_detection_bucket, load_image_bgr  # noqa: E402
 from src.pipeline import PROCESSING_MODE_CONFIGS, AIVisionPipeline  # noqa: E402
 from src.video_processor import SUPPORTED_VIDEO_EXTENSIONS, _open_video_writer  # noqa: E402
 
+from backend.auth import AuthManager, AuthUser  # noqa: E402
+from backend.db import DatabaseManager  # noqa: E402
+from backend.jobs import VideoJobManager  # noqa: E402
+from backend.ratelimit import SlidingWindowRateLimiter  # noqa: E402
+from backend.storage import StorageManager  # noqa: E402
 
+
+_data_env = os.getenv("VISIONGUARD_DATA_DIR", "").strip()
+DATA_ROOT = Path(_data_env) if _data_env else ROOT
 METRICS_DIR = ROOT / "results" / "metrics"
-VIDEOS_OUT_DIR = ROOT / "results" / "videos"
+VIDEOS_OUT_DIR = (DATA_ROOT / "recordings") if _data_env else (ROOT / "results" / "videos")
 DOCS_DIR = ROOT / "documentation"
 SAMPLE_IMAGES_DIR = ROOT / "datasets" / "indian_number_plates" / "datacluster_eval" / "images" / "test"
 SAMPLE_VIDEOS_DIR = ROOT / "datasets" / "sample_videos"
-UPLOAD_DIR = ROOT / "datasets" / "uploaded_media"
-HITL_DIR = ROOT / "datasets" / "hitl_curated"
+UPLOAD_DIR = (DATA_ROOT / "uploaded_media") if _data_env else (ROOT / "datasets" / "uploaded_media")
+HITL_DIR = (DATA_ROOT / "hitl_curated") if _data_env else (ROOT / "datasets" / "hitl_curated")
 HITL_PENDING_FILE = HITL_DIR / "pending_queue.json"
 HITL_V1_DIR = HITL_DIR / "v1"
 UVH26_MODEL_PT = ROOT / "models" / "uvh26" / "weights" / "YOLOv11-S" / "UVH-26-MV-YOLOv11-S.pt"
 YOLO26N_MODEL_PT = ROOT / "models" / "object_detection" / "yolo26n.pt"
+CUSTOM_CNN_MODEL_PT = ROOT / "models" / "object_detection" / "imagenet_vehicle23_mobilenetv3.pt"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
+
+
+def _deploy_mode() -> str:
+    return os.getenv("VISIONGUARD_DEPLOY_MODE", "local").strip().lower()
+
+
+def _local_pair_secret() -> str:
+    return (os.getenv("VISIONGUARD_LOCAL_PAIR_CODE") or "").strip()
+
+
+_pairing_lock = threading.Lock()
+_consumed_pair_digests: set[str] = set()
+_pair_first_seen: Dict[str, float] = {}
+
+
+def _consume_local_pair_code(provided_code: str) -> None:
+    """Validate short-lived, single-use local pairing code in constant time without leaking secret text."""
+    expected = _local_pair_secret()
+    if not expected:
+        raise HTTPException(status_code=400, detail="Local pairing mode is not active on this backend.")
+    provided = (provided_code or "").strip()
+    now = time.time()
+    ttl_sec = max(10, int(os.getenv("VISIONGUARD_LOCAL_PAIR_TTL_SEC", "300")))
+    exp_override = os.getenv("VISIONGUARD_LOCAL_PAIR_EXPIRES_AT", "").strip()
+    code_digest = hashlib.sha256(expected.encode("utf-8")).hexdigest()
+
+    with _pairing_lock:
+        if exp_override:
+            try:
+                expires_at = float(exp_override)
+            except ValueError:
+                expires_at = now - 1.0
+        else:
+            issued = _pair_first_seen.setdefault(code_digest, now)
+            expires_at = issued + ttl_sec
+
+        if now > expires_at:
+            raise HTTPException(status_code=401, detail="Local engine pairing code has expired. Start a new pairing session.")
+
+        if code_digest in _consumed_pair_digests:
+            raise HTTPException(status_code=401, detail="Local engine pairing code has already been used.")
+
+        if not provided or not hmac.compare_digest(provided, expected):
+            raise HTTPException(status_code=401, detail="Invalid local engine pairing code.")
+
+        _consumed_pair_digests.add(code_digest)
+
+
+def _is_auth_required() -> bool:
+    default = "true" if _deploy_mode() in ("cloud", "local_engine") else "false"
+    return os.getenv("VISIONGUARD_REQUIRE_AUTH", default).strip().lower() in ("1", "true", "yes")
 ALLOWED_UI_IMAGE_EXTS = SUPPORTED_IMAGE_EXTENSIONS | {".bmp", ".jfif", ".tif", ".tiff", ".heic", ".heif"}
+
+
+def _max_image_upload_bytes() -> int:
+    return max(1024 * 1024, int(float(os.getenv("VISIONGUARD_MAX_IMAGE_MB", "25")) * 1024 * 1024))
+
+
+def _max_video_upload_bytes() -> int:
+    return max(1024 * 1024, int(float(os.getenv("VISIONGUARD_MAX_VIDEO_MB", "250")) * 1024 * 1024))
+
+
+async def _read_upload_bounded(upload: UploadFile, max_bytes: int, kind: str) -> bytes:
+    """Read an uploaded stream in 1 MB chunks, rejecting oversized files with HTTP 413."""
+    chunks: List[bytes] = []
+    total = 0
+    while True:
+        chunk = await upload.read(1024 * 1024)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_bytes:
+            limit_mb = round(max_bytes / (1024 * 1024), 1)
+            raise HTTPException(
+                status_code=413,
+                detail=f"Uploaded {kind} exceeds maximum allowed size of {limit_mb} MB.",
+            )
+        chunks.append(chunk)
+    return b"".join(chunks)
 
 
 def _decode_uploaded_image_bgr(raw_bytes: bytes, filename: str = "upload") -> np.ndarray:
@@ -170,6 +261,28 @@ class HITLVerifyPayload(BaseModel):
     corrected_bbox_xyxy: Optional[List[float]] = None
 
 
+class RegisterPayload(BaseModel):
+    email: str
+    password: str
+    full_name: str = "Vision Operator"
+
+
+class LoginPayload(BaseModel):
+    email: str
+    password: str
+
+
+class LocalPairPayload(BaseModel):
+    pair_code: str
+
+
+class CreateVideoJobPayload(BaseModel):
+    media_id: str
+    tracker_type: str = "bytetrack"
+    stride: int = 1
+    max_frames: int = 120
+
+
 class VisionGuardRuntime:
     """Thread-safe holder around AIVisionPipeline and live dashboard state."""
 
@@ -179,6 +292,7 @@ class VisionGuardRuntime:
         self._bootstrap_lock = threading.Lock()
         self.object_model_key = "auto"
         self.pipeline: Optional[AIVisionPipeline] = None
+        self.cnn_classifier: Optional[VehicleClassifierCNN] = None
         self._last_raw_frame_bgr: Optional[np.ndarray] = None
         self._last_annotated_bgr: Optional[np.ndarray] = None
         ov_probe = probe_openvino_devices()
@@ -1168,14 +1282,70 @@ class VisionGuardRuntime:
 
 
 runtime = VisionGuardRuntime()
+db = DatabaseManager()
+auth_mgr = AuthManager(db)
+storage_mgr = StorageManager(signing_secret=auth_mgr.secret)
+rate_limiter = SlidingWindowRateLimiter(int(os.getenv("VISIONGUARD_RATE_LIMIT_PER_MIN", "180")))
+_ws_loop: Optional[asyncio.AbstractEventLoop] = None
+_ws_clients_lock = threading.Lock()
+_ws_clients_by_user: Dict[str, set] = {}
+
+
+def _emit_job_ws(user_id: str, job_payload: Dict[str, Any]) -> None:
+    loop = _ws_loop
+    if loop is None or loop.is_closed():
+        return
+    with _ws_clients_lock:
+        targets = list(_ws_clients_by_user.get(user_id, set()))
+    for ws in targets:
+        try:
+            asyncio.run_coroutine_threadsafe(ws.send_json({"type": "job_update", "job": job_payload}), loop)
+        except Exception:
+            pass
+
+
+job_mgr = VideoJobManager(
+    db=db,
+    storage=storage_mgr,
+    pipeline_provider=lambda _cfg: runtime.ensure_pipeline(),
+    infer_lock=runtime._infer_lock,
+    event_callback=_emit_job_ws,
+)
+
+
+def _check_rate_limit(
+    request: Request,
+    scope: str = "api",
+    user_id: str = "",
+    custom_limit: Optional[int] = None,
+) -> None:
+    client_ip = request.client.host if request.client else "unknown"
+    ident = user_id or client_ip
+    ok, retry_after = rate_limiter.check(scope, ident, custom_limit=custom_limit)
+    if not ok:
+        raise HTTPException(
+            status_code=429,
+            detail=f"Rate limit exceeded. Retry in {retry_after}s.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+
+def _require_user(request: Request, scope: str = "api") -> AuthUser:
+    user = auth_mgr.resolve_request_user(request, require_auth=_is_auth_required())
+    _check_rate_limit(request, scope=scope, user_id=user.user_id)
+    return user
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    global _ws_loop
+    _ws_loop = asyncio.get_running_loop()
     try:
         yield
     finally:
+        job_mgr.shutdown()
         runtime.close()
+        _ws_loop = None
 
 
 DEFAULT_TRUSTED_CORS_ORIGINS = [
@@ -1188,9 +1358,13 @@ DEFAULT_TRUSTED_CORS_ORIGINS = [
     "http://127.0.0.1:3000",
     "http://localhost:3000",
 ]
-DEFAULT_TRUSTED_ORIGIN_REGEX = r"^https://(?:[a-zA-Z0-9-]+\.)+vercel\.app$|^https?://(127\.0\.0\.1|localhost)(:\d+)?$"
+DEFAULT_TRUSTED_ORIGIN_REGEX = (
+    r"^https://(?:visionguard-intelligent-surveillanc|visionguard-intelligent-surve-[a-z0-9-]+|"
+    r"visionguard-intell-[a-z0-9-]+|vision-ai-[a-z0-9-]+)\.vercel\.app$"
+    r"|^https?://(127\.0\.0\.1|localhost)(:\d+)?$"
+)
 
-_raw_cors_env = os.getenv("VISIONGUARD_CORS_ORIGINS", "").strip()
+_raw_cors_env = (os.getenv("VISIONGUARD_CORS_ORIGINS") or os.getenv("CORS_ALLOWED_ORIGINS") or "").strip()
 if _raw_cors_env:
     _parsed_cors = [
         o.strip().rstrip("/")
@@ -1241,8 +1415,10 @@ app.add_middleware(CORSMiddleware, **_cors_kwargs)
 
 @app.middleware("http")
 async def _private_network_access_middleware(request: Request, call_next):
-    """Enforce origin-gated Chromium Private Network Access headers cleanly."""
+    """Enforce origin-gated Chromium Private Network Access & security headers cleanly."""
     resp = await call_next(request)
+    resp.headers.setdefault("Referrer-Policy", "no-referrer")
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
     req_origin = request.headers.get("origin")
     if req_origin and not is_trusted_origin(req_origin):
         if "access-control-allow-private-network" in resp.headers:
@@ -1255,33 +1431,127 @@ async def _private_network_access_middleware(request: Request, call_next):
 
 
 @app.get("/api/health")
+@app.get("/api/system/status")
 def health() -> dict:
     s = runtime.get_health_snapshot()
     hw = s["hardware"]
+    hw_probe = HardwareManager.detect_hardware()
     plate_ok = (ROOT / "models" / "number_plate" / "best.pt").exists()
     obj_ok = YOLO26N_MODEL_PT.exists() or UVH26_MODEL_PT.exists()
+    cnn_ok = CUSTOM_CNN_MODEL_PT.exists()
+    mode = _deploy_mode()
     return {
         "ok": True,
-        "service": "visionguard-local-backend",
-        "host_mode": "local",
-        "bind_policy": "127.0.0.1",
+        "service": (
+            "visionguard-cloud-backend"
+            if mode == "cloud"
+            else ("visionguard-local-engine" if mode == "local_engine" else "visionguard-local-backend")
+        ),
+        "deploy_mode": mode,
+        "auth_required": _is_auth_required(),
+        "pairing_enabled": bool(_local_pair_secret()),
+        "local_only": mode in ("local", "local_engine"),
+        "database_backend": db.backend_name,
+        "database_ready": db.is_ready(),
+        "storage_backend": storage_mgr.backend_name,
+        "host_mode": mode,
+        "bind_policy": os.getenv("VISIONGUARD_HOST", "0.0.0.0" if mode == "cloud" else "127.0.0.1"),
         "cors_policy": "restricted-loopback-and-vercel",
         "hardware": hw,
+        "hardware_capabilities": hw_probe,
+        "gpu_memory": HardwareManager.get_gpu_memory_stats(),
         "ocr_execution_stats": hw.get("ocr_execution_stats"),
         "ocr_telemetry": s.get("ocr_telemetry"),
         "settings": s["settings"],
         "plate_weights_exists": plate_ok,
+        "cnn_weights_exists": cnn_ok,
         "models_ready": bool(plate_ok and obj_ok),
     }
 
 
+@app.get("/api/hardware")
+@app.get("/api/hardware/status")
+def get_hardware_status(request: Request) -> dict:
+    _check_rate_limit(request, scope="hardware")
+    snap = runtime.get_health_snapshot()
+    return {
+        "ok": True,
+        "deploy_mode": _deploy_mode(),
+        "host_hardware": HardwareManager.detect_hardware(refresh=True),
+        "gpu_memory": HardwareManager.get_gpu_memory_stats(),
+        "active_pipeline_hardware": snap["hardware"],
+    }
+
+
+@app.post("/api/local/pair")
+def pair_local_engine(payload: LocalPairPayload, request: Request) -> dict:
+    req_origin = request.headers.get("origin")
+    if req_origin and not is_trusted_origin(req_origin):
+        raise HTTPException(status_code=403, detail="Origin not trusted for local engine pairing.")
+    _check_rate_limit(request, scope="local_pair", custom_limit=5)
+    _consume_local_pair_code(payload.pair_code)
+
+    from backend.auth import DEFAULT_LOCAL_EMAIL, DEFAULT_LOCAL_USER_ID
+
+    user_row = db.ensure_user(
+        user_id=DEFAULT_LOCAL_USER_ID,
+        email=DEFAULT_LOCAL_EMAIL,
+        full_name="Local Operator",
+        role="operator",
+        password_hash="scrypt$00000000000000000000000000000000$00",
+    )
+    tok = auth_mgr.issue_token(user_row)
+    return {"ok": True, "engine_mode": _deploy_mode(), **tok}
+
+
+@app.post("/api/auth/register")
+def register_user(payload: RegisterPayload, request: Request) -> dict:
+    _check_rate_limit(request, scope="auth_register")
+    return {"ok": True, **auth_mgr.register(payload.email, payload.password, payload.full_name)}
+
+
+@app.post("/api/auth/login")
+def login_user(payload: LoginPayload, request: Request) -> dict:
+    _check_rate_limit(request, scope="auth_login")
+    return {"ok": True, **auth_mgr.login(payload.email, payload.password)}
+
+
+@app.post("/api/auth/logout")
+def logout_user(request: Request) -> dict:
+    user = auth_mgr.resolve_request_user(request, require_auth=True)
+    if user.session_id:
+        db.revoke_session(user.session_id)
+    loop = _ws_loop
+    if loop is not None and not loop.is_closed():
+        with _ws_clients_lock:
+            sockets = list(_ws_clients_by_user.get(user.user_id, set()))
+        for ws in sockets:
+            try:
+                asyncio.run_coroutine_threadsafe(ws.close(code=1008), loop)
+            except Exception:
+                pass
+    return {"ok": True}
+
+
+@app.get("/api/auth/me")
+def get_me(request: Request) -> dict:
+    user = auth_mgr.resolve_request_user(request, require_auth=True)
+    return {"ok": True, "user": user.to_public_dict()}
+
+
 @app.get("/api/state")
-def get_state() -> dict:
-    return runtime.get_snapshot()
+def get_state(request: Request) -> dict:
+    user = _require_user(request, scope="state")
+    snap = runtime.get_snapshot()
+    if _is_auth_required():
+        snap["user"] = user.to_public_dict()
+        snap["video_jobs"] = [job_mgr.serialize_job(j, user.user_id) for j in db.list_user_jobs(user.user_id, limit=25)]
+    return snap
 
 
 @app.post("/api/settings")
-def post_settings(payload: SettingsPayload) -> dict:
+def post_settings(payload: SettingsPayload, request: Request) -> dict:
+    _require_user(request, scope="settings")
     try:
         updated = runtime.update_settings(payload)
     except (ValueError, RuntimeError, FileNotFoundError, OSError) as exc:
@@ -1315,9 +1585,11 @@ def get_sample_image_file(filename: str):
 
 @app.post("/api/infer/image")
 async def infer_image(
+    request: Request,
     file: Optional[UploadFile] = File(default=None),
     sample_name: Optional[str] = Form(default=None),
 ) -> dict:
+    user = _require_user(request, scope="infer_image")
     if file is not None and file.filename:
         safe_name = Path(file.filename).name
         ext = Path(safe_name).suffix.lower()
@@ -1326,15 +1598,17 @@ async def infer_image(
                 status_code=400,
                 detail=f"Unsupported image extension '{ext}'. Allowed: {sorted(ALLOWED_UI_IMAGE_EXTS)}",
             )
-        raw_bytes = await file.read()
+        raw_bytes = await _read_upload_bounded(file, _max_image_upload_bytes(), "image")
         bgr = await asyncio.to_thread(_decode_uploaded_image_bgr, raw_bytes, safe_name)
         label = f"Cam 01 - {safe_name}"
+        src_name = safe_name
     elif sample_name:
         target = SAMPLE_IMAGES_DIR / Path(sample_name).name
         if not target.exists():
             raise HTTPException(status_code=404, detail=f"Sample image not found: {sample_name}")
         bgr = load_image_bgr(target)
         label = f"Cam 01 - {target.name}"
+        src_name = target.name
     else:
         raise HTTPException(status_code=400, detail="Provide an uploaded image file or sample_name.")
 
@@ -1352,36 +1626,101 @@ async def infer_image(
         )
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    try:
+        db.insert_detection_events(user.user_id, src_name, 0, state.get("recent_detections", []))
+        db.insert_plate_records(user.user_id, src_name, state.get("plate_records", []))
+    except Exception:
+        pass
     return {"ok": True, "state": state}
 
 
+@app.post("/api/cnn/classify")
+async def classify_vehicle_cnn(request: Request, file: UploadFile = File(...), top_k: int = Form(default=3)) -> dict:
+    _require_user(request, scope="cnn_classify")
+    if not CUSTOM_CNN_MODEL_PT.exists():
+        raise HTTPException(status_code=404, detail=f"Custom CNN weights missing: {CUSTOM_CNN_MODEL_PT}")
+    raw_bytes = await _read_upload_bounded(file, _max_image_upload_bytes(), "image")
+    bgr = await asyncio.to_thread(_decode_uploaded_image_bgr, raw_bytes, Path(file.filename or "crop.jpg").name)
+
+    def _run_cnn():
+        with runtime._infer_lock:
+            if runtime.cnn_classifier is None:
+                dev = "cuda:0" if torch.cuda.is_available() else "cpu"
+                runtime.cnn_classifier = VehicleClassifierCNN(CUSTOM_CNN_MODEL_PT, device=dev)
+            preds = runtime.cnn_classifier.classify(bgr, top_k=top_k)
+            return preds, str(runtime.cnn_classifier.torch_device)
+
+    preds, used_dev = await asyncio.to_thread(_run_cnn)
+    return {"ok": True, "model": "imagenet_vehicle23_mobilenetv3", "device": used_dev, "predictions": preds}
+
+
 @app.post("/api/upload/video")
-async def upload_video(file: UploadFile = File(...)) -> dict:
+async def upload_video(
+    request: Request,
+    file: UploadFile = File(...),
+    async_job: bool = Form(default=False),
+    tracker: Optional[str] = Form(default=None),
+    stride: int = Form(default=2),
+    max_frames: int = Form(default=120),
+) -> dict:
+    user = _require_user(request, scope="upload_video")
     ext = Path(file.filename or "").suffix.lower()
     if ext not in ALLOWED_UI_VIDEO_EXTS:
         raise HTTPException(
             status_code=400,
             detail=f"Unsupported video extension '{ext}'. Allowed: {sorted(ALLOWED_UI_VIDEO_EXTS)}",
         )
-    raw_bytes = await file.read()
+    raw_bytes = await _read_upload_bounded(file, _max_video_upload_bytes(), "video")
     if not raw_bytes:
         raise HTTPException(status_code=400, detail="Uploaded video file is empty.")
-    up_dir = UPLOAD_DIR / "videos"
-    up_dir.mkdir(parents=True, exist_ok=True)
-    safe_name = f"{int(time.time())}_{Path(file.filename).name}"
-    dest = up_dir / safe_name
-    dest.write_bytes(raw_bytes)
 
-    cap = cv2.VideoCapture(str(dest))
+    orig_name = Path(file.filename or "upload.mp4").name
+    stored = storage_mgr.put_bytes(
+        user_id=user.user_id,
+        category="uploads",
+        filename=orig_name,
+        data=raw_bytes,
+        content_type=file.content_type or "video/mp4",
+    )
+    media_id = f"med_{uuid.uuid4().hex[:14]}"
+
+    with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tf:
+        tf.write(raw_bytes)
+        tmp_probe = Path(tf.name)
     try:
-        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
-        src_fps = float(cap.get(cv2.CAP_PROP_FPS) or 15.0)
-        ok, first = cap.read()
+        cap = cv2.VideoCapture(str(tmp_probe))
+        try:
+            total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+            src_fps = float(cap.get(cv2.CAP_PROP_FPS) or 15.0)
+            ok, first = cap.read()
+        finally:
+            cap.release()
     finally:
-        cap.release()
+        tmp_probe.unlink(missing_ok=True)
+
     if not ok or first is None or first.size == 0:
-        dest.unlink(missing_ok=True)
         raise HTTPException(status_code=400, detail="Could not decode uploaded video file.")
+
+    db.create_media_object(
+        media_id=media_id,
+        user_id=user.user_id,
+        kind="upload_video",
+        storage_backend=stored["storage_backend"],
+        object_key=stored["object_key"],
+        original_filename=orig_name,
+        content_type=file.content_type or "video/mp4",
+        size_bytes=len(raw_bytes),
+        total_frames=total_frames,
+        source_fps=src_fps,
+    )
+
+    # Maintain local legacy path in non-auth standalone tests cleanly
+    safe_name = f"{int(time.time())}_{orig_name}"
+    if not _is_auth_required():
+        up_dir = UPLOAD_DIR / "videos"
+        up_dir.mkdir(parents=True, exist_ok=True)
+        (up_dir / safe_name).write_bytes(raw_bytes)
 
     preview_b64 = _bgr_to_data_uri(first, max_dim=960, quality=80)
     thumb_b64 = _bgr_to_data_uri(first, max_dim=320, quality=75)
@@ -1391,26 +1730,141 @@ async def upload_video(file: UploadFile = File(...)) -> dict:
         runtime.state["source_previews"]["image"]["status"] = "idle"
         runtime.state["source_previews"]["camera"]["status"] = "idle"
         runtime.state["source_mode"] = "video"
-        runtime.state["source_status"] = "PROCESSING"
-        runtime.state["source_label"] = f"Video - {Path(file.filename).name}"
+        runtime.state["source_status"] = "PROCESSING" if async_job else "PROCESSING"
+        runtime.state["source_label"] = f"Video - {orig_name}"
         runtime.state["frame_idx"] = 0
         runtime.state["total_frames"] = total_frames
         runtime.state["annotated_frame_b64"] = preview_b64
         runtime.state["timestamp"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        settings_snap = dict(runtime.state["settings"])
         snapshot = json.loads(json.dumps(runtime.state))
+
+    job_obj = None
+    if async_job or _is_auth_required():
+        if tracker:
+            settings_snap["tracker_type"] = tracker
+        job_obj = job_mgr.enqueue(
+            user=user,
+            input_media_id=media_id,
+            total_frames=total_frames,
+            settings_snapshot=settings_snap,
+            stride=stride,
+            max_frames=max_frames,
+        )
 
     return {
         "ok": True,
-        "video_id": f"uploaded/{safe_name}",
+        "media_id": media_id,
+        "video_id": f"media/{media_id}" if _is_auth_required() else f"uploaded/{safe_name}",
         "filename": safe_name,
         "total_frames": total_frames,
         "source_fps": round(src_fps, 2),
         "preview_b64": preview_b64,
+        "job": job_obj,
         "state": snapshot,
     }
 
 
-def _resolve_video_path(video_id: str) -> Path:
+@app.post("/api/jobs/video")
+def create_video_job(payload: CreateVideoJobPayload, request: Request) -> dict:
+    user = _require_user(request, scope="jobs")
+    media = db.get_media_object(payload.media_id)
+    if not media:
+        raise HTTPException(status_code=404, detail=f"Media '{payload.media_id}' not found.")
+    if media["user_id"] != user.user_id and user.role != "admin":
+        raise HTTPException(status_code=403, detail="Forbidden: you do not own this video upload.")
+    with runtime._lock:
+        settings_snap = dict(runtime.state["settings"])
+    settings_snap["tracker_type"] = payload.tracker_type or settings_snap.get("tracker_type", "bytetrack")
+    job_obj = job_mgr.enqueue(
+        user=user,
+        input_media_id=payload.media_id,
+        total_frames=int(media.get("total_frames") or 0),
+        settings_snapshot=settings_snap,
+        stride=payload.stride,
+        max_frames=payload.max_frames,
+    )
+    return {"ok": True, "job": job_obj}
+
+
+@app.get("/api/jobs")
+def list_user_jobs(request: Request) -> dict:
+    user = _require_user(request, scope="jobs")
+    rows = db.list_user_jobs(user.user_id, limit=50)
+    return {"ok": True, "jobs": [job_mgr.serialize_job(r, user.user_id) for r in rows]}
+
+
+@app.get("/api/jobs/{job_id}")
+def get_job_status(job_id: str, request: Request) -> dict:
+    user = _require_user(request, scope="jobs")
+    row = db.get_video_job(job_id)
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
+    if row["user_id"] != user.user_id and user.role != "admin":
+        raise HTTPException(status_code=403, detail="Forbidden: cannot access another user's video job.")
+    return {"ok": True, "job": job_mgr.serialize_job(row, user.user_id)}
+
+
+@app.post("/api/jobs/{job_id}/cancel")
+def cancel_video_job(job_id: str, request: Request) -> dict:
+    user = _require_user(request, scope="jobs")
+    try:
+        job_obj = job_mgr.cancel_job(job_id, user)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    return {"ok": True, "job": job_obj}
+
+
+@app.post("/api/jobs/{job_id}/retry")
+def retry_video_job(job_id: str, request: Request) -> dict:
+    user = _require_user(request, scope="jobs")
+    with runtime._lock:
+        settings_snap = dict(runtime.state["settings"])
+    try:
+        job_obj = job_mgr.retry_job(job_id, user, settings_snap)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    return {"ok": True, "job": job_obj}
+
+
+@app.get("/api/plates/history")
+def get_user_plate_history(request: Request, q: str = "", limit: int = 100) -> dict:
+    user = _require_user(request, scope="history")
+    return {"ok": True, "records": db.list_user_plates(user.user_id, query=q, limit=limit)}
+
+
+@app.get("/api/detections/history")
+def get_user_detection_history(request: Request, limit: int = 100) -> dict:
+    user = _require_user(request, scope="history")
+    return {"ok": True, "detections": db.list_user_detections(user.user_id, limit=limit)}
+
+
+@app.get("/api/storage/signed/{token}")
+def download_signed_private_object(token: str):
+    try:
+        path, fname = storage_mgr.read_local_object_for_token(token)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    media_type = "video/mp4" if path.suffix.lower() == ".mp4" else "application/octet-stream"
+    return FileResponse(str(path), media_type=media_type, filename=fname)
+
+
+def _resolve_video_path(video_id: str, user_id: Optional[str] = None, role: str = "operator", temp_dir: Optional[Path] = None) -> Path:
+    if video_id.startswith("media/"):
+        mid = video_id.split("/", 1)[1]
+        media = db.get_media_object(mid)
+        if not media:
+            raise FileNotFoundError(f"Video media '{mid}' not found.")
+        if user_id and media["user_id"] != user_id and role != "admin":
+            raise PermissionError("Forbidden: cannot stream another user's private upload.")
+        dest_dir = temp_dir or (UPLOAD_DIR / "tmp_ws")
+        return storage_mgr.materialize_to_temp(str(media["object_key"]), dest_dir / Path(str(media["original_filename"])).name)
     if video_id.startswith("sample/"):
         p = SAMPLE_VIDEOS_DIR / Path(video_id.split("/", 1)[1]).name
     elif video_id.startswith("uploaded/"):
@@ -1444,7 +1898,8 @@ def get_benchmarks() -> dict:
 
 
 @app.get("/api/export/csv")
-def export_detections_csv():
+def export_detections_csv(request: Request):
+    _require_user(request, scope="export_csv")
     snap = runtime.get_snapshot()
     buf = io.StringIO()
     writer = csv.writer(buf)
@@ -1519,8 +1974,9 @@ def _load_hitl_v1_annotations() -> List[dict]:
 
 
 @app.post("/api/hitl/flag")
-def flag_hitl_sample(payload: HITLFlagPayload) -> dict:
+def flag_hitl_sample(payload: HITLFlagPayload, request: Request) -> dict:
     """Queue a flagged sample for human verification (never auto-trains weights)."""
+    _require_user(request, scope="hitl")
     with runtime._lock:
         frame = runtime._last_raw_frame_bgr.copy() if runtime._last_raw_frame_bgr is not None else None
         src = payload.source_name or runtime.state.get("source_label", "Unknown Source")
@@ -1565,7 +2021,8 @@ def flag_hitl_sample(payload: HITLFlagPayload) -> dict:
 
 
 @app.get("/api/hitl/samples")
-def list_hitl_samples() -> dict:
+def list_hitl_samples(request: Request) -> dict:
+    _require_user(request, scope="hitl")
     pending = _load_hitl_pending()
     verified = _load_hitl_v1_annotations()
     return {
@@ -1584,8 +2041,9 @@ def list_hitl_samples() -> dict:
 
 
 @app.post("/api/hitl/verify")
-def verify_hitl_sample(payload: HITLVerifyPayload) -> dict:
+def verify_hitl_sample(payload: HITLVerifyPayload, request: Request) -> dict:
     """Human approves/corrects or rejects a pending sample into versioned hitl_curated/v1."""
+    _require_user(request, scope="hitl")
     items = _load_hitl_pending()
     idx = next((i for i, x in enumerate(items) if x["sample_id"] == payload.sample_id), None)
     if idx is None:
@@ -1646,21 +2104,43 @@ def verify_hitl_sample(payload: HITLVerifyPayload) -> dict:
 
 
 @app.get("/api/recordings")
-def list_recordings() -> dict:
-    VIDEOS_OUT_DIR.mkdir(parents=True, exist_ok=True)
-    items = []
-    for p in sorted(VIDEOS_OUT_DIR.glob("*.mp4"), key=lambda x: x.stat().st_mtime, reverse=True):
+def list_recordings(request: Request) -> dict:
+    user = _require_user(request, scope="recordings")
+    items: List[Dict[str, Any]] = []
+    seen_names = set()
+    for m in db.list_user_media(user.user_id, kind="annotated_video", limit=100):
+        fname = str(m["original_filename"])
+        seen_names.add(fname)
         items.append({
-            "filename": p.name,
-            "size_mb": round(p.stat().st_size / 1e6, 2),
-            "modified": datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d %H:%M:%S"),
-            "download_url": f"/api/recordings/{p.name}",
+            "media_id": m["media_id"],
+            "filename": fname,
+            "size_mb": round(float(m.get("size_bytes", 0)) / 1e6, 2),
+            "modified": str(m.get("created_at", "")),
+            "storage_backend": m.get("storage_backend"),
+            "download_url": storage_mgr.get_signed_download_url(user.user_id, str(m["object_key"])),
         })
+    if not _is_auth_required():
+        VIDEOS_OUT_DIR.mkdir(parents=True, exist_ok=True)
+        for p in sorted(VIDEOS_OUT_DIR.glob("*.mp4"), key=lambda x: x.stat().st_mtime, reverse=True):
+            if p.name in seen_names:
+                continue
+            items.append({
+                "filename": p.name,
+                "size_mb": round(p.stat().st_size / 1e6, 2),
+                "modified": datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d %H:%M:%S"),
+                "download_url": f"/api/recordings/{p.name}",
+            })
     return {"recordings": items}
 
 
 @app.get("/api/recordings/{filename}")
-def get_recording_file(filename: str):
+def get_recording_file(filename: str, request: Request):
+    _require_user(request, scope="recordings")
+    if _is_auth_required():
+        raise HTTPException(
+            status_code=403,
+            detail="Direct public recording access is disabled in cloud mode. Use signed private storage URLs.",
+        )
     target = VIDEOS_OUT_DIR / Path(filename).name
     if not target.exists():
         raise HTTPException(status_code=404, detail="Recording not found.")
@@ -1706,7 +2186,60 @@ async def ws_stream(websocket: WebSocket):
     if ws_origin and not is_trusted_origin(ws_origin):
         await websocket.close(code=1008)
         return
+    if "token" in websocket.query_params:
+        # Reject query-string JWT tokens so credentials never appear in URLs or server logs
+        await websocket.close(code=1008)
+        return
+
     await websocket.accept()
+
+    ws_user: Optional[AuthUser] = None
+    auth_hdr = (websocket.headers.get("authorization") or "").strip()
+    if auth_hdr.lower().startswith("bearer "):
+        try:
+            ws_user = auth_mgr.decode_and_verify_token(auth_hdr[7:].strip())
+        except HTTPException:
+            await websocket.send_json({"type": "auth_error", "detail": "Invalid WebSocket authentication token."})
+            await websocket.close(code=1008)
+            return
+
+    if ws_user is None and _is_auth_required():
+        try:
+            first_raw = await asyncio.wait_for(websocket.receive_text(), timeout=10.0)
+            first_msg = json.loads(first_raw)
+        except Exception:
+            try:
+                await websocket.send_json({"type": "auth_error", "detail": "WebSocket authentication handshake required."})
+            except Exception:
+                pass
+            await websocket.close(code=1008)
+            return
+
+        if not isinstance(first_msg, dict) or first_msg.get("action") != "auth" or not first_msg.get("token"):
+            await websocket.send_json({"type": "auth_error", "detail": "Authentication required before sending application data."})
+            await websocket.close(code=1008)
+            return
+
+        try:
+            ws_user = auth_mgr.decode_and_verify_token(str(first_msg["token"]))
+        except HTTPException:
+            await websocket.send_json({"type": "auth_error", "detail": "Invalid or expired WebSocket authentication token."})
+            await websocket.close(code=1008)
+            return
+        await websocket.send_json({"type": "auth_ok", "user_id": ws_user.user_id})
+    elif ws_user is None:
+        from backend.auth import DEFAULT_LOCAL_EMAIL, DEFAULT_LOCAL_USER_ID
+
+        ws_user = AuthUser(
+            user_id=DEFAULT_LOCAL_USER_ID,
+            email=DEFAULT_LOCAL_EMAIL,
+            full_name="Local Operator",
+            role="operator",
+            is_anonymous_local=True,
+        )
+
+    with _ws_clients_lock:
+        _ws_clients_by_user.setdefault(ws_user.user_id, set()).add(websocket)
     cancel_flag = {"stop": False}
     stream_task: Optional[asyncio.Task] = None
 
@@ -1718,8 +2251,8 @@ async def ws_stream(websocket: WebSocket):
 
         try:
             try:
-                vid_path = _resolve_video_path(video_id)
-            except FileNotFoundError as exc:
+                vid_path = _resolve_video_path(video_id, user_id=ws_user.user_id, role=ws_user.role)
+            except (FileNotFoundError, PermissionError) as exc:
                 await websocket.send_json({"type": "error", "detail": str(exc)})
                 return
 
@@ -1926,7 +2459,19 @@ async def ws_stream(websocket: WebSocket):
             msg = json.loads(raw)
             action = msg.get("action")
 
-            if action == "stop":
+            if action == "auth":
+                tok = str(msg.get("token") or "").strip()
+                if tok:
+                    try:
+                        ws_user = auth_mgr.decode_and_verify_token(tok)
+                        await websocket.send_json({"type": "auth_ok", "user_id": ws_user.user_id})
+                    except HTTPException:
+                        await websocket.send_json({"type": "auth_error", "detail": "Invalid authentication token."})
+                        await websocket.close(code=1008)
+                        break
+                elif not _is_auth_required():
+                    await websocket.send_json({"type": "auth_ok", "user_id": ws_user.user_id})
+            elif action == "stop":
                 cancel_flag["stop"] = True
                 cam_event.set()
                 if stream_task and not stream_task.done():
@@ -1982,6 +2527,11 @@ async def ws_stream(websocket: WebSocket):
             await websocket.send_json({"type": "error", "detail": str(exc)})
         except Exception:
             pass
+    finally:
+        with _ws_clients_lock:
+            s = _ws_clients_by_user.get(ws_user.user_id)
+            if s is not None:
+                s.discard(websocket)
 
 
 # Expose generated result charts/diagrams for HTML reports at ../results/... relative to /api/reports/
@@ -2006,4 +2556,15 @@ else:
 
 
 if __name__ == "__main__":
-    uvicorn.run("backend.server:app", host="127.0.0.1", port=8080, reload=False)
+    configure_ultralytics_offline()
+    default_host = "0.0.0.0" if _deploy_mode() == "cloud" else "127.0.0.1"
+    default_port = "8000" if _deploy_mode() == "cloud" else "8080"
+    chosen_host = os.getenv("VISIONGUARD_HOST", default_host).strip() or default_host
+    if _deploy_mode() in ("local", "local_engine") and chosen_host not in ("127.0.0.1", "localhost", "::1"):
+        chosen_host = "127.0.0.1"
+    uvicorn.run(
+        "backend.server:app",
+        host=chosen_host,
+        port=int(os.getenv("VISIONGUARD_PORT", default_port)),
+        reload=False,
+    )

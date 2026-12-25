@@ -47,6 +47,10 @@ export default function LiveView({
   state,
   samples,
   busy,
+  uploadPct,
+  videoJobs,
+  onCancelJob,
+  onRetryJob,
   activeMode,
   setActiveMode,
   onUploadImage,
@@ -62,7 +66,6 @@ export default function LiveView({
   onFlagHitl,
   onNavigateTab,
   backendStatus,
-  lnaPermission,
 }) {
   const isBackendOnline = backendStatus === 'connected'
   const imageInputRef = useRef(null)
@@ -223,23 +226,13 @@ export default function LiveView({
               ) : (
                 <>
                   <div className="w-10 h-10 rounded-full mx-auto mb-2 bg-[#151515] border border-[#292929] flex items-center justify-center">
-                    <span
-                      className={`w-3 h-3 rounded-full ${
-                        backendStatus === 'permission_required' ? 'bg-[#D9A441]' : 'bg-[#EF4444]'
-                      }`}
-                    />
+                    <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
                   </div>
                   <p className="text-xs font-semibold text-[#FFFFFF]">
-                    {backendStatus === 'permission_required'
-                      ? 'Browser Permission Needed to Reach Local AI Backend'
-                      : backendStatus === 'permission_denied'
-                        ? 'Local Network Access Denied by Browser'
-                        : 'Local AI Backend Offline'}
+                    {backendStatus === 'checking' ? 'Connecting to Local AI Engine...' : 'Local AI Engine Offline'}
                   </p>
                   <p className="text-[11px] text-[#737373] mt-1">
-                    {backendStatus === 'permission_required'
-                      ? 'Click "Connect Local Backend" above and allow loopback access for 127.0.0.1:8080.'
-                      : `Start backend/server.py locally on 127.0.0.1:8080 (LNA: ${lnaPermission || 'unknown'}).`}
+                    Start VisionGuard Local Engine on your computer (127.0.0.1) to process on your GPU/CPU.
                   </p>
                 </>
               )}
@@ -251,7 +244,9 @@ export default function LiveView({
               <Loader2 className="w-3.5 h-3.5 animate-spin text-[#D9A441]" />
               <span>
                 {busy
-                  ? 'Uploading & running AI pipeline...'
+                  ? uploadPct != null && uploadPct < 100
+                    ? `Uploading media (${uploadPct}%)...`
+                    : 'Running local GPU/CPU AI pipeline...'
                   : `Processing frame ${state.frame_idx + 1}/${state.total_frames || '?'} (annotated video streaming)...`}
               </span>
             </div>
@@ -288,7 +283,7 @@ export default function LiveView({
             <span
               className={`w-2 h-2 rounded-full ${
                 !isBackendOnline
-                  ? backendStatus === 'checking' || backendStatus === 'permission_required'
+                  ? backendStatus === 'checking'
                     ? 'bg-[#D9A441]'
                     : 'bg-[#EF4444]'
                   : isProcessingVideo
@@ -301,7 +296,7 @@ export default function LiveView({
             <span
               className={
                 !isBackendOnline
-                  ? backendStatus === 'checking' || backendStatus === 'permission_required'
+                  ? backendStatus === 'checking'
                     ? 'text-[#F0BD55]'
                     : 'text-[#EF4444]'
                   : isProcessingVideo
@@ -312,9 +307,7 @@ export default function LiveView({
               {!isBackendOnline
                 ? backendStatus === 'checking'
                   ? 'CONNECTING'
-                  : backendStatus === 'permission_required'
-                    ? 'PERMISSION'
-                    : 'OFFLINE'
+                  : 'OFFLINE'
                 : isProcessingVideo
                   ? `PROCESSING ${state.frame_idx + 1}/${state.total_frames || '?'}`
                   : 'LIVE'}
@@ -560,14 +553,12 @@ export default function LiveView({
               onClick={() => onNavigateTab('settings')}
               title={
                 !isBackendOnline
-                  ? 'Local AI backend is disconnected — click to inspect connection & setup'
-                  : state?.hardware?.fallback_reason || state?.hardware?.device_name || 'Inspect Accelerator Settings'
+                  ? 'Local AI Engine is disconnected — click to inspect connection & hardware status'
+                  : state?.hardware?.fallback_reason || state?.hardware?.device_name || 'Inspect Local Hardware Settings'
               }
               className={`inline-flex items-center gap-1.5 text-[10.5px] font-mono px-2.5 py-1 rounded-[8px] border transition-colors duration-200 ${
                 !isBackendOnline
-                  ? backendStatus === 'permission_required'
-                    ? 'bg-[#D9A441]/15 text-[#F0BD55] border-[#D9A441]/40 hover:bg-[#D9A441]/20'
-                    : 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/40 hover:bg-[#EF4444]/20'
+                  ? 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/40 hover:bg-[#EF4444]/20'
                   : state?.hardware?.fallback_used
                     ? 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/40'
                     : state?.hardware?.active_backend === 'INTEL_GPU' || state?.hardware?.active_backend === 'CUDA'
@@ -578,9 +569,7 @@ export default function LiveView({
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   !isBackendOnline
-                    ? backendStatus === 'permission_required'
-                      ? 'bg-[#D9A441]'
-                      : 'bg-[#EF4444]'
+                    ? 'bg-[#EF4444]'
                     : state?.hardware?.fallback_used
                       ? 'bg-[#F59E0B]'
                       : state?.hardware?.active_backend === 'INTEL_GPU' || state?.hardware?.active_backend === 'CUDA'
@@ -590,11 +579,9 @@ export default function LiveView({
               />
               <span>
                 {!isBackendOnline
-                  ? backendStatus === 'permission_required'
-                    ? 'Allow Localhost'
-                    : backendStatus === 'checking'
-                      ? 'Checking HW...'
-                      : 'Backend Offline'
+                  ? backendStatus === 'checking'
+                    ? 'Checking Engine...'
+                    : 'Backend Offline'
                   : `HW: ${state?.hardware?.active_backend || state?.hardware?.requested_backend || 'CPU'}`}
               </span>
             </button>
@@ -667,9 +654,7 @@ export default function LiveView({
                   }
                 >
                   {!isBackendOnline
-                    ? backendStatus === 'permission_required'
-                      ? 'Permission Required'
-                      : 'Backend Offline'
+                    ? 'Backend Offline'
                     : busy
                       ? 'Loading Model...'
                       : state?.hardware?.model_loading_status || 'Loaded • Verified'}
@@ -677,6 +662,50 @@ export default function LiveView({
               </span>
             </div>
           </div>
+
+          {videoJobs && videoJobs.length > 0 && (
+            <div className="w-full pt-1.5 mt-0.5 border-t border-[#292929]/80 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+              {(() => {
+                const j = videoJobs[0]
+                return (
+                  <>
+                    <span className="text-[#A3A3A3] font-mono">
+                      Latest Job <span className="text-[#F0BD55]">{j.job_id}</span>: {j.status.toUpperCase()} ({j.progress_pct ?? 0}%)
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {(j.status === 'queued' || j.status === 'running') && (
+                        <button
+                          type="button"
+                          onClick={() => onCancelJob?.(j.job_id)}
+                          className="px-2 py-0.5 rounded bg-[#EF4444]/85 hover:bg-[#EF4444] text-white font-semibold"
+                        >
+                          Cancel Job
+                        </button>
+                      )}
+                      {(j.status === 'failed' || j.status === 'canceled' || j.status === 'interrupted') && (
+                        <button
+                          type="button"
+                          onClick={() => onRetryJob?.(j.job_id)}
+                          className="px-2 py-0.5 rounded bg-[#D9A441] hover:bg-[#F0BD55] text-[#000000] font-semibold"
+                        >
+                          Retry
+                        </button>
+                      )}
+                      {j.status === 'completed' && j.output_download_url && (
+                        <a
+                          href={apiUrl(j.output_download_url)}
+                          download
+                          className="px-2 py-0.5 rounded bg-[#00D68F]/15 border border-[#00D68F]/40 text-[#00D68F] font-semibold"
+                        >
+                          Download Result
+                        </a>
+                      )}
+                    </div>
+                  </>
+                )
+              })()}
+            </div>
+          )}
         </div>
 
         {/* BOTTOM SOURCE PREVIEW STRIP */}

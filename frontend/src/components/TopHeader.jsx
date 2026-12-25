@@ -1,5 +1,5 @@
 import React from 'react'
-import { Bell, Menu, Search } from 'lucide-react'
+import { Bell, LogIn, LogOut, Menu, Search } from 'lucide-react'
 
 export default function TopHeader({
   searchQuery,
@@ -8,10 +8,13 @@ export default function TopHeader({
   alertCount,
   onOpenAlerts,
   onToggleSidebar,
+  authUser,
+  onOpenAuth,
+  onLogout,
 }) {
   return (
     <header className="h-[60px] shrink-0 bg-[#000000] border-b border-[#292929] px-4 flex items-center justify-between gap-4 select-none">
-      {/* Left: Mobile toggle + Gold VisionGuard Shield Emblem + White Title & Grey Subtitle */}
+      {/* Left: Mobile toggle + Gold Vision Shield Emblem + White Title & Grey Subtitle */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -23,7 +26,6 @@ export default function TopHeader({
         </button>
 
         <div className="flex items-center gap-2.5 min-w-0">
-          {/* Gold Shield + Optical Lens SVG emblem */}
           <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0">
             <svg viewBox="0 0 36 38" className="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -51,7 +53,7 @@ export default function TopHeader({
         </div>
       </div>
 
-      {/* Right: Dark Search Input with Gold Icon + Notification Bell + Minimal Profile Avatar */}
+      {/* Right: Dark Search Input with Gold Icon + Notification Bell + Account Status */}
       <div className="flex items-center gap-3">
         <form
           onSubmit={(e) => {
@@ -82,12 +84,36 @@ export default function TopHeader({
           )}
         </button>
 
-        <div
-          className="w-8 h-8 rounded-full bg-[#151515] border border-[#292929] hover:border-[#D9A441]/70 flex items-center justify-center text-xs font-semibold text-[#D9A441] shrink-0 transition-colors duration-200"
-          title="Vision Operator"
-        >
-          V
-        </div>
+        {authUser && !authUser.is_anonymous_local ? (
+          <div className="flex items-center gap-2">
+            <div
+              className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#151515] border border-[#292929] text-[11px] text-[#FFFFFF]"
+              title={`${authUser.email} (${authUser.role})`}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00D68F]" />
+              <span className="max-w-[120px] truncate">{authUser.full_name || authUser.email}</span>
+              <span className="text-[9.5px] font-mono uppercase text-[#D9A441]">{authUser.role}</span>
+            </div>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="p-2 rounded-lg text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#202020] border border-[#292929] transition-colors duration-200"
+              title="Sign Out"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={onOpenAuth}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] bg-[#151515] hover:bg-[#202020] border border-[#D9A441]/50 text-xs font-medium text-[#F0BD55] transition-colors duration-200 shrink-0"
+            title="Connect or Pair Local Engine"
+          >
+            <LogIn className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Connect Engine</span>
+          </button>
+        )}
       </div>
     </header>
   )

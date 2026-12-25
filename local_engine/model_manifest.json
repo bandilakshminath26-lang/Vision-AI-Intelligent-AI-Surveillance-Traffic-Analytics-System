@@ -1,0 +1,198 @@
+{
+  "manifest_version": "1.0.0",
+  "project": "VisionGuard AI Local Engine",
+  "generated_by": "Phase E Remediation (Group 4)",
+  "publish_status": "pending_release_publication",
+  "repository_audit": {
+    "origin_remote": "https://github.com/bandilakshminath26-lang/Vision-AI-Intelligent-AI-Surveillance-Traffic-Analytics-System",
+    "origin_unauthenticated_http_status": 200,
+    "origin_existing_releases_count": 0,
+    "visionguard_remote": "https://github.com/bandilakshminath26-lang/visionguard-intelligent-surveillance",
+    "visionguard_unauthenticated_http_status": 404,
+    "resolution_note": "Publish public Local Engine bundles on origin or resolve visionguard visibility before wiring automated model asset downloads. No placeholder release URLs are published here."
+  },
+  "totals": {
+    "mandatory_core_files": 9,
+    "mandatory_core_bytes": 107476883,
+    "optional_enhanced_files": 5,
+    "optional_enhanced_bytes": 96284280,
+    "combined_standalone_model_files": 14,
+    "combined_standalone_model_bytes": 203761163,
+    "pip_bundled_ocr_files": 3,
+    "pip_bundled_ocr_bytes": 16189007
+  },
+  "mandatory_core_models": [
+    {
+      "id": "yolo26n_pt",
+      "relative_path": "models/object_detection/yolo26n.pt",
+      "size_bytes": 5544453,
+      "sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF",
+      "role": "Primary general object & person PyTorch checkpoint",
+      "source": "Project runtime model (Ultralytics YOLO architecture)",
+      "license": "AGPL-3.0 (Ultralytics runtime/model license; commercial license available from Ultralytics)",
+      "download_url": null
+    },
+    {
+      "id": "yolo26n_ov_xml",
+      "relative_path": "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml",
+      "size_bytes": 364755,
+      "sha256": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB",
+      "role": "Production Balanced YOLO26n OpenVINO FP16 IR graph",
+      "source": "Exported from models/object_detection/yolo26n.pt",
+      "license": "AGPL-3.0 (derived from YOLO26n)",
+      "download_url": null
+    },
+    {
+      "id": "yolo26n_ov_bin",
+      "relative_path": "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin",
+      "size_bytes": 9736752,
+      "sha256": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37",
+      "role": "Production Balanced YOLO26n OpenVINO FP16 IR weights",
+      "source": "Exported from models/object_detection/yolo26n.pt",
+      "license": "AGPL-3.0 (derived from YOLO26n)",
+      "download_url": null
+    },
+    {
+      "id": "uvh26_pt",
+      "relative_path": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt",
+      "size_bytes": 57142241,
+      "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150",
+      "role": "Indian 14-class vehicle PyTorch checkpoint",
+      "source": "https://huggingface.co/iisc-aim/UVH-26/resolve/main/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt",
+      "license": "Apache-2.0 (iisc-aim/UVH-26 model weights; Ultralytics AGPL-3.0 applies to ultralytics package execution)",
+      "download_url": "https://huggingface.co/iisc-aim/UVH-26/resolve/main/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt"
+    },
+    {
+      "id": "uvh26_ov_xml",
+      "relative_path": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S_640_openvino_model/UVH-26-MV-YOLOv11-S.xml",
+      "size_bytes": 413510,
+      "sha256": "2F7D9C2ECB5B9E32CA7A02D58A496A0F244D39F4D6F7C39176B8884F063C8AFB",
+      "role": "UVH-26 OpenVINO FP16 IR graph for Intel GPU / CPU",
+      "source": "Exported from UVH-26-MV-YOLOv11-S.pt",
+      "license": "Apache-2.0 (derived from iisc-aim/UVH-26)",
+      "download_url": null
+    },
+    {
+      "id": "uvh26_ov_bin",
+      "relative_path": "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S_640_openvino_model/UVH-26-MV-YOLOv11-S.bin",
+      "size_bytes": 18887184,
+      "sha256": "3C28707E55510BD43783EE05AF78B7EA0CD956500B2C679B21BC0803C681AFCE",
+      "role": "UVH-26 OpenVINO FP16 IR weights",
+      "source": "Exported from UVH-26-MV-YOLOv11-S.pt",
+      "license": "Apache-2.0 (derived from iisc-aim/UVH-26)",
+      "download_url": null
+    },
+    {
+      "id": "plate_exp5_pt",
+      "relative_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best.pt",
+      "size_bytes": 5422341,
+      "sha256": "1363BB933F18DC5E5F18322F69870B85229CDEB79903905EAB6A4965B3FD7321",
+      "role": "Primary production ANPR number-plate PyTorch checkpoint",
+      "source": "Project custom-trained Indian plate detector",
+      "license": "Project-owned custom weights (executed with Ultralytics AGPL-3.0 dependency)",
+      "download_url": null
+    },
+    {
+      "id": "plate_exp5_ov_xml",
+      "relative_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best_416_openvino_model/best.xml",
+      "size_bytes": 363895,
+      "sha256": "7342A8C514A1A3445263B8FAC76AD3F11671713AB36264E44840DD92E18DDEEF",
+      "role": "Primary ANPR OpenVINO FP16 IR graph",
+      "source": "Exported from exp5_yolo26n_416_sgd best.pt",
+      "license": "Project-owned OpenVINO IR export",
+      "download_url": null
+    },
+    {
+      "id": "plate_exp5_ov_bin",
+      "relative_path": "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best_416_openvino_model/best.bin",
+      "size_bytes": 9601752,
+      "sha256": "04458810D9F148A94060F27B705E3ABB507E71A68381D6D8067E9558A785C646",
+      "role": "Primary ANPR OpenVINO FP16 IR weights",
+      "source": "Exported from exp5_yolo26n_416_sgd best.pt",
+      "license": "Project-owned OpenVINO IR export",
+      "download_url": null
+    }
+  ],
+  "optional_enhanced_models": [
+    {
+      "id": "yolo26s_pt",
+      "relative_path": "models/object_detection/yolo26s.pt",
+      "size_bytes": 20422725,
+      "sha256": "646F8BC3FE0A656803D95C294F7852321748CB29D13466A1AF8862E2DB384A1B",
+      "role": "High-Accuracy preset general object PyTorch checkpoint",
+      "source": "Ultralytics YOLO26s",
+      "license": "AGPL-3.0",
+      "download_url": null
+    },
+    {
+      "id": "yolo26s_ov_xml",
+      "relative_path": "models/object_detection/yolo26s_640_openvino_model/yolo26s.xml",
+      "size_bytes": 365501,
+      "sha256": "C4639D28F898C2ADCB562D84932D825CE655E49739F22E2D4FB92834A9E94BDB",
+      "role": "High-Accuracy preset YOLO26s OpenVINO FP16 IR graph",
+      "source": "Exported from yolo26s.pt",
+      "license": "AGPL-3.0",
+      "download_url": null
+    },
+    {
+      "id": "yolo26s_ov_bin",
+      "relative_path": "models/object_detection/yolo26s_640_openvino_model/yolo26s.bin",
+      "size_bytes": 38085584,
+      "sha256": "BDA4C7CF861FA477B22BC40E061B92A7D1FC9C88961D0D1A1961935B4E76BB6A",
+      "role": "High-Accuracy preset YOLO26s OpenVINO FP16 IR weights",
+      "source": "Exported from yolo26s.pt",
+      "license": "AGPL-3.0",
+      "download_url": null
+    },
+    {
+      "id": "plate_best_fallback_pt",
+      "relative_path": "models/number_plate/best.pt",
+      "size_bytes": 20275333,
+      "sha256": "5AF05BED92129D9A81FC75893C55618457C8D4C5C3FA35FB243D6517AD7456AE",
+      "role": "Secondary / fallback ANPR plate detector checkpoint",
+      "source": "Project ANPR training checkpoint",
+      "license": "Project-owned custom weights (executed with Ultralytics AGPL-3.0 dependency)",
+      "download_url": null
+    },
+    {
+      "id": "vehicle23_mobilenetv3_pt",
+      "relative_path": "models/object_detection/imagenet_vehicle23_mobilenetv3.pt",
+      "size_bytes": 17135137,
+      "sha256": "EFAC65F947426DAE3E88C04B2B4343F4D9FFF43CEDACEE1F957F606C36EFC31D",
+      "role": "Fine-grained 23-class MobileNetV3 vehicle attribute CNN",
+      "source": "Project-trained MobileNetV3 checkpoint (keys: classes, model_state)",
+      "license": "Project-owned weights trained on ImageNet subset; research/non-commercial attribution advised unless commercial subset rights cleared",
+      "download_url": null
+    }
+  ],
+  "pip_bundled_ocr_models": {
+    "package": "rapidocr-onnxruntime>=1.3.0",
+    "package_license": "Apache-2.0",
+    "notes": "Automatically installed into site-packages/rapidocr_onnxruntime/models/ by pip; OpenVINO GPU path converts these ONNX files to FP16 IR in local cache at runtime.",
+    "files": [
+      {
+        "filename": "ch_PP-OCRv4_det_infer.onnx",
+        "size_bytes": 4745517,
+        "sha256": "D2A7720D45A54257208B1E13E36A8479894CB74155A5EFE29462512D42F49DA9"
+      },
+      {
+        "filename": "ch_PP-OCRv4_rec_infer.onnx",
+        "size_bytes": 10857958,
+        "sha256": "48FC40F24F6D2A207A2B1091D3437EB3CC3EB6B676DC3EF9C37384005483683B"
+      },
+      {
+        "filename": "ch_ppocr_mobile_v2.0_cls_infer.onnx",
+        "size_bytes": 585532,
+        "sha256": "E47ACEDF663230F8863FF1AB0E64DD2D82B838FCEB5957146DAB185A89D6215C"
+      }
+    ]
+  },
+  "explicit_exclusions": [
+    "evaluation/ (including frozen Phase 6 annotations, 71 integrity artifacts, and Stage 0-7 research outputs)",
+    "datasets/ (uploaded media, COCO, ImageNet, Indian number plates, private storage)",
+    "models/benchmarks/ (benchmark-only FP32/FP16 scratch exports)",
+    "models/number_plate/experiments/exp1..exp4, exp6 (superseded training runs)",
+    "results/ (generated videos, metrics, images)",
+    ".venv/, .venv*/, *.db, .env*"
+  ]
+}

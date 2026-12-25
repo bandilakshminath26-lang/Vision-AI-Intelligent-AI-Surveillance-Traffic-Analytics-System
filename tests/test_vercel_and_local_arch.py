@@ -162,13 +162,16 @@ def test_frontend_dist_contains_lna_and_offline_honesty_ui():
     for expected in (
         "127.0.0.1:8080",
         "targetAddressSpace",
-        "loopback-network",
         "local-network-access",
-        "Connect Local Backend",
+        "Local AI Engine Offline",
+        "Connect Local Engine",
+        "Pair Local Engine",
         "Chrome Local Network Access Denied",
         "Offline (No Local GPU/CPU)",
+        "Backend Offline",
         "Actual Active Hardware Status",
         "INTEL_GPU (Default",
+        "CUDA",
     ):
         assert expected in bundle, f"Missing expected UI string '{expected}' in frontend dist bundle"
 

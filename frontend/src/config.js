@@ -1,10 +1,15 @@
-export const DEFAULT_LOCAL_BACKEND_URL = 'http://127.0.0.1:8080'
+const API_BASE_KEY = 'visionguard_api_base'
+const AUTH_TOKEN_KEY = 'visionguard_auth_token'
+export const DEFAULT_LOCAL_ENGINE_URL = 'http://127.0.0.1:8080'
 
-export function isRemoteHostedOrigin() {
+export function isLoopbackHost(hostname) {
+  const h = String(hostname || '').trim().toLowerCase()
+  return h === '127.0.0.1' || h === 'localhost' || h === '::1' || h === '[::1]'
+}
+
+export function isRemoteHttpsOrigin() {
   if (typeof window === 'undefined') return false
-  const host = (window.location.hostname || '').toLowerCase()
-  if (!host || host === 'localhost' || host === '127.0.0.1' || host === '::1') return false
-  return window.location.protocol !== 'file:'
+  return window.location.protocol === 'https:' && !isLoopbackHost(window.location.hostname)
 }
 
 export function normalizeBackendUrl(rawUrl) {
@@ -21,39 +26,97 @@ export function normalizeBackendUrl(rawUrl) {
   }
 }
 
-export function isLoopbackTarget(urlOrPath) {
-  if (!urlOrPath) return false
+export function isLoopbackUrl(rawUrl) {
+  const norm = normalizeBackendUrl(rawUrl)
+  if (!norm) {
+    return typeof window !== 'undefined' && isLoopbackHost(window.location.hostname)
+  }
   try {
-    const resolved = new URL(
-      urlOrPath,
-      typeof window !== 'undefined' ? window.location.origin : DEFAULT_LOCAL_BACKEND_URL
-    )
-    const h = (resolved.hostname || '').toLowerCase()
-    return h === '127.0.0.1' || h === 'localhost' || h === '::1' || h === '[::1]'
+    return isLoopbackHost(new URL(norm).hostname)
   } catch {
     return false
   }
 }
 
 export function getApiBaseUrl() {
-  const savedRaw = typeof window !== 'undefined' ? window.localStorage.getItem('visionguard_api_base') : ''
+  const envBase = normalizeBackendUrl(import.meta.env?.VITE_API_BASE_URL || '')
+  const savedRaw = typeof window !== 'undefined' ? window.localStorage.getItem(API_BASE_KEY) : ''
   const saved = normalizeBackendUrl(savedRaw)
   if (saved) return saved
-  const envBase = normalizeBackendUrl(import.meta.env?.VITE_API_BASE_URL || '')
   if (envBase) return envBase
-  if (isRemoteHostedOrigin()) return DEFAULT_LOCAL_BACKEND_URL
+  if (isRemoteHttpsOrigin()) return DEFAULT_LOCAL_ENGINE_URL
   return ''
 }
 
 export function getDisplayApiBaseUrl() {
-  return getApiBaseUrl() || (typeof window !== 'undefined' ? window.location.origin : DEFAULT_LOCAL_BACKEND_URL)
+  return getApiBaseUrl() || (typeof window !== 'undefined' ? window.location.origin : DEFAULT_LOCAL_ENGINE_URL)
 }
 
 export function setApiBaseUrl(url) {
   const cleaned = normalizeBackendUrl(url)
   if (typeof window !== 'undefined') {
-    if (cleaned) window.localStorage.setItem('visionguard_api_base', cleaned)
-    else window.localStorage.removeItem('visionguard_api_base')
+    if (cleaned) window.localStorage.setItem(API_BASE_KEY, cleaned)
+    else window.localStorage.removeItem(API_BASE_KEY)
+  }
+}
+
+export function getAuthToken() {
+  if (typeof window === 'undefined') return ''
+  try {
+    // Purge legacy localStorage persistence cleanly; keep ephemeral tokens in sessionStorage only
+    if (window.localStorage.getItem(AUTH_TOKEN_KEY)) {
+      window.localStorage.removeItem(AUTH_TOKEN_KEY)
+    }
+    return (window.sessionStorage.getItem(AUTH_TOKEN_KEY) || '').trim()
+  } catch {
+    return ''
+  }
+}
+
+export function setAuthToken(token) {
+  if (typeof window === 'undefined') return
+  const clean = (token || '').trim()
+  try {
+    window.localStorage.removeItem(AUTH_TOKEN_KEY)
+    if (clean) window.sessionStorage.setItem(AUTH_TOKEN_KEY, clean)
+    else window.sessionStorage.removeItem(AUTH_TOKEN_KEY)
+  } catch {
+    // Ignore restricted storage mode
+  }
+}
+
+export function consumeUrlPairingParams() {
+  if (typeof window === 'undefined') return null
+  try {
+    const u = new URL(window.location.href)
+    const rawHash = (u.hash || '').replace(/^#/, '')
+    const hashParams = new URLSearchParams(rawHash)
+    const rawEngine = (hashParams.get('engine') || '').trim()
+    const rawPair = (hashParams.get('pair') || '').trim()
+
+    const hadLegacyQuery = u.searchParams.has('engine') || u.searchParams.has('pair')
+    if (hadLegacyQuery) {
+      u.searchParams.delete('engine')
+      u.searchParams.delete('pair')
+    }
+
+    if (hashParams.has('engine') || hashParams.has('pair') || hadLegacyQuery) {
+      // Remove pairing fragment & any legacy query immediately from browser history
+      window.history.replaceState({}, document.title, u.pathname + (u.search || ''))
+    }
+
+    if (!rawEngine && !rawPair) return null
+
+    if (rawEngine && isLoopbackUrl(rawEngine)) {
+      const cleanEngine = normalizeBackendUrl(rawEngine)
+      if (cleanEngine) {
+        setApiBaseUrl(cleanEngine)
+        return { engine: cleanEngine, pair: rawPair }
+      }
+    }
+    return rawPair ? { engine: getApiBaseUrl() || DEFAULT_LOCAL_ENGINE_URL, pair: rawPair } : null
+  } catch {
+    return null
   }
 }
 
@@ -69,102 +132,144 @@ export function getWsUrl() {
   if (base) {
     return `${base.replace(/^http:/i, 'ws:').replace(/^https:/i, 'wss:')}/ws/stream`
   }
-  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-  return `${proto}//${window.location.host}/ws/stream`
+  const proto = typeof window !== 'undefined' && window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+  const host = typeof window !== 'undefined' ? window.location.host : '127.0.0.1:8080'
+  return `${proto}//${host}/ws/stream`
+}
+
+export async function inspectLocalNetworkPermission() {
+  if (typeof navigator === 'undefined' || !navigator.permissions?.query) {
+    return 'unknown'
+  }
+  try {
+    const res = await navigator.permissions.query({ name: 'local-network-access' })
+    return res?.state || 'unknown'
+  } catch {
+    return 'unknown'
+  }
 }
 
 export async function apiFetch(url, options = {}) {
-  const fetchOpts = { ...options }
-  const isCrossOriginLoopback = isRemoteHostedOrigin() && isLoopbackTarget(url)
-  if (isCrossOriginLoopback) {
-    fetchOpts.mode = fetchOpts.mode || 'cors'
-    fetchOpts.targetAddressSpace = fetchOpts.targetAddressSpace || 'loopback'
-  }
-  try {
-    return await fetch(url, fetchOpts)
-  } catch (err) {
-    if (fetchOpts.targetAddressSpace && err instanceof TypeError && /targetAddressSpace/i.test(String(err.message || ''))) {
-      const fallbackOpts = { ...fetchOpts }
-      delete fallbackOpts.targetAddressSpace
-      return await fetch(url, fallbackOpts)
-    }
-    throw err
-  }
-}
+  const { timeoutMs = 15000, retries = 0, headers: customHeaders, ...rest } = options
+  const method = String(rest.method || 'GET').toUpperCase()
+  const maxAttempts = method === 'GET' ? Math.max(1, 1 + Number(retries || 0)) : 1
 
-export async function queryLocalNetworkPermission() {
-  if (typeof navigator === 'undefined' || !navigator.permissions || typeof navigator.permissions.query !== 'function') {
-    return { supported: false, state: 'unknown', name: null, statusObj: null }
+  const fetchOpts = { ...rest, method }
+  if (isRemoteHttpsOrigin() && isLoopbackUrl(url)) {
+    fetchOpts.targetAddressSpace = 'loopback'
   }
-  for (const permName of ['loopback-network', 'local-network-access']) {
+
+  let lastErr = null
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const ctrl = new AbortController()
+    const timer = timeoutMs > 0 ? setTimeout(() => ctrl.abort(), timeoutMs) : null
+    const reqHeaders = new Headers(customHeaders || {})
+    const token = getAuthToken()
+    if (token && !reqHeaders.has('Authorization')) {
+      reqHeaders.set('Authorization', `Bearer ${token}`)
+    }
     try {
-      const statusObj = await navigator.permissions.query({ name: permName })
-      return {
-        supported: true,
-        state: statusObj?.state || 'unknown',
-        name: permName,
-        statusObj,
+      const res = await fetch(url, {
+        ...fetchOpts,
+        headers: reqHeaders,
+        signal: rest.signal || ctrl.signal,
+      })
+      if (timer) clearTimeout(timer)
+      if (attempt + 1 < maxAttempts && (res.status === 502 || res.status === 503 || res.status === 504)) {
+        await new Promise((r) => setTimeout(r, 400 * (attempt + 1)))
+        continue
       }
-    } catch {
-      // Try next standard Chrome LNA permission descriptor
+      return res
+    } catch (err) {
+      if (timer) clearTimeout(timer)
+      lastErr = err
+      if (attempt + 1 < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 400 * (attempt + 1)))
+        continue
+      }
+      throw err
     }
   }
-  return { supported: false, state: 'unknown', name: null, statusObj: null }
+  throw lastErr || new Error('API request failed')
 }
 
-export async function testBackendConnection(candidateUrl = '', timeoutMs = 4500, { userInitiated = false } = {}) {
+export async function pairWithLocalEngine(pairCode, candidateUrl = '') {
+  const targetBase = normalizeBackendUrl(candidateUrl) || getApiBaseUrl() || DEFAULT_LOCAL_ENGINE_URL
+  if (!isLoopbackUrl(targetBase) && candidateUrl) {
+    throw new Error('Local Engine URL must point to a loopback interface (127.0.0.1 or localhost).')
+  }
+  const res = await apiFetch(`${targetBase}/api/local/pair`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pair_code: String(pairCode || '').trim() }),
+    timeoutMs: 8000,
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok || !data?.access_token) {
+    throw new Error(data?.detail || `Local Engine pairing failed (HTTP ${res.status}).`)
+  }
+  setApiBaseUrl(targetBase)
+  setAuthToken(data.access_token)
+  return data
+}
+
+export function uploadFileWithProgress(path, formData, onProgress = null, timeoutMs = 120000) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open('POST', apiUrl(path), true)
+    xhr.timeout = timeoutMs
+    const token = getAuthToken()
+    if (token) {
+      xhr.setRequestHeader('Authorization', `Bearer ${token}`)
+    }
+    if (onProgress && xhr.upload) {
+      xhr.upload.onprogress = (evt) => {
+        if (evt.lengthComputable && evt.total > 0) {
+          onProgress(Math.min(100, Math.round((evt.loaded / evt.total) * 100)))
+        }
+      }
+    }
+    xhr.onload = () => {
+      let data = null
+      try {
+        data = JSON.parse(xhr.responseText || '{}')
+      } catch {
+        data = null
+      }
+      if (xhr.status >= 200 && xhr.status < 300 && data) {
+        resolve(data)
+      } else {
+        reject(new Error(data?.detail || `Upload failed with HTTP ${xhr.status}`))
+      }
+    }
+    xhr.onerror = () => reject(new Error('Network error communicating with VisionGuard Local Engine.'))
+    xhr.ontimeout = () => reject(new Error(`Upload timed out after ${Math.round(timeoutMs / 1000)}s.`))
+    xhr.send(formData)
+  })
+}
+
+export async function testBackendConnection(candidateUrl = '', timeoutMs = 6000) {
   const trimmed = (candidateUrl || '').trim()
   if (trimmed && !normalizeBackendUrl(trimmed)) {
     return {
       ok: false,
       reason: 'invalid_url',
-      permissionState: 'unknown',
       latencyMs: null,
       url: trimmed,
-      error: 'Invalid backend URL. Use http://127.0.0.1:8080 or another valid http/https URL.',
+      error: 'Invalid Local Engine URL. Example: http://127.0.0.1:8080',
     }
   }
 
   const explicit = normalizeBackendUrl(trimmed)
   const base = explicit || getApiBaseUrl()
   const targetUrl = base ? `${base}/api/health` : '/api/health'
-  const displayUrl = base || (typeof window !== 'undefined' ? window.location.origin : DEFAULT_LOCAL_BACKEND_URL)
-  const crossLoopback = isRemoteHostedOrigin() && isLoopbackTarget(targetUrl)
-
-  const permBefore = crossLoopback
-    ? await queryLocalNetworkPermission()
-    : { supported: false, state: 'granted', statusObj: null }
-
-  if (crossLoopback && permBefore.state === 'denied') {
-    return {
-      ok: false,
-      reason: 'permission_denied',
-      permissionState: 'denied',
-      latencyMs: null,
-      url: displayUrl,
-      error:
-        'Chrome Local Network Access permission is blocked for this site. Open Site Settings (tune/lock icon in the address bar), set "Local network access" / "Apps on device" to Allow, then click Retry.',
-    }
-  }
-
-  if (crossLoopback && !userInitiated && permBefore.state === 'prompt') {
-    return {
-      ok: false,
-      reason: 'permission_prompt_required',
-      permissionState: 'prompt',
-      latencyMs: null,
-      url: displayUrl,
-      error: `Browser permission is required before this HTTPS page can connect to ${displayUrl}. Click "Connect Local Backend" and choose Allow.`,
-    }
-  }
-
-  const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+  const displayUrl = base || (typeof window !== 'undefined' ? window.location.origin : DEFAULT_LOCAL_ENGINE_URL)
   const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now()
   try {
     const res = await apiFetch(targetUrl, {
       method: 'GET',
-      signal: ctrl.signal,
+      timeoutMs,
+      retries: 1,
     })
     const latencyMs = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0)
     const contentType = (res.headers.get('content-type') || '').toLowerCase()
@@ -172,20 +277,18 @@ export async function testBackendConnection(candidateUrl = '', timeoutMs = 4500,
       return {
         ok: false,
         reason: 'http_error',
-        permissionState: permBefore.state,
         latencyMs,
         url: displayUrl,
-        error: `Local backend returned HTTP ${res.status}.`,
+        error: `Local Engine returned HTTP ${res.status}.`,
       }
     }
     if (!contentType.includes('application/json')) {
       return {
         ok: false,
         reason: 'non_json_response',
-        permissionState: permBefore.state,
         latencyMs,
         url: displayUrl,
-        error: 'Target did not return FastAPI JSON (ensure backend/server.py is running at this URL).',
+        error: 'Endpoint did not return JSON. Verify the VisionGuard Local Engine is running at this port.',
       }
     }
     const data = await res.json()
@@ -193,50 +296,40 @@ export async function testBackendConnection(candidateUrl = '', timeoutMs = 4500,
       return {
         ok: false,
         reason: 'invalid_health_payload',
-        permissionState: permBefore.state,
         latencyMs,
         url: displayUrl,
-        error: 'Unexpected /api/health payload returned by target server.',
+        error: 'Unexpected /api/health payload returned by Local Engine.',
       }
     }
-    const permAfter = crossLoopback ? await queryLocalNetworkPermission() : permBefore
     return {
       ok: true,
       reason: 'connected',
-      permissionState: permAfter.state,
       latencyMs,
       url: displayUrl,
       data,
     }
   } catch (err) {
     const latencyMs = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0)
-    const permAfter = crossLoopback ? await queryLocalNetworkPermission() : permBefore
-    if (crossLoopback && permAfter.state === 'denied') {
+    const timedOut = err?.name === 'AbortError'
+    const lnaPerm = isRemoteHttpsOrigin() && isLoopbackUrl(displayUrl) ? await inspectLocalNetworkPermission() : 'unknown'
+    if (lnaPerm === 'denied') {
       return {
         ok: false,
-        reason: 'permission_denied',
-        permissionState: 'denied',
+        reason: 'lna_denied',
         latencyMs,
         url: displayUrl,
         error:
-          'Local Network Access permission was denied. Enable "Local network access" in Chrome Site Settings for this Vercel URL and click Retry.',
+          'Chrome Local Network Access Denied — Click the tune/lock icon beside the URL bar, allow Local network access for this site, and Retry Local Connection.',
       }
     }
-    const timedOut = err?.name === 'AbortError'
-    const hint = crossLoopback
-      ? `Start backend/server.py on ${displayUrl} and click Allow if Chrome prompts for local network access.`
-      : `Ensure FastAPI backend/server.py is running on ${base || DEFAULT_LOCAL_BACKEND_URL}.`
     return {
       ok: false,
       reason: timedOut ? 'timeout' : 'unreachable',
-      permissionState: permAfter.state,
       latencyMs,
       url: displayUrl,
       error: timedOut
-        ? `Health check timed out after ${timeoutMs}ms. ${hint}`
-        : `Could not reach ${displayUrl} (${err?.message || 'network blocked or backend stopped'}). ${hint}`,
+        ? `Local Engine health check timed out after ${timeoutMs}ms.`
+        : `Start the VisionGuard Local Engine on your computer (${displayUrl}) and allow local-network access if your browser prompts.`,
     }
-  } finally {
-    clearTimeout(timer)
   }
 }

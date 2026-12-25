@@ -1,0 +1,366 @@
+{
+  "generated_at_ist": "2026-12-25T16:01:31.466496+05:30",
+  "power_condition": {
+    "battery_status_code": "1",
+    "is_ac_power": false,
+    "note": "Running on battery (BatteryStatus=1); laptop CPU/iGPU clocks may throttle vs plugged-in AC or dedicated cloud CUDA GPU."
+  },
+  "phase6_integrity_verification": {
+    "checked_master_and_stage1": 71,
+    "mismatches": [],
+    "ok": true
+  },
+  "host_hardware": {
+    "os": "Windows",
+    "os_release": "10",
+    "arch": "AMD64",
+    "python_version": "3.11.18",
+    "cpu_model": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 1.42,
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null,
+    "cuda_device_name": null,
+    "cuda_vram_gb": null,
+    "rocm_available": false,
+    "rocm_version": null,
+    "intel_gpu_available": true,
+    "intel_gpu_name": "Intel(R) UHD Graphics (iGPU)",
+    "openvino_installed": true,
+    "openvino_version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+    "openvino_devices": [
+      "CPU",
+      "GPU"
+    ],
+    "onnxruntime": {
+      "installed": true,
+      "version": "1.32.0",
+      "providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "cuda_provider": false,
+      "dml_provider": false,
+      "rocm_provider": false
+    },
+    "gpus": [
+      {
+        "vendor": "Intel",
+        "name": "Intel(R) UHD Graphics (iGPU)",
+        "backend": "INTEL_GPU",
+        "openvino_arch": "GPU: vendor=0x8086 arch=v12.3.0",
+        "eu_count": 64
+      }
+    ],
+    "recommended_backend": "INTEL_GPU",
+    "summary": "Intel OpenVINO (Intel(R) UHD Graphics (iGPU))"
+  },
+  "gpu_memory_stats": {
+    "cuda_available": false,
+    "vram_total_mb": null,
+    "vram_allocated_mb": null,
+    "vram_reserved_mb": null,
+    "vram_used_mb": null,
+    "gpu_util_pct": null
+  },
+  "model_inventory": {
+    "models/object_detection/yolo26n.pt": {
+      "exists": true,
+      "size_bytes": 5544453,
+      "sha256": "9B09CC8BF347F0FC8A5F7657480587F25DB09B34BF33B0652110FB03A8AD4FEF"
+    },
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.xml": {
+      "exists": true,
+      "size_bytes": 364755,
+      "sha256": "71CA8586C3C14DA217D26B6732BD2D57852325A497E4026271955E65ED1B71CB"
+    },
+    "models/object_detection/yolo26n_640_openvino_model/yolo26n.bin": {
+      "exists": true,
+      "size_bytes": 9736752,
+      "sha256": "88E7BD3CDFA8D1859C5A4DED9364CF520916ACEEC482266031B42D4F53657F37"
+    },
+    "models/object_detection/yolo26s.pt": {
+      "exists": true,
+      "size_bytes": 20422725,
+      "sha256": "646F8BC3FE0A656803D95C294F7852321748CB29D13466A1AF8862E2DB384A1B"
+    },
+    "models/object_detection/yolo26s_640_openvino_model/yolo26s.xml": {
+      "exists": true,
+      "size_bytes": 365501,
+      "sha256": "C4639D28F898C2ADCB562D84932D825CE655E49739F22E2D4FB92834A9E94BDB"
+    },
+    "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S.pt": {
+      "exists": true,
+      "size_bytes": 57142241,
+      "sha256": "12DBEB8F6FA207D19446FA652FC4313359FBEC267027C8C01641004DCF1D0150"
+    },
+    "models/uvh26/weights/YOLOv11-S/UVH-26-MV-YOLOv11-S_640_openvino_model/UVH-26-MV-YOLOv11-S.xml": {
+      "exists": true,
+      "size_bytes": 413510,
+      "sha256": "2F7D9C2ECB5B9E32CA7A02D58A496A0F244D39F4D6F7C39176B8884F063C8AFB"
+    },
+    "models/number_plate/best.pt": {
+      "exists": true,
+      "size_bytes": 20275333,
+      "sha256": "5AF05BED92129D9A81FC75893C55618457C8D4C5C3FA35FB243D6517AD7456AE"
+    },
+    "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best.pt": {
+      "exists": true,
+      "size_bytes": 5422341,
+      "sha256": "1363BB933F18DC5E5F18322F69870B85229CDEB79903905EAB6A4965B3FD7321"
+    },
+    "models/number_plate/experiments/exp5_yolo26n_416_sgd/weights/best_416_openvino_model/best.xml": {
+      "exists": true,
+      "size_bytes": 363895,
+      "sha256": "7342A8C514A1A3445263B8FAC76AD3F11671713AB36264E44840DD92E18DDEEF"
+    },
+    "models/object_detection/imagenet_vehicle23_mobilenetv3.pt": {
+      "exists": true,
+      "size_bytes": 17135137,
+      "sha256": "EFAC65F947426DAE3E88C04B2B4343F4D9FFF43CEDACEE1F957F606C36EFC31D"
+    }
+  },
+  "measured_local_pipelines_5samples": [
+    {
+      "name": "yolo26n_ov_gpu",
+      "status": "measured",
+      "samples": 5,
+      "mean_e2e_ms": 145.07,
+      "effective_fps": 6.89,
+      "per_sample_ms": [
+        147.48,
+        142.91,
+        73.04,
+        193.8,
+        168.1
+      ],
+      "objects_detected": [
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "plates_detected": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)"
+    },
+    {
+      "name": "yolo26n_pt_cpu",
+      "status": "measured",
+      "samples": 5,
+      "mean_e2e_ms": 345.89,
+      "effective_fps": 2.89,
+      "per_sample_ms": [
+        241.61,
+        229.1,
+        231.95,
+        548.11,
+        478.66
+      ],
+      "objects_detected": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "plates_detected": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "active_backend": "CPU",
+      "object_detector_device": "PyTorch CPU",
+      "plate_detector_device": "PyTorch CPU",
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)"
+    },
+    {
+      "name": "uvh26_ov_gpu",
+      "status": "measured",
+      "samples": 5,
+      "mean_e2e_ms": 143.47,
+      "effective_fps": 6.97,
+      "per_sample_ms": [
+        144.08,
+        144.84,
+        65.95,
+        180.9,
+        181.59
+      ],
+      "objects_detected": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "plates_detected": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)"
+    },
+    {
+      "name": "uvh26_pt_cpu",
+      "status": "measured",
+      "samples": 5,
+      "mean_e2e_ms": 367.7,
+      "effective_fps": 2.72,
+      "per_sample_ms": [
+        290.16,
+        319.6,
+        245.77,
+        657.25,
+        325.72
+      ],
+      "objects_detected": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "plates_detected": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "active_backend": "CPU",
+      "object_detector_device": "PyTorch CPU",
+      "plate_detector_device": "PyTorch CPU",
+      "ocr_device": "CPU (ONNX Runtime CPUExecutionProvider)"
+    },
+    {
+      "name": "dual_ov_gpu",
+      "status": "measured",
+      "samples": 5,
+      "mean_e2e_ms": 186.44,
+      "effective_fps": 5.36,
+      "per_sample_ms": [
+        150.78,
+        161.49,
+        80.74,
+        311.24,
+        227.93
+      ],
+      "objects_detected": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "plates_detected": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "active_backend": "INTEL_GPU",
+      "object_detector_device": "OpenVINO GPU.0 FP16",
+      "plate_detector_device": "OpenVINO GPU.0 FP16",
+      "ocr_device": "OpenVINO GPU.0 FP32/FP16 (PP-OCRv4)"
+    }
+  ],
+  "custom_cnn_mobilenetv3_cpu": {
+    "num_classes": 23,
+    "classes": [
+      "00511_convertible",
+      "00555_fire_engine",
+      "00569_garbage_truck",
+      "00575_golfcart",
+      "00609_jeep",
+      "00627_limousine",
+      "00654_minibus",
+      "00656_minivan",
+      "00661_Model_T",
+      "00665_moped",
+      "00670_motor_scooter",
+      "00671_mountain_bike",
+      "00675_moving_van",
+      "00717_pickup",
+      "00734_police_van",
+      "00751_racer",
+      "00757_recreational_vehicle",
+      "00779_school_bus",
+      "00817_sports_car",
+      "00864_tow_truck",
+      "00867_trailer_truck",
+      "00919_street_sign",
+      "00920_traffic_light"
+    ],
+    "device": "cpu",
+    "mean_ms": 75.22,
+    "per_sample_ms": [
+      60.21,
+      71.26,
+      121.79,
+      60.98,
+      61.85
+    ],
+    "sample_predictions": [
+      {
+        "image": "Datacluster_number_plates (1).jpg",
+        "top1": {
+          "class_name": "00656_minivan",
+          "confidence": 0.9451
+        }
+      },
+      {
+        "image": "Datacluster_number_plates (101).jpg",
+        "top1": {
+          "class_name": "00665_moped",
+          "confidence": 0.5382
+        }
+      },
+      {
+        "image": "Datacluster_number_plates (11).jpg",
+        "top1": {
+          "class_name": "00919_street_sign",
+          "confidence": 0.9667
+        }
+      },
+      {
+        "image": "Datacluster_number_plates (16).jpg",
+        "top1": {
+          "class_name": "00656_minivan",
+          "confidence": 0.2155
+        }
+      },
+      {
+        "image": "Datacluster_number_plates (18).jpg",
+        "top1": {
+          "class_name": "00656_minivan",
+          "confidence": 0.508
+        }
+      }
+    ]
+  },
+  "nvidia_cloud_cuda_benchmarks": {
+    "status": "BLOCKED",
+    "torch_cuda_available": false,
+    "reason": "No NVIDIA CUDA GPU present on local host (torch=2.15.0+cpu, nvidia-smi missing). Live CUDA latency/FPS and PyTorch-CUDA vs OpenVINO parity must be measured inside the RunPod GPU container."
+  }
+}

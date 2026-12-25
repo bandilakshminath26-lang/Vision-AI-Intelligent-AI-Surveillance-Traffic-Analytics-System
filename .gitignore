@@ -9,6 +9,11 @@ datasets/coco/
 datasets/imagenet/
 datasets/indian_number_plates/
 datasets/uploaded_media/
+datasets/private_storage/
+data/
+*.db
+*.db-wal
+*.db-shm
 models/**/*.pt
 models/**/*.onnx
 models/**/*.bin

@@ -311,6 +311,9 @@ class ObjectDetector:
             torch.set_num_threads(int(num_threads))
         self.conf_threshold = float(conf_threshold)
         self.imgsz = int(imgsz)
+        from .accel_backend import configure_ultralytics_offline
+
+        configure_ultralytics_offline()
         self.model = YOLO(self.model_path, task="detect")
         self.class_names: Dict[int, str] = {int(k): str(v) for k, v in dict(self.model.names).items()}
         self.is_uvh26 = is_uvh26_taxonomy(self.class_names)
@@ -686,3 +689,41 @@ class DualObjectDetector:
             self._ul_tracker.reset()
         self._ul_tracker = None
         self._ul_tracker_cfg = None
+
+
+class VehicleClassifierCNN:
+    """Custom-trained MobileNetV3-Large 23-class vehicle attribute classifier wrapper."""
+
+    def __init__(self, model_path: Union[str, Path], device: str = "auto") -> None:
+        from torchvision import models
+
+        self.model_path = validate_model_path_exists(model_path, component_name="VehicleClassifierCNN")
+        self.device = resolve_device(device)
+        torch_dev = torch.device("cuda:0" if (str(self.device).isdigit() or str(self.device).startswith("cuda")) and torch.cuda.is_available() else "cpu")
+        self.torch_device = torch_dev
+        ckpt = torch.load(self.model_path, map_location="cpu", weights_only=False)
+        if not isinstance(ckpt, dict) or "model_state" not in ckpt or "classes" not in ckpt:
+            raise ValueError(f"Unsupported VehicleClassifierCNN checkpoint format: '{self.model_path}'")
+        self.classes: List[str] = [str(c) for c in ckpt["classes"]]
+        model = models.mobilenet_v3_large(weights=None, num_classes=len(self.classes))
+        model.load_state_dict(ckpt["model_state"])
+        model.eval().to(torch_dev)
+        self.model = model
+        self._mean = torch.tensor([0.485, 0.456, 0.406], device=torch_dev).view(1, 3, 1, 1)
+        self._std = torch.tensor([0.229, 0.224, 0.225], device=torch_dev).view(1, 3, 1, 1)
+
+    @torch.inference_mode()
+    def classify(self, image_bgr: np.ndarray, top_k: int = 3) -> List[Dict[str, Any]]:
+        if image_bgr is None or image_bgr.size == 0:
+            return []
+        rgb = cv2.cvtColor(cv2.resize(image_bgr, (224, 224), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
+        tensor = torch.from_numpy(rgb).to(self.torch_device).permute(2, 0, 1).unsqueeze(0).float() / 255.0
+        normed = (tensor - self._mean) / self._std
+        logits = self.model(normed)
+        probs = torch.softmax(logits, dim=1)[0]
+        k = min(max(1, int(top_k)), len(self.classes))
+        vals, idxs = torch.topk(probs, k=k)
+        return [
+            {"class_name": self.classes[int(i)], "confidence": round(float(v), 4)}
+            for v, i in zip(vals.tolist(), idxs.tolist())
+        ]

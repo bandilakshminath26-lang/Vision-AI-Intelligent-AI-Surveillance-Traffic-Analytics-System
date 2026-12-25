@@ -1,0 +1,6 @@
+# Profile 1: Intel OpenVINO iGPU / Arc + CPU Fallback (NO CUDA wheels)
+-r base.txt
+torch>=2.1.0
+torchvision>=0.16.0
+openvino>=2024.0
+onnxruntime>=1.17.0

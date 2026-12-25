@@ -1,0 +1,6 @@
+# Profile 2: NVIDIA CUDA GPU (installs CUDA PyTorch + onnxruntime-gpu; NEVER installs +cpu PyTorch)
+--extra-index-url https://download.pytorch.org/whl/cu124
+-r base.txt
+torch>=2.1.0
+torchvision>=0.16.0
+onnxruntime-gpu>=1.18.0

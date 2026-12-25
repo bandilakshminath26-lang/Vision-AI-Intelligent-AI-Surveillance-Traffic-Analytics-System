@@ -3,19 +3,60 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 import numpy as np
 
 
-VALID_ACCEL_BACKENDS = {"CPU", "INTEL_GPU", "AUTO"}
+def configure_ultralytics_offline(force_offline: Optional[bool] = None) -> Dict[str, bool]:
+    """Ensure Ultralytics AutoInstall and hub analytics telemetry stay disabled in local/offline execution."""
+    mode = os.getenv("VISIONGUARD_DEPLOY_MODE", "local").strip().lower()
+    env_off = os.getenv("YOLO_OFFLINE", "").strip().lower() in ("1", "true", "yes")
+    should_offline = (force_offline if force_offline is not None else (env_off or mode in ("local", "local_engine")))
+    if should_offline:
+        os.environ["YOLO_AUTOINSTALL"] = "false"
+        os.environ["YOLO_OFFLINE"] = "true"
+        os.environ["ULTRALYTICS_OFFLINE"] = "true"
+
+    sync_disabled = False
+    try:
+        from ultralytics import utils as ul_utils
+
+        if should_offline:
+            if hasattr(ul_utils, "AUTOINSTALL"):
+                ul_utils.AUTOINSTALL = False
+            if hasattr(ul_utils, "ONLINE"):
+                ul_utils.ONLINE = False
+            try:
+                from ultralytics.utils import checks as ul_checks
+
+                if hasattr(ul_checks, "AUTOINSTALL"):
+                    ul_checks.AUTOINSTALL = False
+                if hasattr(ul_checks, "ONLINE"):
+                    ul_checks.ONLINE = False
+            except Exception:
+                pass
+        if hasattr(ul_utils, "SETTINGS"):
+            cur_sync = ul_utils.SETTINGS.get("sync", True)
+            if should_offline and cur_sync:
+                ul_utils.SETTINGS.update({"sync": False})
+            sync_disabled = not bool(ul_utils.SETTINGS.get("sync", False))
+    except Exception:
+        pass
+    return {"offline": bool(should_offline), "sync_disabled": sync_disabled}
+
+
+VALID_ACCEL_BACKENDS = {"CPU", "INTEL_GPU", "CUDA", "NVIDIA_CUDA", "AUTO"}
 
 
 def normalize_accel_backend(value: Optional[str]) -> str:
-    """Normalize accelerator backend selection; defaults to 'INTEL_GPU'."""
+    """Normalize accelerator backend selection; defaults to 'INTEL_GPU' for backward compatibility."""
     if value is None or not str(value).strip():
         return "INTEL_GPU"
     norm = str(value).strip().upper()
+    if norm == "NVIDIA_CUDA":
+        norm = "CUDA"
     if norm not in VALID_ACCEL_BACKENDS:
         raise ValueError(f"Unsupported accel_backend '{value}'. Valid options: {sorted(VALID_ACCEL_BACKENDS)}")
     return norm
@@ -86,25 +127,55 @@ def resolve_component_accel(
     probe_info: Optional[Dict[str, Any]] = None,
     strict_require_ir: bool = True,
 ) -> Dict[str, Any]:
-    """Validate and resolve device + OpenVINO IR path for one detector component.
+    """Validate and resolve device + runtime artifact path for one detector component.
 
-    Never silently selects CPU while claiming GPU. In 'INTEL_GPU' mode, raises RuntimeError when
-    the Intel GPU device or a compatible OpenVINO IR artifact (when strict_require_ir=True) is missing.
+    Supports CPU, INTEL_GPU (OpenVINO IR), CUDA (NVIDIA PyTorch GPU), and AUTO (CUDA -> Intel GPU -> CPU).
+    Never silently claims GPU execution when running on CPU.
     """
+    import torch
+
     req = normalize_accel_backend(requested_backend)
-    probe = probe_info if probe_info is not None else probe_openvino_devices()
     orig_path = str(model_path)
 
     if req == "CPU":
         return {
             "requested_backend": "CPU",
             "active_backend": "CPU",
-            "target_device": "auto",
+            "target_device": "cpu",
             "resolved_model_path": orig_path,
             "fallback_used": False,
             "fallback_reason": None,
         }
 
+    hip_ver = getattr(torch.version, "hip", None)
+    cuda_ok = bool(torch.cuda.is_available() and not hip_ver)
+
+    if req == "CUDA":
+        if not cuda_ok:
+            raise RuntimeError(
+                f"NVIDIA CUDA GPU requested for {component_name}, but CUDA is unavailable "
+                f"(torch={torch.__version__}, cuda_available={torch.cuda.is_available()})."
+            )
+        return {
+            "requested_backend": "CUDA",
+            "active_backend": "CUDA",
+            "target_device": "cuda:0",
+            "resolved_model_path": orig_path,
+            "fallback_used": False,
+            "fallback_reason": None,
+        }
+
+    if req == "AUTO" and cuda_ok:
+        return {
+            "requested_backend": "AUTO",
+            "active_backend": "CUDA",
+            "target_device": "cuda:0",
+            "resolved_model_path": orig_path,
+            "fallback_used": False,
+            "fallback_reason": None,
+        }
+
+    probe = probe_info if probe_info is not None else probe_openvino_devices()
     ir_dir = find_openvino_ir_companion(model_path, imgsz=imgsz)
     gpu_ok = bool(probe.get("intel_gpu_available"))
 
@@ -152,6 +223,8 @@ def inspect_detector_execution_device(detector) -> Tuple[str, List[str], bool]:
 
     Returns (human_device_label, raw_exec_devices, is_running_on_gpu).
     """
+    import torch
+
     pred = getattr(getattr(detector, "model", None), "predictor", None)
     backend = getattr(pred, "model", None) if pred is not None else None
     ov_compiled = getattr(backend, "ov_compiled_model", None) if backend is not None else None
@@ -174,4 +247,11 @@ def inspect_detector_execution_device(detector) -> Tuple[str, List[str], bool]:
         return label, devs, on_gpu
 
     dev_str = str(getattr(detector, "device", "cpu")).upper()
+    is_cuda = ("CUDA" in dev_str or dev_str.isdigit()) and torch.cuda.is_available()
+    if is_cuda:
+        try:
+            gpu_name = torch.cuda.get_device_name(0)
+        except Exception:
+            gpu_name = dev_str
+        return f"PyTorch CUDA ({gpu_name})", [dev_str], True
     return f"PyTorch {dev_str}", [dev_str], False

@@ -62,6 +62,9 @@ class PlateDetector:
         self.conf_threshold = float(conf_threshold)
         self.iou_threshold = float(iou_threshold)
         self.imgsz = int(imgsz)
+        from .accel_backend import configure_ultralytics_offline
+
+        configure_ultralytics_offline()
         self.model = YOLO(self.model_path, task="detect")
         self._is_static_batch = self.model_path.lower().endswith(".onnx") or "openvino_model" in self.model_path.lower()
 

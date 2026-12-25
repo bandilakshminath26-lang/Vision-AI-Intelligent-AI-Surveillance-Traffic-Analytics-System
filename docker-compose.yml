@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: visionguard
+      POSTGRES_PASSWORD: visionguard_dev_change_me
+      POSTGRES_DB: visionguard
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./backend/migrations/001_supabase_schema.sql:/docker-entrypoint-initdb.d/001_supabase_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U visionguard -d visionguard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: visionguard_r2_dev
+      MINIO_ROOT_PASSWORD: visionguard_r2_dev_secret
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - r2_data:/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.example
+    environment:
+      VISIONGUARD_DEPLOY_MODE: cloud
+      VISIONGUARD_REQUIRE_AUTH: "true"
+      VISIONGUARD_HOST: 0.0.0.0
+      VISIONGUARD_PORT: "8000"
+      VISIONGUARD_ACCEL_BACKEND: AUTO
+      DATABASE_URL: postgresql://visionguard:visionguard_dev_change_me@postgres:5432/visionguard
+      R2_ENDPOINT: http://minio:9000
+      R2_BUCKET: visionguard-private
+      R2_ACCESS_KEY_ID: visionguard_r2_dev
+      R2_SECRET_ACCESS_KEY: visionguard_r2_dev_secret
+      JWT_SECRET: local-compose-dev-secret-change-in-production
+      VISIONGUARD_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - backend_data:/app/data
+      - backend_results:/app/results
+    # Enable NVIDIA GPU when Docker host has nvidia-container-toolkit:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  pg_data:
+  r2_data:
+  backend_data:
+  backend_results:
