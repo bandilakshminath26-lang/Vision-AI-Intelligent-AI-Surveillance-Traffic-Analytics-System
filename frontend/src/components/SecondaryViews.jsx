@@ -3,6 +3,7 @@ import {
   DEFAULT_LOCAL_BACKEND_URL,
   apiUrl,
   getApiBaseUrl,
+  getDisplayApiBaseUrl,
   isRemoteHostedOrigin,
   setApiBaseUrl,
 } from '../config'
@@ -667,9 +668,13 @@ export function SettingsView({
   onTestBackendConnection,
   backendStatus,
   backendError,
+  lnaPermission,
+  backendLatencyMs,
+  lastCheckedAt,
   hitlData,
   onVerifyHitl,
 }) {
+  const isBackendOnline = backendStatus === 'connected'
   const [form, setForm] = useState(
     settings || {
       processing_mode: 'balanced',
@@ -885,12 +890,24 @@ export function SettingsView({
                     : connResult.error}
                 </span>
               ) : (
-                <span className={backendStatus === 'connected' ? 'text-[#00D68F]' : backendStatus === 'disconnected' ? 'text-[#EF4444]' : 'text-[#A3A3A3]'}>
+                <span
+                  className={
+                    backendStatus === 'connected'
+                      ? 'text-[#00D68F]'
+                      : backendStatus === 'permission_required'
+                        ? 'text-[#F0BD55]'
+                        : backendStatus === 'disconnected' || backendStatus === 'permission_denied'
+                          ? 'text-[#EF4444]'
+                          : 'text-[#A3A3A3]'
+                  }
+                >
                   {backendStatus === 'connected'
                     ? 'Backend connected'
-                    : backendStatus === 'disconnected'
-                      ? backendError || 'Local backend offline'
-                      : 'Checking local backend...'}
+                    : backendStatus === 'permission_required'
+                      ? 'Click Test Connection and Allow Chrome local network access'
+                      : backendStatus === 'permission_denied' || backendStatus === 'disconnected'
+                        ? backendError || 'Local backend offline'
+                        : 'Checking local backend...'}
                 </span>
               )}
             </div>
@@ -900,47 +917,63 @@ export function SettingsView({
         <div className="bg-[#080808] border border-[#292929] rounded-[10px] p-3 text-[11px] space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[#FFFFFF] font-semibold">Actual Active Hardware Status</span>
-            <span className="font-mono text-[#00D68F]">
-              Backend: {hardware?.active_backend || 'Pending Verification'} (Requested: {hardware?.requested_backend || 'INTEL_GPU'})
+            <span className={isBackendOnline ? 'font-mono text-[#00D68F]' : 'font-mono text-[#EF4444]'}>
+              {isBackendOnline
+                ? `Backend: ${hardware?.active_backend || 'Pending Verification'} (Requested: ${hardware?.requested_backend || 'AUTO'})`
+                : `Backend: ${backendStatus === 'permission_required' ? 'Permission Required' : backendStatus === 'permission_denied' ? 'Permission Denied' : 'Disconnected (Offline)'}`}
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-[#A3A3A3]">
-            <div>
-              Active Model: <span className="text-[#F0BD55] font-semibold">{hardware?.active_model || 'YOLO26n (Existing)'}</span>
-            </div>
-            <div>
-              Architecture: <span className="text-[#FFFFFF] font-mono">{hardware?.model_architecture || 'YOLO26n'}</span>
-            </div>
-            <div>
-              Status:{' '}
-              <span className={hardware?.fallback_used ? 'text-[#F59E0B] font-mono' : 'text-[#00D68F] font-mono'}>
-                {hardware?.model_loading_status || 'Loaded • Verified'}
-              </span>
-            </div>
-            <div>
-              Latency / Det FPS:{' '}
-              <span className="text-[#FFFFFF] font-mono">
-                {liveMetrics?.objDetMs ?? liveMetrics?.latencyMs ?? '--'}ms /{' '}
-                {liveMetrics?.objDetMs > 0
-                  ? `${(1000 / liveMetrics.objDetMs).toFixed(1)} FPS`
-                  : liveMetrics?.fps > 0
-                    ? `${liveMetrics.fps.toFixed(1)} FPS`
-                    : '--'}
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-[#737373] font-mono border-b border-[#292929]/70 pb-1.5">
+            <span>Target: {getDisplayApiBaseUrl()}</span>
+            <span>Chrome LNA: {lnaPermission || 'unknown'}</span>
+            <span>Health RTT: {backendLatencyMs != null ? `${backendLatencyMs}ms` : '--'}</span>
+            <span>Last Check: {lastCheckedAt || '--'}</span>
           </div>
-          <div className="text-[#A3A3A3]">
-            Object: <span className="text-[#FFFFFF] font-mono">{hardware?.object_detector_device || 'PyTorch CPU'}</span> • Plate:{' '}
-            <span className="text-[#FFFFFF] font-mono">{hardware?.plate_detector_device || 'PyTorch CPU'}</span> • OCR:{' '}
-            <span className="text-[#FFFFFF] font-mono">{hardware?.ocr_device || 'CPU'}</span>
-          </div>
-          {hardware?.intel_gpu_available && (
-            <div className="text-[#A3A3A3]">
-              Detected iGPU: <span className="text-[#FFFFFF]">{hardware.intel_gpu_name}</span> (OpenVINO {hardware.openvino_version})
+          {isBackendOnline ? (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-[#A3A3A3]">
+                <div>
+                  Active Model: <span className="text-[#F0BD55] font-semibold">{hardware?.active_model || 'YOLO26n (Existing)'}</span>
+                </div>
+                <div>
+                  Architecture: <span className="text-[#FFFFFF] font-mono">{hardware?.model_architecture || 'YOLO26n'}</span>
+                </div>
+                <div>
+                  Status:{' '}
+                  <span className={hardware?.fallback_used ? 'text-[#F59E0B] font-mono' : 'text-[#00D68F] font-mono'}>
+                    {hardware?.model_loading_status || 'Loaded • Verified'}
+                  </span>
+                </div>
+                <div>
+                  Latency / Det FPS:{' '}
+                  <span className="text-[#FFFFFF] font-mono">
+                    {liveMetrics?.objDetMs ?? liveMetrics?.latencyMs ?? '--'}ms /{' '}
+                    {liveMetrics?.objDetMs > 0
+                      ? `${(1000 / liveMetrics.objDetMs).toFixed(1)} FPS`
+                      : liveMetrics?.fps > 0
+                        ? `${liveMetrics.fps.toFixed(1)} FPS`
+                        : '--'}
+                  </span>
+                </div>
+              </div>
+              <div className="text-[#A3A3A3]">
+                Object: <span className="text-[#FFFFFF] font-mono">{hardware?.object_detector_device || 'PyTorch CPU'}</span> • Plate:{' '}
+                <span className="text-[#FFFFFF] font-mono">{hardware?.plate_detector_device || 'PyTorch CPU'}</span> • OCR:{' '}
+                <span className="text-[#FFFFFF] font-mono">{hardware?.ocr_device || 'CPU'}</span>
+              </div>
+              {hardware?.intel_gpu_available && (
+                <div className="text-[#A3A3A3]">
+                  Detected iGPU: <span className="text-[#FFFFFF]">{hardware.intel_gpu_name}</span> (OpenVINO {hardware.openvino_version})
+                </div>
+              )}
+              {hardware?.fallback_used && hardware?.fallback_reason && (
+                <div className="text-[#F59E0B]">Fallback Notice: {hardware.fallback_reason}</div>
+              )}
+            </>
+          ) : (
+            <div className="pt-1 text-[#EF4444]">
+              Local inference hardware unavailable because no FastAPI backend is connected. GPU is not active.
             </div>
-          )}
-          {hardware?.fallback_used && hardware?.fallback_reason && (
-            <div className="text-[#F59E0B]">Fallback Notice: {hardware.fallback_reason}</div>
           )}
         </div>
 

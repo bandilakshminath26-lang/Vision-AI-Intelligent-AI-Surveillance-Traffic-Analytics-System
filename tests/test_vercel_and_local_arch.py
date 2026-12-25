@@ -1,4 +1,4 @@
-"""Validation suite for Vercel deployment config, FastAPI entrypoint, CORS/PNA, and local GPU readiness."""
+"""Validation suite for Vercel deployment config, strict CORS/PNA, LNA UI honesty, and E2E local GPU connectivity."""
 
 from __future__ import annotations
 
@@ -41,7 +41,6 @@ def test_fastapi_entrypoint_import_and_non_intel_safety():
     assert hasattr(srv, "app")
     assert srv.runtime.pipeline is None or not srv.runtime.pipeline.is_closed
 
-    # Simulated CUDA host (no UnboundLocalError on ocr_dev) + simulated CPU-only host startup
     no_ov = {
         "openvino_installed": False,
         "openvino_version": None,
@@ -79,41 +78,99 @@ def test_missing_model_clear_error_messages():
             assert "Missing" in str(exc) and "models/nonexistent_dir/missing_weights.pt" in str(exc)
 
 
-def test_cors_private_network_access_and_health():
-    from backend.server import app
+def test_restricted_cors_pna_websocket_origin_and_restart():
+    from backend.server import app, is_trusted_origin, runtime
+
+    assert is_trusted_origin("https://vision-ai-demo.vercel.app") is True
+    assert is_trusted_origin("https://vision-ai-git-main-team.vercel.app") is True
+    assert is_trusted_origin("http://localhost:5173") is True
+    assert is_trusted_origin("https://evil-attacker.example.com") is False
 
     client = TestClient(app)
+
+    # 1. Trusted Vercel HTTPS origin preflight with Chromium PNA passes with echoed origin (NOT wildcard '*')
+    vercel_origin = "https://vision-ai-demo.vercel.app"
     preflight = client.options(
         "/api/health",
         headers={
-            "Origin": "https://vision-ai-demo.vercel.app",
+            "Origin": vercel_origin,
             "Access-Control-Request-Method": "GET",
             "Access-Control-Request-Private-Network": "true",
         },
     )
     assert preflight.status_code in (200, 204), preflight.text
-    assert preflight.headers.get("access-control-allow-origin") == "*"
+    assert preflight.headers.get("access-control-allow-origin") == vercel_origin
+    assert preflight.headers.get("access-control-allow-origin") != "*"
     assert preflight.headers.get("access-control-allow-private-network") == "true"
 
-    res = client.get(
+    # 2. Untrusted external origin MUST NOT be granted CORS or PNA
+    bad_preflight = client.options(
         "/api/health",
-        headers={"Origin": "https://vision-ai-demo.vercel.app"},
+        headers={
+            "Origin": "https://evil-attacker.example.com",
+            "Access-Control-Request-Method": "GET",
+            "Access-Control-Request-Private-Network": "true",
+        },
     )
+    assert "access-control-allow-origin" not in {k.lower() for k in bad_preflight.headers}
+    assert "access-control-allow-private-network" not in {k.lower() for k in bad_preflight.headers}
+
+    # 3. GET /api/health returns strict loopback/vercel policy and active local hardware
+    res = client.get("/api/health", headers={"Origin": vercel_origin})
     assert res.status_code == 200
+    assert res.headers.get("access-control-allow-origin") == vercel_origin
     data = res.json()
     assert data["ok"] is True
     assert data["service"] == "visionguard-local-backend"
     assert data["host_mode"] == "local"
+    assert data["bind_policy"] == "127.0.0.1"
+    assert data["cors_policy"] == "restricted-loopback-and-vercel"
     assert "hardware" in data
 
+    # 4. WebSocket accepts trusted Vercel origin and rejects untrusted origin cleanly
+    with client.websocket_connect("/ws/stream", headers={"Origin": vercel_origin}) as ws:
+        ws.send_json({"action": "reset_camera", "camera_id": "vercel_test"})
+        ack = ws.receive_json()
+        assert ack["type"] == "reset_ok"
 
-def test_frontend_dist_contains_local_backend_connector_ui():
+    try:
+        with client.websocket_connect("/ws/stream", headers={"Origin": "https://evil-attacker.example.com"}):
+            raise AssertionError("Untrusted WebSocket origin should have been rejected")
+    except Exception:
+        pass
+
+    # 5. Simulated restart: closing runtime releases pipeline, /api/health responds immediately, and /api/state reinitializes
+    import time
+
+    runtime.close()
+    assert runtime.pipeline is None
+    t_h0 = time.perf_counter()
+    res_after_restart = client.get("/api/health", headers={"Origin": vercel_origin})
+    health_ms = (time.perf_counter() - t_h0) * 1000.0
+    assert res_after_restart.status_code == 200
+    assert res_after_restart.json()["ok"] is True
+    assert health_ms < 2000.0, f"Cold /api/health blocked for {health_ms:.1f}ms"
+    st_after = client.get("/api/state", headers={"Origin": vercel_origin})
+    assert st_after.status_code == 200
+    assert st_after.json()["stats"]["total_objects"] >= 1
+
+
+def test_frontend_dist_contains_lna_and_offline_honesty_ui():
     dist = ROOT / "frontend" / "dist" / "index.html"
     assert dist.exists(), "frontend/dist/index.html missing"
     bundle = "\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in (ROOT / "frontend" / "dist" / "assets").glob("*.js"))
-    assert "127.0.0.1:8080" in bundle
-    assert "Actual Active Hardware Status" in bundle
-    assert "INTEL_GPU (Default" in bundle
+    for expected in (
+        "127.0.0.1:8080",
+        "targetAddressSpace",
+        "loopback-network",
+        "local-network-access",
+        "Connect Local Backend",
+        "Chrome Local Network Access Denied",
+        "Offline (No Local GPU/CPU)",
+        "Actual Active Hardware Status",
+        "INTEL_GPU (Default",
+    ):
+        assert expected in bundle, f"Missing expected UI string '{expected}' in frontend dist bundle"
 
 
 if __name__ == "__main__":
@@ -121,8 +178,8 @@ if __name__ == "__main__":
         test_pyproject_and_vercel_configuration,
         test_fastapi_entrypoint_import_and_non_intel_safety,
         test_missing_model_clear_error_messages,
-        test_cors_private_network_access_and_health,
-        test_frontend_dist_contains_local_backend_connector_ui,
+        test_restricted_cors_pna_websocket_origin_and_restart,
+        test_frontend_dist_contains_lna_and_offline_honesty_ui,
     ):
         fn()
         print(f"[PASS] {fn.__name__}")

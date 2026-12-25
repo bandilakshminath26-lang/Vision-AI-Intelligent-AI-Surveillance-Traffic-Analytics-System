@@ -19,6 +19,7 @@ import io
 import json
 import os
 import platform
+import re
 import shutil
 import sys
 import threading
@@ -1160,6 +1161,11 @@ class VisionGuardRuntime:
         with self._lock:
             return json.loads(json.dumps(self.state))
 
+    def get_health_snapshot(self) -> dict:
+        """Return immediate hardware/settings state without blocking health checks on cold GPU warmup."""
+        with self._lock:
+            return json.loads(json.dumps(self.state))
+
 
 runtime = VisionGuardRuntime()
 
@@ -1172,35 +1178,85 @@ async def lifespan(_app: FastAPI):
         runtime.close()
 
 
-_cors_origins_env = os.getenv("VISIONGUARD_CORS_ORIGINS", "*").strip()
-_cors_origins = ["*"] if _cors_origins_env == "*" else [o.strip() for o in _cors_origins_env.split(",") if o.strip()]
+DEFAULT_TRUSTED_CORS_ORIGINS = [
+    "http://127.0.0.1:8080",
+    "http://localhost:8080",
+    "http://127.0.0.1:5173",
+    "http://localhost:5173",
+    "http://127.0.0.1:4173",
+    "http://localhost:4173",
+    "http://127.0.0.1:3000",
+    "http://localhost:3000",
+]
+DEFAULT_TRUSTED_ORIGIN_REGEX = r"^https://(?:[a-zA-Z0-9-]+\.)+vercel\.app$|^https?://(127\.0\.0\.1|localhost)(:\d+)?$"
+
+_raw_cors_env = os.getenv("VISIONGUARD_CORS_ORIGINS", "").strip()
+if _raw_cors_env:
+    _parsed_cors = [
+        o.strip().rstrip("/")
+        for o in _raw_cors_env.split(",")
+        if o.strip() and o.strip() != "*" and o.strip().startswith(("http://", "https://"))
+    ]
+    _cors_origins = _parsed_cors or list(DEFAULT_TRUSTED_CORS_ORIGINS)
+    _cors_origin_regex = os.getenv("VISIONGUARD_CORS_ORIGIN_REGEX", "").strip() or None
+else:
+    _cors_origins = list(DEFAULT_TRUSTED_CORS_ORIGINS)
+    _cors_origin_regex = os.getenv("VISIONGUARD_CORS_ORIGIN_REGEX", DEFAULT_TRUSTED_ORIGIN_REGEX).strip() or DEFAULT_TRUSTED_ORIGIN_REGEX
+
+_cors_origin_re = re.compile(_cors_origin_regex) if _cors_origin_regex else None
+
+
+def is_trusted_origin(origin: Optional[str]) -> bool:
+    """Verify HTTP/WebSocket Origin strictly against local loopback and Vercel origins (no wildcard '*')."""
+    if origin is None or not str(origin).strip():
+        return True
+    cleaned = str(origin).strip().rstrip("/")
+    if cleaned in _cors_origins:
+        return True
+    if _cors_origin_re is not None and _cors_origin_re.match(cleaned) is not None:
+        return True
+    return False
+
+
 _cors_has_pna = "allow_private_network" in inspect.signature(CORSMiddleware.__init__).parameters
 
 app = FastAPI(title="AI VisionGuard API", version="1.0.0", lifespan=lifespan)
 _cors_kwargs: Dict[str, Any] = {
     "allow_origins": _cors_origins,
-    "allow_credentials": (_cors_origins != ["*"]),
-    "allow_methods": ["*"],
-    "allow_headers": ["*"],
+    "allow_origin_regex": _cors_origin_regex,
+    "allow_credentials": True,
+    "allow_methods": ["GET", "POST", "OPTIONS"],
+    "allow_headers": [
+        "Content-Type",
+        "Authorization",
+        "X-Requested-With",
+        "Accept",
+        "Access-Control-Request-Private-Network",
+    ],
 }
 if _cors_has_pna:
     _cors_kwargs["allow_private_network"] = True
 app.add_middleware(CORSMiddleware, **_cors_kwargs)
 
 
-if not _cors_has_pna:
-    @app.middleware("http")
-    async def _private_network_access_middleware(request: Request, call_next):
-        """Fallback Chromium Private Network Access header for older Starlette versions."""
-        resp = await call_next(request)
-        if request.headers.get("access-control-request-private-network") == "true":
-            resp.headers["Access-Control-Allow-Private-Network"] = "true"
-        return resp
+@app.middleware("http")
+async def _private_network_access_middleware(request: Request, call_next):
+    """Enforce origin-gated Chromium Private Network Access headers cleanly."""
+    resp = await call_next(request)
+    req_origin = request.headers.get("origin")
+    if req_origin and not is_trusted_origin(req_origin):
+        if "access-control-allow-private-network" in resp.headers:
+            del resp.headers["access-control-allow-private-network"]
+        if "access-control-allow-origin" in resp.headers:
+            del resp.headers["access-control-allow-origin"]
+    elif request.headers.get("access-control-request-private-network") == "true" and is_trusted_origin(req_origin):
+        resp.headers["Access-Control-Allow-Private-Network"] = "true"
+    return resp
 
 
 @app.get("/api/health")
 def health() -> dict:
-    s = runtime.get_snapshot()
+    s = runtime.get_health_snapshot()
     hw = s["hardware"]
     plate_ok = (ROOT / "models" / "number_plate" / "best.pt").exists()
     obj_ok = YOLO26N_MODEL_PT.exists() or UVH26_MODEL_PT.exists()
@@ -1208,6 +1264,8 @@ def health() -> dict:
         "ok": True,
         "service": "visionguard-local-backend",
         "host_mode": "local",
+        "bind_policy": "127.0.0.1",
+        "cors_policy": "restricted-loopback-and-vercel",
         "hardware": hw,
         "ocr_execution_stats": hw.get("ocr_execution_stats"),
         "ocr_telemetry": s.get("ocr_telemetry"),
@@ -1644,6 +1702,10 @@ def get_report_file(filename: str):
 
 @app.websocket("/ws/stream")
 async def ws_stream(websocket: WebSocket):
+    ws_origin = websocket.headers.get("origin")
+    if ws_origin and not is_trusted_origin(ws_origin):
+        await websocket.close(code=1008)
+        return
     await websocket.accept()
     cancel_flag = {"stop": False}
     stream_task: Optional[asyncio.Task] = None

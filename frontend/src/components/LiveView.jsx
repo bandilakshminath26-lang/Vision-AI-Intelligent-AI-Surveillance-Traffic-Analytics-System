@@ -62,7 +62,9 @@ export default function LiveView({
   onFlagHitl,
   onNavigateTab,
   backendStatus,
+  lnaPermission,
 }) {
+  const isBackendOnline = backendStatus === 'connected'
   const imageInputRef = useRef(null)
   const videoInputRef = useRef(null)
   const videoElemRef = useRef(null)
@@ -213,8 +215,34 @@ export default function LiveView({
             />
           ) : (
             <div className="text-center text-[#A3A3A3] p-6">
-              <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-[#D9A441]" />
-              <p className="text-xs">Running AI detection model on initial scene...</p>
+              {isBackendOnline ? (
+                <>
+                  <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-[#D9A441]" />
+                  <p className="text-xs">Running AI detection model on initial scene...</p>
+                </>
+              ) : (
+                <>
+                  <div className="w-10 h-10 rounded-full mx-auto mb-2 bg-[#151515] border border-[#292929] flex items-center justify-center">
+                    <span
+                      className={`w-3 h-3 rounded-full ${
+                        backendStatus === 'permission_required' ? 'bg-[#D9A441]' : 'bg-[#EF4444]'
+                      }`}
+                    />
+                  </div>
+                  <p className="text-xs font-semibold text-[#FFFFFF]">
+                    {backendStatus === 'permission_required'
+                      ? 'Browser Permission Needed to Reach Local AI Backend'
+                      : backendStatus === 'permission_denied'
+                        ? 'Local Network Access Denied by Browser'
+                        : 'Local AI Backend Offline'}
+                  </p>
+                  <p className="text-[11px] text-[#737373] mt-1">
+                    {backendStatus === 'permission_required'
+                      ? 'Click "Connect Local Backend" above and allow loopback access for 127.0.0.1:8080.'
+                      : `Start backend/server.py locally on 127.0.0.1:8080 (LNA: ${lnaPermission || 'unknown'}).`}
+                  </p>
+                </>
+              )}
             </div>
           )}
 
@@ -234,7 +262,11 @@ export default function LiveView({
             <div className="flex items-center gap-2">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  isProcessingVideo ? 'bg-[#D9A441] animate-pulse' : 'bg-[#00D68F]'
+                  !isBackendOnline
+                    ? 'bg-[#EF4444]'
+                    : isProcessingVideo
+                      ? 'bg-[#D9A441] animate-pulse'
+                      : 'bg-[#00D68F]'
                 }`}
               />
               <span className="text-[13px] font-semibold text-[#FFFFFF] tracking-tight">
@@ -251,23 +283,43 @@ export default function LiveView({
             </div>
           </div>
 
-          {/* Top-Right LIVE / PROCESSING Status Pill */}
+          {/* Top-Right LIVE / PROCESSING / OFFLINE Status Pill */}
           <div className="absolute top-3 right-3 bg-[#080808]/90 backdrop-blur-[2px] border border-[#292929] rounded-full px-3 py-1 flex items-center gap-2 text-[11px] font-semibold tracking-wider pointer-events-none">
             <span
               className={`w-2 h-2 rounded-full ${
-                isProcessingVideo
-                  ? 'bg-[#D9A441] animate-ping'
-                  : camActive
-                    ? 'bg-[#00D68F] animate-pulse'
-                    : 'bg-[#00D68F]'
+                !isBackendOnline
+                  ? backendStatus === 'checking' || backendStatus === 'permission_required'
+                    ? 'bg-[#D9A441]'
+                    : 'bg-[#EF4444]'
+                  : isProcessingVideo
+                    ? 'bg-[#D9A441] animate-ping'
+                    : camActive
+                      ? 'bg-[#00D68F] animate-pulse'
+                      : 'bg-[#00D68F]'
               }`}
             />
-            <span className={isProcessingVideo ? 'text-[#F0BD55]' : 'text-[#00D68F]'}>
-              {isProcessingVideo
-                ? `PROCESSING ${state.frame_idx + 1}/${state.total_frames || '?'}`
-                : 'LIVE'}
+            <span
+              className={
+                !isBackendOnline
+                  ? backendStatus === 'checking' || backendStatus === 'permission_required'
+                    ? 'text-[#F0BD55]'
+                    : 'text-[#EF4444]'
+                  : isProcessingVideo
+                    ? 'text-[#F0BD55]'
+                    : 'text-[#00D68F]'
+              }
+            >
+              {!isBackendOnline
+                ? backendStatus === 'checking'
+                  ? 'CONNECTING'
+                  : backendStatus === 'permission_required'
+                    ? 'PERMISSION'
+                    : 'OFFLINE'
+                : isProcessingVideo
+                  ? `PROCESSING ${state.frame_idx + 1}/${state.total_frames || '?'}`
+                  : 'LIVE'}
             </span>
-            {state?.fps > 0 && (
+            {isBackendOnline && state?.fps > 0 && (
               <span className="text-[#FFFFFF] font-mono pl-1.5 border-l border-[#292929]">
                 {state.fps.toFixed(1)} FPS
               </span>
@@ -362,7 +414,10 @@ export default function LiveView({
                   onChange={(e) => setSelectedVideoId(e.target.value)}
                   className="bg-[#151515] border border-[#292929] hover:border-[#404040] focus:border-[#D9A441] text-xs text-[#FFFFFF] rounded-[8px] px-2.5 py-1.5 max-w-[170px]"
                 >
-                  {(samples?.videos || [{ id: 'sample/multi_vehicle_indian_street_gt.mp4', name: 'multi_vehicle_indian_street_gt.mp4' }]).map((v) => (
+                  {(samples?.videos?.length
+                    ? samples.videos
+                    : [{ id: 'sample/multi_vehicle_indian_street_gt.mp4', name: 'multi_vehicle_indian_street_gt.mp4' }]
+                  ).map((v) => (
                     <option key={v.id} value={v.id}>
                       {v.name}
                     </option>
@@ -503,10 +558,16 @@ export default function LiveView({
             <button
               type="button"
               onClick={() => onNavigateTab('settings')}
-              title={state?.hardware?.fallback_reason || state?.hardware?.device_name || 'Inspect Accelerator Settings'}
+              title={
+                !isBackendOnline
+                  ? 'Local AI backend is disconnected — click to inspect connection & setup'
+                  : state?.hardware?.fallback_reason || state?.hardware?.device_name || 'Inspect Accelerator Settings'
+              }
               className={`inline-flex items-center gap-1.5 text-[10.5px] font-mono px-2.5 py-1 rounded-[8px] border transition-colors duration-200 ${
-                backendStatus === 'disconnected'
-                  ? 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/40 hover:bg-[#EF4444]/20'
+                !isBackendOnline
+                  ? backendStatus === 'permission_required'
+                    ? 'bg-[#D9A441]/15 text-[#F0BD55] border-[#D9A441]/40 hover:bg-[#D9A441]/20'
+                    : 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/40 hover:bg-[#EF4444]/20'
                   : state?.hardware?.fallback_used
                     ? 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/40'
                     : state?.hardware?.active_backend === 'INTEL_GPU' || state?.hardware?.active_backend === 'CUDA'
@@ -516,8 +577,10 @@ export default function LiveView({
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  backendStatus === 'disconnected'
-                    ? 'bg-[#EF4444]'
+                  !isBackendOnline
+                    ? backendStatus === 'permission_required'
+                      ? 'bg-[#D9A441]'
+                      : 'bg-[#EF4444]'
                     : state?.hardware?.fallback_used
                       ? 'bg-[#F59E0B]'
                       : state?.hardware?.active_backend === 'INTEL_GPU' || state?.hardware?.active_backend === 'CUDA'
@@ -526,9 +589,13 @@ export default function LiveView({
                 }`}
               />
               <span>
-                {backendStatus === 'disconnected'
-                  ? 'Backend Offline'
-                  : `HW: ${state?.hardware?.active_backend || state?.hardware?.requested_backend || 'INTEL_GPU'}`}
+                {!isBackendOnline
+                  ? backendStatus === 'permission_required'
+                    ? 'Allow Localhost'
+                    : backendStatus === 'checking'
+                      ? 'Checking HW...'
+                      : 'Backend Offline'
+                  : `HW: ${state?.hardware?.active_backend || state?.hardware?.requested_backend || 'CPU'}`}
               </span>
             </button>
 
@@ -549,19 +616,21 @@ export default function LiveView({
               <span className="text-[#737373]">
                 Active Model:{' '}
                 <span className="text-[#F0BD55] font-semibold">
-                  {state?.hardware?.active_model || 'YOLO26n (Existing)'}
+                  {isBackendOnline ? state?.hardware?.active_model || 'YOLO26n (Existing)' : 'Unavailable (Offline)'}
                 </span>
               </span>
               <span className="text-[#737373]">
                 Arch:{' '}
                 <span className="text-[#FFFFFF] font-mono">
-                  {state?.hardware?.model_architecture || 'YOLO26n'}
+                  {isBackendOnline ? state?.hardware?.model_architecture || 'YOLO26n' : '--'}
                 </span>
               </span>
               <span className="text-[#737373]">
                 Device:{' '}
-                <span className="text-[#FFFFFF] font-mono">
-                  {state?.hardware?.object_detector_device || state?.hardware?.active_backend || 'INTEL_GPU'}
+                <span className={isBackendOnline ? 'text-[#FFFFFF] font-mono' : 'text-[#EF4444] font-mono'}>
+                  {isBackendOnline
+                    ? state?.hardware?.object_detector_device || state?.hardware?.active_backend || 'CPU'
+                    : 'Offline (No Local GPU/CPU)'}
                 </span>
               </span>
             </div>
@@ -569,31 +638,41 @@ export default function LiveView({
               <span className="text-[#737373]">
                 Latency:{' '}
                 <span className="text-[#FFFFFF]">
-                  {state?.stage_timings_ms?.obj_det_ms ?? state?.latency_ms ?? 0}ms
+                  {isBackendOnline ? `${state?.stage_timings_ms?.obj_det_ms ?? state?.latency_ms ?? 0}ms` : '--'}
                 </span>
               </span>
               <span className="text-[#737373]">
                 Det FPS:{' '}
-                <span className="text-[#00D68F]">
-                  {state?.stage_timings_ms?.obj_det_ms > 0
-                    ? `${(1000 / state.stage_timings_ms.obj_det_ms).toFixed(1)}`
-                    : state?.fps > 0
-                      ? state.fps.toFixed(1)
-                      : '0.0'}
+                <span className={isBackendOnline ? 'text-[#00D68F]' : 'text-[#737373]'}>
+                  {!isBackendOnline
+                    ? '0.0'
+                    : state?.stage_timings_ms?.obj_det_ms > 0
+                      ? `${(1000 / state.stage_timings_ms.obj_det_ms).toFixed(1)}`
+                      : state?.fps > 0
+                        ? state.fps.toFixed(1)
+                        : '0.0'}
                 </span>
               </span>
               <span className="text-[#737373]">
                 Status:{' '}
                 <span
                   className={
-                    busy
-                      ? 'text-[#D9A441]'
-                      : state?.hardware?.fallback_used
-                        ? 'text-[#F59E0B]'
-                        : 'text-[#00D68F]'
+                    !isBackendOnline
+                      ? 'text-[#EF4444]'
+                      : busy
+                        ? 'text-[#D9A441]'
+                        : state?.hardware?.fallback_used
+                          ? 'text-[#F59E0B]'
+                          : 'text-[#00D68F]'
                   }
                 >
-                  {busy ? 'Loading Model...' : state?.hardware?.model_loading_status || 'Loaded • Verified'}
+                  {!isBackendOnline
+                    ? backendStatus === 'permission_required'
+                      ? 'Permission Required'
+                      : 'Backend Offline'
+                    : busy
+                      ? 'Loading Model...'
+                      : state?.hardware?.model_loading_status || 'Loaded • Verified'}
                 </span>
               </span>
             </div>
