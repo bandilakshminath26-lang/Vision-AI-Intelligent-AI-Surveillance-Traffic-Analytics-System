@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { apiUrl, getWsUrl, setApiBaseUrl } from './config'
+import {
+  DEFAULT_LOCAL_BACKEND_URL,
+  apiUrl,
+  getDisplayApiBaseUrl,
+  getWsUrl,
+  isRemoteHostedOrigin,
+  setApiBaseUrl,
+  testBackendConnection,
+} from './config'
 import TopHeader from './components/TopHeader'
 import Sidebar from './components/Sidebar'
 import LiveView from './components/LiveView'
@@ -26,6 +34,10 @@ export default function App() {
   const [hitlData, setHitlData] = useState({ pending: [], verified: [], promotion_gate: {} })
   const [busy, setBusy] = useState(false)
   const [wsConnected, setWsConnected] = useState(false)
+  const [backendStatus, setBackendStatus] = useState('checking')
+  const [backendError, setBackendError] = useState('')
+  const [showLocalGuide, setShowLocalGuide] = useState(false)
+  const [backendReconnectSeq, setBackendReconnectSeq] = useState(0)
 
   const wsRef = useRef(null)
   const wsReconnectTimerRef = useRef(null)
@@ -42,12 +54,20 @@ export default function App() {
 
   const refreshLists = useCallback(async () => {
     try {
+      const fetchJson = async (url) => {
+        const res = await fetch(url)
+        const ctype = (res.headers.get('content-type') || '').toLowerCase()
+        if (!res.ok || !ctype.includes('application/json')) {
+          throw new Error(`Invalid backend JSON response from ${url}`)
+        }
+        return res.json()
+      }
       const [sampRes, recRes, repRes, benchRes, hitlRes] = await Promise.all([
-        fetch(apiUrl('/api/samples')).then((r) => r.json()),
-        fetch(apiUrl('/api/recordings')).then((r) => r.json()),
-        fetch(apiUrl('/api/reports')).then((r) => r.json()),
-        fetch(apiUrl('/api/benchmarks')).then((r) => r.json()),
-        fetch(apiUrl('/api/hitl/samples')).then((r) => r.json()),
+        fetchJson(apiUrl('/api/samples')),
+        fetchJson(apiUrl('/api/recordings')),
+        fetchJson(apiUrl('/api/reports')),
+        fetchJson(apiUrl('/api/benchmarks')),
+        fetchJson(apiUrl('/api/hitl/samples')),
       ])
       setSamples(sampRes)
       setRecordings(recRes.recordings || [])
@@ -55,28 +75,72 @@ export default function App() {
       setBenchmarks(benchRes)
       setHitlData(hitlRes)
     } catch {
-      // Backend still starting; retried on reconnect
+      // Backend offline or starting; handled cleanly by connection status banner
     }
   }, [])
 
+  const checkBackendHealth = useCallback(
+    async (candidateUrl = '') => {
+      setBackendStatus('checking')
+      const probe = await testBackendConnection(candidateUrl)
+      if (probe.ok) {
+        setBackendStatus('connected')
+        setBackendError('')
+        try {
+          const stRes = await fetch(apiUrl('/api/state'))
+          const ctype = (stRes.headers.get('content-type') || '').toLowerCase()
+          if (stRes.ok && ctype.includes('application/json')) {
+            const st = await stRes.json()
+            setState(st)
+            if (st.source_mode) setActiveMode(st.source_mode)
+          }
+        } catch {
+          // State fetch retry handled below
+        }
+        await refreshLists()
+      } else {
+        setBackendStatus('disconnected')
+        setBackendError(probe.error || 'Local FastAPI inference backend is unavailable.')
+      }
+      return probe
+    },
+    [refreshLists]
+  )
+
   useEffect(() => {
     let alive = true
-    fetch(apiUrl('/api/state'))
-      .then((r) => r.json())
-      .then((data) => {
-        if (alive) {
-          setState(data)
-          if (data.source_mode) setActiveMode(data.source_mode)
-        }
-      })
-      .catch(() => {})
-    refreshLists()
+    testBackendConnection().then((probe) => {
+      if (!alive) return
+      if (probe.ok) {
+        setBackendStatus('connected')
+        setBackendError('')
+        fetch(apiUrl('/api/state'))
+          .then((r) => {
+            const ctype = (r.headers.get('content-type') || '').toLowerCase()
+            if (!r.ok || !ctype.includes('application/json')) throw new Error('Invalid state response')
+            return r.json()
+          })
+          .then((data) => {
+            if (alive) {
+              setState(data)
+              if (data.source_mode) setActiveMode(data.source_mode)
+            }
+          })
+          .catch(() => {})
+        refreshLists()
+      } else {
+        setBackendStatus('disconnected')
+        setBackendError(probe.error || 'Local FastAPI inference backend is unavailable.')
+      }
+    })
 
     const connectWs = () => {
       const ws = new WebSocket(getWsUrl())
       wsRef.current = ws
       ws.onopen = () => {
         setWsConnected(true)
+        setBackendStatus('connected')
+        setBackendError('')
         if (pendingStreamCmdRef.current) {
           ws.send(JSON.stringify(pendingStreamCmdRef.current))
           pendingStreamCmdRef.current = null
@@ -86,7 +150,7 @@ export default function App() {
         setWsConnected(false)
         if (alive) {
           if (wsReconnectTimerRef.current) clearTimeout(wsReconnectTimerRef.current)
-          wsReconnectTimerRef.current = setTimeout(connectWs, 1500)
+          wsReconnectTimerRef.current = setTimeout(connectWs, 2000)
         }
       }
       ws.onmessage = (evt) => {
@@ -129,7 +193,7 @@ export default function App() {
         wsRef.current.close()
       }
     }
-  }, [refreshLists])
+  }, [refreshLists, backendReconnectSeq])
 
   const handleUploadImage = async (file) => {
     setActiveMode('image')
@@ -235,7 +299,10 @@ export default function App() {
   }
 
   const handleSaveSettings = async (payload, backendUrlOverride) => {
-    if (backendUrlOverride !== undefined) setApiBaseUrl(backendUrlOverride)
+    if (backendUrlOverride !== undefined) {
+      setApiBaseUrl(backendUrlOverride)
+      setBackendReconnectSeq((n) => n + 1)
+    }
     const res = await fetch(apiUrl('/api/settings'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -246,6 +313,8 @@ export default function App() {
       throw new Error(data?.detail || 'Failed to apply settings')
     }
     if (data?.ok) {
+      setBackendStatus('connected')
+      setBackendError('')
       const st = await fetch(apiUrl('/api/state')).then((r) => r.json())
       setState(st)
       await refreshLists()
@@ -372,6 +441,53 @@ export default function App() {
           </button>
         </div>
       )}
+      {backendStatus === 'disconnected' && (
+        <div className="bg-[#101010] border-b border-[#D9A441]/50 px-4 py-2 text-xs text-[#FFFFFF]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-[#EF4444] shrink-0" />
+              <span className="font-semibold text-[#F0BD55]">Local AI Backend Offline</span>
+              <span className="text-[#A3A3A3] truncate">
+                {backendError || `Connect your local GPU/CPU FastAPI backend at ${getDisplayApiBaseUrl()}`}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => checkBackendHealth()}
+                className="px-2.5 py-1 rounded-[6px] bg-[#D9A441] hover:bg-[#F0BD55] text-[#000000] font-semibold transition-colors duration-200"
+              >
+                Retry Local Connection
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowLocalGuide((v) => !v)}
+                className="px-2.5 py-1 rounded-[6px] bg-[#151515] hover:bg-[#202020] border border-[#292929] text-[#FFFFFF] transition-colors duration-200"
+              >
+                {showLocalGuide ? 'Hide Setup' : 'Local Setup Guide'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('settings')}
+                className="px-2.5 py-1 rounded-[6px] bg-[#151515] hover:bg-[#202020] border border-[#D9A441]/40 text-[#F0BD55] transition-colors duration-200"
+              >
+                Backend URL
+              </button>
+            </div>
+          </div>
+          {showLocalGuide && (
+            <div className="mt-2 pt-2 border-t border-[#292929] text-[11px] text-[#A3A3A3] space-y-1">
+              <div>
+                Vision keeps all AI inference &amp; video processing local on your computer ({isRemoteHostedOrigin() ? `target ${DEFAULT_LOCAL_BACKEND_URL}` : 'same-origin'}). Run on Windows/Linux/macOS:
+              </div>
+              <pre className="bg-[#080808] border border-[#292929] rounded-[8px] px-3 py-2 text-[10.5px] font-mono text-[#FFFFFF] overflow-x-auto">
+{`pip install -r requirements.txt
+python -m uvicorn backend.server:app --host 127.0.0.1 --port 8080`}
+              </pre>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="flex-1 min-h-0 flex relative">
         <Sidebar
@@ -401,6 +517,7 @@ export default function App() {
             onSelectObjectModel={handleSelectObjectModel}
             onFlagHitl={handleFlagHitl}
             onNavigateTab={setActiveTab}
+            backendStatus={backendStatus}
           />
         )}
 
@@ -443,6 +560,9 @@ export default function App() {
               fps: state?.fps,
             }}
             onSaveSettings={handleSaveSettings}
+            onTestBackendConnection={checkBackendHealth}
+            backendStatus={backendStatus}
+            backendError={backendError}
             hitlData={hitlData}
             onVerifyHitl={handleVerifyHitl}
           />

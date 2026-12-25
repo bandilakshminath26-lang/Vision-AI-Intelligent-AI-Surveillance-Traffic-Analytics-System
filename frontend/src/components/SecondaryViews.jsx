@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { apiUrl, getApiBaseUrl } from '../config'
+import {
+  DEFAULT_LOCAL_BACKEND_URL,
+  apiUrl,
+  getApiBaseUrl,
+  isRemoteHostedOrigin,
+  setApiBaseUrl,
+} from '../config'
 import {
   Bar,
   BarChart,
@@ -653,7 +659,17 @@ export function ReportsView({ reports, benchmarks }) {
   )
 }
 
-export function SettingsView({ settings, hardware, liveMetrics, onSaveSettings, hitlData, onVerifyHitl }) {
+export function SettingsView({
+  settings,
+  hardware,
+  liveMetrics,
+  onSaveSettings,
+  onTestBackendConnection,
+  backendStatus,
+  backendError,
+  hitlData,
+  onVerifyHitl,
+}) {
   const [form, setForm] = useState(
     settings || {
       processing_mode: 'balanced',
@@ -669,6 +685,8 @@ export function SettingsView({ settings, hardware, liveMetrics, onSaveSettings, 
   const [backendUrl, setBackendUrl] = useState(() => getApiBaseUrl())
   const [savedMsg, setSavedMsg] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
+  const [connTesting, setConnTesting] = useState(false)
+  const [connResult, setConnResult] = useState(null)
   const [editMap, setEditMap] = useState({})
 
   useEffect(() => {
@@ -676,6 +694,20 @@ export function SettingsView({ settings, hardware, liveMetrics, onSaveSettings, 
       setForm(settings)
     }
   }, [settings])
+
+  const handleTestConnection = async (targetUrl = backendUrl) => {
+    if (!onTestBackendConnection) return
+    setConnTesting(true)
+    setConnResult(null)
+    try {
+      const cleaned = (targetUrl || '').trim()
+      if (cleaned) setApiBaseUrl(cleaned)
+      const res = await onTestBackendConnection(cleaned)
+      setConnResult(res)
+    } finally {
+      setConnTesting(false)
+    }
+  }
 
   const handleSave = async (e) => {
     e.preventDefault()
@@ -814,16 +846,55 @@ export function SettingsView({ settings, hardware, liveMetrics, onSaveSettings, 
             />
           </label>
 
-          <label className="block sm:col-span-2">
-            <span className="text-[#A3A3A3] font-medium">Inference Backend URL (Optional Remote Colab / Tunnel Host)</span>
-            <input
-              type="url"
-              value={backendUrl}
-              onChange={(e) => setBackendUrl(e.target.value)}
-              placeholder="Leave blank for same-origin FastAPI (e.g. http://127.0.0.1:8080)"
-              className="mt-1.5 w-full bg-[#151515] border border-[#292929] focus:border-[#D9A441] rounded-[8px] px-3 py-1.5 text-[#FFFFFF] placeholder-[#737373]"
-            />
-          </label>
+          <div className="block sm:col-span-2 space-y-2">
+            <label className="block">
+              <span className="text-[#A3A3A3] font-medium">
+                Local Inference Backend URL ({isRemoteHostedOrigin() ? 'Required for Vercel Frontend' : 'Optional Override'})
+              </span>
+              <input
+                type="url"
+                value={backendUrl}
+                onChange={(e) => setBackendUrl(e.target.value)}
+                placeholder={`Leave blank locally, or ${DEFAULT_LOCAL_BACKEND_URL} for hosted UI -> local GPU`}
+                className="mt-1.5 w-full bg-[#151515] border border-[#292929] focus:border-[#D9A441] rounded-[8px] px-3 py-1.5 text-[#FFFFFF] placeholder-[#737373]"
+              />
+            </label>
+            <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <button
+                type="button"
+                disabled={connTesting}
+                onClick={() => handleTestConnection(backendUrl)}
+                className="px-2.5 py-1 rounded-[6px] bg-[#151515] hover:bg-[#202020] border border-[#D9A441]/50 text-[#F0BD55] font-medium transition-colors duration-200 disabled:opacity-50"
+              >
+                {connTesting ? 'Testing...' : 'Test Connection'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBackendUrl(DEFAULT_LOCAL_BACKEND_URL)
+                  handleTestConnection(DEFAULT_LOCAL_BACKEND_URL)
+                }}
+                className="px-2.5 py-1 rounded-[6px] bg-[#151515] hover:bg-[#202020] border border-[#292929] text-[#A3A3A3] hover:text-[#FFFFFF] transition-colors duration-200"
+              >
+                Use Localhost ({DEFAULT_LOCAL_BACKEND_URL})
+              </button>
+              {connResult ? (
+                <span className={connResult.ok ? 'text-[#00D68F] font-mono' : 'text-[#EF4444]'}>
+                  {connResult.ok
+                    ? `Connected: ${connResult.data?.hardware?.active_backend || 'OK'} (${connResult.data?.hardware?.device_name || 'Local'})`
+                    : connResult.error}
+                </span>
+              ) : (
+                <span className={backendStatus === 'connected' ? 'text-[#00D68F]' : backendStatus === 'disconnected' ? 'text-[#EF4444]' : 'text-[#A3A3A3]'}>
+                  {backendStatus === 'connected'
+                    ? 'Backend connected'
+                    : backendStatus === 'disconnected'
+                      ? backendError || 'Local backend offline'
+                      : 'Checking local backend...'}
+                </span>
+              )}
+            </div>
+          </div>
         </div>
 
         <div className="bg-[#080808] border border-[#292929] rounded-[10px] p-3 text-[11px] space-y-1.5">
@@ -885,6 +956,26 @@ export function SettingsView({ settings, hardware, liveMetrics, onSaveSettings, 
           {errorMsg && <span className="text-xs text-[#EF4444]">{errorMsg}</span>}
         </div>
       </form>
+
+      {/* Local GPU Inference Backend Setup Guide */}
+      <div className="max-w-2xl bg-[#101010] border border-[#292929] rounded-[12px] p-5 space-y-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-[#FFFFFF]">Run Local GPU/CPU Inference Backend (For Vercel Hosted UI)</h3>
+          <span className="text-[10.5px] font-mono bg-[#00D68F]/10 text-[#00D68F] border border-[#00D68F]/30 px-2 py-0.5 rounded-[6px]">
+            100% Local Processing
+          </span>
+        </div>
+        <p className="text-[11px] text-[#A3A3A3]">
+          Public web hosting (Vercel) cannot access your computer&apos;s GPU directly. Run the FastAPI backend locally on{' '}
+          <code className="text-[#F0BD55]">127.0.0.1:8080</code> so video streams and AI models run on your own hardware:
+        </p>
+        <pre className="bg-[#080808] border border-[#292929] rounded-[8px] p-3 text-[11px] font-mono text-[#FFFFFF] overflow-x-auto">
+{`git clone https://github.com/bandilakshminath26-lang/Vision-AI-Intelligent-AI-Surveillance-Traffic-Analytics-System.git
+cd Vision-AI-Intelligent-AI-Surveillance-Traffic-Analytics-System
+pip install -r requirements.txt
+python -m uvicorn backend.server:app --host 127.0.0.1 --port 8080`}
+        </pre>
+      </div>
 
       {/* Controlled Human-in-the-Loop (HITL) Dataset Curation */}
       <div className="max-w-2xl bg-[#101010] border border-[#292929] rounded-[12px] p-5 space-y-4">

@@ -61,6 +61,7 @@ export default function LiveView({
   onSelectObjectModel,
   onFlagHitl,
   onNavigateTab,
+  backendStatus,
 }) {
   const imageInputRef = useRef(null)
   const videoInputRef = useRef(null)
@@ -504,23 +505,31 @@ export default function LiveView({
               onClick={() => onNavigateTab('settings')}
               title={state?.hardware?.fallback_reason || state?.hardware?.device_name || 'Inspect Accelerator Settings'}
               className={`inline-flex items-center gap-1.5 text-[10.5px] font-mono px-2.5 py-1 rounded-[8px] border transition-colors duration-200 ${
-                state?.hardware?.fallback_used
-                  ? 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/40'
-                  : state?.hardware?.active_backend === 'INTEL_GPU'
-                    ? 'bg-[#00D68F]/10 text-[#00D68F] border-[#00D68F]/40 hover:bg-[#00D68F]/15'
-                    : 'bg-[#151515] text-[#A3A3A3] border-[#292929] hover:border-[#D9A441]/50 hover:text-[#FFFFFF]'
+                backendStatus === 'disconnected'
+                  ? 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/40 hover:bg-[#EF4444]/20'
+                  : state?.hardware?.fallback_used
+                    ? 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/40'
+                    : state?.hardware?.active_backend === 'INTEL_GPU' || state?.hardware?.active_backend === 'CUDA'
+                      ? 'bg-[#00D68F]/10 text-[#00D68F] border-[#00D68F]/40 hover:bg-[#00D68F]/15'
+                      : 'bg-[#151515] text-[#A3A3A3] border-[#292929] hover:border-[#D9A441]/50 hover:text-[#FFFFFF]'
               }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  state?.hardware?.fallback_used
-                    ? 'bg-[#F59E0B]'
-                    : state?.hardware?.active_backend === 'INTEL_GPU'
-                      ? 'bg-[#00D68F]'
-                      : 'bg-[#737373]'
+                  backendStatus === 'disconnected'
+                    ? 'bg-[#EF4444]'
+                    : state?.hardware?.fallback_used
+                      ? 'bg-[#F59E0B]'
+                      : state?.hardware?.active_backend === 'INTEL_GPU' || state?.hardware?.active_backend === 'CUDA'
+                        ? 'bg-[#00D68F]'
+                        : 'bg-[#737373]'
                 }`}
               />
-              <span>HW: {state?.hardware?.active_backend || state?.hardware?.requested_backend || 'INTEL_GPU'}</span>
+              <span>
+                {backendStatus === 'disconnected'
+                  ? 'Backend Offline'
+                  : `HW: ${state?.hardware?.active_backend || state?.hardware?.requested_backend || 'INTEL_GPU'}`}
+              </span>
             </button>
 
             <span className="text-[11px] text-[#A3A3A3] font-mono">

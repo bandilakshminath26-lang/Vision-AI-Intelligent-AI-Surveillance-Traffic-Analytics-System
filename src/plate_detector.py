@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
-from .object_detector import resolve_device
+from .object_detector import resolve_device, validate_model_path_exists
 
 
 @dataclass
@@ -57,7 +57,7 @@ class PlateDetector:
         iou_threshold: float = 0.45,
         imgsz: int = 640,
     ) -> None:
-        self.model_path = str(model_path)
+        self.model_path = validate_model_path_exists(model_path, component_name="PlateDetector")
         self.device = resolve_device(device)
         self.conf_threshold = float(conf_threshold)
         self.iou_threshold = float(iou_threshold)

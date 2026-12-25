@@ -172,6 +172,26 @@ def resolve_device(device: str = "auto") -> str:
     return "0" if torch.cuda.is_available() else "cpu"
 
 
+def validate_model_path_exists(model_path: Union[str, Path], component_name: str = "model") -> str:
+    """Validate explicit local model file or OpenVINO IR directory paths with actionable errors."""
+    raw = str(model_path).strip()
+    if not raw:
+        raise FileNotFoundError(f"Missing model path for {component_name}.")
+    looks_explicit = (
+        "/" in raw
+        or "\\" in raw
+        or raw.endswith((".onnx", ".xml"))
+        or "openvino_model" in raw.lower()
+        or Path(raw).is_absolute()
+    )
+    if looks_explicit and not Path(raw).exists():
+        raise FileNotFoundError(
+            f"Missing {component_name} model artifact at '{raw}'. "
+            "Ensure local weights are placed under models/ before running inference."
+        )
+    return raw
+
+
 def load_image_bgr(image_source: Union[str, Path, np.ndarray, Image.Image]) -> np.ndarray:
     """Load an image into BGR uint8 format while applying EXIF orientation safely."""
     if isinstance(image_source, np.ndarray):
@@ -285,7 +305,7 @@ class ObjectDetector:
         num_threads: int = 6,
         apply_uvh26_d4fix: bool = True,
     ) -> None:
-        self.model_path = str(model_path)
+        self.model_path = validate_model_path_exists(model_path, component_name="ObjectDetector")
         self.device = resolve_device(device)
         if self.device == "cpu" and num_threads > 0:
             torch.set_num_threads(int(num_threads))

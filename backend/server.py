@@ -14,9 +14,11 @@ import base64
 import csv
 import gc
 import importlib
+import inspect
 import io
 import json
 import os
+import platform
 import shutil
 import sys
 import threading
@@ -31,9 +33,9 @@ import cv2
 import numpy as np
 import torch
 import uvicorn
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps
 from pydantic import BaseModel
@@ -178,6 +180,14 @@ class VisionGuardRuntime:
         self.pipeline: Optional[AIVisionPipeline] = None
         self._last_raw_frame_bgr: Optional[np.ndarray] = None
         self._last_annotated_bgr: Optional[np.ndarray] = None
+        ov_probe = probe_openvino_devices()
+        initial_settings = SettingsPayload().model_dump()
+        env_backend = os.getenv("VISIONGUARD_ACCEL_BACKEND", "").strip()
+        if env_backend:
+            initial_settings["accel_backend"] = normalize_accel_backend(env_backend)
+        elif not ov_probe.get("intel_gpu_available"):
+            initial_settings["accel_backend"] = "AUTO"
+
         self.state: Dict[str, Any] = {
             "source_mode": "image",
             "source_label": "Cam 01 - Image Input",
@@ -260,8 +270,11 @@ class VisionGuardRuntime:
                 "video": {"label": "Uploaded Video", "sub": "MP4 / AVI / MOV", "status": "idle", "preview_b64": ""},
                 "camera": {"label": "Live Camera", "sub": "Browser Webcam", "status": "idle", "preview_b64": ""},
             },
-            "settings": SettingsPayload().model_dump(),
-            "hardware": self._initial_hardware_info(),
+            "settings": initial_settings,
+            "hardware": self._initial_hardware_info(
+                requested_backend=initial_settings["accel_backend"],
+                ov_probe=ov_probe,
+            ),
         }
         self._ocr_metrics = self._fresh_ocr_metrics()
         self.state["ocr_telemetry"] = self._build_ocr_telemetry(self.state["hardware"]["ocr_device"])
@@ -429,14 +442,23 @@ class VisionGuardRuntime:
             return json.loads(json.dumps(self.state["ocr_telemetry"]))
 
     @staticmethod
-    def _initial_hardware_info() -> Dict[str, Any]:
-        ov_probe = probe_openvino_devices()
-        default_req = SettingsPayload().accel_backend
-        if torch.cuda.is_available():
+    def _initial_hardware_info(
+        requested_backend: Optional[str] = None,
+        ov_probe: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        ov_probe = ov_probe if ov_probe is not None else probe_openvino_devices()
+        default_req = normalize_accel_backend(requested_backend) if requested_backend else SettingsPayload().accel_backend
+        cuda_ok = torch.cuda.is_available()
+        if cuda_ok and default_req != "CPU":
             dev_name = torch.cuda.get_device_name(0)
             active = "CUDA"
-            obj_dev = dev_name
-            pl_dev = dev_name
+            obj_dev = f"CUDA ({dev_name})"
+            pl_dev = f"CUDA ({dev_name})"
+            ocr_dev = (
+                "Pending OpenVINO GPU Verification"
+                if ov_probe.get("intel_gpu_available")
+                else "CPU (ONNX Runtime CPUExecutionProvider)"
+            )
         elif ov_probe.get("intel_gpu_available") and default_req in ("INTEL_GPU", "AUTO"):
             dev_name = "Pending OpenVINO iGPU Verification"
             active = "Pending Verification"
@@ -450,7 +472,7 @@ class VisionGuardRuntime:
             pl_dev = "PyTorch CPU"
             ocr_dev = "CPU (ONNX Runtime CPUExecutionProvider)"
         return {
-            "cuda_available": torch.cuda.is_available(),
+            "cuda_available": cuda_ok,
             "device_name": dev_name,
             "requested_backend": default_req,
             "active_backend": active,
@@ -460,6 +482,11 @@ class VisionGuardRuntime:
             "intel_gpu_available": bool(ov_probe.get("intel_gpu_available")),
             "intel_gpu_name": ov_probe.get("intel_gpu_name"),
             "openvino_version": ov_probe.get("openvino_version"),
+            "openvino_devices": list(ov_probe.get("available_devices") or []),
+            "host_os": platform.system(),
+            "host_arch": platform.machine(),
+            "cpu_cores": int(os.cpu_count() or 1),
+            "host_mode": "local",
             "fallback_used": False,
             "fallback_reason": None,
             "ocr_execution_stats": None,
@@ -491,6 +518,11 @@ class VisionGuardRuntime:
             "intel_gpu_available": bool(ov_probe.get("intel_gpu_available")),
             "intel_gpu_name": ov_probe.get("intel_gpu_name"),
             "openvino_version": ov_probe.get("openvino_version"),
+            "openvino_devices": list(ov_probe.get("available_devices") or []),
+            "host_os": platform.system(),
+            "host_arch": platform.machine(),
+            "cpu_cores": int(os.cpu_count() or 1),
+            "host_mode": "local",
             "fallback_used": bool(info.get("fallback_used", False)),
             "fallback_reason": info.get("fallback_reason"),
             "ocr_execution_stats": info.get("ocr_execution_stats"),
@@ -649,16 +681,21 @@ class VisionGuardRuntime:
                 candidates = sorted(SAMPLE_IMAGES_DIR.glob("*.jpg"))
                 default_img = candidates[0] if candidates else None
             if default_img and default_img.exists():
-                bgr = load_image_bgr(default_img)
-                self.run_frame_and_update(
-                    bgr,
-                    source_mode="image",
-                    source_label=f"Cam 01 - {default_img.name}",
-                    status="LIVE",
-                    frame_idx=0,
-                    total_frames=1,
-                    track=False,
-                )
+                try:
+                    bgr = load_image_bgr(default_img)
+                    self.run_frame_and_update(
+                        bgr,
+                        source_mode="image",
+                        source_label=f"Cam 01 - {default_img.name}",
+                        status="LIVE",
+                        frame_idx=0,
+                        total_frames=1,
+                        track=False,
+                    )
+                except (FileNotFoundError, RuntimeError) as exc:
+                    with self._lock:
+                        self.state["source_status"] = "MODEL_MISSING"
+                        self.state["hardware"]["model_loading_status"] = f"Error: {exc}"
 
             # Also pre-populate crisp thumbnail from sample video if present (without pretending active stream)
             vid_sample = SAMPLE_VIDEOS_DIR / "multi_vehicle_indian_street_gt.mp4"
@@ -1137,28 +1174,46 @@ async def lifespan(_app: FastAPI):
 
 _cors_origins_env = os.getenv("VISIONGUARD_CORS_ORIGINS", "*").strip()
 _cors_origins = ["*"] if _cors_origins_env == "*" else [o.strip() for o in _cors_origins_env.split(",") if o.strip()]
+_cors_has_pna = "allow_private_network" in inspect.signature(CORSMiddleware.__init__).parameters
 
 app = FastAPI(title="AI VisionGuard API", version="1.0.0", lifespan=lifespan)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=_cors_origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+_cors_kwargs: Dict[str, Any] = {
+    "allow_origins": _cors_origins,
+    "allow_credentials": (_cors_origins != ["*"]),
+    "allow_methods": ["*"],
+    "allow_headers": ["*"],
+}
+if _cors_has_pna:
+    _cors_kwargs["allow_private_network"] = True
+app.add_middleware(CORSMiddleware, **_cors_kwargs)
+
+
+if not _cors_has_pna:
+    @app.middleware("http")
+    async def _private_network_access_middleware(request: Request, call_next):
+        """Fallback Chromium Private Network Access header for older Starlette versions."""
+        resp = await call_next(request)
+        if request.headers.get("access-control-request-private-network") == "true":
+            resp.headers["Access-Control-Allow-Private-Network"] = "true"
+        return resp
 
 
 @app.get("/api/health")
 def health() -> dict:
     s = runtime.get_snapshot()
     hw = s["hardware"]
+    plate_ok = (ROOT / "models" / "number_plate" / "best.pt").exists()
+    obj_ok = YOLO26N_MODEL_PT.exists() or UVH26_MODEL_PT.exists()
     return {
         "ok": True,
+        "service": "visionguard-local-backend",
+        "host_mode": "local",
         "hardware": hw,
         "ocr_execution_stats": hw.get("ocr_execution_stats"),
         "ocr_telemetry": s.get("ocr_telemetry"),
         "settings": s["settings"],
-        "plate_weights_exists": (ROOT / "models" / "number_plate" / "best.pt").exists(),
+        "plate_weights_exists": plate_ok,
+        "models_ready": bool(plate_ok and obj_ok),
     }
 
 
@@ -1225,17 +1280,20 @@ async def infer_image(
     else:
         raise HTTPException(status_code=400, detail="Provide an uploaded image file or sample_name.")
 
-    state = await asyncio.to_thread(
-        runtime.run_frame_and_update,
-        bgr,
-        "image",
-        label,
-        "LIVE",
-        0,
-        1,
-        False,
-        None,
-    )
+    try:
+        state = await asyncio.to_thread(
+            runtime.run_frame_and_update,
+            bgr,
+            "image",
+            label,
+            "LIVE",
+            0,
+            1,
+            False,
+            None,
+        )
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     return {"ok": True, "state": state}
 
 
@@ -1871,6 +1929,18 @@ if (ROOT / "results").exists():
 # Serve compiled React SPA in production / Colab standalone mode
 if FRONTEND_DIST.exists():
     app.mount("/", StaticFiles(directory=str(FRONTEND_DIST), html=True), name="visionguard_spa")
+else:
+    @app.get("/")
+    def local_backend_root() -> JSONResponse:
+        return JSONResponse(
+            {
+                "ok": True,
+                "service": "VisionGuard Local AI Inference Backend",
+                "health_endpoint": "/api/health",
+                "docs_url": "/docs",
+                "message": "Local FastAPI GPU/CPU backend is running. Open the Vision frontend (Vercel or local build) and connect to this URL.",
+            }
+        )
 
 
 if __name__ == "__main__":

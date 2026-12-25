@@ -1,0 +1,9 @@
+[project]
+name = "visionguard-ai"
+version = "1.0.0"
+description = "Vision — Intelligent AI Surveillance, Multi-Object Tracking & Indian ANPR System"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.vercel]
+entrypoint = "backend.server:app"
